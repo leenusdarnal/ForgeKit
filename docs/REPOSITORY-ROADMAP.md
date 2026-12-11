@@ -1,22 +1,22 @@
 # ForgeKit roadmap
 
-ForgeKit is a guide and agent-workflow resource, not an executable application starter. Roadmap completion is based on document quality, consistency and verifiable usefulness.
+ForgeKit is a language-agnostic guide and agent-workflow resource, not an executable application scaffold. Completion is based on document quality, consistency and verifiable usefulness.
 
 ## Guide foundation
 
 - [x] Define ForgeKit as language-agnostic and guide-first.
 - [x] Provide four reusable agent skills.
 - [x] Provide shared instructions and repository validation.
-- [ ] Add a complete project-starting guide with clear lifecycle stages.
-- [ ] Add the mandatory Make No Mistakes standard.
-- [ ] Add copy-ready, technology-neutral project and agent templates.
-- [ ] Review every document and skill for framework/vendor assumptions.
+- [x] Add a complete project-starting guide with clear lifecycle stages.
+- [x] Add the mandatory Make No Mistakes standard.
+- [x] Add copy-ready, technology-neutral project and agent templates.
+- [x] Review core documents and skills for framework/vendor assumptions.
 
 ## Agent workflow
 
 - [ ] Validate skill discovery and use with multiple coding agents.
-- [ ] Add examples of a project brief flowing into a spec, plan, implementation and verification report.
-- [ ] Document safe, user-approved tool and repository operations.
+- [x] Document safe, user-approved tool and repository operations.
+- [ ] Add an end-to-end example of a project brief flowing into a spec, plan, implementation and verification report.
 - [ ] Add a repeatable maintenance and project handover process.
 
 ## Quality and adoption
