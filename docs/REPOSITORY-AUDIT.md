@@ -88,7 +88,7 @@ Repeat the relevant portions after a major structure change, new reusable skill,
 
 ## Owner-project pilot review
 
-The current read-only pilot cohort is the five most recently committed non-forked owner repositories: [GuitarLab](PILOT-VALIDATION.md#pilot-1--guitarlab), [Sikkim Gazette Research Desk](PILOT-VALIDATION.md#pilot-2--sikkim-gazette-research-desk), [PDF Utils](PILOT-VALIDATION.md#pilot-3--pdf-utils), [StillLex](PILOT-VALIDATION.md#pilot-4--stilllex) and [WatchMovie](PILOT-VALIDATION.md#pilot-5--watchmovie). Exact default-branch HEAD SHAs and matching workflow evidence are recorded in the pilot report. The forked `awesome-free-ai-apis` repository is excluded. This bounded review is not a full source-code/security audit or an executed coding-agent trial.
+The current read-only pilot cohort is the five most recently committed non-forked owner repositories: [GuitarLab](PILOT-VALIDATION.md#pilot-1-guitarlab), [Sikkim Gazette Research Desk](PILOT-VALIDATION.md#pilot-2-sikkim-gazette-research-desk), [PDF Utils](PILOT-VALIDATION.md#pilot-3-pdf-utils), [StillLex](PILOT-VALIDATION.md#pilot-4-stilllex) and [WatchMovie](PILOT-VALIDATION.md#pilot-5-watchmovie). Exact default-branch HEAD SHAs and matching workflow evidence are recorded in the pilot report. The forked `awesome-free-ai-apis` repository is excluded. This bounded review is not a full source-code/security audit or an executed coding-agent trial.
 
 ## Maintenance process
 
