@@ -36,6 +36,7 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 - [Architecture guide](docs/ARCHITECTURE.md)
 - [Quality gates](docs/QUALITY-GATES.md)
 - [Optional MCP integrations](docs/MCP-CONNECTIONS.md)
+- [Reference sources and user-provided links](docs/REFERENCE-SOURCES.md)
 - [Project kickoff prompt](templates/project-kickoff-prompt.md)
 - [Project brief template](templates/project-brief.md)
 
