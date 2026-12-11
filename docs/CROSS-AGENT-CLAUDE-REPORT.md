@@ -72,9 +72,9 @@ Other checks that ran: `.github/workflows/ci.yml` pins `actions/checkout@3d3c42e
 
 ## 7. CI run URL, commit SHA and final status
 
-**Original-session limitation:** the Claude session that drafted this report could not create the GitHub branch: `POST /git/refs` returned `403 Resource not accessible by integration`. The maintainer later uploaded the report on branch `docs/claude-cross-agent-validation` as PR #14. GitHub confirms PR #14 is open and unmerged. Its required check, **Validate repository structure, skills and tests**, completed successfully on head commit `fad4723c9c82ccc428eebd744b7d588a17498c814d89ac80b9ca45e5aad9c25a` in [run #48856278512](https://github.com/leenusdarnal/ForgeKit/actions/runs/48856278512).
+**Original-session limitation:** the Claude session that drafted this report could not create the GitHub branch: `POST /git/refs` returned `403 Resource not accessible by integration`. The maintainer later uploaded the report on branch `docs/claude-cross-agent-validation` as PR #14. GitHub confirms PR #14 was merged on 11 December 2026. Its final PR-head commit `0d02ddeed1c86cdb22f18a95403265a02cef25e669b70e39b4dd1ad9057cb84c` passed the required check, **Validate repository structure, skills and tests**, in [run #48857808194](https://github.com/leenusdarnal/ForgeKit/actions/runs/48857808194).
 
-This report records the CI run of the PR head **before this update commit**. The update commit gets its own CI run, which this file cannot record without another commit.
+The original PR description asked that the PR remain open and unmerged; the later merge means that acceptance condition was not preserved. The originating tracking issue #13 remains open for maintainer disposition.
 
 Hosted CI results that were actually inspected (completed check runs via the connector):
 
@@ -95,16 +95,16 @@ No Critical, High or Medium defects. Findings are separated into confirmed defec
 **F-1 (Low, latent): the validator rejects valid multi-line YAML descriptions.**
 `scripts/validate_repository.py:80-90` reads the description with a single-line regex. A skill whose frontmatter uses a folded scalar (`description: >` followed by indented text) fails with "needs one useful description (at least 40 characters)". Reproduced in a temporary directory. No current skill is affected (all five use one-line descriptions), so CI stays green; it would surface when someone writes a multi-line description. CRLF frontmatter was also tested and passes.
 
-**F-2 (Low): the ChatGPT report labels its date as UTC, and the label is wrong.**
-`docs/CROSS-AGENT-CHATGPT-REPORT.md:8` says `2026-12-12 (UTC)`. PR #12 metadata shows it was created `2026-12-11T18:57:57Z` and merged `2026-12-11T19:00:11Z`. The date matches the maintainer's local time (+05:30) and not UTC. The Copilot report's `2026-12-11 (UTC)` (`docs/CROSS-AGENT-COPILOT-REPORT.md:7`) is consistent with PR #11 (created `2026-12-11T18:52:43Z`).
+**F-2 (Low; resolved): the ChatGPT report originally labelled its date incorrectly as UTC.**
+The original `2026-12-12 (UTC)` label conflicted with PR #12's creation and merge timestamps on `2026-12-11T18:57:57Z` and `2026-12-11T19:00:11Z`. The report now correctly says `2026-12-11 (UTC)`. The Copilot report's `2026-12-11 (UTC)` label is also consistent with PR #11's creation timestamp.
 
 ### Documentation and coverage gaps (Low; recommendations)
 
-**F-3 (Low): the cross-agent reports are not linked from the README.**
-`README.md` navigation (around lines 43-44) lists the audit and pilot validation but not `docs/CROSS-AGENT-COPILOT-REPORT.md` or `docs/CROSS-AGENT-CHATGPT-REPORT.md`. The files are not in `REQUIRED_FILES` either, so nothing detects their removal.
+**F-3 (Low; addressed in follow-up): the cross-agent reports were not linked from the README.**
+At the time of this inspection, README navigation omitted the Copilot and ChatGPT reports and `REQUIRED_FILES` did not protect them. The follow-up documentation change adds all three reports (Copilot, ChatGPT and Claude) to README navigation and to the validator's required-file list.
 
-**F-4 (Low): `docs/REPOSITORY-AUDIT.md` still lists cross-agent testing as an open residual risk.**
-Line 76 (item 3) predates the two reports. Lines 64-67 (run #45, "32 local Markdown links … 30 required files") are a dated point-in-time record, which is fine, but the current figures are 46 and 35. The audit also states branch-protection enforcement could not be confirmed (line 74). PR #9 ("test: verify required CI enforcement") was closed unmerged; its outcome was not inspected here and is not recorded in the docs I read.
+**F-4 (Low; partially addressed): `docs/REPOSITORY-AUDIT.md` listed cross-agent testing as an open residual risk.**
+The audit now records three independent repository-inspection reports (Copilot, ChatGPT and Claude) and distinguishes those reports from the still-outstanding implementation trials on at least two real projects. The historical run #45 figures (32 local Markdown links and 30 required files) remain as a dated baseline, not current totals. Branch-protection enforcement and the exact required-check configuration remain unverified; PR #9 was closed unmerged and its outcome still needs separate inspection.
 
 **F-5 (Low): validator blind spots (reproduced).**
 It does not check `<a href>` links (a missing target in an HTML anchor returned 0 errors), does not check that skill paths listed in `AGENTS.md` exist (they are plain text, not links), and does not check workflow action pins. These are limits of a deliberately small validator, not regressions.
@@ -149,4 +149,4 @@ Reports are honest about skills not being loaded. Neither earlier report contain
 
 ## 11. Final assessment
 
-ForgeKit's validation passes, its CI is configured with sensible least-privilege and pinned dependencies, and the two earlier agent reports are consistent with the repository and with GitHub metadata, aside from one mislabelled date. Nothing found blocks use of the repository. The findings in this report have since been addressed or incorporated into follow-up work: F-1 and F-5 are covered by PR #15; F-2 is corrected in the ChatGPT report; F-3 is addressed by README navigation and required-file validation; and F-4 is reflected in the refreshed audit residual-risk wording. PR #14's final head passed required CI run [#48857808194](https://github.com/leenusdarnal/ForgeKit/actions/runs/48857808194).
+ForgeKit's validation passes, its CI is configured with sensible least-privilege and pinned dependencies, and the three agent reports are consistent with the repository and GitHub metadata after the ChatGPT report date correction. Nothing found blocks use of the repository. The findings in this report have since been addressed or incorporated into follow-up work: F-1 and F-5 are covered by PR #15; F-2 is corrected in the ChatGPT report; F-3 is addressed by README navigation and required-file validation; and F-4 is reflected in the refreshed audit residual-risk wording. PR #14's final head passed required CI run [#48857808194](https://github.com/leenusdarnal/ForgeKit/actions/runs/48857808194).
