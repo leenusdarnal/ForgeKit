@@ -27,6 +27,18 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 7. Use the relevant skill from the skills directory throughout the project.
 8. Apply the Quality Gates in docs/QUALITY-GATES.md before merging and releasing.
 
+## Quick navigation
+
+- [Complete project lifecycle](docs/PROJECT-STARTER-GUIDE.md)
+- [AI Agent Guide](docs/AI-AGENT-GUIDE.md)
+- [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md)
+- [Technology and stack selection](docs/STACK-SELECTION.md)
+- [Architecture guide](docs/ARCHITECTURE.md)
+- [Quality gates](docs/QUALITY-GATES.md)
+- [Optional MCP integrations](docs/MCP-CONNECTIONS.md)
+- [Project kickoff prompt](templates/project-kickoff-prompt.md)
+- [Project brief template](templates/project-brief.md)
+
 ## Repository map
 
 - AGENTS.md — instructions for agents contributing to ForgeKit itself.
