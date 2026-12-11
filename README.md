@@ -41,7 +41,7 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 - [Optional MCP integrations](docs/MCP-CONNECTIONS.md)
 - [Reference sources and owner-shared links](docs/REFERENCE-SOURCES.md)
 - [Repository audit](docs/REPOSITORY-AUDIT.md)
-- [Real-project pilot validation](docs/PILOT-VALIDATION.md)
+- [Public open-source pilot reviews](docs/PILOT-VALIDATION.md)
 - [Maintenance and project retirement](docs/MAINTENANCE-AND-RETIREMENT.md)
 - [Worked end-to-end example](examples/end-to-end-project-lifecycle.md)
 - [Project kickoff prompt](templates/project-kickoff-prompt.md)
