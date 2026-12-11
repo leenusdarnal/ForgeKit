@@ -1,6 +1,6 @@
 # Claude Cross-Agent Validation Report
 
-> **Status of this document:** the report was produced in a Claude chat session whose GitHub connector was **read-only in practice**: creating the branch on GitHub failed with HTTP 403. This file was therefore committed to a **local** sandbox branch only. No pull request exists for it, and the maintainer is expected to upload it. See section 7 and section 10.
+> **Status of this document:** the report was drafted in a Claude chat session whose GitHub write operation was denied with HTTP 403. The maintainer subsequently uploaded the report to the repository on branch `docs/claude-cross-agent-validation` as PR #14. PR #14 remains open and unmerged. See sections 7 and 10.
 
 ## 1. Executive summary
 
@@ -8,7 +8,7 @@
 - Both required commands passed locally: 9 unit tests, then the validator (46 local Markdown links, 5 skills, 35 required files).
 - **The five repository skills were NOT LOADED.** They were read as files. This session's skill mechanism offers only skills that the host registers, and none of the ForgeKit skills is registered there. Only the headers and bodies of the files were read.
 - No Critical, High or Medium defect was found. Five low-severity items are listed in section 8: one latent validator defect, one factual error in the ChatGPT report, and three documentation or coverage gaps.
-- The GitHub write path was denied, so the branch was not created on GitHub, no PR was opened, and no CI run exists for this report.
+- The original Claude session's GitHub write path was denied (HTTP 403). The maintainer subsequently uploaded this report as PR #14, which is open and unmerged; its PR-head commit `fad4723c9c82ccc428eebd744b7d588a17498c814d89ac80b9ca45e5aad9c25a` passed the required GitHub CI check in [run #48856278512](https://github.com/leenusdarnal/ForgeKit/actions/runs/48856278512).
 - Copilot's and ChatGPT's reports are broadly accurate on every claim I could re-check. The main exception is the ChatGPT report's date label.
 
 ## 2. Repository and commit inspected
@@ -72,7 +72,9 @@ Other checks that ran: `.github/workflows/ci.yml` pins `actions/checkout@3d3c42e
 
 ## 7. CI run URL, commit SHA and final status
 
-**For this report: none. The report's own CI was not run.** The branch could not be created on GitHub: `POST /git/refs` returned `403 Resource not accessible by integration`. No other write route was tried, because the denial indicates the integration lacks write permission. No pull request was opened and nothing was merged or closed.
+**Original-session limitation:** the Claude session that drafted this report could not create the GitHub branch: `POST /git/refs` returned `403 Resource not accessible by integration`. The maintainer later uploaded the report on branch `docs/claude-cross-agent-validation` as PR #14. GitHub confirms PR #14 is open and unmerged. Its required check, **Validate repository structure, skills and tests**, completed successfully on head commit `fad4723c9c82ccc428eebd744b7d588a17498c814d89ac80b9ca45e5aad9c25a` in [run #48856278512](https://github.com/leenusdarnal/ForgeKit/actions/runs/48856278512).
+
+This report records the CI run of the PR head **before this update commit**. The update commit gets its own CI run, which this file cannot record without another commit.
 
 Hosted CI results that were actually inspected (completed check runs via the connector):
 
@@ -80,6 +82,7 @@ Hosted CI results that were actually inspected (completed check runs via the con
 |---|---|---|---|
 | #11 (Copilot report) | `46356752580a1620a9ae0315fe8c1b926bf2752ce46d6f2a2f39faaebbe76f8c` | https://github.com/leenusdarnal/ForgeKit/actions/runs/48852125179 | success |
 | #12 (ChatGPT report) | `03a0f41961ba3729a104e8895fdc499c160ec08722e403cb9c406005f30931b2` | https://github.com/leenusdarnal/ForgeKit/actions/runs/48853373153 | success |
+| #14 (Claude report; pre-update head) | `fad4723c9c82ccc428eebd744b7d588a17498c814d89ac80b9ca45e5aad9c25a` | https://github.com/leenusdarnal/ForgeKit/actions/runs/48856278512 | success |
 
 **Not verified:** the push-triggered runs on `main` for `dae581e`, `9f3b53a` and `c0ec155`. The unauthenticated REST query was rate-limited, and the connector exposes check runs only per pull request.
 
@@ -136,7 +139,7 @@ Reports are honest about skills not being loaded. Neither earlier report contain
 
 ## 10. Limitations and unverified claims
 
-- No GitHub write succeeded: no remote branch, no commit on GitHub, no PR, no CI run for this report.
+- The original Claude session's GitHub write operation returned HTTP 403. The maintainer subsequently uploaded this report on `docs/claude-cross-agent-validation` as PR #14, which GitHub confirms is open and unmerged. The PR-head commit before this update (`fad4723c9c82ccc428eebd744b7d588a17498c814d89ac80b9ca45e5aad9c25a`) has a successful required CI run: https://github.com/leenusdarnal/ForgeKit/actions/runs/48856278512.
 - The report was committed on a local branch of a sandbox clone that is discarded with the session. The file and a patch were provided to the person directly.
 - Skills were read, not activated (section 4).
 - Several long documents were scanned, not read (section 3). External URLs were not fetched and are not verified; the validator does not check them either.
