@@ -1,105 +1,129 @@
-# ForgeKit Real-Project Pilot Validation
+# ForgeKit Public Open-Source Pilot Reviews
 
 **Review date:** 11 December 2026  
-**Purpose:** Test whether ForgeKit's guide-first workflow maps to two materially different existing projects.  
-**Method:** Read-only inspection of current default-branch trees, project documentation, representative configuration and CI evidence. No files were changed in the pilot repositories.
+**Star-count snapshot:** 11 December 2026 (UTC)  
+**Purpose:** Check how ForgeKit's technology-neutral guidance maps to established, independently maintained software projects.  
+**Method:** Read-only review of GitHub repository metadata, default-branch commit information, project README and selected project-specific instructions/configuration/CI records. No upstream files were changed. No builds, tests or coding-agent sessions were run as part of this review.
 
-## Pilot A — Bible Study Repo
+## Selection criteria
 
-- Repository: https://github.com/leenusdarnal/bible-study
-- Branch: main
-- Observed head: 7872d3df7929cd1fcf9dd372c7822bfc50fb3003
-- Latest observed workflow run on that exact head: [run #45 — success](https://github.com/leenusdarnal/bible-study/actions/runs/45441911768)
-- Project type: documentation- and architecture-led data platform; the README explicitly says application implementation is maintained separately/not started in this repository.
+The sample uses high-star public repositories with active development, identifiable licenses, materially different primary languages and different engineering domains. Star counts are a popularity signal only; they are not a measure of software quality, security or suitability as a starter template. Counts are a dated snapshot and will change.
 
-### Evidence of fit
+| Repository | Stars at snapshot | Primary language | License | Project profile |
+|---|---:|---|---|---|
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | 460,184 | TypeScript | BSD-3-Clause | Full-stack learning platform and curriculum |
+| [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | 128,951 | Go | Apache-2.0 | Container orchestration and distributed systems |
+| [django/django](https://github.com/django/django) | 91,311 | Python | BSD-3-Clause | Mature web framework |
 
-- A clear project vision, audience, scope and non-goals.
-- A long-lived technical architecture and numbered Architecture Decision Records.
-- Explicit data provenance, translation rights and publication gates.
-- A phased delivery roadmap with implementation specifications.
-- Multiple focused test suites, fixture data, SQL migrations and GitHub Actions workflows.
-- A fail-closed approach to licensing and import publication.
-- AI deliberately deferred until trusted content and citation foundations exist.
+Metadata was read from each repository's public GitHub repository API endpoint on the review date. The branch names, commit IDs and workflow links below make the inspected snapshots traceable.
 
-### ForgeKit workflow mapping
+## Pilot A — freeCodeCamp
 
-| ForgeKit stage | Observed project evidence | Assessment |
-|---|---|---|
-| Problem and scope | Vision, audiences, release scope and non-goals | Strong |
-| Repository inspection | Extensive docs, decisions, tools, tests and workflows | Strong |
-| Technology selection | Accepted stack ADR plus open integration verification | Strong; continue to verify vendor limits |
-| Requirements/specification | Detailed domain and import specifications | Strong |
-| Architecture | Modular architecture, schema and ADRs | Strong |
-| Agent setup | AI standards and project instructions exist; agent portability not independently tested | Partial |
-| Delivery planning | Phased release roadmap and implementation stages | Strong |
-| Incremental implementation | Tools, migration checks and focused test suites | Strong |
-| Verification | Several unit suites and automated source/database checks | Strong |
-| Release and operation | Staging boundaries and operational/security requirements documented; public app not started | Partial; appropriate to project stage |
+- Repository: https://github.com/freeCodeCamp/freeCodeCamp
+- Default branch: `main`
+- Observed head: `3e7bf019979c64f32c93a8934496a49748ff7bad`
+- Head commit date: 11 December 2026
+- Primary language: TypeScript
+- License: BSD-3-Clause
+- README: https://github.com/freeCodeCamp/freeCodeCamp/blob/main/README.md
 
-### Findings and recommendations
+### Evidence reviewed
 
-1. Keep the distinction between the documentation/architecture repository and the eventual application repository explicit. ForgeKit should not mistake a detailed specification repository for a shipped product.
-2. Preserve the fail-closed translation-rights and source-publication gates. This is a strong example of converting legal/data constraints into testable requirements.
-3. Add an explicit project-level agent instruction file and test instruction discovery with the chosen agent before claiming agent readiness.
-4. Keep open technical checks (R2 availability, exact translation permissions, versification review, marker coverage and recovery) visible as blockers; do not infer completion from the presence of implementation documents.
-5. The README documentation table contains two literal backslash-n sequences at line boundaries in the later entries, which render as visible text rather than Markdown line breaks. Replace those with actual line breaks in the Bible Study Repo when that repository is next edited.
+- The README explains the live learning platform, curriculum, learning audience, certification paths and the process for reporting bugs and security issues.
+- The repository describes itself as the open-source codebase and curriculum for a live full-stack learning platform.
+- Two GitHub Actions runs were returned for the exact observed head:
+  - [CI - Node.js, run #90547 — success](https://github.com/freeCodeCamp/freeCodeCamp/actions/runs/48830995050).
+  - [i18n - Build Validation, run #11569 — failure](https://github.com/freeCodeCamp/freeCodeCamp/actions/runs/48830995027).
 
-## Pilot B — PixelCutout
+### ForgeKit observations
 
-- Repository: https://github.com/leenusdarnal/pixelcutout
-- Branch: main
-- Observed head: 95ffcb6af5cb2a3ff1488dbb4fd055c14cd2939f
-- Latest observed workflow run for that exact head: [run #18 — success](https://github.com/leenusdarnal/pixelcutout/actions/runs/48178393801)
-- Project type: browser-based image-processing application with explicit privacy, model provenance and performance constraints.
+1. A substantial product benefits from a human-readable project overview that explains the audience, product purpose, learning paths and support channels.
+2. Contribution, issue-reporting and security-reporting routes should be easy to discover before an agent proposes changes.
+3. CI status must be reported per workflow and exact commit. A successful primary CI workflow does not justify describing the whole commit as fully green when another workflow on that same SHA failed.
+4. ForgeKit should encourage agents to identify the relevant package, application and curriculum boundaries before editing a large repository.
 
-### Evidence of fit
+**Assessment:** Useful TypeScript application/curriculum pilot for scope discovery, repository reconnaissance and accurate CI reporting. This was not a source-code audit or an end-to-end implementation trial.
 
-- Clear one-image workflow, product scope and non-goals.
-- Explicit browser-only image processing and privacy boundaries.
-- Current stack and reproducible package scripts in README/package.json.
-- Locked dependencies and dependency update automation.
-- CI checks for dependency audit, tests, Svelte/TypeScript diagnostics, benchmark validation and production build.
-- Source-level privacy contract tests and UI behavior tests.
-- Model provenance, benchmark methodology, project tracker and a documented framework migration.
+## Pilot B — Kubernetes
 
-### ForgeKit workflow mapping
+- Repository: https://github.com/kubernetes/kubernetes
+- Default branch: `master`
+- Observed head: `b63bb470f728d1215ebf2aa9c11c91ca3cdcd210`
+- Head commit date: 9 December 2026
+- Primary language: Go
+- License: Apache-2.0
+- README: https://github.com/kubernetes/kubernetes/blob/master/README.md
+- Agent instructions: https://github.com/kubernetes/kubernetes/blob/master/AGENTS.md
 
-| ForgeKit stage | Observed project evidence | Assessment |
-|---|---|---|
-| Problem and scope | README describes core workflow, limits and non-goals | Strong |
-| Repository inspection | Source tree, manifests, lockfile, tests, CI and docs | Strong |
-| Technology selection | Explicit stack with recorded migration and dependency rationale | Strong |
-| Requirements/specification | Product tracker, privacy contract and UI acceptance tests | Strong |
-| Architecture | Worker-based processing, lazy model load and runtime fallback | Strong |
-| Agent setup | No cross-agent discovery test evidenced in this read-only review | Partial |
-| Delivery planning | Phased project tracker and benchmark plans | Strong |
-| Incremental implementation | Focused tests and documented PR/commit history | Strong |
-| Verification | CI, audits, unit tests, type checks and production build | Strong |
-| Release and operation | Static hosting and privacy/monitoring plans; some browser/device acceptance checks remain open | Partial |
+### Evidence reviewed
 
-### Findings and recommendations
+- The README describes Kubernetes as a system for deploying, maintaining and scaling containerized applications across multiple hosts.
+- The README directs contributors to the Kubernetes community and developer documentation and identifies build entry points such as `make` and `make quick-release`.
+- The repository has a root `AGENTS.md` with project-specific constraints, including generated-file handling, dependency/vendor update rules, package boundaries, required Go boilerplate, testing expectations and pull-request disclosure when AI was used.
+- The agent instructions give concrete verification commands, including focused unit tests, integration tests and `make verify`.
+- The queried GitHub Actions push-run endpoint returned no runs for the inspected `master` branch. This is **not** evidence that Kubernetes has no CI: it only means this particular GitHub Actions query did not provide a run to cite. The repository's own developer and community documentation must be followed when investigating its wider CI system.
 
-1. The project demonstrates why privacy claims need more than source inspection: the README itself distinguishes code review from live network inspection. Keep browser network evidence and representative device tests as separate acceptance criteria.
-2. docs/BASELINE.md has a contradictory toolchain statement: its current-main section records SvelteKit 3, but the later toolchain paragraph says SvelteKit 2. Correct the stale paragraph.
-3. docs/BASELINE.md records a November 2026 snapshot and docs/PROJECT_TRACKER.md last updated 24 November 2026, while the inspected main head and CI evidence are from 8 December. Review dates, current-state claims and outstanding tasks before treating these documents as current.
-4. docs/MODEL_PROVENANCE.md says it was last checked 22 November 2026. Recheck the upstream model/runtime issues and revision behavior before any model update; do not infer current upstream state from the older record.
-5. Preserve the separation between model downloads and user image pixels, the explicit user action before inference, and the benchmark-before-model-switch decision rule.
+### ForgeKit observations
 
-## Cross-project conclusions
+1. Agent instructions must be repository-specific. Generic starter guidance must never override a project's generated-file rules, module boundaries, contribution policies or required update procedures.
+2. A good agent workflow identifies the narrowest relevant test before considering broader verification.
+3. Build, update and verification commands should be copied from the project's own maintained documentation rather than guessed from a language or framework convention.
+4. Do not interpret the absence of a GitHub Actions result as a passing or failing CI state. Identify the actual CI provider and source of truth first.
+5. For large infrastructure projects, define a small, safe task and its dependency surface before attempting implementation.
 
-The two pilots cover different project types and show that ForgeKit's lifecycle structure can accommodate both:
+**Assessment:** Strong Go/infrastructure pilot for repository-specific agent instructions, safe change boundaries and verification discipline. The sampled CI evidence is incomplete and is deliberately not classified as green or red.
 
-- A documentation-first, data-governance-heavy project with rights, provenance and import gates.
-- A browser application with a concrete framework, dependency supply chain, privacy boundary, tests, CI and deployment considerations.
+## Pilot C — Django
 
-The strongest common practices are explicit non-goals, written decisions, incremental delivery, evidence-based acceptance criteria, automated tests and honest reporting of unverified work.
+- Repository: https://github.com/django/django
+- Default branch: `main`
+- Observed head: `f608b2407eb85b6874ba1b80c7fd4967bfef8164`
+- Head commit date: 11 December 2026
+- Primary language: Python
+- License: BSD-3-Clause
+- README: https://github.com/django/django/blob/main/README.rst
+- Contributor guide: https://github.com/django/django/blob/main/CONTRIBUTING.rst
+- Test/lint configuration: https://github.com/django/django/blob/main/tox.ini
 
-The main gap that remains is agent-specific execution: this review did not run two coding agents against either repository. Therefore cross-agent compatibility is not marked complete.
+### Evidence reviewed
 
-## Limitations
+- The README identifies Django as a Python web framework and directs users to installation, tutorial, deployment and topic documentation.
+- The contributor guide explains the project's contribution route and warns that non-trivial changes require a tracked ticket.
+- The `tox.ini` file defines test and quality environments for Python tests, formatting, linting, documentation checks and security/workflow analysis. It also describes optional database-specific test dependencies.
+- Three selected GitHub Actions runs completed successfully on the exact observed head:
+  - [Linters, run #33281 — success](https://github.com/django/django/actions/runs/48788347901).
+  - [Check migrations, run #1571 — success](https://github.com/django/django/actions/runs/48788348029).
+  - [Docs, run #19204 — success](https://github.com/django/django/actions/runs/48788348020).
 
-- This was a read-only documentation/configuration/metadata review, not a full source-code audit or security assessment of either project.
-- CI run success is cited only for the exact observed head where the run SHA matched.
-- The pilot did not independently verify live application behavior, cloud resources, private previews, external rights, model-host responses or browser network traces.
-- No changes were made to Bible Study Repo or PixelCutout.
+### ForgeKit observations
+
+1. Mature projects often require more than a single test command. Their own test configuration should determine the relevant test, lint, documentation and compatibility matrix.
+2. Contribution policies may include external issue trackers or other governance systems. Agents must follow the project's declared process rather than assuming GitHub Issues is the sole source of truth.
+3. Documentation, migration checks and code tests are separate quality signals and should be reported separately.
+4. A selected set of successful workflow runs is not proof that every workflow or every supported environment passed.
+
+**Assessment:** Strong Python/framework pilot for contribution governance, multi-environment verification and explicit separation of quality gates.
+
+## Cross-project findings for ForgeKit
+
+Across TypeScript application code, Go infrastructure and a Python framework, the following practices consistently matter:
+
+- **Inspect before editing:** identify repository instructions, contribution rules, source-of-truth directories, build tools and affected components first.
+- **Respect local governance:** project-specific instructions and contribution processes take precedence over generic agent habits.
+- **Make verification reproducible:** use exact project commands and record the commit SHA, workflow name, run URL and result.
+- **Report partial CI truthfully:** distinguish a single passing check from an entirely green pipeline; treat missing evidence as unknown.
+- **Keep changes bounded:** large and mature repositories require small, reviewable changes with focused tests before broader verification.
+- **Do not confuse popularity with quality:** star counts help select representative public examples but do not certify security, maintainability or correctness.
+
+These findings support ForgeKit's existing stack-neutral principles. They do not justify prescribing TypeScript, Go, Python, GitHub Actions, tox, Make or any other project-specific tool to future ForgeKit users.
+
+## Limitations and status
+
+- This is a read-only evidence review of selected public repository documentation, metadata and CI records—not a full source-code, security, architecture or operational audit.
+- No upstream repositories were modified.
+- No application was built or run, no project test suite was executed locally, and no deployment or production service was accessed.
+- No coding agents were run against these repositories. Agent instruction content was inspected where explicitly identified, but cross-agent discovery and execution remain untested.
+- Workflow results are cited only where the run's head SHA matched the observed repository head. Missing GitHub Actions evidence is recorded as unknown, not as success.
+- The three repositories are independent examples for evaluating ForgeKit's guidance; they are not certified, endorsed or guaranteed to follow every ForgeKit recommendation.
+
+**Roadmap implication:** Read-only public-project reviews are complete. End-to-end validation still requires executing the same bounded task with coding agents on at least two implemented projects using different technology stacks, reviewing the diffs and running each project's relevant tests.
