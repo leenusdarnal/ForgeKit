@@ -1,0 +1,172 @@
+# ForgeKit Project Starter Guide
+
+This is the primary guide for starting a software project with an AI coding agent. It works with any programming language, framework, runtime, infrastructure provider, repository host or agent.
+
+The goal is not to generate code as quickly as possible. The goal is to understand the problem, select an appropriate approach, build in controlled steps and prove that the result meets the requirements.
+
+## The project lifecycle
+
+### Stage 1 — Understand the problem
+
+Before creating files or selecting a stack, write a project brief.
+
+Answer:
+- What problem does this project solve?
+- Who experiences the problem?
+- What do those users need to accomplish?
+- What does success look like, and how will it be measured?
+- What is explicitly out of scope?
+- What constraints exist: budget, time, team skills, device, connectivity, compliance, data sensitivity or deployment environment?
+
+Start with templates/project-brief.md. Distinguish confirmed information from assumptions. Do not let the agent invent product requirements.
+
+**Exit gate:** The problem, users, outcomes, non-goals and major constraints are understandable and agreed.
+
+### Stage 2 — Inspect the existing environment
+
+For a new repository, inspect its current contents and settings. For an existing repository, ask the agent to inspect:
+- directory structure and important files;
+- README and project instructions;
+- source code, interfaces and architecture;
+- dependency manifests and lockfiles;
+- tests, scripts and build/package processes;
+- CI/CD workflows and deployment configuration;
+- open issues, known defects and recent changes when available;
+- security controls, secrets handling and data boundaries.
+
+The agent must summarize what exists before recommending substantial changes. Never assume the repository is empty or that a remembered technology stack is still in use.
+
+**Exit gate:** The current state and any existing constraints are documented.
+
+### Stage 3 — Select the technology approach
+
+Use docs/STACK-SELECTION.md. Compare options against:
+- required capabilities and compatibility;
+- team knowledge and learning cost;
+- development speed and long-term maintenance;
+- security, privacy and compliance;
+- performance, scale and reliability;
+- hosting, deployment and operational burden;
+- total cost, including usage, support and migration;
+- community health, licensing and exit/portability options.
+
+Select a language, framework, database, hosting model and tools only when the requirements justify them. Verify current support and compatibility using primary sources. A fashionable or familiar stack is not automatically the right choice.
+
+**Exit gate:** A small set of technology decisions has evidence and rationale. Unnecessary complexity is excluded.
+
+### Stage 4 — Define product behavior and boundaries
+
+Describe the essential user journeys and system behavior. Identify:
+- functional requirements;
+- quality attributes and measurable expectations;
+- data entities, ownership, sensitivity and lifecycle;
+- external interfaces and integration contracts;
+- roles, permissions and trust boundaries;
+- error states, retries and recovery;
+- accessibility and supported environments;
+- operational responsibilities and observability.
+
+Use examples and diagrams where they make the design clearer. Do not design hypothetical features that are not required.
+
+**Exit gate:** Important behavior, boundaries, data and failure cases are clear enough to plan.
+
+### Stage 5 — Agree the architecture
+
+Use docs/ARCHITECTURE.md and templates/decision-record.md. Choose the simplest design that meets the agreed requirements.
+
+For each major component, define its responsibility, inputs, outputs, dependencies, security boundary, failure behavior and verification approach. Identify high-risk assumptions that should be tested with a small prototype before broad implementation.
+
+**Exit gate:** The architecture is understandable, justified and implementable by the available team.
+
+### Stage 6 — Set up the AI agent correctly
+
+1. Choose the coding agent and understand its permissions, execution environment and limitations.
+2. Copy templates/agent-instructions.md into the project using the instruction file or directory recognized by that agent.
+3. Add only the tools and MCP integrations needed for the project. Keep credentials in secure account or environment settings, never in tracked files.
+4. Give the agent the project brief, existing architecture and constraints.
+5. Ask it to inspect the repository and present its understanding before editing.
+6. Require an implementation plan for work that spans multiple files, systems, data or interfaces.
+7. Keep user approval for destructive, irreversible, costly or externally visible actions.
+
+The agent is a tool and engineering collaborator; the human project owner remains accountable for requirements, approvals and release decisions.
+
+**Exit gate:** The agent has repository context, clear constraints and appropriate permissions.
+
+### Stage 7 — Create the delivery plan
+
+Break work into small vertical slices that each produce a verifiable outcome. For every slice define:
+- user or system value;
+- prerequisites and dependencies;
+- files, components or boundaries likely to change;
+- acceptance criteria;
+- tests or other evidence;
+- data migration and security impact;
+- rollback or recovery considerations.
+
+Prioritize risks and essential user journeys before optional polish. Maintain a visible list of completed, in-progress, blocked and deferred work.
+
+Use templates/project-plan.md and templates/feature-spec.md.
+
+**Exit gate:** The next implementation slice is clear, bounded and testable.
+
+### Stage 8 — Implement incrementally
+
+For each slice:
+1. Reconfirm the requirement and acceptance criteria.
+2. Inspect relevant code and patterns.
+3. Research uncertain or version-sensitive details.
+4. Explain the intended changes and risks.
+5. Make focused changes; avoid unrelated refactoring.
+6. Add or update tests and documentation.
+7. Run the appropriate verification.
+8. Inspect the complete diff.
+9. Report results and remaining work.
+
+Do not let the agent mark tasks complete because files were generated. Require evidence that behavior works.
+
+**Exit gate:** The slice meets its acceptance criteria and has passed the relevant checks.
+
+### Stage 9 — Verify and review
+
+Apply docs/QUALITY-GATES.md. Review code, architecture, data changes, security, accessibility, performance and operational readiness. Exercise normal, boundary and failure cases. Check the actual CI run, not just a local result.
+
+Use the production-code-review and debug-and-verify skills when appropriate.
+
+**Exit gate:** No unaccepted blocking defect remains, and the verification report is accurate.
+
+### Stage 10 — Release and operate
+
+Before release:
+- confirm ownership and authorization;
+- review the exact release diff and artifacts;
+- verify configuration and secrets in the target environment;
+- review database/data migrations and backup/restore;
+- prepare release notes, monitoring and rollback;
+- run a production smoke test;
+- record known limitations and operational contacts.
+
+After release, observe the system, handle incidents, update dependencies and documentation, and turn incidents into regression tests.
+
+**Exit gate:** The release is traceable, monitored and recoverable.
+
+## The agent's first task
+
+For a new project, do not ask the agent to immediately build the whole application. Give it the project brief and ask it to:
+1. inspect the repository and available context;
+2. restate the problem and success criteria;
+3. list confirmed facts, assumptions and unanswered questions;
+4. identify major risks and unknowns;
+5. research technology choices where needed;
+6. propose a minimal architecture and explain trade-offs;
+7. produce a phased plan with acceptance criteria and verification steps;
+8. wait for approval before consequential implementation.
+
+## Principles that apply throughout
+
+- The project requirements outrank an agent's defaults.
+- Evidence outranks confident-sounding answers.
+- Simple and maintainable outranks fashionable and complex.
+- Small verified changes outrank large unreviewed code generation.
+- Security and data integrity are designed in, not bolted on at release.
+- No task is complete until its expected behavior is verified and reported honestly.
+- Follow docs/MAKE-NO-MISTAKES.md for every stage.
