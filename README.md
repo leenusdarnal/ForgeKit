@@ -9,57 +9,68 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 ## What ForgeKit provides
 
 - A repeatable project-starting process, from discovery and scope to release and maintenance.
-- AI-agent operating instructions that apply across repositories and technology stacks.
-- A strict Make No Mistakes standard focused on evidence, careful changes, testing and honest reporting.
-- Four reusable agent skills: research, spec-driven development, debugging and verification, and production review.
-- Copy-ready templates for project briefs, agent instructions, specifications, decisions and verification reports.
-- Guidance for selecting technologies based on project requirements rather than habit or fashion.
+- AI-agent operating instructions and cross-agent portability guidance.
+- A strict Make No Mistakes standard focused on evidence, careful changes, regression testing and honest reporting.
+- Five reusable agent skills: research, spec-driven development, debugging and verification, production review, and threat modelling.
+- Copy-ready templates for project briefs, agent instructions, specifications, decisions, verification, release and handover.
+- Guidance for technology selection, architecture, quality gates, security and software supply-chain practices.
 - Optional MCP integration guidance. No provider, account, runtime or paid service is required.
 
 ## Start here
 
-1. Read the Project Starter Guide in docs/PROJECT-STARTER-GUIDE.md.
-2. Fill in the Project Brief in templates/project-brief.md.
-3. Adapt the AI Agent Instructions in templates/agent-instructions.md for the new repository.
-4. Read the Make No Mistakes Standard in docs/MAKE-NO-MISTAKES.md.
-5. Copy and adapt the ready-to-use prompt in templates/project-kickoff-prompt.md.
+1. Read the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md).
+2. Fill in the [Project Brief](templates/project-brief.md).
+3. Adapt the [AI Agent Instructions](templates/agent-instructions.md) for the new repository.
+4. Read the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md).
+5. Copy and adapt the [Project Kickoff Prompt](templates/project-kickoff-prompt.md).
 6. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
-7. Use the relevant skill from the skills directory throughout the project.
-8. Apply the Quality Gates in docs/QUALITY-GATES.md before merging and releasing.
+7. Use relevant skills from the skills directory throughout the project.
+8. Apply the [Quality Gates](docs/QUALITY-GATES.md) before merging and releasing.
+9. Complete the [Release Checklist](templates/release-checklist.md) and [Project Handover](templates/project-handover.md) where applicable.
 
 ## Quick navigation
 
 - [Complete project lifecycle](docs/PROJECT-STARTER-GUIDE.md)
 - [AI Agent Guide](docs/AI-AGENT-GUIDE.md)
+- [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md)
 - [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md)
 - [Technology and stack selection](docs/STACK-SELECTION.md)
 - [Architecture guide](docs/ARCHITECTURE.md)
 - [Quality gates](docs/QUALITY-GATES.md)
+- [Security and supply-chain guide](docs/SECURITY-AND-SUPPLY-CHAIN.md)
 - [Optional MCP integrations](docs/MCP-CONNECTIONS.md)
-- [Reference sources and user-provided links](docs/REFERENCE-SOURCES.md)
+- [Reference sources and owner-shared links](docs/REFERENCE-SOURCES.md)
+- [Repository audit](docs/REPOSITORY-AUDIT.md)
 - [Project kickoff prompt](templates/project-kickoff-prompt.md)
 - [Project brief template](templates/project-brief.md)
+- [Release checklist](templates/release-checklist.md)
+- [Project handover template](templates/project-handover.md)
 
 ## Repository map
 
 - AGENTS.md — instructions for agents contributing to ForgeKit itself.
-- docs/ — the guide, operating principles, architecture, quality and integration guidance.
+- docs/ — the guide, operating principles, security, quality and integration guidance.
 - skills/ — reusable AI-agent workflows.
 - templates/ — copy-ready, technology-neutral project documents.
-- scripts/validate_repository.py — validates ForgeKit's own guide and skill structure.
-- .github/workflows/ — quality checks for this guide repository.
+- scripts/ and tests/ — the standard-library repository validator and its unit tests.
+- .github/ — CI, contribution templates and issue templates.
 
-## The four core skills
+## The five core skills
 
 1. Research and Documentation — verify facts, tools, versions and constraints using authoritative sources.
-2. Spec-Driven Development — turn requests into requirements, decisions, acceptance criteria and an executable plan.
+2. Spec-Driven Development — turn requests into requirements, decisions, acceptance criteria and a delivery plan.
 3. Debug and Verify — find root causes, fix them minimally and prove the fix.
 4. Production Code Review — assess security, correctness, reliability, accessibility, maintainability and release readiness.
+5. Threat Modeling — identify assets, trust boundaries, credible threats, mitigations and verification.
 
 ## Core promise
 
 ForgeKit does not promise bug-free software. It establishes a disciplined process to reduce avoidable mistakes, expose uncertainty early, verify changes and never claim work is complete without evidence.
 
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process and [SECURITY.md](SECURITY.md) for private vulnerability-reporting guidance.
+
 ## License
 
-MIT. See LICENSE.
+MIT. See [LICENSE](LICENSE).

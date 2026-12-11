@@ -170,3 +170,10 @@ For a new project, do not ask the agent to immediately build the whole applicati
 - Security and data integrity are designed in, not bolted on at release.
 - No task is complete until its expected behavior is verified and reported honestly.
 - Follow docs/MAKE-NO-MISTAKES.md for every stage.
+
+
+## Security and operational continuity checkpoints
+
+For features that handle sensitive data, privileged actions or internet-facing entry points, use the threat-modeling skill and the [Security and Supply-Chain Guide](SECURITY-AND-SUPPLY-CHAIN.md) before implementation. Convert important threats into explicit requirements and tests; do not treat a threat-model document as proof of security.
+
+Before a release, complete the [Release Checklist](../templates/release-checklist.md) and the applicable quality gates. For ownership changes or project closure, use the [Project Handover template](../templates/project-handover.md) to transfer operational knowledge, access ownership, known risks and outstanding work.

@@ -87,3 +87,15 @@ For every candidate tool, skill, service or API:
 ## 5. ForgeKit neutrality rule
 
 No link in this catalogue is a mandatory dependency. ForgeKit remains language-, framework-, platform-, cloud- and AI-agent-agnostic. The purpose of this catalogue is to help a project owner and AI agent discover and evaluate options—not to install every tool or adopt a fixed stack.
+
+
+## 6. Additional official references used for the ForgeKit CI audit
+
+These were added during the repository audit to support verification of GitHub repository hash formats and GitHub Actions compatibility. They are not part of the owner-shared discovery-link list above.
+
+- GitHub announcement: SHA-256 repositories in public preview (3 December 2026): https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/
+- GitHub REST API: Get the hash algorithm for a repository: https://docs.github.com/en/rest/repos/repos#get-the-hash-algorithm-for-a-repository
+- actions/checkout repository and changelog: https://github.com/actions/checkout
+- actions/setup-python repository and documentation: https://github.com/actions/setup-python
+
+For a CI checkout failure involving an unfamiliar object ID, query the repository hash-algorithm endpoint rather than assuming the format from the ID length alone. Confirm that the selected checkout action explicitly supports the repository format and pin the action to a reviewed immutable commit reference.

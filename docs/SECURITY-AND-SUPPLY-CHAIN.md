@@ -1,0 +1,98 @@
+# Security and Software Supply-Chain Guide
+
+Security and supply-chain controls should be proportionate to the project's risks. ForgeKit does not require a specific scanner, package manager, CI provider or cloud platform.
+
+## 1. Identify what must be protected
+
+Record assets, trust boundaries, actors, data sensitivity, privileged operations, external dependencies, deployment environments and likely abuse cases. Use the threat-modeling skill for material features or sensitive systems.
+
+Classify data and define collection, access, retention, deletion, backup and recovery requirements. Minimize the data and privileges required.
+
+## 2. Select dependencies deliberately
+
+Before adopting a dependency, service, action, model or integration:
+
+- confirm it solves a documented need;
+- inspect its authoritative source and maintainer identity;
+- review its license and intended-use restrictions;
+- check release cadence, support policy and security advisories;
+- inspect transitive dependencies and installation scripts;
+- assess permissions, network behavior, telemetry and data handling;
+- consider total cost, portability and exit strategy;
+- test it in a limited environment before broad adoption.
+
+A high download count, popular list or generated recommendation is not proof of safety.
+
+## 3. Make builds and dependencies reproducible
+
+Where the ecosystem supports it:
+
+- commit the appropriate dependency lockfile;
+- use reproducible or constrained version resolution;
+- record runtime/compiler/toolchain versions;
+- separate production dependencies from development-only dependencies;
+- review dependency changes and unexpected lockfile churn;
+- use trusted package registries and verify package identity;
+- preserve build inputs and release metadata needed to reproduce an artifact.
+
+Do not blindly pin every library forever. Use an intentional update process and security review.
+
+## 4. Secure CI and automation
+
+- Give workflows the minimum permissions required.
+- Use read-only tokens unless a specific job needs a write permission.
+- Pin third-party CI actions to verified full commit SHAs where the platform supports immutable references; keep readable version comments and use an automated update process.
+- Review action source, maintainers, transitive dependencies and release notes before changing pins.
+- Use maintained action/runtime versions and verify runner compatibility.
+- Separate untrusted pull-request execution from privileged deployment workflows.
+- Never expose production secrets to untrusted code or fork pull requests.
+- Avoid running unreviewed pull-request code in privileged contexts.
+- Set timeouts and resource limits for automation.
+- Retain useful logs without leaking credentials or private data.
+
+Version tags are convenient but may be movable. Immutable references improve supply-chain integrity; they require a deliberate update process.
+
+## 5. Manage secrets and access
+
+- Keep secrets in approved secret-management or CI environment settings, not source control.
+- Use least privilege, short-lived credentials and rotation where supported.
+- Separate development, test, staging and production identities.
+- Review who can change workflows, release artifacts, secrets and deployment settings.
+- Scan for accidental secrets and revoke exposed credentials immediately; deleting the visible file alone does not invalidate a leaked credential.
+
+## 6. Test and monitor security
+
+Use controls appropriate to the system:
+
+- static analysis and secure coding checks;
+- dependency and license analysis;
+- secret scanning;
+- dynamic or integration security testing;
+- infrastructure and container configuration checks;
+- threat-model review for sensitive changes;
+- security regression tests;
+- monitoring and incident detection after release.
+
+Triage findings based on exploitability, reachable code, affected version, exposure and impact. Document accepted risks and a remediation deadline. Do not suppress alerts merely to obtain a green status.
+
+## 7. Protect release artifacts
+
+For meaningful production releases, consider:
+
+- software bill of materials (SBOM);
+- artifact provenance and build attestations;
+- signed release artifacts or tags;
+- traceability from source commit to build and deployed artifact;
+- integrity checks for downloads and deployment inputs;
+- controlled promotion between environments;
+- backup, rollback and incident response procedures.
+
+Use these controls when they reduce a real risk; avoid process overhead that the project cannot operate reliably.
+
+## 8. Handle vulnerabilities responsibly
+
+Publish a clear private reporting route, triage ownership and supported-version policy. Do not ask reporters to expose exploit details or personal data in public issues. Coordinate remediation and disclosure responsibly.
+
+## 9. Reassess continuously
+
+Revisit dependencies, permissions, threat assumptions and operational controls when the architecture, data, user base, exposure or business impact changes. Record material decisions and verify fixes in the environment where the risk exists.

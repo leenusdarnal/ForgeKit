@@ -1,0 +1,76 @@
+# ForgeKit Repository Audit
+
+**Audit date:** 11 December 2026  
+**Repository:** https://github.com/leenusdarnal/ForgeKit  
+**Baseline:** main at commit \`89965ee78452aa920f24ba6dd8e5aad5b23eeef47174b3d8c878228c7747bc1b\`
+
+## Executive summary
+
+ForgeKit had a sound guide-first and language-agnostic direction, with a project lifecycle guide, four reusable skills, templates and a repository validator. The principal operational defect was a failing GitHub Actions checkout. The audit also identified gaps in validator test coverage, link validation, contributor/security processes, threat modelling, release handover and stack neutrality in ignore rules.
+
+This audit records the baseline and remediation scope. Hosted CI must be checked against the remediation commit; a code change alone is not evidence of a passing workflow.
+
+## Scope and method
+
+Reviewed the repository tree, README, contributor instructions, project guide, architecture and stack guidance, quality gates, reference catalogue, all four baseline skills, all baseline templates, validator, ignore rules, Dependabot configuration, CI workflow, latest Actions runs and the failed job log.
+
+The audit also checked the current upstream action documentation and release notes relevant to the CI failure. The reference catalogue contains the 12 relevant owner-shared AI engineering and developer-tool discovery links recovered in the preceding research, the ForgeKit repository itself, three MCP service endpoints referenced in its setup, and additional official documentation. The catalogue is a discovery index, not a certification of third-party security or maintenance.
+
+## Findings
+
+| ID | Severity | Finding | Evidence at baseline | Remediation |
+|---|---|---|---|---|
+| FK-AUD-01 | High | CI failed before repository validation ran. | Latest run #44 failed at the checkout step; the log reported that the 64-character event object ID could not be fetched. The prior push run #43 was cancelled. | Upgrade to a checkout release containing SHA-256 repository support, pin the action to a verified full commit SHA and retain least-privilege permissions. |
+| FK-AUD-02 | Medium | Validator had no unit tests and only basic local-link checks. | No tests directory existed; link checks did not cover heading fragments or Markdown code examples. | Add standard-library unit tests, path-escape checks, reference links, heading fragments and code-block exclusion. |
+| FK-AUD-03 | Medium | Contributor and vulnerability-reporting processes were undocumented. | No CONTRIBUTING.md or SECURITY.md was present. | Add contribution guidance, a responsible security-reporting route, pull-request template and issue templates. |
+| FK-AUD-04 | Medium | Security threat modelling was mentioned but had no reusable workflow. | No dedicated threat-modelling skill or systematic security/supply-chain guide existed. | Add a portable threat-modelling skill and project security/supply-chain guidance. |
+| FK-AUD-05 | Medium | Release handover and operational transition were under-specified. | No dedicated release checklist or project handover template existed. | Add release and handover templates and strengthen quality-gate crosslinks. |
+| FK-AUD-06 | Low | Stack-specific ignore rules remained in a guide-only repository. | The ignore file included SvelteKit, Wrangler, pnpm and browser-test paths. | Replace with generic local environment, Python test, cache, build and editor exclusions. |
+| FK-AUD-07 | Medium | Main branch had no required status checks configured. | Branch metadata showed protection disabled and no required checks. | Configure repository rules/branch protection to require the validation job before merging. This is a repository setting, not a file change. |
+| FK-AUD-08 | Low | Cross-agent compatibility and reference-source limitations were not explicit enough. | Agent guidance correctly warned that file conventions vary, but did not provide a standalone portability workflow; external links were not automatically checked. | Add an agent compatibility guide and clarify that external references require manual, current verification. |
+
+## Root-cause assessment: CI checkout
+
+At baseline, the workflow used \`actions/checkout@v4\`. The failed run initialized a local Git repository, then attempted to fetch the event object ID. Git returned:
+
+\`\`\`text
+fatal: couldn't find remote ref 89965ee78452aa920f24ba6dd8e5aad5b23eeef47174b3d8c878228c7747bc1b
+\`\`\`
+
+The event object ID exposed by the run was 64 hexadecimal characters. That is consistent with SHA-256 object IDs, but length alone is not authoritative proof of the repository's configured algorithm. GitHub provides a dedicated repository hash-algorithm endpoint for confirmation. The failure is consistent with the older checkout action lacking SHA-256 repository support: GitHub announced SHA-256 repository support in public preview on 3 December 2026, and the checkout project's changelog records the SHA-256 initialization fix in v6.0.3. The workflow is upgraded to the v7 line and pinned to a verified commit.
+
+The Python validation step was skipped because checkout failed first. Therefore the baseline run does not indicate a Python validator defect.
+
+Evidence:
+- GitHub SHA-256 repositories announcement: https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/
+- actions/checkout changelog: https://github.com/actions/checkout/blob/main/CHANGELOG.md
+- actions/setup-python documentation: https://github.com/actions/setup-python
+
+## Remediation included in this audit change
+
+- Upgrade GitHub Actions checkout and Python setup actions to currently documented major versions, pinned to verified immutable commit references.
+- Disable credential persistence in the read-only CI checkout.
+- Run validator unit tests in CI before repository validation.
+- Strengthen local Markdown-link and skill-frontmatter validation.
+- Add contributor, security and pull-request guidance.
+- Add a security/supply-chain guide and threat-modelling skill.
+- Add release checklist and project handover templates.
+- Remove framework/provider-specific ignore rules.
+- Add cross-agent compatibility guidance and update repository navigation.
+
+## Residual risks and manual actions
+
+1. **Branch protection:** configure a ruleset or branch protection for \`main\` that requires the validation job named **Validate repository structure, skills and tests**. Decide separately whether pull-request approval is appropriate for the repository's ownership model.
+2. **Hosted CI:** inspect the actual Actions run on the remediation commit. Confirm checkout, Python setup, unit tests and repository validation all completed successfully. A cancelled or queued run is not a pass.
+3. **Cross-agent testing:** run the same small task with at least two coding agents and record the exact agents, versions, instruction discovery behavior, permissions and skill-loading results.
+4. **Project trials:** test the starter guide on at least two projects with materially different languages or stacks.
+5. **External catalogue:** periodically verify link reachability, maintainer activity, licensing, security posture, privacy and pricing. This validator deliberately does not make network requests or claim external-link freshness.
+6. **Scope of source recovery:** the catalogue covers the relevant AI engineering and developer-tool URLs available in the ForgeKit research context, not unrelated links from every other topic or conversation.
+
+## Limits of this audit
+
+This was a repository and workflow review, not a formal penetration test, third-party dependency audit, legal review or certification. No live deployments or production systems were tested. The audit does not certify third-party projects listed in the reference catalogue.
+
+## Re-audit triggers
+
+Repeat the relevant portions after a major structure change, new reusable skill, CI/action update, security-sensitive integration, change to the repository's object format, or a material change in the chosen AI-agent workflows.

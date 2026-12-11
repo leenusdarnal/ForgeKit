@@ -8,6 +8,7 @@ Quality gates are language- and tool-neutral. Select concrete commands and tools
 - Acceptance criteria are observable and testable.
 - Material assumptions, dependencies, interfaces and risks are documented.
 - Security, privacy, accessibility and failure behavior have been considered.
+- Threat modelling has been performed for sensitive, privileged or internet-exposed functionality.
 
 ## 2. Change integrity
 
@@ -20,6 +21,7 @@ Quality gates are language- and tool-neutral. Select concrete commands and tools
 ## 3. Verification
 
 Choose applicable checks from the project's own tools:
+
 - formatting and static analysis;
 - compilation, type checks or equivalent validation;
 - unit tests;
@@ -38,6 +40,7 @@ Do not add meaningless tests simply to increase coverage. Tests should prove beh
 - Authentication and authorization are tested at trust boundaries.
 - Inputs, outputs and external integrations are validated.
 - Secrets and sensitive data are protected.
+- Dependency, action, build and artifact risks are reviewed using the project's security process.
 - Logging and telemetry do not expose confidential information.
 - Backup, restore, retention, deletion, recovery and rollback are understood where applicable.
 - Monitoring, alerting and operational ownership are defined for production systems.
@@ -49,8 +52,31 @@ Do not add meaningless tests simply to increase coverage. Tests should prove beh
 - Required checks have passed in the target CI environment.
 - Release notes, migration steps and rollback strategy are ready.
 - Known limitations and post-release checks are recorded.
+- A handover owner and operational documentation are identified where applicable.
 
-## 6. Honest completion report
+## 6. Repository documentation gate
+
+For a guide, toolkit or reusable-agent repository:
+
+- required documents and skills exist;
+- skill metadata is valid and directory names match skill names;
+- local Markdown links and heading fragments resolve;
+- code examples are not mistaken for live links;
+- unit tests cover validator behavior and failure cases;
+- provider-specific examples are explicitly optional;
+- reference sources are categorized and not presented as endorsements;
+- contributor and vulnerability-reporting instructions are available.
+
+ForgeKit validates these repository-specific checks with the following commands:
+
+~~~sh
+python -m unittest discover -s tests -v
+python scripts/validate_repository.py
+~~~
+
+The local validator does not check external link reachability, licensing, live service availability or third-party security. Review those separately and record the date and evidence.
+
+## 7. Honest completion report
 
 Use templates/verification-report.md. State what changed, which checks ran with exact commands or procedures and results, what was not run and why, actual CI run/commit evidence when applicable, and remaining defects, risks and assumptions.
 

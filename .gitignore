@@ -1,32 +1,26 @@
-# Dependencies
-node_modules/
-.pnpm-store/
-
-# Build output
-.svelte-kit/
-build/
-dist/
-.output/
-
 # Local environment and secrets
 .env
 .env.*
 !.env.example
-.dev.vars
-.dev.vars.*
-!.dev.vars.example
+*.pem
+*.key
 
-# Cloudflare local state
-.wrangler/
+# Python tooling used by repository checks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Test and coverage output
-coverage/
-playwright-report/
-test-results/
-
-# Tooling and editor state
+# General caches and generated output
 .cache/
+coverage/
+build/
+dist/
+
+# Operating system and editor files
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
