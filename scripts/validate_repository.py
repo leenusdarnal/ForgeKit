@@ -28,6 +28,7 @@ REQUIRED_FILES = [
     "docs/REPOSITORY-ROADMAP.md",
     "templates/project-brief.md",
     "templates/agent-instructions.md",
+    "templates/project-kickoff-prompt.md",
     "templates/project-plan.md",
     "templates/feature-spec.md",
     "templates/decision-record.md",
