@@ -72,7 +72,7 @@ This confirms the remediation commit passed the configured CI workflow. It does 
 ## Residual risks and manual actions
 
 1. **Branch protection:** configure a ruleset or branch protection for `main` that requires the validation job named **Validate repository structure, skills and tests**. Decide separately whether pull-request approval is appropriate for the repository's ownership model.
-2. **Hosted CI:** inspect the actual Actions run on the remediation commit. Confirm checkout, Python setup, unit tests and repository validation all completed successfully. A cancelled or queued run is not a pass.
+2. **Future hosted CI runs:** run #45 on the substantive remediation commit passed all configured checks; run #46 on the audit-document update also passed. Require fresh successful checks for every subsequent commit. Never reuse a prior commit's green result as evidence for a new commit.
 3. **Cross-agent testing:** run the same small task with at least two coding agents and record the exact agents, versions, instruction discovery behavior, permissions and skill-loading results.
 4. **Project trials:** test the starter guide on at least two projects with materially different languages or stacks.
 5. **External catalogue:** periodically verify link reachability, maintainer activity, licensing, security posture, privacy and pricing. This validator deliberately does not make network requests or claim external-link freshness.
