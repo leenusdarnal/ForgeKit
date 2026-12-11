@@ -82,6 +82,10 @@ This confirms the remediation commit passed the configured CI workflow. The fina
 
 This was a repository and workflow review, not a formal penetration test, third-party dependency audit, legal review or certification. No live deployments or production systems were tested. The audit does not certify third-party projects listed in the reference catalogue.
 
+## Re-audit triggers
+
+Repeat the relevant portions after a major structure change, new reusable skill, CI/action update, security-sensitive integration, change to the repository's object format, or a material change in the chosen AI-agent workflows.
+
 ## Public open-source pilot review
 
 A read-only evidence review was completed for three independently maintained, high-star public repositories: [freeCodeCamp](PILOT-VALIDATION.md#pilot-a-freecodecamp), [Kubernetes](PILOT-VALIDATION.md#pilot-b-kubernetes) and [Django](PILOT-VALIDATION.md#pilot-c-django). The sample spans TypeScript application development, Go infrastructure software and a Python framework. Exact commits and selected workflow evidence are recorded in the pilot report. In particular, the freeCodeCamp example shows both a successful and a failed workflow on one commit, while the Kubernetes Actions query did not return a push run; neither result is simplified into a blanket green status. This is a bounded read-only review, not a full code/security audit or an executed coding-agent trial.
