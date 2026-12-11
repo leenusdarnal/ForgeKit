@@ -24,8 +24,8 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 
 - [x] Add release readiness and project handover templates.
 - [x] Add a repeatable maintenance, dependency-update and project-retirement process.
-- [x] Complete read-only pilot reviews of three independently maintained, high-star public repositories across TypeScript, Go and Python; see [PILOT-VALIDATION.md](PILOT-VALIDATION.md).
-- [ ] Complete end-to-end validation on at least two implemented projects using different technology stacks. Read-only public-repository reviews do not satisfy this item; the same bounded task must be executed, reviewed and tested with the selected coding agents.
+- [x] Complete a read-only pilot review of the five most recently committed non-forked owner repositories; see [PILOT-VALIDATION.md](PILOT-VALIDATION.md). This is a documentation/metadata/CI-evidence review, not a full code audit or end-to-end agent trial.
+- [ ] Complete end-to-end validation on at least two implemented projects using different technology stacks. Read-only repository reviews do not satisfy this item; the same bounded task must be executed, reviewed and tested with the selected coding agents.
 - [ ] Review the full reference catalogue periodically for availability, licensing, maintenance, security and cost; tracked in [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2).
 - [x] Confirm GitHub reports main as a protected branch.
 - [ ] Verify the exact required status-check selection and enforcement; tracked in [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2).
