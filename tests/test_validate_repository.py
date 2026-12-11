@@ -7,9 +7,11 @@ from pathlib import Path
 
 from scripts.validate_repository import (
     ValidationError,
+    validate_agent_skill_references,
     validate_internal_markdown_links,
     validate_skill_frontmatter,
     validate_skills,
+    validate_workflow_action_pins,
 )
 
 
@@ -65,6 +67,16 @@ class MarkdownLinkValidationTests(unittest.TestCase):
         self.write("docs/guide.md", "# Guide\n")
         self.assertEqual(validate_internal_markdown_links(self.root), 1)
 
+    def test_checks_html_anchor_destinations(self) -> None:
+        self.write("README.md", '<a href="docs/guide.md">Guide</a>\n')
+        self.write("docs/guide.md", "# Guide\n")
+        self.assertEqual(validate_internal_markdown_links(self.root), 1)
+
+    def test_rejects_missing_html_anchor_destination(self) -> None:
+        self.write("README.md", "<a href='docs/missing.md'>Missing</a>\n")
+        with self.assertRaisesRegex(ValidationError, "broken local link"):
+            validate_internal_markdown_links(self.root)
+
 
 class SkillValidationTests(unittest.TestCase):
     def test_accepts_valid_skill_frontmatter(self) -> None:
@@ -77,6 +89,20 @@ class SkillValidationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             validate_skill_frontmatter(path, "sample-skill")
+
+    def test_accepts_folded_and_literal_multiline_descriptions(self) -> None:
+        for marker, body in (
+            (">", "  A sufficiently detailed folded description\n  spanning several lines.\n"),
+            ("|", "  A sufficiently detailed literal description\n  spanning several lines.\n"),
+        ):
+            with self.subTest(marker=marker), tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / "SKILL.md"
+                path.write_text(
+                    f"---\nname: sample-skill\ndescription: {marker}\n"
+                    + body + "---\n",
+                    encoding="utf-8",
+                )
+                validate_skill_frontmatter(path, "sample-skill")
 
     def test_rejects_mismatched_skill_name(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -93,6 +119,48 @@ class SkillValidationTests(unittest.TestCase):
     def test_all_required_skills_have_frontmatter(self) -> None:
         repo_root = Path(__file__).resolve().parents[1]
         self.assertGreaterEqual(validate_skills(repo_root), 5)
+
+
+class RepositoryConfigurationValidationTests(unittest.TestCase):
+    def test_validates_agent_skill_references(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            skill = root / "skills" / "sample" / "SKILL.md"
+            skill.parent.mkdir(parents=True)
+            skill.write_text("---\nname: sample\n---\n", encoding="utf-8")
+            (root / "AGENTS.md").write_text("- skills/sample/SKILL.md\n", encoding="utf-8")
+            self.assertEqual(validate_agent_skill_references(root), 1)
+
+    def test_rejects_missing_agent_skill_reference(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "AGENTS.md").write_text("- skills/missing/SKILL.md\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValidationError, "referenced skill file is missing"):
+                validate_agent_skill_references(root)
+
+    def test_accepts_full_sha_pinned_workflow_actions(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workflow = root / ".github" / "workflows"
+            workflow.mkdir(parents=True)
+            (workflow / "ci.yml").write_text(
+                "steps:\n  - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567\n"
+                "  - uses: ./local-action\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(validate_workflow_action_pins(root), 1)
+
+    def test_rejects_tag_pinned_workflow_action(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workflow = root / ".github" / "workflows"
+            workflow.mkdir(parents=True)
+            (workflow / "ci.yml").write_text(
+                "steps:\n  - uses: actions/checkout@v4\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "full 40-character commit SHA"):
+                validate_workflow_action_pins(root)
 
 
 if __name__ == "__main__":

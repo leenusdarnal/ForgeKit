@@ -77,9 +77,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
 
     frontmatter = match.group(1)
     names = re.findall(r"^name:\s*([^\s#]+)\s*$", frontmatter, flags=re.MULTILINE)
-    descriptions = re.findall(
-        r"^description:\s*(.*?)\s*$", frontmatter, flags=re.MULTILINE
-    )
+    descriptions = _frontmatter_descriptions(frontmatter)
     if names != [expected_name]:
         raise ValidationError(
             f"{path}: frontmatter name must be exactly {expected_name!r}"
@@ -88,6 +86,54 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
         raise ValidationError(
             f"{path}: needs one useful description (at least 40 characters)"
         )
+
+
+def _frontmatter_descriptions(frontmatter: str) -> list[str]:
+    """Read simple and folded/literal YAML description scalars without a dependency."""
+    lines = frontmatter.splitlines()
+    values: list[str] = []
+    index = 0
+
+    while index < len(lines):
+        match = re.match(r"^( *)(?:description)\s*:\s*(.*)$", lines[index])
+        if not match:
+            index += 1
+            continue
+
+        indent = len(match.group(1))
+        first = match.group(2).strip()
+        index += 1
+        continuation: list[str] = []
+
+        while index < len(lines):
+            line = lines[index]
+            if line.strip() and len(line) - len(line.lstrip(" ")) <= indent:
+                break
+            continuation.append(line)
+            index += 1
+
+        if first.startswith((">", "|")) and re.fullmatch(
+            r"[>|](?:[+-][1-9]?|[1-9][+-]?)?", first
+        ):
+            nonblank = [line for line in continuation if line.strip()]
+            content_indent = min(
+                (len(line) - len(line.lstrip(" ")) for line in nonblank),
+                default=indent + 1,
+            )
+            content = [
+                line[content_indent:] if line.strip() else ""
+                for line in continuation
+            ]
+            if first.startswith(">"):
+                values.append(" ".join(part.strip() for part in content if part.strip()))
+            else:
+                values.append("\n".join(content).strip())
+        else:
+            parts = [first] if first else []
+            parts.extend(line.strip() for line in continuation if line.strip())
+            values.append(" ".join(parts))
+
+    return values
 
 
 def validate_skills(root: Path = ROOT) -> int:
@@ -181,6 +227,13 @@ def _markdown_destinations(content: str) -> list[str]:
     for match in reference_definition.finditer(text):
         destinations.append(match.group(1).strip("<>"))
 
+    html_anchor = re.compile(
+        r"<a\b[^>]*?\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))",
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    for match in html_anchor.finditer(text):
+        destinations.append(next(group for group in match.groups() if group is not None))
+
     return destinations
 
 
@@ -239,17 +292,72 @@ def validate_internal_markdown_links(root: Path = ROOT) -> int:
     return checked
 
 
+def validate_agent_skill_references(root: Path = ROOT) -> int:
+    """Ensure skill paths explicitly listed in AGENTS.md resolve to files."""
+    agents_file = root / "AGENTS.md"
+    content = agents_file.read_text(encoding="utf-8")
+    references = re.findall(
+        r"^\s*[-*]\s+(skills/[^\s]+/SKILL\.md)\s*$",
+        content,
+        flags=re.MULTILINE,
+    )
+    if not references:
+        raise ValidationError("AGENTS.md: no skill file references found")
+
+    for reference in references:
+        if not (root / reference).is_file():
+            raise ValidationError(f"AGENTS.md: referenced skill file is missing: {reference}")
+
+    return len(references)
+
+
+def validate_workflow_action_pins(root: Path = ROOT) -> int:
+    """Require external GitHub Actions to use immutable 40-character commit SHAs."""
+    workflow_root = root / ".github" / "workflows"
+    if not workflow_root.is_dir():
+        raise ValidationError(".github/workflows directory is missing")
+
+    checked = 0
+    uses_pattern = re.compile(r"^\s*(?:-\s*)?uses\s*:\s*([^\s#]+)", flags=re.MULTILINE)
+    for workflow in sorted(
+        path for path in workflow_root.iterdir()
+        if path.is_file() and path.suffix.lower() in {".yml", ".yaml"}
+    ):
+        content = workflow.read_text(encoding="utf-8")
+        for match in uses_pattern.finditer(content):
+            action = match.group(1).strip("\"'")
+            if action.startswith(("./", "docker://")):
+                continue
+            if "@" not in action:
+                raise ValidationError(
+                    f"{workflow.relative_to(root)}: action is not pinned to a commit SHA: {action}"
+                )
+            revision = action.rsplit("@", 1)[1]
+            if not re.fullmatch(r"[0-9a-fA-F]{40}", revision):
+                raise ValidationError(
+                    f"{workflow.relative_to(root)}: action must use a full 40-character commit SHA: {action}"
+                )
+            checked += 1
+
+    return checked
+
+
 def main() -> int:
     try:
         validate_required_files()
         skill_count = validate_skills()
+        skill_reference_count = validate_agent_skill_references()
+        action_pin_count = validate_workflow_action_pins()
         link_count = validate_internal_markdown_links()
     except ValidationError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
 
-    print(f"Validated {link_count} local Markdown links.")
-    print(f"Validated {skill_count} skills and {len(REQUIRED_FILES)} required files.")
+    print(f"Validated {link_count} local Markdown and HTML links.")
+    print(
+        f"Validated {skill_count} skills, {skill_reference_count} AGENTS.md skill references, "
+        f"{action_pin_count} pinned workflow actions and {len(REQUIRED_FILES)} required files."
+    )
     print("ForgeKit repository validation passed.")
     return 0
 
