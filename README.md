@@ -1,58 +1,51 @@
 # ForgeKit
 
-**A production-minded starter foundation for modern web applications.**
+**A language-agnostic project-starting guide for building software with AI agents.**
 
-ForgeKit combines a reusable SvelteKit application scaffold with opinionated engineering standards, AI-agent skills, automated quality gates and Cloudflare deployment guidance. It is designed to be used as a GitHub template for new projects.
+ForgeKit helps take a project from an idea to a well-scoped, documented, tested and maintainable implementation—with an AI coding agent as a disciplined engineering partner.
 
-## Default stack
+ForgeKit is intentionally guide-first. It is not an application scaffold, framework starter, programming-language template or prescribed technology stack. Use it with any language, framework, runtime, database, hosting provider or AI coding agent.
 
-- SvelteKit 3 + Svelte 5 + TypeScript (strict)
-- Tailwind CSS (version-specific setup documented; verify the selected major)
-- Cloudflare Workers; optional D1 and R2 bindings
-- Drizzle ORM for projects that need a relational data layer
-- Vitest and Playwright for automated testing
-- GitHub Actions for continuous integration and deployment
+## What ForgeKit provides
 
-> Framework and adapter versions move quickly. Before installing or upgrading, verify current compatibility against official documentation and record exact versions in the lockfile. ForgeKit does not assume a package version merely from this README.
+- A repeatable project-starting process, from discovery and scope to release and maintenance.
+- AI-agent operating instructions that apply across repositories and technology stacks.
+- A strict Make No Mistakes standard focused on evidence, careful changes, testing and honest reporting.
+- Four reusable agent skills: research, spec-driven development, debugging and verification, and production review.
+- Copy-ready templates for project briefs, agent instructions, specifications, decisions and verification reports.
+- Guidance for selecting technologies based on project requirements rather than habit or fashion.
+- Optional MCP integration guidance. No provider, account, runtime or paid service is required.
 
-## Repository contents
+## Start here
 
-- `AGENTS.md` — shared instructions for AI coding agents.
-- `skills/` — research, spec-driven development, debugging and production review workflows.
-- `docs/` — stack standards, MCP setup, project setup and validation guidance.
-- `scripts/` — package validation and Codex plugin installation helpers.
-- `.github/workflows/` — baseline CI and dependency review workflows.
-- `templates/` — starter configuration examples for SvelteKit and Cloudflare.
+1. Read the Project Starter Guide in docs/PROJECT-STARTER-GUIDE.md.
+2. Fill in the Project Brief in templates/project-brief.md.
+3. Adapt the AI Agent Instructions in templates/agent-instructions.md for the new repository.
+4. Read the Make No Mistakes Standard in docs/MAKE-NO-MISTAKES.md.
+5. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
+6. Use the relevant skill from the skills directory throughout the project.
+7. Apply the Quality Gates in docs/QUALITY-GATES.md before merging and releasing.
 
-## Getting started
+## Repository map
 
-1. Use **Use this template** on GitHub to create a new repository.
-2. Clone your new repository and inspect `docs/PROJECT-SETUP.md`.
-3. Install the current compatible SvelteKit/Svelte/adapter versions using the official SvelteKit tooling and verify them against the chosen Cloudflare adapter.
-4. Configure environment variables and Cloudflare bindings using `docs/CLOUDFLARE.md`.
-5. Run the checks described in `docs/QUALITY-GATES.md` before opening a pull request.
+- AGENTS.md — instructions for agents contributing to ForgeKit itself.
+- docs/ — the guide, operating principles, architecture, quality and integration guidance.
+- skills/ — reusable AI-agent workflows.
+- templates/ — copy-ready, technology-neutral project documents.
+- scripts/validate_repository.py — validates ForgeKit's own guide and skill structure.
+- .github/workflows/ — quality checks for this guide repository.
 
-## AI engineering skills
+## The four core skills
 
-The included skills should be copied or linked into `.agents/skills/` when using an agent that discovers project-local skills there. Each skill contains activation guidance and a repeatable workflow:
+1. Research and Documentation — verify facts, tools, versions and constraints using authoritative sources.
+2. Spec-Driven Development — turn requests into requirements, decisions, acceptance criteria and an executable plan.
+3. Debug and Verify — find root causes, fix them minimally and prove the fix.
+4. Production Code Review — assess security, correctness, reliability, accessibility, maintainability and release readiness.
 
-1. `research-and-documentation` — version-aware research using primary sources.
-2. `spec-driven-development` — requirements, architecture, acceptance criteria and delivery plans.
-3. `debug-and-verify` — evidence-based root-cause analysis and regression verification.
-4. `production-code-review` — security, correctness, accessibility, performance and release review.
+## Core promise
 
-Context7, GitHub and Cloudflare MCP connection setup is described in `docs/MCP-CONNECTIONS.md`. Connections and permissions remain user-controlled; no tokens or credentials belong in this repository.
-
-## Quality principles
-
-- Do not weaken CI to obtain a green check.
-- Keep secrets out of source control and client bundles.
-- Validate all untrusted input at server boundaries.
-- Use least-privilege GitHub Actions permissions.
-- Separate local, preview and production Cloudflare resources.
-- Add regression tests for bug fixes.
-- Report exactly which checks ran and which did not.
+ForgeKit does not promise bug-free software. It establishes a disciplined process to reduce avoidable mistakes, expose uncertainty early, verify changes and never claim work is complete without evidence.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See LICENSE.
