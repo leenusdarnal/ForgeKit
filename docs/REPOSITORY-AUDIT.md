@@ -89,7 +89,7 @@ Repeat the relevant portions after a major structure change, new reusable skill,
 
 ## Real-project pilot validation
 
-A read-only pilot was completed on two different projects: [Bible Study Repo](PILOT-VALIDATION.md#pilot-a-bible-study) and [PixelCutout](PILOT-VALIDATION.md#pilot-b-pixelcutout). The observed main heads had successful workflow runs. The pilots confirm that ForgeKit's stages map to a documentation/data-governance project and a browser application. They also exposed practical documentation-maintenance issues, recorded in the pilot report. This does not constitute full code, security, live-service or cross-agent testing.
+A read-only pilot was completed on two different projects: [Bible Study Repo](PILOT-VALIDATION.md#pilot-a-bible-study-repo) and [PixelCutout](PILOT-VALIDATION.md#pilot-b-pixelcutout). The observed main heads had successful workflow runs. The pilots confirm that ForgeKit's stages map to a documentation/data-governance project and a browser application. They also exposed practical documentation-maintenance issues, recorded in the pilot report. This does not constitute full code, security, live-service or cross-agent testing.
 
 ## Maintenance process
 
