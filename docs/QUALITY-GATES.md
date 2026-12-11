@@ -1,29 +1,57 @@
 # Quality gates
 
-Use the narrowest useful check first, then the full verification ladder. A check is not complete until its command and result are recorded.
+Quality gates are language- and tool-neutral. Select concrete commands and tools only after identifying the project's implementation stack. A gate is complete only when it has actually been run and its result recorded.
 
-## Pull request baseline
+## 1. Requirements and design
 
-1. Dependency installation from the committed lockfile.
-2. Formatting check.
-3. Lint.
-4. Svelte/TypeScript diagnostics and type checking.
-5. Unit and integration tests.
-6. Production build.
-7. Dependency/security review appropriate to runtime exposure.
-8. Browser smoke tests for critical user journeys when configured.
+- Every change maps to an approved requirement or documented maintenance need.
+- Acceptance criteria are observable and testable.
+- Material assumptions, dependencies, interfaces and risks are documented.
+- Security, privacy, accessibility and failure behavior have been considered.
 
-## Suggested scripts
+## 2. Change integrity
 
-When initializing the SvelteKit application, expose stable scripts such as `format:check`, `lint`, `check`, `test`, `build` and optionally `test:e2e`. The workflow invokes scripts only after they exist in `package.json`; update the workflow and package scripts together.
+- Review the full diff, not only the edited lines.
+- Check for accidental deletions, unrelated formatting, generated files and secrets.
+- Confirm configuration, migrations, dependency manifests and lockfiles are consistent.
+- Verify compatibility and migration impact where applicable.
+- Keep changes focused and reversible.
 
-## Security checks
+## 3. Verification
 
-- Keep production dependency audit separate from scheduled full dependency analysis.
-- Do not fail every pull request solely because an unrelated development-only package has an advisory without evaluating exploitability and impact.
-- Do not suppress a real production vulnerability to make CI pass.
-- Keep GitHub Actions permissions minimal and use trusted action versions.
+Choose applicable checks from the project's own tools:
+- formatting and static analysis;
+- compilation, type checks or equivalent validation;
+- unit tests;
+- integration and contract tests;
+- end-to-end or user-journey tests;
+- accessibility checks;
+- performance and load checks where justified;
+- security and dependency analysis;
+- production build/package validation;
+- deployment and operational smoke tests.
 
-## Completion report
+Do not add meaningless tests simply to increase coverage. Tests should prove behavior, constraints or regression protection.
 
-Report commit SHA, checks executed, outcomes, skipped checks with reasons, CI run URL when available, and unresolved risks.
+## 4. Security and operations
+
+- Authentication and authorization are tested at trust boundaries.
+- Inputs, outputs and external integrations are validated.
+- Secrets and sensitive data are protected.
+- Logging and telemetry do not expose confidential information.
+- Backup, restore, retention, deletion, recovery and rollback are understood where applicable.
+- Monitoring, alerting and operational ownership are defined for production systems.
+
+## 5. Release readiness
+
+- All required acceptance criteria pass.
+- Blocking defects are resolved or explicitly accepted by the responsible owner.
+- Required checks have passed in the target CI environment.
+- Release notes, migration steps and rollback strategy are ready.
+- Known limitations and post-release checks are recorded.
+
+## 6. Honest completion report
+
+Use templates/verification-report.md. State what changed, which checks ran with exact commands or procedures and results, what was not run and why, actual CI run/commit evidence when applicable, and remaining defects, risks and assumptions.
+
+A local pass does not prove hosted CI passed. A successful build does not prove the feature works. A test that was not run must never be reported as passed.
