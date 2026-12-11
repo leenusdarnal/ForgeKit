@@ -25,6 +25,7 @@ REQUIRED_FILES = [
     "docs/STACK-SELECTION.md",
     "docs/QUALITY-GATES.md",
     "docs/MCP-CONNECTIONS.md",
+    "docs/REFERENCE-SOURCES.md",
     "docs/REPOSITORY-ROADMAP.md",
     "templates/project-brief.md",
     "templates/agent-instructions.md",
