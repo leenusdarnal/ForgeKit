@@ -22,9 +22,10 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 2. Fill in the Project Brief in templates/project-brief.md.
 3. Adapt the AI Agent Instructions in templates/agent-instructions.md for the new repository.
 4. Read the Make No Mistakes Standard in docs/MAKE-NO-MISTAKES.md.
-5. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
-6. Use the relevant skill from the skills directory throughout the project.
-7. Apply the Quality Gates in docs/QUALITY-GATES.md before merging and releasing.
+5. Copy and adapt the ready-to-use prompt in templates/project-kickoff-prompt.md.
+6. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
+7. Use the relevant skill from the skills directory throughout the project.
+8. Apply the Quality Gates in docs/QUALITY-GATES.md before merging and releasing.
 
 ## Repository map
 
