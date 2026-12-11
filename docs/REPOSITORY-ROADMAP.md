@@ -1,32 +1,27 @@
 # ForgeKit roadmap
 
-This repository is the stable template and engineering standard. Do not mark an item complete until the acceptance criteria are tested in a fresh repository created from the template.
+ForgeKit is a guide and agent-workflow resource, not an executable application starter. Roadmap completion is based on document quality, consistency and verifiable usefulness.
 
-## Foundation
+## Guide foundation
 
-- [x] Establish ForgeKit identity, README, MIT license and repository instructions.
-- [x] Include four reusable AI engineering skills.
-- [x] Document setup, architecture, Cloudflare, quality gates and MCP integrations.
-- [x] Add repository validation and baseline GitHub Actions workflow.
+- [x] Define ForgeKit as language-agnostic and guide-first.
+- [x] Provide four reusable agent skills.
+- [x] Provide shared instructions and repository validation.
+- [ ] Add a complete project-starting guide with clear lifecycle stages.
+- [ ] Add the mandatory Make No Mistakes standard.
+- [ ] Add copy-ready, technology-neutral project and agent templates.
+- [ ] Review every document and skill for framework/vendor assumptions.
 
-## Application template
+## Agent workflow
 
-- [ ] Generate and commit a minimal SvelteKit 3 + Svelte 5 + TypeScript app after verifying exact current stable compatibility and running a clean install/build.
-- [ ] Add Tailwind using the correct official integration for the selected major.
-- [ ] Add Cloudflare adapter/Wrangler configuration and generated platform binding types.
-- [ ] Add optional Drizzle + D1 schema and migration example, tested locally.
-- [ ] Add Vitest and Playwright examples with at least one meaningful test each.
-- [ ] Validate a fresh clone, install, checks and production build.
+- [ ] Validate skill discovery and use with multiple coding agents.
+- [ ] Add examples of a project brief flowing into a spec, plan, implementation and verification report.
+- [ ] Document safe, user-approved tool and repository operations.
+- [ ] Add a repeatable maintenance and project handover process.
 
-## Reusable project workflows
+## Quality and adoption
 
-- [ ] Add reusable deploy workflow with preview/production environment separation and least-privilege permissions.
-- [ ] Add PR templates and issue templates.
-- [ ] Add release/tagging and changelog conventions.
-- [ ] Test the GitHub template flow end-to-end.
-
-## Developer experience
-
-- [ ] Add optional project initialization CLI only after template workflow is proven.
-- [ ] Add optional modules as separate examples rather than mandatory dependencies.
-- [ ] Document upgrade policy and supported framework matrix.
+- [ ] Test the guide on at least two projects with different languages/stacks.
+- [ ] Check all links, templates and instructions from a fresh clone.
+- [ ] Document contribution and versioning policy.
+- [ ] Collect feedback and update the guide without turning examples into mandatory standards.
