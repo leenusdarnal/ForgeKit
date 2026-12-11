@@ -2,7 +2,7 @@
 
 **Audit date:** 11 December 2026  
 **Repository:** https://github.com/leenusdarnal/ForgeKit  
-**Baseline:** main at commit \`89965ee78452aa920f24ba6dd8e5aad5b23eeef47174b3d8c878228c7747bc1b\`
+**Baseline:** main at commit `89965ee78452aa920f24ba6dd8e5aad5b23eeef47174b3d8c878228c7747bc1b`
 
 ## Executive summary
 
@@ -31,11 +31,11 @@ The audit also checked the current upstream action documentation and release not
 
 ## Root-cause assessment: CI checkout
 
-At baseline, the workflow used \`actions/checkout@v4\`. The failed run initialized a local Git repository, then attempted to fetch the event object ID. Git returned:
+At baseline, the workflow used `actions/checkout@v4`. The failed run initialized a local Git repository, then attempted to fetch the event object ID. Git returned:
 
-\`\`\`text
+```text
 fatal: couldn't find remote ref 89965ee78452aa920f24ba6dd8e5aad5b23eeef47174b3d8c878228c7747bc1b
-\`\`\`
+```
 
 The event object ID exposed by the run was 64 hexadecimal characters. That is consistent with SHA-256 object IDs, but length alone is not authoritative proof of the repository's configured algorithm. GitHub provides a dedicated repository hash-algorithm endpoint for confirmation. The failure is consistent with the older checkout action lacking SHA-256 repository support: GitHub announced SHA-256 repository support in public preview on 3 December 2026, and the checkout project's changelog records the SHA-256 initialization fix in v6.0.3. The workflow is upgraded to the v7 line and pinned to a verified commit.
 
@@ -58,9 +58,20 @@ Evidence:
 - Remove framework/provider-specific ignore rules.
 - Add cross-agent compatibility guidance and update repository navigation.
 
+## Verification after remediation
+
+- **Remediation commit:** 812044c761a16fd7b9d24206db15b4711af96255bf8abb079226a710ca204d7b
+- **GitHub Actions:** [Run #45 — success](https://github.com/leenusdarnal/ForgeKit/actions/runs/48840368027)
+- Checkout and Python setup completed successfully.
+- Validator unit tests: **9 passed**.
+- Repository validation: **32 local Markdown links, 5 skills and 30 required files validated**.
+- The workflow completed with a successful conclusion on 11 December 2026.
+
+This confirms the remediation commit passed the configured CI workflow. It does not complete the separate manual items below.
+
 ## Residual risks and manual actions
 
-1. **Branch protection:** configure a ruleset or branch protection for \`main\` that requires the validation job named **Validate repository structure, skills and tests**. Decide separately whether pull-request approval is appropriate for the repository's ownership model.
+1. **Branch protection:** configure a ruleset or branch protection for `main` that requires the validation job named **Validate repository structure, skills and tests**. Decide separately whether pull-request approval is appropriate for the repository's ownership model.
 2. **Hosted CI:** inspect the actual Actions run on the remediation commit. Confirm checkout, Python setup, unit tests and repository validation all completed successfully. A cancelled or queued run is not a pass.
 3. **Cross-agent testing:** run the same small task with at least two coding agents and record the exact agents, versions, instruction discovery behavior, permissions and skill-loading results.
 4. **Project trials:** test the starter guide on at least two projects with materially different languages or stacks.
