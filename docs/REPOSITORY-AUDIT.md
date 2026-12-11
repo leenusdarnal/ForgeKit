@@ -14,7 +14,7 @@ This audit records the baseline and remediation scope. Hosted CI must be checked
 
 Reviewed the repository tree, README, contributor instructions, project guide, architecture and stack guidance, quality gates, reference catalogue, all four baseline skills, all baseline templates, validator, ignore rules, Dependabot configuration, CI workflow, latest Actions runs and the failed job log.
 
-The audit also checked the current upstream action documentation and release notes relevant to the CI failure. The reference catalogue contains the 12 relevant owner-shared AI engineering and developer-tool discovery links recovered in the preceding research, the ForgeKit repository itself, three MCP service endpoints referenced in its setup, and additional official documentation. The catalogue is a discovery index, not a certification of third-party security or maintenance.
+The audit also checked the current upstream action documentation and release notes relevant to the CI failure. The reference catalogue contains the relevant owner-shared AI engineering and developer-tool discovery links recovered in the preceding research, the ForgeKit repository itself, MCP service endpoints referenced in its setup, and additional official documentation. The catalogue is a discovery index, not a certification of third-party security or maintenance.
 
 ## Findings
 
@@ -74,7 +74,7 @@ This confirms the remediation commit passed the configured CI workflow. The fina
 1. **Branch protection:** GitHub currently reports main as protected. Confirm in repository Settings that the validation job named **Validate repository structure, skills and tests** is a required status check and that the rule is enforced for the intended merge paths. The audit integration could not read the detailed protection configuration (HTTP 403).
 2. **Future hosted CI runs:** run #45 on the substantive remediation commit passed all configured checks; run #46 on the audit-document update also passed. Require fresh successful checks for every subsequent commit. Never reuse a prior commit's green result as evidence for a new commit.
 3. **Cross-agent testing:** run the same small task with at least two coding agents and record the exact agents, versions, instruction discovery behavior, permissions and skill-loading results.
-4. **Project trials:** use independent, implemented public projects with materially different languages or stacks and record exact commit and test evidence. The public-project reviews below are read-only and do not complete this end-to-end requirement.
+4. **Project trials:** the current owner-project review is read-only and does not complete the end-to-end requirement. At least two implemented projects must still undergo the same bounded task, execution, review and project-specific verification with the selected coding agents.
 5. **External catalogue:** periodically verify link reachability, maintainer activity, licensing, security posture, privacy and pricing. This validator deliberately does not make network requests or claim external-link freshness.
 6. **Scope of source recovery:** the catalogue covers the relevant AI engineering and developer-tool URLs available in the ForgeKit research context, not unrelated links from every other topic or conversation.
 
@@ -86,9 +86,9 @@ This was a repository and workflow review, not a formal penetration test, third-
 
 Repeat the relevant portions after a major structure change, new reusable skill, CI/action update, security-sensitive integration, change to the repository's object format, or a material change in the chosen AI-agent workflows.
 
-## Public open-source pilot review
+## Owner-project pilot review
 
-A read-only evidence review was completed for three independently maintained, high-star public repositories: [freeCodeCamp](PILOT-VALIDATION.md#pilot-a-freecodecamp), [Kubernetes](PILOT-VALIDATION.md#pilot-b-kubernetes) and [Django](PILOT-VALIDATION.md#pilot-c-django). The sample spans TypeScript application development, Go infrastructure software and a Python framework. Exact commits and selected workflow evidence are recorded in the pilot report. In particular, the freeCodeCamp example shows both a successful and a failed workflow on one commit, while the Kubernetes Actions query did not return a push run; neither result is simplified into a blanket green status. This is a bounded read-only review, not a full code/security audit or an executed coding-agent trial.
+The current read-only pilot cohort is the five most recently committed non-forked owner repositories: [GuitarLab](PILOT-VALIDATION.md#pilot-1--guitarlab), [Sikkim Gazette Research Desk](PILOT-VALIDATION.md#pilot-2--sikkim-gazette-research-desk), [PDF Utils](PILOT-VALIDATION.md#pilot-3--pdf-utils), [StillLex](PILOT-VALIDATION.md#pilot-4--stilllex) and [WatchMovie](PILOT-VALIDATION.md#pilot-5--watchmovie). Exact default-branch HEAD SHAs and matching workflow evidence are recorded in the pilot report. The forked `awesome-free-ai-apis` repository is excluded. This bounded review is not a full source-code/security audit or an executed coding-agent trial.
 
 ## Maintenance process
 
