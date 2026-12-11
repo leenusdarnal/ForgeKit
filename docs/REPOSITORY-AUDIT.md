@@ -74,7 +74,7 @@ This confirms the remediation commit passed the configured CI workflow. The fina
 1. **Branch protection:** GitHub currently reports main as protected. Confirm in repository Settings that the validation job named **Validate repository structure, skills and tests** is a required status check and that the rule is enforced for the intended merge paths. The audit integration could not read the detailed protection configuration (HTTP 403).
 2. **Future hosted CI runs:** run #45 on the substantive remediation commit passed all configured checks; run #46 on the audit-document update also passed. Require fresh successful checks for every subsequent commit. Never reuse a prior commit's green result as evidence for a new commit.
 3. **Cross-agent testing:** run the same small task with at least two coding agents and record the exact agents, versions, instruction discovery behavior, permissions and skill-loading results.
-4. **Project trials:** test the starter guide on at least two projects with materially different languages or stacks.
+4. **Project trials:** use independent, implemented public projects with materially different languages or stacks and record exact commit and test evidence. The public-project reviews below are read-only and do not complete this end-to-end requirement.
 5. **External catalogue:** periodically verify link reachability, maintainer activity, licensing, security posture, privacy and pricing. This validator deliberately does not make network requests or claim external-link freshness.
 6. **Scope of source recovery:** the catalogue covers the relevant AI engineering and developer-tool URLs available in the ForgeKit research context, not unrelated links from every other topic or conversation.
 
@@ -86,10 +86,9 @@ This was a repository and workflow review, not a formal penetration test, third-
 
 Repeat the relevant portions after a major structure change, new reusable skill, CI/action update, security-sensitive integration, change to the repository's object format, or a material change in the chosen AI-agent workflows.
 
+## Public open-source pilot review
 
-## Real-project pilot validation
-
-A read-only pilot was completed on two different projects: [Bible Study Repo](PILOT-VALIDATION.md#pilot-a-bible-study-repo) and [PixelCutout](PILOT-VALIDATION.md#pilot-b-pixelcutout). The observed main heads had successful workflow runs. The pilots confirm that ForgeKit's stages map to a documentation/data-governance project and a browser application. They also exposed practical documentation-maintenance issues, recorded in the pilot report. This does not constitute full code, security, live-service or cross-agent testing.
+A read-only evidence review was completed for three independently maintained, high-star public repositories: [freeCodeCamp](PILOT-VALIDATION.md#pilot-a-freecodecamp), [Kubernetes](PILOT-VALIDATION.md#pilot-b-kubernetes) and [Django](PILOT-VALIDATION.md#pilot-c-django). The sample spans TypeScript application development, Go infrastructure software and a Python framework. Exact commits and selected workflow evidence are recorded in the pilot report. In particular, the freeCodeCamp example shows both a successful and a failed workflow on one commit, while the Kubernetes Actions query did not return a push run; neither result is simplified into a blanket green status. This is a bounded read-only review, not a full code/security audit or an executed coding-agent trial.
 
 ## Maintenance process
 
