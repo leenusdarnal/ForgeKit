@@ -228,7 +228,7 @@ def _markdown_destinations(content: str) -> list[str]:
         destinations.append(match.group(1).strip("<>"))
 
     html_anchor = re.compile(
-        r"<a\\b[^>]*?\\bhref\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+        r"<a\b[^>]*?\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))",
         flags=re.IGNORECASE | re.DOTALL,
     )
     for match in html_anchor.finditer(text):
@@ -297,7 +297,7 @@ def validate_agent_skill_references(root: Path = ROOT) -> int:
     agents_file = root / "AGENTS.md"
     content = agents_file.read_text(encoding="utf-8")
     references = re.findall(
-        r"^\\s*[-*]\\s+(skills/[^\\s]+/SKILL\\.md)\\s*$",
+        r"^\s*[-*]\s+(skills/[^\s]+/SKILL\.md)\s*$",
         content,
         flags=re.MULTILINE,
     )
@@ -318,7 +318,7 @@ def validate_workflow_action_pins(root: Path = ROOT) -> int:
         raise ValidationError(".github/workflows directory is missing")
 
     checked = 0
-    uses_pattern = re.compile(r"^\\s*uses\\s*:\\s*([^\\s#]+)", flags=re.MULTILINE)
+    uses_pattern = re.compile(r"^\s*uses\s*:\s*([^\s#]+)", flags=re.MULTILINE)
     for workflow in sorted(
         path for path in workflow_root.iterdir()
         if path.is_file() and path.suffix.lower() in {".yml", ".yaml"}
