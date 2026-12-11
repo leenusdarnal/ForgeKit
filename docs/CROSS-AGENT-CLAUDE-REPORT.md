@@ -125,7 +125,7 @@ It does not check `<a href>` links (a missing target in an HTML anchor returned 
 | Inspection depth | Clone, search, workflow, validator, tests | Connector reads, issues, PRs, workflow jobs | Clone plus connector; narrower on long docs (section 3) |
 | Local validation | Ran both commands; 9 tests, 46 links, 5 skills, 35 files | Did not run (no shell) | Ran both; same figures, reproduced |
 | CI evidence | Cited run #65 on `main` | Cited runs #67, #68 | Inspected PR #11 and #12 runs; `main` runs not verified |
-| Delivery | Report PR #11, merged | Report PR #12, merged | **Not delivered to GitHub** (403) |
+| Delivery | Report PR #11, merged | Report PR #12, merged | Drafted without GitHub write access (403); uploaded by the maintainer as PR #14, open and unmerged |
 
 **Re-verified claims**
 
@@ -149,4 +149,4 @@ Reports are honest about skills not being loaded. Neither earlier report contain
 
 ## 11. Final assessment
 
-ForgeKit's validation passes, its CI is configured with sensible least-privilege and pinned dependencies, and the two earlier agent reports are consistent with the repository and with GitHub metadata, aside from one mislabelled date. Nothing found blocks use of the repository. The open work is small: fix or document the validator's single-line description parsing, link or record the cross-agent reports, and refresh the audit's residual-risk list. This assessment is limited by the gaps above; in particular it does not include a hosted CI result for this report, because none could be created.
+ForgeKit's validation passes, its CI is configured with sensible least-privilege and pinned dependencies, and the two earlier agent reports are consistent with the repository and with GitHub metadata, aside from one mislabelled date. Nothing found blocks use of the repository. The open work is small: fix or document the validator's single-line description parsing, link or record the cross-agent reports, and refresh the audit's residual-risk list. This assessment is limited by the gaps above; PR #14's pre-update head (`fad4723c9c82ccc428eebd744b7d588a17498c814d89ac80b9ca45e5aad9c25a`) passed the required check in run [#48856278512](https://github.com/leenusdarnal/ForgeKit/actions/runs/48856278512), and this file cannot record the CI result of its own later update commits.
