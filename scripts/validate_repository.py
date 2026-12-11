@@ -36,6 +36,9 @@ REQUIRED_FILES = [
     "docs/REFERENCE-SOURCES.md",
     "docs/REPOSITORY-ROADMAP.md",
     "docs/REPOSITORY-AUDIT.md",
+    "docs/MAINTENANCE-AND-RETIREMENT.md",
+    "docs/PILOT-VALIDATION.md",
+    "examples/end-to-end-project-lifecycle.md",
     "templates/project-brief.md",
     "templates/agent-instructions.md",
     "templates/project-kickoff-prompt.md",
@@ -46,6 +49,8 @@ REQUIRED_FILES = [
     "templates/bug-report.md",
     "templates/project-handover.md",
     "templates/release-checklist.md",
+    "templates/maintenance-review.md",
+    "templates/project-retirement.md",
     ".github/workflows/ci.yml",
     ".github/PULL_REQUEST_TEMPLATE.md",
 ]

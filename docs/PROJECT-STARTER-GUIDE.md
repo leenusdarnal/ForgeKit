@@ -161,6 +161,16 @@ For a new project, do not ask the agent to immediately build the whole applicati
 7. produce a phased plan with acceptance criteria and verification steps;
 8. wait for approval before consequential implementation.
 
+## Worked example
+
+See [Worked End-to-End Project Lifecycle](../examples/end-to-end-project-lifecycle.md) for a fictional, technology-neutral example that connects a project brief, feature specification, architecture decision, delivery slices, implementation evidence and verification report without inventing test results.
+
+## Stage 11 — Maintain, archive or retire
+
+After release, schedule risk-proportionate maintenance reviews. Reassess dependencies, platform support, security advisories, access, backups, restore evidence, operational costs, incidents and user feedback. Use docs/MAINTENANCE-AND-RETIREMENT.md and templates/maintenance-review.md. When a project should stop, plan a controlled archive or retirement: identify dependencies, communicate with users, export and verify required records, revoke credentials, decommission services, confirm billing and preserve a final handover record. Use templates/project-retirement.md. Never claim data deletion, access revocation or service shutdown without verification.
+
+**Exit gate:** The project has a named owner and review cadence, or an approved and evidenced retirement record.
+
 ## Principles that apply throughout
 
 - The project requirements outrank an agent's defaults.
