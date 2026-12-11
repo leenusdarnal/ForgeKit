@@ -1,38 +1,47 @@
 ---
 name: spec-driven-development
-description: Convert software requests into requirements, architecture decisions, acceptance criteria, phased implementation plans and reviewable tasks before substantial coding. Use for new features, refactors, migrations or multi-file/infrastructure changes.
+description: Turn project ideas and feature requests into clear requirements, architecture decisions, acceptance criteria, delivery plans and reviewable implementation slices. Use for new projects, substantial features, refactors or migrations.
 ---
 
 # Spec-Driven Development
 
-## Principles
-
-- Inspect the repository and prior decisions before asking the user to repeat known information.
-- Preserve approved architecture unless a change is necessary.
-- Prefer the smallest complete design; apply YAGNI and avoid speculative dependencies.
-- Explicit user requirements override defaults. Mark assumptions as assumptions.
+Use this skill before substantial implementation. The purpose is to remove ambiguity and make success verifiable.
 
 ## Workflow
 
-1. Identify outcome, users, constraints, non-goals and success measures.
-2. Inspect current implementation, package scripts, schema, migrations, tests, CI and deployment config.
-3. Resolve material ambiguity with one focused question; otherwise make a conservative assumption and state it.
-4. Compare feasible approaches, trade-offs, security, operations, cost and migration impact.
-5. For substantial work, write a spec covering context, goals, non-goals, user flows, data/API contracts, architecture, security, failure modes, observability, acceptance criteria, testing, rollout and rollback.
-6. Break work into vertical, testable slices. Specify files/interfaces, dependencies, tests and acceptance criteria.
-7. Define quality gates: formatting, lint, type checks, tests, build, security and deployment smoke tests as applicable.
-8. Track execution and update the plan. Do not silently omit tasks or equate code written with delivery.
+1. Understand the outcome, intended users, problem, constraints, non-goals and success measures.
+2. Inspect the repository and existing documentation before asking for information already available.
+3. Separate confirmed requirements, assumptions, options and unresolved questions.
+4. Identify risks involving security, privacy, data, reliability, cost, operations, compatibility and scope.
+5. Compare feasible approaches. Choose the simplest approach that meets the requirements.
+6. Define architecture and interfaces at the level needed to implement safely. Do not design speculative features.
+7. Write observable acceptance criteria and failure/edge-case expectations.
+8. Break the work into small, coherent, testable delivery slices.
+9. For each slice, identify expected changes, dependencies, test evidence and rollback considerations.
+10. Keep the plan current as discoveries change scope. Report deviations and seek approval when they materially change the agreed outcome.
 
-## Artifact conventions
+## Required spec contents
 
-- `docs/engineering/specs/YYYY-MM-DD-<feature>.md`
-- `docs/engineering/plans/YYYY-MM-DD-<feature>.md`
-- `docs/engineering/decisions/ADR-<number>-<topic>.md`
+For a new project or substantial change, use the relevant templates and cover:
+- problem, goals and non-goals;
+- users and key scenarios;
+- functional and non-functional requirements;
+- constraints, assumptions and dependencies;
+- architecture and important decisions;
+- data, interfaces and trust boundaries;
+- security, privacy and failure handling;
+- acceptance criteria;
+- verification strategy;
+- delivery phases, risks and rollout/rollback.
 
-## Default stack
+## Principles
 
-SvelteKit 3 + Svelte 5 + TypeScript, Tailwind, Cloudflare Workers, optional D1/R2 and Drizzle, GitHub Actions. These are defaults, not mandates. Verify compatibility before adopting or upgrading.
+- User requirements take precedence over defaults or personal preference.
+- Ask only questions that block safe or correct progress. Otherwise make a conservative, clearly labelled assumption.
+- Avoid premature abstraction, unnecessary services and dependencies.
+- Make acceptance criteria testable, not subjective statements such as "works well".
+- Do not equate a written plan, generated files or code completion with a delivered feature.
 
 ## Completion
 
-A task is complete only when acceptance criteria are met, relevant checks have run, material limitations are documented, and completed/partial/blocked items are distinguished.
+A slice is complete only when its acceptance criteria are met, relevant verification has been performed, the diff has been reviewed and remaining limitations are disclosed.
