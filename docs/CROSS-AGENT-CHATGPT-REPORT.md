@@ -71,7 +71,7 @@
 **Observed**
 
 - Repository content, issues, pull requests, branches and Actions metadata were readable through the connected GitHub tools.
-- The GitHub tool catalogue exposed branch/file/PR write operations. Creating the branch `docs/chatgpt-cross-agent-validation` from `main` succeeded.
+- The GitHub tool catalogue exposed branch/file/PR write operations. The branch `docs/chatgpt-cross-agent-validation` already existed at the inspected `main` SHA when I attempted to create it, so this session did not independently verify branch-creation success. The report file was then committed to that branch through the GitHub contents interface.
 - No approval prompt was surfaced during the read operations or branch creation.
 - I did not inspect account token scopes, repository role assignments, or organization-level permissions.
 
