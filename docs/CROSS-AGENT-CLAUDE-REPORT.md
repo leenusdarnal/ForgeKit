@@ -143,7 +143,7 @@ Reports are honest about skills not being loaded. Neither earlier report contain
 - The report was committed on a local branch of a sandbox clone that is discarded with the session. The file and a patch were provided to the person directly.
 - Skills were read, not activated (section 4).
 - Several long documents were scanned, not read (section 3). External URLs were not fetched and are not verified; the validator does not check them either.
-- Branch-protection settings and required-check enforcement were not inspected.
+- At the time of the original Claude session, branch-protection settings and required-check enforcement were not inspected; the post-report verification is recorded in section 11.
 - Hosted CI on `main` HEAD was not inspected.
 - Model and tool statements by the other agents could not be verified.
 
