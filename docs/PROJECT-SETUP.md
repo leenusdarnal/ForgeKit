@@ -1,26 +1,34 @@
-# Project setup
+# Repository setup quick guide
 
-ForgeKit is a reusable engineering foundation. A generated application must pin exact compatible dependency versions in its package manifest and lockfile; this repository intentionally avoids claiming a version combination that has not been installed and tested here.
+This document is a short entry point. Follow the complete Project Starter Guide in PROJECT-STARTER-GUIDE.md for the full process.
 
-## Create an application
+## 1. Create the project repository
 
-1. Create a repository from the ForgeKit GitHub template.
-2. Read `AGENTS.md` and the included skills.
-3. Use the official SvelteKit project creation workflow to scaffold into the repository (or a clean temporary directory first and merge the generated files carefully).
-4. Select TypeScript and configure SvelteKit's generated `tsconfig` contract without replacing it wholesale.
-5. Add Tailwind using the official SvelteKit guide for the chosen Tailwind major. Do not mix Tailwind v3 PostCSS setup with v4's Vite integration.
-6. Choose the Cloudflare adapter only after verifying its current compatibility with the exact SvelteKit and Vite versions.
-7. Add Drizzle only when the project needs relational persistence; define schema and migration ownership before creating production resources.
-8. Add Vitest for unit tests and Playwright for browser-level tests when needed.
+Create a repository in the hosting service of your choice. Decide visibility, ownership, licence, default branch and access controls. Do not assume it must be GitHub.
 
-## Recommended first checks
+## 2. Establish project context
 
-- Confirm `node --version` meets the framework's current requirement.
-- Install with the repository's chosen package manager and commit its lockfile.
-- Run formatting, lint, `svelte-check`/type checking, tests and production build.
-- Inspect generated Cloudflare config and generated binding types.
-- Review `.gitignore` and ensure environment secrets are excluded.
+Copy and complete templates/project-brief.md and templates/agent-instructions.md. Place adapted agent instructions in the file or location recognized by your chosen coding agent. Keep the instructions under version control so the team and agent use the same source of truth.
 
-## Project-specific decisions
+## 3. Inspect before selecting tools
 
-Record non-default choices in `docs/engineering/decisions/` as ADRs. Do not force authentication, a database, file storage, queues or AI integrations into every project.
+Document the problem, constraints, users, data, scale, security, budget, team capabilities and operational expectations. Use STACK-SELECTION.md to compare technology options.
+
+## 4. Ask the agent to plan first
+
+Have the agent inspect the repository and produce:
+- a summary of what exists;
+- questions, assumptions and risks;
+- a proposed architecture and rationale;
+- a phased implementation plan;
+- acceptance criteria and verification steps.
+
+Do not approve implementation based on a stack list or generated file tree alone.
+
+## 5. Implement in verified slices
+
+Work on one coherent outcome at a time. Require tests or other evidence for each acceptance criterion. Review the diff and keep project documentation current.
+
+## 6. Prepare for release
+
+Apply the quality gates in QUALITY-GATES.md, complete the release checklist and document known limitations, rollback and operational ownership.
