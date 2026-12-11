@@ -318,7 +318,7 @@ def validate_workflow_action_pins(root: Path = ROOT) -> int:
         raise ValidationError(".github/workflows directory is missing")
 
     checked = 0
-    uses_pattern = re.compile(r"^\s*uses\s*:\s*([^\s#]+)", flags=re.MULTILINE)
+    uses_pattern = re.compile(r"^\s*(?:-\s*)?uses\s*:\s*([^\s#]+)", flags=re.MULTILINE)
     for workflow in sorted(
         path for path in workflow_root.iterdir()
         if path.is_file() and path.suffix.lower() in {".yml", ".yaml"}
