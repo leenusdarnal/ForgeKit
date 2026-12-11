@@ -106,8 +106,8 @@ At the time of this inspection, README navigation omitted the Copilot and ChatGP
 **F-4 (Low; partially addressed): `docs/REPOSITORY-AUDIT.md` listed cross-agent testing as an open residual risk.**
 The audit now records three independent repository-inspection reports (Copilot, ChatGPT and Claude) and distinguishes those reports from the still-outstanding implementation trials on at least two real projects. The historical run #45 figures (32 local Markdown links and 30 required files) remain as a dated baseline, not current totals. Branch-protection enforcement and the exact required-check configuration remain unverified; PR #9 was closed unmerged and its outcome still needs separate inspection.
 
-**F-5 (Low; implemented in follow-up, pending PR review): validator blind spots (reproduced).**
-The original validator did not check `<a href>` links, skill paths listed in `AGENTS.md`, or workflow action pins. PR #15 adds these checks and regression tests; its latest hosted CI run #78 passed all 16 unit tests and the repository validator. PR #15 remains open and unmerged, so the change is implemented and CI-verified but not yet part of `main`.
+**F-5 (Low; resolved): validator blind spots (reproduced).**
+The original validator did not check `<a href>` links, skill paths listed in `AGENTS.md`, or workflow action pins. PR #15 added these checks and regression tests, passed hosted CI run #78 (16 unit tests and repository validation), and was subsequently merged on 11 December 2026. The change is now part of `main`.
 
 ### Observations
 
