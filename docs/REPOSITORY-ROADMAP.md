@@ -17,20 +17,19 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 
 - [x] Document safe, user-approved tool and repository operations.
 - [x] Document how to adapt canonical instructions and portable skills across agents.
-- [ ] Validate skill discovery and use with at least two coding agents.
+- [ ] Validate skill discovery and use with at least two coding agents; tracked in [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2).
 - [x] Add a technology-neutral worked example flowing from brief to specification, plan, implementation evidence and verification report. The example explicitly marks implementation/tests as not performed.
 
 ## Delivery and operations
 
 - [x] Add release readiness and project handover templates.
 - [x] Add a repeatable maintenance, dependency-update and project-retirement process.
-- [x] Complete read-only workflow pilots on two different project types; see PILOT-VALIDATION.md. Full implementation and live-operation validation remain project-specific.
-- [ ] Review the full reference catalogue periodically for availability, licensing, maintenance, security and cost.
+- [x] Complete read-only workflow pilots on two different project types; see PILOT-VALIDATION.md.
+- [ ] Complete end-to-end validation on at least two implemented projects using different technology stacks; the documentation-led Bible Study Repo is not counted as an implemented application-stack trial.
+- [ ] Review the full reference catalogue periodically for availability, licensing, maintenance, security and cost; tracked in [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2).
 - [x] Confirm GitHub reports main as a protected branch.
-- [ ] Verify the exact required status-check selection and enforcement; the protection details endpoint was not accessible to the audit integration.
+- [ ] Verify the exact required status-check selection and enforcement; tracked in [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2).
 - [ ] Collect feedback and update the guide without turning examples into mandatory standards.
-
-- [ ] Validate skill discovery and use with at least two coding agents; this requires interactive agent sessions and remains open.
 
 ## Quality principle
 
