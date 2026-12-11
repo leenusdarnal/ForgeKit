@@ -18,16 +18,19 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 - [x] Document safe, user-approved tool and repository operations.
 - [x] Document how to adapt canonical instructions and portable skills across agents.
 - [ ] Validate skill discovery and use with at least two coding agents.
-- [ ] Add an end-to-end example of a project brief flowing into a spec, plan, implementation and verification report.
+- [x] Add a technology-neutral worked example flowing from brief to specification, plan, implementation evidence and verification report. The example explicitly marks implementation/tests as not performed.
 
 ## Delivery and operations
 
 - [x] Add release readiness and project handover templates.
-- [ ] Add a repeatable maintenance, dependency-update and project-retirement process.
-- [ ] Test the guide on at least two projects with different languages/stacks.
+- [x] Add a repeatable maintenance, dependency-update and project-retirement process.
+- [x] Complete read-only workflow pilots on two different project types; see PILOT-VALIDATION.md. Full implementation and live-operation validation remain project-specific.
 - [ ] Review the full reference catalogue periodically for availability, licensing, maintenance, security and cost.
-- [ ] Configure required CI status checks on the main branch.
+- [x] Confirm GitHub reports main as a protected branch.
+- [ ] Verify the exact required status-check selection and enforcement; the protection details endpoint was not accessible to the audit integration.
 - [ ] Collect feedback and update the guide without turning examples into mandatory standards.
+
+- [ ] Validate skill discovery and use with at least two coding agents; this requires interactive agent sessions and remains open.
 
 ## Quality principle
 

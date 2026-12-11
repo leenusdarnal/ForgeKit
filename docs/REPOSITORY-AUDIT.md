@@ -26,7 +26,7 @@ The audit also checked the current upstream action documentation and release not
 | FK-AUD-04 | Medium | Security threat modelling was mentioned but had no reusable workflow. | No dedicated threat-modelling skill or systematic security/supply-chain guide existed. | Add a portable threat-modelling skill and project security/supply-chain guidance. |
 | FK-AUD-05 | Medium | Release handover and operational transition were under-specified. | No dedicated release checklist or project handover template existed. | Add release and handover templates and strengthen quality-gate crosslinks. |
 | FK-AUD-06 | Low | Stack-specific ignore rules remained in a guide-only repository. | The ignore file included SvelteKit, Wrangler, pnpm and browser-test paths. | Replace with generic local environment, Python test, cache, build and editor exclusions. |
-| FK-AUD-07 | Medium | Main branch had no required status checks configured. | Branch metadata showed protection disabled and no required checks. | Configure repository rules/branch protection to require the validation job before merging. This is a repository setting, not a file change. |
+| FK-AUD-07 | Medium | Main-branch merge protection and required-check enforcement were not verified. | At initial audit baseline, branch metadata showed protection disabled. A later branch query reports protected=true, but the detailed protection endpoint returned 403 to the audit integration, so the exact required checks and enforcement mode could not be confirmed. | Confirm that the validation workflow is a required status check and test enforcement with a pull request. |
 | FK-AUD-08 | Low | Cross-agent compatibility and reference-source limitations were not explicit enough. | Agent guidance correctly warned that file conventions vary, but did not provide a standalone portability workflow; external links were not automatically checked. | Add an agent compatibility guide and clarify that external references require manual, current verification. |
 
 ## Root-cause assessment: CI checkout
@@ -67,11 +67,11 @@ Evidence:
 - Repository validation: **32 local Markdown links, 5 skills and 30 required files validated**.
 - The workflow completed with a successful conclusion on 11 December 2026.
 
-This confirms the remediation commit passed the configured CI workflow. It does not complete the separate manual items below.
+This confirms the remediation commit passed the configured CI workflow. The final documentation commit and current branch head also passed the same checks. The later branch metadata query reports main as protected=true; detailed required-check configuration could not be inspected.
 
 ## Residual risks and manual actions
 
-1. **Branch protection:** configure a ruleset or branch protection for `main` that requires the validation job named **Validate repository structure, skills and tests**. Decide separately whether pull-request approval is appropriate for the repository's ownership model.
+1. **Branch protection:** GitHub currently reports main as protected. Confirm in repository Settings that the validation job named **Validate repository structure, skills and tests** is a required status check and that the rule is enforced for the intended merge paths. The audit integration could not read the detailed protection configuration (HTTP 403).
 2. **Future hosted CI runs:** run #45 on the substantive remediation commit passed all configured checks; run #46 on the audit-document update also passed. Require fresh successful checks for every subsequent commit. Never reuse a prior commit's green result as evidence for a new commit.
 3. **Cross-agent testing:** run the same small task with at least two coding agents and record the exact agents, versions, instruction discovery behavior, permissions and skill-loading results.
 4. **Project trials:** test the starter guide on at least two projects with materially different languages or stacks.
@@ -85,3 +85,12 @@ This was a repository and workflow review, not a formal penetration test, third-
 ## Re-audit triggers
 
 Repeat the relevant portions after a major structure change, new reusable skill, CI/action update, security-sensitive integration, change to the repository's object format, or a material change in the chosen AI-agent workflows.
+
+
+## Real-project pilot validation
+
+A read-only pilot was completed on two different projects: [Bible Study Repo](PILOT-VALIDATION.md#pilot-a-bible-study-repo) and [PixelCutout](PILOT-VALIDATION.md#pilot-b-pixelcutout). The observed main heads had successful workflow runs. The pilots confirm that ForgeKit's stages map to a documentation/data-governance project and a browser application. They also exposed practical documentation-maintenance issues, recorded in the pilot report. This does not constitute full code, security, live-service or cross-agent testing.
+
+## Maintenance process
+
+The [Maintenance and Project Retirement Guide](MAINTENANCE-AND-RETIREMENT.md) and associated templates are now part of the required repository structure. The guide covers routine dependency/security reviews, operational health, change safety, continuation decisions, archive and decommissioning evidence.

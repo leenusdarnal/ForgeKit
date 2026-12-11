@@ -76,7 +76,11 @@ python scripts/validate_repository.py
 
 The local validator does not check external link reachability, licensing, live service availability or third-party security. Review those separately and record the date and evidence.
 
-## 7. Honest completion report
+## 7. Maintenance and retirement gate
+
+For maintained projects, follow docs/MAINTENANCE-AND-RETIREMENT.md and record the review using templates/maintenance-review.md. Before archiving or decommissioning a project, use templates/project-retirement.md and verify data disposition, access revocation, endpoint shutdown and billing changes with evidence.
+
+## 8. Honest completion report
 
 Use templates/verification-report.md. State what changed, which checks ran with exact commands or procedures and results, what was not run and why, actual CI run/commit evidence when applicable, and remaining defects, risks and assumptions.
 
