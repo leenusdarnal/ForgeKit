@@ -84,7 +84,7 @@ This was a repository and workflow review, not a formal penetration test, third-
 
 ## Public open-source pilot review
 
-A read-only evidence review was completed for three independently maintained, high-star public repositories: [freeCodeCamp](PILOT-VALIDATION.md#pilot-a--freecodecamp), [Kubernetes](PILOT-VALIDATION.md#pilot-b--kubernetes) and [Django](PILOT-VALIDATION.md#pilot-c--django). The sample spans TypeScript application development, Go infrastructure software and a Python framework. Exact commits and selected workflow evidence are recorded in the pilot report. In particular, the freeCodeCamp example shows both a successful and a failed workflow on one commit, while the Kubernetes Actions query did not return a push run; neither result is simplified into a blanket green status. This is a bounded read-only review, not a full code/security audit or an executed coding-agent trial.
+A read-only evidence review was completed for three independently maintained, high-star public repositories: [freeCodeCamp](PILOT-VALIDATION.md#pilot-a-freecodecamp), [Kubernetes](PILOT-VALIDATION.md#pilot-b-kubernetes) and [Django](PILOT-VALIDATION.md#pilot-c-django). The sample spans TypeScript application development, Go infrastructure software and a Python framework. Exact commits and selected workflow evidence are recorded in the pilot report. In particular, the freeCodeCamp example shows both a successful and a failed workflow on one commit, while the Kubernetes Actions query did not return a push run; neither result is simplified into a blanket green status. This is a bounded read-only review, not a full code/security audit or an executed coding-agent trial.
 
 ## Maintenance process
 
