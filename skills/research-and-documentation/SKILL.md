@@ -1,31 +1,40 @@
 ---
 name: research-and-documentation
-description: Research current official documentation, APIs, framework versions, compatibility, security advisories and implementation patterns before designing or changing software. Use when correctness depends on a library, framework, SDK, platform, API, runtime or deployment target.
+description: Research current official documentation, technologies, APIs, standards, compatibility, security advisories and implementation approaches before making decisions. Use when correctness depends on external or version-sensitive facts.
 ---
 
 # Research and Documentation
 
-Use this skill before implementation whenever correctness depends on current technical facts.
+Use this skill whenever a project decision or implementation depends on facts that may be niche, external or time-sensitive.
 
 ## Workflow
 
-1. Inspect the target repository, lockfile, runtime versions, project instructions, tests and CI. Do not assume the requested stack is installed.
-2. Establish exact installed, requested and latest stable versions separately. Never silently upgrade dependencies.
-3. Prefer primary sources: official docs, release notes, migration guides, API references and official repositories. Use Context7 when connected.
-4. Cross-check breaking or risky facts involving migrations, security, deployment, authentication, storage and data-loss risk.
-5. Record source URLs, versions/dates, applicable behavior, compatibility constraints and uncertainty.
-6. Translate research into repository-specific constraints and tests. Avoid irrelevant documentation dumps.
-7. Stop when evidence is insufficient; do not fill gaps with plausible-looking code.
+1. Inspect the actual project, its requirements, existing dependencies, architecture, conventions and constraints.
+2. Identify exactly what needs researching. Separate the user's requirements from assumptions and open questions.
+3. Prefer primary sources: official documentation, specifications, standards, release notes, migration guides, API references and maintained source repositories.
+4. Verify dates, versions, supported environments, deprecations, compatibility, licensing and security implications.
+5. Cross-check high-impact claims—especially data migrations, authentication, authorization, cryptography, privacy, payments, deployment and destructive operations.
+6. Compare viable alternatives using project fit, correctness, security, performance, maintainability, cost, team capability and operational burden.
+7. Record source links, retrieval date, relevant versions, verified facts, limitations and unresolved uncertainty.
+8. Translate the findings into a decision, implementation constraints and verification steps.
 
-## ForgeKit stack checks
+## Research quality
 
-- SvelteKit 3: verify exact SvelteKit, Svelte, Vite, Node and adapter versions. Consult the official SvelteKit 3 migration guide and Cloudflare adapter docs.
-- Svelte 5: check runes, event, snippet and component APIs; avoid legacy patterns unless project context requires them.
-- TypeScript: preserve SvelteKit-generated tsconfig requirements and generated types.
-- Tailwind: identify v3 vs v4; do not mix PostCSS v3 setup and v4 Vite integration.
-- Cloudflare: verify Workers, adapter, Wrangler config, bindings, compatibility date and runtime APIs. Distinguish Workers from legacy Pages/Sites.
-- GitHub Actions: verify action versions, runner support, permissions and deployment authentication.
+- Do not invent sources, features, APIs, versions, benchmarks, support windows or compatibility.
+- Do not treat search snippets, marketing claims, old examples or generated answers as authoritative proof.
+- Distinguish current facts from historical context and personal recommendations.
+- Prefer the documentation for the exact installed version over generic or latest documentation.
+- If a fact cannot be verified, say so and explain the consequence.
+- Use documentation tools such as Context7 only when available and relevant; never claim a tool was used when it was not.
 
 ## Output
 
-Return verified facts, actual repository facts, decision and alternatives, risks, and validation steps. Cite primary sources. Do not claim a tool or connection was used unless it was.
+Provide a concise decision brief:
+- what was researched and why;
+- verified facts with primary sources and dates/versions;
+- alternatives and trade-offs;
+- recommended approach and rationale;
+- assumptions, unknowns and risks;
+- implementation and verification consequences.
+
+This skill is language-, framework- and provider-neutral.
