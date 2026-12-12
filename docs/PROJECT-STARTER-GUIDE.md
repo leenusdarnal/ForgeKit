@@ -1,6 +1,6 @@
 # ForgeKit Project Starter Guide
 
-This is the primary guide for starting a software project with an AI coding agent. It works with any programming language, framework, runtime, infrastructure provider, repository host or agent.
+This is the primary guide for starting a software project with an AI coding agent. It works with any programming language, framework, runtime, infrastructure provider, repository host or agent. Read the [ForgeKit Product Charter](PRODUCT-CHARTER.md) for the principles and boundaries that govern this guide.
 
 The goal is not to generate code as quickly as possible. The goal is to understand the problem, select an appropriate approach, build in controlled steps and prove that the result meets the requirements.
 
