@@ -22,6 +22,9 @@
   --reader-font-size: 16px;
   --reader-line-height: 1.7;
   --reader-content-width: 70ch;
+  --color-brand: #174f9f;
+  --color-brand-soft: #dcecff;
+  --color-muted: #596473;
 }
 
 html[data-theme="dark"] {
