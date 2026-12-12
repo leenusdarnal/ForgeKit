@@ -260,13 +260,13 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
 
     def safe_workflow(self) -> str:
         return (
-            "name: CI\\n"
-            "on:\\n  pull_request:\\n    branches: [main]\\n"
-            "permissions:\\n  contents: read\\n"
-            "jobs:\\n  test:\\n    runs-on: ubuntu-latest\\n"
-            "    steps:\\n      - name: Checkout\\n"
-            "        uses: actions/checkout@0123456789abcdef0123456789abcdef01234567\\n"
-            "        with:\\n          persist-credentials: false\\n"
+            "name: CI\n"
+            "on:\n  pull_request:\n    branches: [main]\n"
+            "permissions:\n  contents: read\n"
+            "jobs:\n  test:\n    runs-on: ubuntu-latest\n"
+            "    steps:\n      - name: Checkout\n"
+            "        uses: actions/checkout@0123456789abcdef0123456789abcdef01234567\n"
+            "        with:\n          persist-credentials: false\n"
         )
 
     def test_accepts_least_privilege_workflow(self) -> None:
@@ -306,7 +306,7 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             self.write_workflow(root, self.safe_workflow().replace(
-                "permissions:\\n  contents: read\\n", ""
+                "permissions:\n  contents: read\n", ""
             ))
             with self.assertRaisesRegex(ValidationError, "explicit top-level"):
                 validate_workflow_security(root)
