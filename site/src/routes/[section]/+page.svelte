@@ -3,6 +3,8 @@
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
+  let query = $state('');
+  let selectedStage = $state('All');
 
   const sectionNames: Record<string, string> = {
     guides: 'Guides',
@@ -11,6 +13,19 @@
     examples: 'Examples',
     about: 'About ForgeKit'
   };
+
+  const stages = $derived(
+    [...new Set(data.articles.map((article) => article.journeyStage).filter((stage): stage is string => Boolean(stage)))].sort()
+  );
+
+  const filteredArticles = $derived(
+    data.articles.filter((article) => {
+      const matchesStage = selectedStage === 'All' || article.journeyStage === selectedStage;
+      const searchText = (article.title + ' ' + article.summary + ' ' + article.plainText).toLocaleLowerCase();
+      const matchesQuery = !query.trim() || searchText.includes(query.trim().toLocaleLowerCase());
+      return matchesStage && matchesQuery;
+    })
+  );
 </script>
 
 <svelte:head>
@@ -26,24 +41,87 @@
       {sectionNames[data.section] ?? data.section}
     </h1>
     <p class="mt-4 text-lg leading-8 text-muted">
-      Choose a guide, skill or template to continue your project journey.
+      Find the right guide, skill or template for the next step in your project.
     </p>
   </div>
 
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {#each data.articles as article}
-      <a
-        href={resolve(article.section + '/' + article.slug + '/')}
-        class="group rounded-2xl border border-line bg-white/85 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/5 motion-safe:animate-[forgekit-enter_420ms_var(--ease-smooth)_both]"
-      >
-        <div class="mb-5 flex items-center justify-between">
-          <span class="rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-brand">{article.section}</span>
-          <span aria-hidden="true" class="text-lg text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-brand">↗</span>
-        </div>
-        <h2 class="text-lg font-semibold tracking-tight text-ink transition group-hover:text-brand">{article.title}</h2>
-        <p class="mt-3 text-sm leading-6 text-muted">{article.summary}</p>
-        <p class="mt-6 text-xs font-medium text-muted">{article.readingMinutes} min read</p>
-      </a>
-    {/each}
-  </div>
+  <section aria-label="Filter the collection" class="mb-7 rounded-2xl border border-line bg-paper-raised p-4 sm:p-5">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <label class="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-line bg-paper px-3.5 py-3">
+        <span aria-hidden="true" class="text-lg text-brand">⌕</span>
+        <span class="sr-only">Search this collection</span>
+        <input
+          bind:value={query}
+          class="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted"
+          placeholder="Search titles, topics and content…"
+          type="search"
+        />
+        {#if query}
+          <button type="button" class="text-xs font-semibold text-muted hover:text-brand" onclick={() => (query = '')}>Clear</button>
+        {/if}
+      </label>
+      <p class="shrink-0 text-xs tabular-nums text-muted" aria-live="polite">Showing {filteredArticles.length} of {data.articles.length}</p>
+    </div>
+
+    {#if stages.length > 0}
+      <div class="mt-4 flex flex-wrap items-center gap-2" aria-label="Filter by project stage">
+        <span class="mr-1 text-[10px] font-bold uppercase tracking-wide text-muted">Project stage</span>
+        <button
+          type="button"
+          class="filter-chip"
+          class:filter-chip-active={selectedStage === 'All'}
+          aria-pressed={selectedStage === 'All'}
+          onclick={() => (selectedStage = 'All')}
+        >All</button>
+        {#each stages as stage}
+          <button
+            type="button"
+            class="filter-chip"
+            class:filter-chip-active={selectedStage === stage}
+            aria-pressed={selectedStage === stage}
+            onclick={() => (selectedStage = stage)}
+          >{stage}</button>
+        {/each}
+      </div>
+    {/if}
+  </section>
+
+  {#if filteredArticles.length > 0}
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {#each filteredArticles as article}
+        <a
+          href={resolve(article.section + '/' + article.slug + '/')}
+          class="group rounded-2xl border border-line bg-paper-raised p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/5"
+        >
+          <div class="mb-5 flex items-center justify-between">
+            <span class="rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-brand">{article.section}</span>
+            <span aria-hidden="true" class="text-lg text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-brand">↗</span>
+          </div>
+          <h2 class="text-lg font-semibold tracking-tight text-ink transition group-hover:text-brand">{article.title}</h2>
+          <p class="mt-3 text-sm leading-6 text-muted">{article.summary}</p>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-2">
+            {#if article.journeyStage}
+              <span class="rounded-full border border-line px-2.5 py-1 text-[10px] font-semibold text-muted">{article.journeyStage}</span>
+            {:else}
+              <span></span>
+            {/if}
+            <span class="text-xs font-medium text-muted">{article.readingMinutes} min read</span>
+          </div>
+        </a>
+      {/each}
+    </div>
+  {:else}
+    <div class="rounded-2xl border border-dashed border-line bg-paper-raised px-6 py-14 text-center">
+      <p class="text-base font-semibold text-ink">No resources match those filters.</p>
+      <p class="mt-2 text-sm text-muted">Try a broader search or clear the project-stage filter.</p>
+      <button
+        type="button"
+        class="mt-5 rounded-lg border border-line px-4 py-2 text-xs font-semibold text-ink transition hover:border-brand/40 hover:text-brand"
+        onclick={() => {
+          query = '';
+          selectedStage = 'All';
+        }}
+      >Clear filters</button>
+    </div>
+  {/if}
 </main>
