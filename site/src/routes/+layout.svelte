@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { afterNavigate, goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { fade, fly } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -36,7 +36,54 @@
   const searchResults = $derived(searchDocuments(searchIndex, searchQuery, 8));
   const motionDuration = $derived(prefersReducedMotion.current ? 0 : 180);
 
+  function enhanceCodeBlocks() {
+    const blocks = document.querySelectorAll<HTMLPreElement>('.article-content pre');
+    for (const block of blocks) {
+      if (block.dataset.copyEnhanced === 'true') continue;
+      const code = block.querySelector('code');
+      if (!code) continue;
+
+      const language = code.className.match(/language-([\w+#.-]+)/)?.[1] ?? 'code';
+      const label = document.createElement('span');
+      label.className = 'code-language-label';
+      label.textContent = language.toUpperCase();
+      label.setAttribute('aria-hidden', 'true');
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy-button';
+      button.textContent = 'Copy';
+      button.setAttribute('aria-label', 'Copy code block');
+      button.setAttribute('aria-live', 'polite');
+      button.addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+          await navigator.clipboard.writeText(code.textContent ?? '');
+          button.textContent = 'Copied';
+          button.setAttribute('aria-label', 'Code copied');
+        } catch {
+          button.textContent = 'Copy failed';
+          button.setAttribute('aria-label', 'Copy failed');
+        }
+        window.setTimeout(() => {
+          button.textContent = 'Copy';
+          button.setAttribute('aria-label', 'Copy code block');
+        }, 1600);
+      });
+
+      block.classList.add('code-block');
+      block.insertBefore(button, block.firstChild);
+      block.insertBefore(label, button);
+      block.dataset.copyEnhanced = 'true';
+    }
+  }
+
+  afterNavigate(() => {
+    void tick().then(enhanceCodeBlocks);
+  });
+
   onMount(() => {
+    void tick().then(enhanceCodeBlocks);
     try {
       preferences = parseReadingPreferences(localStorage.getItem(preferenceStorageKey));
     } catch {
