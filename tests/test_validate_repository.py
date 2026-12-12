@@ -342,7 +342,7 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
             self.write_workflow(
                 root, self.pages_workflow(permissions), "pages.yml"
             )
-            with self.assertRaisesRegex(ValidationError, "must be read-only"):
+            with self.assertRaisesRegex(ValidationError, "Pages deploy permissions"):
                 validate_workflow_security(root)
 
     def test_rejects_duplicate_pages_permission_in_deploy_job(self) -> None:
@@ -356,7 +356,7 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
             self.write_workflow(
                 root, self.pages_workflow(permissions), "pages.yml"
             )
-            with self.assertRaisesRegex(ValidationError, "must be read-only"):
+            with self.assertRaisesRegex(ValidationError, "duplicate permission keys"):
                 validate_workflow_security(root)
 
     def test_rejects_write_permissions(self) -> None:
