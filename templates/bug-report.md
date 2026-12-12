@@ -1,5 +1,11 @@
 # Defect / Incident Report
 
+## Metadata
+- Defect ID:
+- Status: Open / Investigating / Fix proposed / Fixed / Verified / Closed
+- Related requirement / acceptance / test IDs:
+- Affected release / commit:
+
 ## Summary
 [Observed failure in one sentence]
 
@@ -36,4 +42,4 @@
 [Clearly label as hypothesis until verified]
 
 ## Verification after fix
-[Regression test and other checks]
+[Regression test and other checks; link the verification report and actual CI evidence. Do not mark verified until the original failure is retested.]
