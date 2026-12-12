@@ -20,15 +20,16 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 
 ## Start here
 
-1. Read the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md).
-2. Fill in the [Project Brief](templates/project-brief.md).
-3. Adapt the [AI Agent Instructions](templates/agent-instructions.md) for the new repository.
-4. Read the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md).
-5. Copy and adapt the [Project Kickoff Prompt](templates/project-kickoff-prompt.md).
-6. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
-7. Use relevant skills from the skills directory throughout the project.
-8. Apply the [Quality Gates](docs/QUALITY-GATES.md) before merging and releasing.
-9. Complete the [Release Checklist](templates/release-checklist.md) and [Project Handover](templates/project-handover.md) where applicable.
+1. Read the [Product Charter](docs/PRODUCT-CHARTER.md) to understand ForgeKit's purpose and boundaries.
+2. Read the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md).
+3. Fill in the [Project Brief](templates/project-brief.md).
+4. Adapt the [AI Agent Instructions](templates/agent-instructions.md) for the new repository.
+5. Read the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md).
+6. Copy and adapt the [Project Kickoff Prompt](templates/project-kickoff-prompt.md).
+7. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
+8. Use relevant skills from the skills directory throughout the project.
+9. Apply the [Quality Gates](docs/QUALITY-GATES.md) before merging and releasing.
+10. Complete the [Release Checklist](templates/release-checklist.md) and [Project Handover](templates/project-handover.md) where applicable.
 
 ## Quick navigation
 
