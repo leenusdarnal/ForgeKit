@@ -1,0 +1,44 @@
+name: ForgeKit site lockfile bootstrap
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/package.json"
+      - "site/**"
+      - ".github/workflows/site-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    name: Generate and export npm lockfile (temporary)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Generate lockfile on the runner
+        working-directory: site
+        run: npm install --no-audit --no-fund
+
+      - name: Export generated lockfile to the job log
+        run: |
+          python - <<'PY'
+          import base64
+          from pathlib import Path
+
+          encoded = base64.b64encode(Path("site/package-lock.json").read_bytes()).decode("ascii")
+          for offset in range(0, len(encoded), 3600):
+              chunk = encoded[offset:offset + 3600]
+              print(f"LOCKCHUNK:{offset // 3600:04d}:{chunk}")
+          PY
