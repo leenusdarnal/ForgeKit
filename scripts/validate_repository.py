@@ -155,7 +155,7 @@ def validate_skill_sections(path: Path) -> None:
     """Require every skill to define its input, output and safety contract."""
     content = path.read_text(encoding="utf-8")
     headings = set(
-        re.findall(r"^## (.+?)\\s*$", content, flags=re.MULTILINE)
+        re.findall(r"^## (.+?)\s*$", content, flags=re.MULTILINE)
     )
     missing = [section for section in REQUIRED_SKILL_SECTIONS if section not in headings]
     if missing:
