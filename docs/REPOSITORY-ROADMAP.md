@@ -12,6 +12,7 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 - [x] Add a first-project workflow with template selection, task-based skill guidance and honest skill-loading evidence.
 - [x] Provide reusable research, spec-driven development, debugging and production-review skills.
 - [x] Add a threat-modelling skill and security/supply-chain guide.
+- [x] Standardize skill inputs, outputs, completion criteria, escalation boundaries and explicit non-substitution limits; enforce the contract in repository validation and unit tests.
 - [x] Add the reference catalogue for owner-shared discovery links, MCP endpoints and official documentation.
 - [x] Add repository validation, unit tests, contributor guidance and vulnerability-reporting guidance.
 
