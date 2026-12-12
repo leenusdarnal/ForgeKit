@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
@@ -13,9 +13,9 @@
 <main class="mx-auto grid w-full max-w-7xl gap-12 px-6 py-12 sm:px-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
   <article class="min-w-0 motion-enter">
     <nav aria-label="Breadcrumb" class="mb-10 flex flex-wrap items-center gap-2 text-sm text-muted">
-      <a href={base + '/'} class="transition hover:text-brand">Home</a>
+      <a href={resolve('')} class="transition hover:text-brand">Home</a>
       <span aria-hidden="true">/</span>
-      <a href={base + '/' + data.article.section + '/'} class="transition hover:text-brand">{data.article.section}</a>
+      <a href={resolve(data.article.section + '/')} class="transition hover:text-brand">{data.article.section}</a>
       <span aria-hidden="true">/</span>
       <span class="text-ink">{data.article.title}</span>
     </nav>
@@ -47,7 +47,7 @@
         <h2 id="related-heading" class="mt-2 text-2xl font-semibold tracking-tight text-ink">Related reading</h2>
         <div class="mt-5 grid gap-3 sm:grid-cols-2">
           {#each data.relatedArticles as related}
-            <a href={base + '/' + related.section + '/' + related.slug + '/'} class="group rounded-xl border border-line bg-white/80 p-4 transition hover:border-brand/40 hover:shadow-md">
+            <a href={resolve(related.section + '/' + related.slug + '/')} class="group rounded-xl border border-line bg-white/80 p-4 transition hover:border-brand/40 hover:shadow-md">
               <span class="text-sm font-semibold text-ink transition group-hover:text-brand">{related.title}</span>
               <span class="mt-1 block text-sm leading-6 text-muted">{related.summary}</span>
             </a>
@@ -69,7 +69,7 @@
           {/each}
         </ol>
       </div>
-      <a href={base + '/get-started/'} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
+      <a href={resolve('get-started/')} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
         <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
         <span class="mt-2 block text-lg font-semibold">Start a project</span>
         <span class="mt-2 block text-sm leading-6 text-white/70">Follow the quick-start path through ForgeKit.</span>
