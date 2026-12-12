@@ -1,10 +1,11 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import type { PageData } from './$types';
+  import type { JourneyStage } from '../../lib/content/catalog';
 
   let { data }: { data: PageData } = $props();
   let query = $state('');
-  let selectedStage = $state('All');
+  let selectedStage = $state<JourneyStage | 'All'>('All');
 
   const sectionNames: Record<string, string> = {
     guides: 'Guides',
@@ -14,8 +15,8 @@
     about: 'About ForgeKit'
   };
 
-  const stages = $derived(
-    [...new Set(data.articles.map((article) => article.journeyStage).filter((stage): stage is string => Boolean(stage)))].sort()
+  const stages: JourneyStage[] = $derived(
+    [...new Set(data.articles.flatMap((article) => article.journeyStage ? [article.journeyStage] : []))].sort()
   );
 
   const filteredArticles = $derived(
