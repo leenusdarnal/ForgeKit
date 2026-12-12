@@ -1,6 +1,5 @@
 import { realpath, readFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import {
   assertUniqueContentRoutes,
   contentCatalog,
@@ -35,7 +34,7 @@ export interface SectionEntry {
   section: string;
 }
 
-const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
+const repositoryRoot = resolve(process.cwd(), '..');
 const allowedSourcePattern = /^(docs|skills|templates|examples)\/[A-Za-z0-9._/-]+\.md$/;
 
 function assertSafeSourcePath(sourcePath: string): void {
