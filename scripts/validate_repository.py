@@ -165,8 +165,6 @@ def validate_skill_sections(path: Path) -> None:
             if level == 2:
                 current_heading = title
                 sections.setdefault(title, [])
-            else:
-                current_heading = None
             continue
         if current_heading is not None:
             sections[current_heading].append(line)
