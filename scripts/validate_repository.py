@@ -25,6 +25,7 @@ REQUIRED_FILES = [
     "AGENTS.md",
     "docs/PRODUCT-CHARTER.md",
     "docs/FIRST-PROJECT-WORKFLOW.md",
+    "docs/SKILL-USAGE-AND-QUALITY.md",
     "docs/PROJECT-STARTER-GUIDE.md",
     "docs/PROJECT-SETUP.md",
     "docs/AI-AGENT-GUIDE.md",
@@ -59,6 +60,15 @@ REQUIRED_FILES = [
     ".github/workflows/ci.yml",
     ".github/PULL_REQUEST_TEMPLATE.md",
 ]
+
+
+REQUIRED_SKILL_SECTIONS = (
+    "Inputs",
+    "Outputs",
+    "Completion criteria",
+    "Stop and escalate",
+    "Not a substitute for",
+)
 
 
 class ValidationError(ValueError):
@@ -141,6 +151,19 @@ def _frontmatter_descriptions(frontmatter: str) -> list[str]:
     return values
 
 
+def validate_skill_sections(path: Path) -> None:
+    """Require every skill to define its input, output and safety contract."""
+    content = path.read_text(encoding="utf-8")
+    headings = set(
+        re.findall(r"^## (.+?)\\s*$", content, flags=re.MULTILINE)
+    )
+    missing = [section for section in REQUIRED_SKILL_SECTIONS if section not in headings]
+    if missing:
+        raise ValidationError(
+            f"{path}: missing required skill sections: {', '.join(missing)}"
+        )
+
+
 def validate_skills(root: Path = ROOT) -> int:
     skills_root = root / "skills"
     if not skills_root.is_dir():
@@ -157,6 +180,7 @@ def validate_skills(root: Path = ROOT) -> int:
         if not skill_file.is_file():
             raise ValidationError(f"missing {skill_file.relative_to(root)}")
         validate_skill_frontmatter(skill_file, directory.name)
+        validate_skill_sections(skill_file)
 
     return len(directories)
 
