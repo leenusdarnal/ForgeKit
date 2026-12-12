@@ -43,6 +43,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md)
 - [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md)
 - [Technology and stack selection](docs/STACK-SELECTION.md)
+- [Interface design and data visualization](docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md)
 - [Architecture guide](docs/ARCHITECTURE.md)
 - [Quality gates](docs/QUALITY-GATES.md)
 - [Security and supply-chain guide](docs/SECURITY-AND-SUPPLY-CHAIN.md)
