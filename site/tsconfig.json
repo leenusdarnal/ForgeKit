@@ -12,6 +12,6 @@
     "sourceMap": true,
     "strict": true,
     "moduleResolution": "bundler",
-    "types": ["node"]
+    "types": ["node", "$app/types"]
   }
 }
