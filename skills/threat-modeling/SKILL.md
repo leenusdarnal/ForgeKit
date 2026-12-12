@@ -44,3 +44,40 @@ Produce a concise threat-model record containing:
 - Do not perform intrusive testing without authorization and a defined scope.
 - Escalate material risks involving data loss, account compromise, safety, regulated data or production systems.
 - Use the production-code-review skill to inspect implemented controls and tests.
+
+## Inputs
+
+- System/feature description, intended use and environment.
+- Architecture diagrams, data-flow descriptions, interfaces and deployment boundaries where available.
+- Assets, data classifications, user roles, privileged operations and external dependencies.
+- Existing security controls, abuse reports, compliance constraints and assumptions.
+- Defined authorization and scope for any validation activity.
+
+If architecture or data flows are unknown, record the uncertainty rather than inventing components or trust boundaries.
+
+## Outputs
+
+Produce a threat-model record containing the required output above, plus a traceable threat register. For each scenario record:
+
+- threat ID and affected asset or boundary;
+- actor, preconditions and attack path at a conceptual level;
+- security property affected and plausible impact;
+- existing controls and evidence for their effectiveness;
+- likelihood rationale and severity/priority;
+- recommended mitigation, owner and verification method;
+- residual risk and review trigger.
+
+Prioritize threats by credible impact and reachability, not by the number of checklist items.
+
+## Completion criteria
+
+The model is useful when important assets and trust boundaries are visible, credible scenarios are linked to mitigations, owners and verification, and residual risks are explicit. It must be understandable to the project owner and maintainers who will implement the controls.
+
+## Stop and escalate
+
+Escalate plausible active compromise, exposed credentials, sensitive-data exposure, safety threats or high-impact unmitigated risks. Do not probe live systems, exploit vulnerabilities or access data without explicit authorization and defined scope. Mark unverified assumptions clearly.
+
+## Not a substitute for
+
+A threat model is not a penetration test, compliance certification, secure-code review or proof of security. Use production-code-review to inspect implemented controls and tests; engage qualified specialists where the risk, regulation or system criticality requires it.
+
