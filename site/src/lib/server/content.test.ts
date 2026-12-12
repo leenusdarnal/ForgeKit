@@ -62,6 +62,15 @@ describe('loadArticles', () => {
   });
 });
 
+describe('canonical repository catalogue', () => {
+  it('loads all published Markdown from the repository root during build and tests', async () => {
+    const articles = await loadArticles();
+
+    expect(articles.length).toBeGreaterThan(0);
+    expect(articles.some((article) => article.sourcePath === 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md')).toBe(true);
+  });
+});
+
 describe('loadArticle', () => {
   it('returns null for an unknown route without reading arbitrary files', async () => {
     const root = await createRepository();
