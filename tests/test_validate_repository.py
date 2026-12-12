@@ -132,6 +132,7 @@ class SkillValidationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             validate_skill_sections(path)
+
     def test_ignores_contract_headings_inside_code_fences(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
@@ -152,12 +153,12 @@ class SkillValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
             path.write_text(
-                "## Inputs\\n"
-                "### Required context\\nProject brief.\\n"
-                "## Outputs\\nArtifact.\\n"
-                "## Completion criteria\\nEvidence.\\n"
-                "## Stop and escalate\\nRisk.\\n"
-                "## Not a substitute for\\nBoundaries.\\n",
+                "## Inputs\n"
+                "### Required context\nProject brief.\n"
+                "## Outputs\nArtifact.\n"
+                "## Completion criteria\nEvidence.\n"
+                "## Stop and escalate\nRisk.\n"
+                "## Not a substitute for\nBoundaries.\n",
                 encoding="utf-8",
             )
             validate_skill_sections(path)
