@@ -1,0 +1,90 @@
+# ForgeKit SvelteKit Documentation Site — Design
+
+**Status:** Proposed for review  
+**Date:** 2026-12-12
+
+## Intent
+
+Give ForgeKit a polished, searchable public documentation website while preserving the GitHub repository as the canonical source for its guides, skills and templates. The site should make the existing material easier to discover and use, not turn ForgeKit into an application scaffold.
+
+## Users and outcome
+
+The primary users are developers and AI coding agents evaluating or applying ForgeKit. A first-time visitor should be able to understand ForgeKit's purpose, start a project, find the right guide or skill, and copy an appropriate template without hunting through the repository.
+
+## Goals
+
+- Build the public UI with SvelteKit and TypeScript.
+- Keep existing Markdown in `docs/`, `skills/`, `templates/` and `examples/` as the only source of documentation content.
+- Provide clear navigation by task and content type, with readable article pages, breadcrumbs, table of contents and previous/next navigation.
+- Provide client-side search over the generated documentation index.
+- Support responsive layouts, keyboard navigation, visible focus, reduced motion and light/dark themes.
+- Produce a fully prerendered static site suitable for GitHub Pages project-site hosting at `/ForgeKit/`.
+- Keep CI validation and the existing required repository-validation job intact.
+- Make production deployment explicit until GitHub Pages is configured by the repository owner.
+
+## Non-goals
+
+- No database, authentication, server runtime, CMS or user-generated content.
+- No duplication or manual rewriting of existing guide content.
+- No framework-specific guidance added to ForgeKit's core guides.
+- No Vercel project setup or custom-domain configuration in this change.
+- No analytics, telemetry, comments, ratings or agent leaderboard.
+- No changes to the five core skills' meaning or quality contract.
+
+## Approaches considered
+
+1. **SvelteKit static site on GitHub Pages (selected).** Uses SvelteKit with `@sveltejs/adapter-static`, prerenders content routes, and deploys through GitHub Actions. This matches the static, public, documentation-only workload and avoids a paid or separately managed host.
+2. **SvelteKit on Vercel.** Supports server-side features, but ForgeKit's documentation does not need a server and no ForgeKit Vercel project is currently configured.
+3. **Keep GitHub Markdown only.** Has the least operational cost but does not provide the requested dedicated documentation experience.
+
+## Information architecture
+
+- **Home:** explain the guide-first promise and direct visitors to the first-project workflow.
+- **Get started:** Product Charter, First Project Workflow and Repository Setup.
+- **Guides:** lifecycle, architecture, stack selection, quality, security, MCP and maintenance.
+- **Skills:** the five canonical `skills/*/SKILL.md` documents.
+- **Templates:** copy-ready project brief, agent instructions, kickoff prompt, plans, specs, decisions, verification, release and handover.
+- **Examples:** worked lifecycle example.
+- **About / project:** roadmap, repository audit, pilot and cross-agent reports, contribution and security links.
+
+The navigation manifest may contain labels, grouping and ordering, but must point to source Markdown paths rather than duplicate their content.
+
+## Visual and interaction direction
+
+Use a restrained developer-documentation visual language: strong typography, generous reading width, high-contrast text, quiet surfaces, clear code blocks and a compact navigation system. Use a left sidebar on wide screens and an accessible collapsible navigation drawer on small screens. Keep the primary reading column dominant. Search should be easy to reach by keyboard and touch. Avoid decorative dashboards, oversized hero art, excessive gradients and marketing-style motion.
+
+Use semantic landmarks, a skip link, correctly nested headings, descriptive link text, keyboard-operable controls, focus indicators, accessible theme controls and sufficient contrast. Route changes must provide meaningful document titles and accessible focus/announcement behavior. Persist theme preference only where browser storage is available and avoid hydration mismatches.
+
+## Technical architecture
+
+- Add an isolated `site/` SvelteKit + TypeScript workspace; do not introduce SvelteKit dependencies at repository root.
+- Use the current stable SvelteKit release and `@sveltejs/adapter-static`, verified against official documentation during implementation.
+- Read Markdown from the repository's existing content directories at build time. Keep filesystem access server/build-side; never expose arbitrary filesystem paths to the browser.
+- Convert Markdown to HTML using a maintained Markdown parser and sanitize rendered HTML before it reaches the page. Disable or safely handle raw HTML and unsafe URL schemes.
+- Generate a deterministic content manifest and search index at build time. Route slugs must be explicit and stable; unknown routes must produce a proper not-found page.
+- Prerender all known content routes. Configure the GitHub Pages base path from `BASE_PATH`, use directory-style routes where appropriate, and generate a `404.html` fallback.
+- Use `npm ci` with a committed lockfile and pin GitHub Actions to full commit SHAs.
+- Keep repository CI's required check name unchanged. Add a separate site build check so the static build is verified on pull requests.
+- Add a manually triggered deployment workflow initially. It must use least privilege, with `pages: write` and `id-token: write` granted only to the deploy job. Do not publish automatically until GitHub Pages is configured and the owner explicitly enables the production trigger.
+- Extend the repository validator narrowly to allow only the required GitHub Pages deploy-job permissions in the dedicated deployment workflow; all other workflow permissions remain read-only or none. Add unit tests for both the permitted Pages case and prohibited broader write permissions.
+
+## Release and acceptance criteria
+
+- The site builds reproducibly from a clean install using the committed lockfile.
+- All published pages are statically prerendered; no runtime server is required.
+- The project-site base path works for navigation, assets, search and internal links.
+- The 404 fallback is generated and contains a useful route back to the documentation.
+- Every navigation entry resolves to an existing canonical Markdown source.
+- Search finds titles and relevant body text without sending content to an external service.
+- Mobile navigation, keyboard navigation, theme switching and route changes are usable.
+- Markdown rendering blocks unsafe HTML and unsafe links.
+- Existing Python unit tests and repository validation pass; new validator tests prove the workflow permission exception is narrow.
+- Site build and relevant link/accessibility checks pass in GitHub Actions on the pull request.
+- The PR does not claim that GitHub Pages is live. Production publication remains a separate owner-controlled step after repository Pages settings are configured.
+
+## Constraints and open implementation choices
+
+- Keep the existing root Python validation and required job intact.
+- Do not assume a custom domain; use the GitHub Pages project URL initially.
+- Prefer a small dependency set and no database or paid services.
+- Choose exact Markdown parser, sanitizer, search implementation and component structure during the implementation plan, based on current compatibility and security documentation.
