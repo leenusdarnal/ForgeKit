@@ -26,10 +26,9 @@
 ## Architecture summary
 [Brief description and links to decision records]
 
-## Delivery phases
+## Delivery slices
 
 ### SLICE-01 — [Name]
-- Slice ID:
 - Related requirement / acceptance IDs:
 - Outcome:
 - Tasks:
