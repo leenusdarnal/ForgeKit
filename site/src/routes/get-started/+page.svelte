@@ -30,7 +30,7 @@
         <div>
           <h2 class="text-xl font-semibold tracking-tight text-ink">{step.title}</h2>
           <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">{step.text}</p>
-          <a href={base + step.href} class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">{step.link} <span aria-hidden="true">→</span></a>
+          <a href={resolve(step.href.replace(/^\//, ''))} class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">{step.link} <span aria-hidden="true">→</span></a>
         </div>
       </li>
     {/each}
@@ -40,6 +40,6 @@
     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Ready to begin?</p>
     <h2 class="mt-3 text-2xl font-semibold tracking-tight">Start with a project brief.</h2>
     <p class="mt-2 max-w-xl text-sm leading-6 text-white/70">Write down the outcome and constraints before asking an agent to implement anything.</p>
-    <a href={base + '/templates/project-brief/'} class="mt-6 inline-flex rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-white/90">Open the project brief →</a>
+    <a href={resolve('templates/project-brief/')} class="mt-6 inline-flex rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-white/90">Open the project brief →</a>
   </div>
 </main>
