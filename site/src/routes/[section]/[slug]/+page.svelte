@@ -55,6 +55,25 @@
         </div>
       </section>
     {/if}
+
+    {#if data.previousArticle || data.nextArticle}
+      <nav aria-label="Previous and next articles" class="mt-14 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
+        {#if data.previousArticle}
+          <a href={resolve(data.previousArticle.section + '/' + data.previousArticle.slug + '/')} class="group rounded-xl border border-line bg-paper-raised p-4 transition hover:border-brand/40 hover:shadow-md">
+            <span class="text-[10px] font-bold uppercase tracking-wide text-muted">← Previous</span>
+            <span class="mt-2 block text-sm font-semibold text-ink transition group-hover:text-brand">{data.previousArticle.title}</span>
+            <span class="mt-1 block text-xs leading-5 text-muted">{data.previousArticle.summary}</span>
+          </a>
+        {/if}
+        {#if data.nextArticle}
+          <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="group rounded-xl border border-line bg-paper-raised p-4 text-left transition hover:border-brand/40 hover:shadow-md sm:col-start-2">
+            <span class="text-[10px] font-bold uppercase tracking-wide text-muted">Next →</span>
+            <span class="mt-2 block text-sm font-semibold text-ink transition group-hover:text-brand">{data.nextArticle.title}</span>
+            <span class="mt-1 block text-xs leading-5 text-muted">{data.nextArticle.summary}</span>
+          </a>
+        {/if}
+      </nav>
+    {/if}
   </article>
 
   <aside class="hidden lg:block">
@@ -69,12 +88,28 @@
           {/each}
         </ol>
       </div>
-      <a href={resolve('get-started/')} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
-        <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
-        <span class="mt-2 block text-lg font-semibold">Start a project</span>
-        <span class="mt-2 block text-sm leading-6 text-white/70">Follow the quick-start path through ForgeKit.</span>
-        <span class="mt-4 inline-block text-sm font-semibold">Get started →</span>
-      </a>
+      {#if data.nextArticle}
+        <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
+          <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
+          <span class="mt-2 block text-lg font-semibold">{data.nextArticle.title}</span>
+          <span class="mt-2 block text-sm leading-6 text-white/70">{data.nextArticle.summary}</span>
+          <span class="mt-4 inline-block text-sm font-semibold">Continue reading →</span>
+        </a>
+      {:else if data.relatedArticles.length > 0}
+        <a href={resolve(data.relatedArticles[0].section + '/' + data.relatedArticles[0].slug + '/')} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
+          <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
+          <span class="mt-2 block text-lg font-semibold">{data.relatedArticles[0].title}</span>
+          <span class="mt-2 block text-sm leading-6 text-white/70">{data.relatedArticles[0].summary}</span>
+          <span class="mt-4 inline-block text-sm font-semibold">Continue reading →</span>
+        </a>
+      {:else}
+        <a href={resolve('get-started/')} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
+          <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
+          <span class="mt-2 block text-lg font-semibold">Start a project</span>
+          <span class="mt-2 block text-sm leading-6 text-white/70">Follow the quick-start path through ForgeKit.</span>
+          <span class="mt-4 inline-block text-sm font-semibold">Get started →</span>
+        </a>
+      {/if}
     </div>
   </aside>
 </main>
