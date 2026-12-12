@@ -104,7 +104,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
         index += 1
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        if "\\t" in line:
+        if "\t" in line:
             raise ValidationError(f"{path}: tabs are not allowed in YAML frontmatter")
         if line[0].isspace():
             raise ValidationError(f"{path}: unexpected indentation in frontmatter")
@@ -125,7 +125,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
                 block_line = lines[index]
                 if block_line.strip() and not block_line.startswith(" "):
                     break
-                if "\\t" in block_line:
+                if "\t" in block_line:
                     raise ValidationError(f"{path}: tabs are not allowed in YAML frontmatter")
                 block_lines.append(block_line)
                 index += 1
@@ -527,6 +527,7 @@ def main() -> int:
         skill_count = validate_skills()
         skill_reference_count = validate_agent_skill_references()
         action_pin_count = validate_workflow_action_pins()
+        validate_workflow_security()
         link_count = validate_internal_markdown_links()
     except ValidationError as error:
         print(f"ERROR: {error}", file=sys.stderr)
