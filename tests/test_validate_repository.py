@@ -105,6 +105,61 @@ class SkillValidationTests(unittest.TestCase):
                 )
                 validate_skill_frontmatter(path, "sample-skill")
 
+    def test_rejects_duplicate_frontmatter_keys(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\\nname: sample-skill\\nname: sample-skill\\n"
+                "description: A sufficiently detailed description for this reusable skill.\\n"
+                "---\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "duplicate frontmatter key"):
+                validate_skill_frontmatter(path, "sample-skill")
+
+    def test_rejects_unknown_frontmatter_keys(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\\nname: sample-skill\\nextra: value\\n"
+                "description: A sufficiently detailed description for this reusable skill.\\n"
+                "---\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "unsupported frontmatter key"):
+                validate_skill_frontmatter(path, "sample-skill")
+
+    def test_rejects_missing_description(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text("---\\nname: sample-skill\\n---\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValidationError, "missing required frontmatter"):
+                validate_skill_frontmatter(path, "sample-skill")
+
+    def test_rejects_tab_indentation(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\\nname: sample-skill\\ndescription: |\\n"
+                "\\tA sufficiently detailed description for this reusable skill.\\n"
+                "---\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "tabs are not allowed"):
+                validate_skill_frontmatter(path, "sample-skill")
+
+    def test_rejects_under_indented_description_block(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\\nname: sample-skill\\ndescription: |\\n"
+                " A sufficiently detailed description for this reusable skill.\\n"
+                "---\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "indented by at least two spaces"):
+                validate_skill_frontmatter(path, "sample-skill")
+
     def test_rejects_mismatched_skill_name(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
