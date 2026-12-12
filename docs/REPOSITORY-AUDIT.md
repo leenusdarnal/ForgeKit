@@ -26,7 +26,7 @@ The audit also checked the current upstream action documentation and release not
 | FK-AUD-04 | Medium | Security threat modelling was mentioned but had no reusable workflow. | No dedicated threat-modelling skill or systematic security/supply-chain guide existed. | Add a portable threat-modelling skill and project security/supply-chain guidance. |
 | FK-AUD-05 | Medium | Release handover and operational transition were under-specified. | No dedicated release checklist or project handover template existed. | Add release and handover templates and strengthen quality-gate crosslinks. |
 | FK-AUD-06 | Low | Stack-specific ignore rules remained in a guide-only repository. | The ignore file included SvelteKit, Wrangler, pnpm and browser-test paths. | Replace with generic local environment, Python test, cache, build and editor exclusions. |
-| FK-AUD-07 | Medium | Main-branch merge protection and required-check enforcement were not verified. | At initial audit baseline, branch metadata showed protection disabled. A later branch query reports protected=true, but the detailed protection endpoint returned 403 to the audit integration, so the exact required checks and enforcement mode could not be confirmed. | Confirm that the validation workflow is a required status check and test enforcement with a pull request. |
+| FK-AUD-07 | Medium (resolved after baseline) | Main-branch merge protection and required-check enforcement were not verified at the initial audit baseline. | Initial branch metadata showed protection disabled. Follow-up verification on 12 December 2026 confirms an active repository ruleset on `main` requiring the canonical CI check; see the evidence section below. | Add and verify an active ruleset requiring the validation workflow. Completed; enforcement evidence and the limits of the temporary probe are recorded below. |
 | FK-AUD-08 | Low | Cross-agent compatibility and reference-source limitations were not explicit enough. | Agent guidance correctly warned that file conventions vary, but did not provide a standalone portability workflow; external links were not automatically checked. | Add an agent compatibility guide and clarify that external references require manual, current verification. |
 
 ## Root-cause assessment: CI checkout
@@ -67,16 +67,27 @@ Evidence:
 - Repository validation: **32 local Markdown links, 5 skills and 30 required files validated**.
 - The workflow completed with a successful conclusion on 11 December 2026.
 
-This confirms the remediation commit passed the configured CI workflow. The final documentation commit and current branch head also passed the same checks. The later branch metadata query reports main as protected=true; detailed required-check configuration could not be inspected.
+This confirms the remediation commit passed the configured CI workflow. The final documentation commit and current branch head also passed the same checks.
+
+## Branch-protection verification (12 December 2026)
+
+GitHub's repository rulesets API confirms that ruleset **Protect main branch** (ID `29303294`) is active and targets `refs/heads/main`. Its configured rules:
+
+- Require pull requests before changes to `main`.
+- Require the GitHub Actions check **Validate repository structure, skills and tests** (`integration_id: 15368`).
+- Block branch deletion and non-fast-forward updates.
+- Configure no bypass actors; GitHub reports `current_user_can_bypass: never`.
+
+The legacy branch-protection endpoint returned HTTP 403 to the connector, but the repository ruleset endpoint and individual ruleset were readable. The active ruleset is therefore directly verified; the legacy endpoint limitation does not prevent confirming the current ruleset configuration.
+
+The temporary enforcement probe PR #9 introduced an intentionally broken local Markdown link. Its exact head `d9cb83697a76826a47e1fbbf995e9d9ad2d7a54b8228297f204899fcf8fa1db0` produced the required check **Validate repository structure, skills and tests** with conclusion `failure` in [Actions run #48850256630](https://github.com/leenusdarnal/ForgeKit/actions/runs/48850256630). PR #9 was closed unmerged. No recorded merge attempt or GitHub merge-rejection response was found, so the probe proves the failing required check was emitted, but is not independent evidence of a rejected merge attempt. The active ruleset configuration is the evidence that this check is required.
 
 ## Residual risks and manual actions
 
-1. **Branch protection:** GitHub currently reports main as protected. Confirm in repository Settings that the validation job named **Validate repository structure, skills and tests** is a required status check and that the rule is enforced for the intended merge paths. The audit integration could not read the detailed protection configuration (HTTP 403).
-2. **Future hosted CI runs:** run #45 on the substantive remediation commit passed all configured checks; run #46 on the audit-document update also passed. Require fresh successful checks for every subsequent commit. Never reuse a prior commit's green result as evidence for a new commit.
-3. **Cross-agent implementation trials:** three independent repository-inspection reports now document GitHub Copilot, ChatGPT and Claude, including environment-specific instruction discovery, skill-loading, tool and validation evidence. This closes the initial documentation/inspection comparison gap, but does not establish equivalent runtime behavior or complete the separate implementation trials. At least two real projects must still undergo the same bounded implementation task, execution, review and project-specific verification with the selected coding agents.
-4. **Project trials:** the current owner-project review is read-only and does not complete the end-to-end requirement. At least two implemented projects must still undergo the same bounded task, execution, review and project-specific verification with the selected coding agents.
-5. **External catalogue:** periodically verify link reachability, maintainer activity, licensing, security posture, privacy and pricing. This validator deliberately does not make network requests or claim external-link freshness.
-6. **Scope of source recovery:** the catalogue covers the relevant AI engineering and developer-tool URLs available in the ForgeKit research context, not unrelated links from every other topic or conversation.
+1. **Future hosted CI runs:** run #45 on the substantive remediation commit passed all configured checks; run #46 on the audit-document update also passed. Require fresh successful checks for every subsequent commit. Never reuse a prior commit's green result as evidence for a new commit.
+2. **Cross-agent implementation trials:** three independent repository-inspection reports now document GitHub Copilot, ChatGPT and Claude, including environment-specific instruction discovery, skill-loading, tool and validation evidence. This closes the initial documentation/inspection comparison gap, but does not establish equivalent runtime behavior or complete the separate implementation trials. At least two real projects must still undergo the same bounded implementation task, execution, review and project-specific verification with the selected coding agents; this work is tracked in [issue #18](https://github.com/leenusdarnal/ForgeKit/issues/18).
+3. **External catalogue:** periodically verify link reachability, maintainer activity, licensing, security posture, privacy and pricing. This validator deliberately does not make network requests or claim external-link freshness.
+4. **Scope of source recovery:** the catalogue covers the relevant AI engineering and developer-tool URLs available in the ForgeKit research context, not unrelated links from every other topic or conversation.
 
 ## Limits of this audit
 

@@ -104,7 +104,7 @@ The original `2026-12-12 (UTC)` label conflicted with PR #12's creation and merg
 At the time of this inspection, README navigation omitted the Copilot and ChatGPT reports and `REQUIRED_FILES` did not protect them. The follow-up documentation change adds all three reports (Copilot, ChatGPT and Claude) to README navigation and to the validator's required-file list.
 
 **F-4 (Low; partially addressed): `docs/REPOSITORY-AUDIT.md` listed cross-agent testing as an open residual risk.**
-The audit now records three independent repository-inspection reports (Copilot, ChatGPT and Claude) and distinguishes those reports from the still-outstanding implementation trials on at least two real projects. The historical run #45 figures (32 local Markdown links and 30 required files) remain as a dated baseline, not current totals. Branch-protection enforcement and the exact required-check configuration remain unverified; PR #9 was closed unmerged and its outcome still needs separate inspection.
+The audit now records three independent repository-inspection reports (Copilot, ChatGPT and Claude) and distinguishes those reports from the still-outstanding implementation trials on at least two real projects. The historical run #45 figures (32 local Markdown links and 30 required files) remain as a dated baseline, not current totals. At the time of this report, branch-protection enforcement and PR #9's outcome had not been verified. A post-report check on 12 December 2026 now confirms the active `Protect main branch` ruleset requires the canonical CI check; PR #9 emitted the expected failing check on its intentionally broken link. No merge attempt was recorded, so the probe does not independently prove a merge rejection.
 
 **F-5 (Low; resolved): validator blind spots (reproduced).**
 The original validator did not check `<a href>` links, skill paths listed in `AGENTS.md`, or workflow action pins. PR #15 added these checks and regression tests, passed hosted CI run #78 (16 unit tests and repository validation), and was subsequently merged on 11 December 2026. The change is now part of `main`.
@@ -143,10 +143,24 @@ Reports are honest about skills not being loaded. Neither earlier report contain
 - The report was committed on a local branch of a sandbox clone that is discarded with the session. The file and a patch were provided to the person directly.
 - Skills were read, not activated (section 4).
 - Several long documents were scanned, not read (section 3). External URLs were not fetched and are not verified; the validator does not check them either.
-- Branch-protection settings and required-check enforcement were not inspected.
+- At the time of the original Claude session, branch-protection settings and required-check enforcement were not inspected; the post-report verification is recorded in section 11.
 - Hosted CI on `main` HEAD was not inspected.
 - Model and tool statements by the other agents could not be verified.
 
-## 11. Final assessment
+
+## 11. Post-report status update (12 December 2026)
+
+This section records GitHub state verified after the original Claude inspection; it does not alter what the original session could access at the time.
+
+- The repository rulesets API reports **Protect main branch** (ID `29303294`) as active for `refs/heads/main`.
+- The ruleset requires pull requests and the GitHub Actions check **Validate repository structure, skills and tests** (GitHub Actions integration ID `15368`). It blocks branch deletion and non-fast-forward updates, has no bypass actors, and reports `current_user_can_bypass: never`.
+- The legacy branch-protection endpoint returned HTTP 403 to the connector, but the rulesets API and individual ruleset were readable, so the active ruleset configuration was verified directly.
+- PR #9's deliberately broken-link commit `d9cb83697a76826a47e1fbbf995e9d9ad2d7a54b8228297f204899fcf8fa1db0` emitted the required check with conclusion `failure` in [Actions run #48850256630](https://github.com/leenusdarnal/ForgeKit/actions/runs/48850256630). The PR was closed unmerged; no recorded merge attempt was found. This verifies the failing check signal, not a rejected merge attempt.
+- PR #16 was merged on 11 December 2026. The current `main` HEAD is `1af87dce024ec2b4f79837993847353d6dfeb87877d63a7eed71b715066d1b8c`.
+- Issue #13 remains open because the original requirement that PR #14 remain open and unmerged was not preserved after the subsequent merge.
+
+The separate requirement for cross-agent implementation trials on at least two real projects remains outstanding.
+
+## 12. Final assessment
 
 ForgeKit's validation passes, its CI is configured with sensible least-privilege and pinned dependencies, and the three agent reports are consistent with the repository and GitHub metadata after the ChatGPT report date correction. Nothing found blocks use of the repository. The findings in this report have since been addressed or incorporated into follow-up work: F-1 and F-5 are covered by PR #15; F-2 is corrected in the ChatGPT report; F-3 is addressed by README navigation and required-file validation; and F-4 is reflected in the refreshed audit residual-risk wording. PR #14's final head passed required CI run [#48857808194](https://github.com/leenusdarnal/ForgeKit/actions/runs/48857808194).
