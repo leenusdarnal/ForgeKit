@@ -50,7 +50,7 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 ### Requirements
 
 1. REQ-01 (OUT-01): The user can enter a title and an absolute HTTP or HTTPS URL.
-2. REQ-02 (OUT-01): The title is required and has a documented maximum length.
+2. REQ-02 (OUT-01): The title is required and must not exceed 200 characters.
 3. REQ-03 (OUT-01): The URL is validated before storage.
 4. REQ-04 (OUT-01): The user may add an optional note.
 5. REQ-05 (OUT-03): The system records and persists the resource's read/unread status.
@@ -62,11 +62,12 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 ### Acceptance criteria
 
 - AC-01 (REQ-01, REQ-06): Given a valid title and HTTPS URL, when the user saves, then exactly one resource appears in the list.
-- AC-02 (REQ-02, REQ-07): Given a missing title or a title longer than the documented maximum, when the user saves, then the system explains the validation error and creates no resource.
+- AC-02 (REQ-02, REQ-07): Given a missing title or a title longer than 200 characters, when the user saves, then the system explains the validation error and creates no resource.
 - AC-03 (REQ-03, REQ-07): Given a relative, malformed or non-HTTP(S) URL, when the user saves, then the system rejects it and creates no resource.
 - AC-04 (REQ-05): Given an existing resource, when the user changes its status between read and unread, then the selected status is saved and remains correct after reload.
 - AC-05 (REQ-09): Given a list of resources, when the user exports, then the export contains every saved resource and can be parsed by the documented format.
-- AC-06 (REQ-08): Given saved resources, when the user searches by title, then matching resources are returned and non-matching resources are excluded.\n- AC-07 (REQ-04): Given an optional note, when the user saves a resource, then the note is retained with that resource; omitting the note remains valid.
+- AC-06 (REQ-08): Given saved resources, when the user searches by title, then matching resources are returned and non-matching resources are excluded.
+- AC-07 (REQ-04): Given an optional note, when the user saves a resource, then the note is retained with that resource; omitting the note remains valid.
 
 ### Failure and security considerations
 
@@ -91,7 +92,7 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 - Related IDs: REQ-01–REQ-04, REQ-06–REQ-07; AC-01–AC-03, AC-07
 - Outcome: a valid resource can be created.
 - Acceptance: valid input saves once; invalid input saves nothing.
-- Verification: tests for required title, documented title-length boundaries, absolute HTTP(S) URL validation, optional-note persistence and duplicate submission.
+- Verification: tests for required title, 199/200/201-character boundaries, absolute HTTP(S) URL validation and optional-note persistence.
 - Risk: inconsistent URL parsing across environments.
 - Rollback: remove the new save path without altering existing data.
 
@@ -107,7 +108,7 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 - Related IDs: OUT-04, REQ-09; AC-05
 - Outcome: the user can leave the tool without losing their data.
 - Acceptance: exported records are complete and parseable.
-- Verification: round-trip export/import tests with special characters, empty notes and multiple records.
+- Verification: export completeness and parseability checks with special characters, empty notes and multiple records.
 - Risk: export omits fields or corrupts Unicode.
 - Rollback: disable the export release path while preserving source records.
 
@@ -130,11 +131,12 @@ This example deliberately does not invent code, commit IDs, test output or deplo
 | Acceptance criterion | Method | Result in this teaching example |
 |---|---|---|
 | AC-01 — Valid resource saves exactly once | TEST-01: Persistence test | Not run — no implementation |
-| AC-02 — Missing title creates no record | TEST-02: Validation test | Not run — no implementation |
-| AC-03 — Unsupported URL scheme rejected | TEST-03: Validation test | Not run — no implementation |
+| AC-02 — Missing or overlong title creates no record | TEST-02: Validation test | Not run — no implementation |
+| AC-03 — Relative, malformed or unsupported URL rejected | TEST-03: Validation test | Not run — no implementation |
 | AC-04 — Read status survives reload | TEST-04: Integration test | Not run — no implementation |
 | AC-05 — Export is complete and parseable | TEST-05: Round-trip test | Not run — no implementation |
-| AC-06 — Title search returns matching resources | TEST-06: Search test | Not run — no implementation |\n| AC-07 — Optional note is retained when supplied | TEST-07: Persistence test | Not run — no implementation |
+| AC-06 — Title search returns matching resources | TEST-06: Search test | Not run — no implementation |
+| AC-07 — Optional note is retained when supplied | TEST-07: Persistence test | Not run — no implementation |
 
 **Conclusion:** Specification and delivery plan demonstrated. Implementation and verification are not performed. This is not a release approval.
 
