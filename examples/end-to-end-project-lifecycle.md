@@ -53,7 +53,7 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 2. REQ-02 (OUT-01): The title is required and has a documented maximum length.
 3. REQ-03 (OUT-01): The URL is validated before storage.
 4. REQ-04 (OUT-01): The user may add an optional note.
-5. REQ-05 (OUT-03): The system records creation time and read status.
+5. REQ-05 (OUT-03): The system records and persists the resource's read/unread status.
 6. REQ-06 (OUT-01): The resource is visible in the list after successful save.
 7. REQ-07 (OUT-01): Failed validation does not create a partial record.
 8. REQ-08 (OUT-02): The user can search saved resources by title.
@@ -62,11 +62,11 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 ### Acceptance criteria
 
 - AC-01 (REQ-01, REQ-06): Given a valid title and HTTPS URL, when the user saves, then exactly one resource appears in the list.
-- AC-02 (REQ-02, REQ-07): Given a missing title, when the user saves, then the system explains the error and creates no resource.
-- AC-03 (REQ-03, REQ-07): Given a non-HTTP(S) URL, when the user saves, then the system rejects it and creates no resource.
-- AC-04 (REQ-05): Given an existing resource, when the user marks it read, then its read status changes and remains correct after reload.
+- AC-02 (REQ-02, REQ-07): Given a missing title or a title longer than the documented maximum, when the user saves, then the system explains the validation error and creates no resource.
+- AC-03 (REQ-03, REQ-07): Given a relative, malformed or non-HTTP(S) URL, when the user saves, then the system rejects it and creates no resource.
+- AC-04 (REQ-05): Given an existing resource, when the user changes its status between read and unread, then the selected status is saved and remains correct after reload.
 - AC-05 (REQ-09): Given a list of resources, when the user exports, then the export contains every saved resource and can be parsed by the documented format.
-- AC-06 (REQ-08): Given saved resources, when the user searches by title, then matching resources are returned and non-matching resources are excluded.
+- AC-06 (REQ-08): Given saved resources, when the user searches by title, then matching resources are returned and non-matching resources are excluded.\n- AC-07 (REQ-04): Given an optional note, when the user saves a resource, then the note is retained with that resource; omitting the note remains valid.
 
 ### Failure and security considerations
 
@@ -88,10 +88,10 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 ## 4. Delivery plan
 
 ### SLICE-01 — Resource validation and save
-- Related IDs: REQ-01–REQ-04, REQ-06–REQ-07; AC-01–AC-03
+- Related IDs: REQ-01–REQ-04, REQ-06–REQ-07; AC-01–AC-03, AC-07
 - Outcome: a valid resource can be created.
 - Acceptance: valid input saves once; invalid input saves nothing.
-- Verification: tests for required title, URL scheme, length boundaries and duplicate submission.
+- Verification: tests for required title, documented title-length boundaries, absolute HTTP(S) URL validation, optional-note persistence and duplicate submission.
 - Risk: inconsistent URL parsing across environments.
 - Rollback: remove the new save path without altering existing data.
 
@@ -134,7 +134,7 @@ This example deliberately does not invent code, commit IDs, test output or deplo
 | AC-03 — Unsupported URL scheme rejected | TEST-03: Validation test | Not run — no implementation |
 | AC-04 — Read status survives reload | TEST-04: Integration test | Not run — no implementation |
 | AC-05 — Export is complete and parseable | TEST-05: Round-trip test | Not run — no implementation |
-| AC-06 — Title search returns matching resources | TEST-06: Search test | Not run — no implementation |
+| AC-06 — Title search returns matching resources | TEST-06: Search test | Not run — no implementation |\n| AC-07 — Optional note is retained when supplied | TEST-07: Persistence test | Not run — no implementation |
 
 **Conclusion:** Specification and delivery plan demonstrated. Implementation and verification are not performed. This is not a release approval.
 
@@ -142,7 +142,7 @@ This example deliberately does not invent code, commit IDs, test output or deplo
 
 | Brief outcome | Requirement | Acceptance evidence | Delivery slice |
 |---|---|---|---|
-| OUT-01 — Save resources | REQ-01–REQ-04, REQ-06–REQ-07 | AC-01–AC-03 / TEST-01–TEST-03 | SLICE-01 |
+| OUT-01 — Save resources | REQ-01–REQ-04, REQ-06–REQ-07 | AC-01–AC-03, AC-07 / TEST-01–TEST-03, TEST-07 | SLICE-01 |
 | OUT-02 — Find resources | REQ-08 | AC-06 / TEST-06 | SLICE-02 |
 | OUT-03 — Track reading | REQ-05 | AC-04 / TEST-04 | SLICE-02 |
 | OUT-04 — Keep ownership of data | REQ-09 | AC-05 / TEST-05 | SLICE-03 |
