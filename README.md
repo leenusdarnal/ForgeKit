@@ -21,19 +21,21 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 ## Start here
 
 1. Read the [Product Charter](docs/PRODUCT-CHARTER.md) to understand ForgeKit's purpose and boundaries.
-2. Read the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md).
-3. Fill in the [Project Brief](templates/project-brief.md).
-4. Adapt the [AI Agent Instructions](templates/agent-instructions.md) for the new repository.
-5. Read the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md).
-6. Copy and adapt the [Project Kickoff Prompt](templates/project-kickoff-prompt.md).
-7. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
-8. Use relevant skills from the skills directory throughout the project.
-9. Apply the [Quality Gates](docs/QUALITY-GATES.md) before merging and releasing.
-10. Complete the [Release Checklist](templates/release-checklist.md) and [Project Handover](templates/project-handover.md) where applicable.
+2. Follow the [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) for the shortest practical setup path.
+3. Use the [Complete Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) for the full lifecycle and detailed rationale.
+4. Fill in the [Project Brief](templates/project-brief.md).
+5. Adapt the [AI Agent Instructions](templates/agent-instructions.md) for the new repository.
+6. Read the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md).
+7. Copy and adapt the [Project Kickoff Prompt](templates/project-kickoff-prompt.md).
+8. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
+9. Use only the skills relevant to the task; follow the [skill selection guide](docs/FIRST-PROJECT-WORKFLOW.md#3-choose-the-relevant-skills).
+10. Apply the [Quality Gates](docs/QUALITY-GATES.md) before merging and releasing.
+11. Complete the [Release Checklist](templates/release-checklist.md) and [Project Handover](templates/project-handover.md) where applicable.
 
 ## Quick navigation
 
 - [Product Charter](docs/PRODUCT-CHARTER.md)
+- [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md)
 - [Complete project lifecycle](docs/PROJECT-STARTER-GUIDE.md)
 - [AI Agent Guide](docs/AI-AGENT-GUIDE.md)
 - [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md)
