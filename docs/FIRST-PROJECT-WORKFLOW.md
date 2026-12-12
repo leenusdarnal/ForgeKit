@@ -54,7 +54,7 @@ The agent should first inspect and report; it should not immediately modify file
 - proposed architecture and trade-offs;
 - phased plan with acceptance criteria and verification.
 
-Use [Project Plan](../templates/project-plan.md), [Feature Specification](../templates/feature-spec.md) and [Decision Record](../templates/decision-record.md) as needed. Do not create paperwork for a trivial change.
+Use [Project Plan](../templates/project-plan.md), [Feature Specification](../templates/feature-spec.md) and [Decision Record](../templates/decision-record.md) as needed. Keep a simple traceability chain from brief outcomes to requirements, acceptance criteria, delivery slices and verification evidence. Use stable local IDs when work spans multiple artifacts (for example OUT-01 → REQ-01 → AC-01 → SLICE-01 → TEST-01). The [worked lifecycle example](../examples/end-to-end-project-lifecycle.md) demonstrates this relationship. Do not create paperwork for a trivial change.
 
 ### 5. Approve a bounded first slice
 
