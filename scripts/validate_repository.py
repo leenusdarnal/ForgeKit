@@ -82,73 +82,83 @@ def validate_required_files(root: Path = ROOT) -> None:
 
 
 def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
+    """Validate ForgeKit's deliberately small, dependency-free YAML frontmatter subset.
+
+    Supported fields are one unquoted, lowercase-hyphenated name and one description.
+    Descriptions may be plain scalars or indented folded/literal block scalars. This is
+    intentionally not a general-purpose YAML parser.
+    """
     content = path.read_text(encoding="utf-8")
-    if not content.startswith("---\n"):
+    if not content.startswith("---\\n"):
         raise ValidationError(f"{path}: must start with YAML frontmatter")
 
-    match = re.match(r"\A---\n(.*?)\n---\n", content, flags=re.DOTALL)
+    match = re.match(r"\\A---\\n(.*?)\\n---\\n", content, flags=re.DOTALL)
     if not match:
         raise ValidationError(f"{path}: invalid or unterminated YAML frontmatter")
 
-    frontmatter = match.group(1)
-    names = re.findall(r"^name:\s*([^\s#]+)\s*$", frontmatter, flags=re.MULTILINE)
-    descriptions = _frontmatter_descriptions(frontmatter)
-    if names != [expected_name]:
+    lines = match.group(1).splitlines()
+    fields: dict[str, str] = {}
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        index += 1
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if "\\t" in line:
+            raise ValidationError(f"{path}: tabs are not allowed in YAML frontmatter")
+        if line[0].isspace():
+            raise ValidationError(f"{path}: unexpected indentation in frontmatter")
+        field_match = re.fullmatch(r"([A-Za-z][A-Za-z0-9_-]*):(?:[ ]+(.*))?", line)
+        if not field_match:
+            raise ValidationError(f"{path}: malformed frontmatter field: {line!r}")
+
+        key, raw_value = field_match.group(1), field_match.group(2) or ""
+        if key not in {"name", "description"}:
+            raise ValidationError(f"{path}: unsupported frontmatter key: {key}")
+        if key in fields:
+            raise ValidationError(f"{path}: duplicate frontmatter key: {key}")
+
+        value = raw_value.strip()
+        if key == "description" and re.fullmatch(r"[>|](?:[+-])?", value):
+            block_lines: list[str] = []
+            while index < len(lines):
+                block_line = lines[index]
+                if block_line.strip() and not block_line.startswith(" "):
+                    break
+                if "\\t" in block_line:
+                    raise ValidationError(f"{path}: tabs are not allowed in YAML frontmatter")
+                block_lines.append(block_line)
+                index += 1
+
+            nonblank = [item for item in block_lines if item.strip()]
+            if nonblank and any(not item.startswith("  ") for item in nonblank):
+                raise ValidationError(
+                    f"{path}: description block content must be indented by at least two spaces"
+                )
+            content_lines = [item[2:] if item.strip() else "" for item in block_lines]
+            value = (
+                " ".join(item.strip() for item in content_lines if item.strip())
+                if value.startswith(">")
+                else "\\n".join(content_lines).strip()
+            )
+        elif key == "description" and not value:
+            raise ValidationError(f"{path}: description must not be empty")
+        elif key == "name" and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value):
+            raise ValidationError(f"{path}: name must be an unquoted lowercase hyphenated identifier")
+
+        fields[key] = value
+
+    if set(fields) != {"name", "description"}:
+        missing = sorted({"name", "description"} - set(fields))
+        raise ValidationError(f"{path}: missing required frontmatter key(s): {', '.join(missing)}")
+    if fields["name"] != expected_name:
         raise ValidationError(
             f"{path}: frontmatter name must be exactly {expected_name!r}"
         )
-    if len(descriptions) != 1 or len(descriptions[0].strip().strip("\"'")) < 40:
+    if len(fields["description"].strip()) < 40:
         raise ValidationError(
             f"{path}: needs one useful description (at least 40 characters)"
         )
-
-
-def _frontmatter_descriptions(frontmatter: str) -> list[str]:
-    """Read simple and folded/literal YAML description scalars without a dependency."""
-    lines = frontmatter.splitlines()
-    values: list[str] = []
-    index = 0
-
-    while index < len(lines):
-        match = re.match(r"^( *)(?:description)\s*:\s*(.*)$", lines[index])
-        if not match:
-            index += 1
-            continue
-
-        indent = len(match.group(1))
-        first = match.group(2).strip()
-        index += 1
-        continuation: list[str] = []
-
-        while index < len(lines):
-            line = lines[index]
-            if line.strip() and len(line) - len(line.lstrip(" ")) <= indent:
-                break
-            continuation.append(line)
-            index += 1
-
-        if first.startswith((">", "|")) and re.fullmatch(
-            r"[>|](?:[+-][1-9]?|[1-9][+-]?)?", first
-        ):
-            nonblank = [line for line in continuation if line.strip()]
-            content_indent = min(
-                (len(line) - len(line.lstrip(" ")) for line in nonblank),
-                default=indent + 1,
-            )
-            content = [
-                line[content_indent:] if line.strip() else ""
-                for line in continuation
-            ]
-            if first.startswith(">"):
-                values.append(" ".join(part.strip() for part in content if part.strip()))
-            else:
-                values.append("\n".join(content).strip())
-        else:
-            parts = [first] if first else []
-            parts.extend(line.strip() for line in continuation if line.strip())
-            values.append(" ".join(parts))
-
-    return values
 
 
 def validate_skill_sections(path: Path) -> None:
