@@ -38,7 +38,6 @@
 - Risks and rollback:
 
 ### SLICE-02 — [Name]
-- Slice ID:
 - Related requirement / acceptance IDs:
 - Outcome:
 - Tasks:
