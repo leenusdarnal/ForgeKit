@@ -32,3 +32,39 @@ Separate confirmed defects from questions and risks. Do not invent vulnerabiliti
 ## Final assessment
 
 Summarize blockers, non-blocking improvements, coverage reviewed, checks not performed, deployment/migration risks and a clear merge/release recommendation. If no findings are identified, state the limits of the review.
+
+## Inputs
+
+- The exact commit, pull request or change set under review.
+- The relevant requirements, architecture decisions and acceptance criteria.
+- Test results, CI runs, migration plans and deployment context where available.
+- The review scope, environment and any known constraints.
+
+If the diff or target revision is unavailable, state that the review cannot be completed and request the exact artifact. Do not review an imagined or stale change set.
+
+## Outputs
+
+Produce a prioritized review with:
+
+- revision and scope reviewed;
+- findings using the severity and evidence format above;
+- exact file/line or affected boundary and conditions for each finding;
+- confirmed defects separated from questions and residual risks;
+- areas reviewed and areas not reviewed;
+- checks independently executed versus results merely supplied by others;
+- merge/release recommendation and required follow-up.
+
+A no-findings result must state the review limits and must not imply proof of absence of defects.
+
+## Completion criteria
+
+The review is complete when the exact change set and relevant context have been examined, findings are actionable and evidence-based, high-impact risks are called out, and the recommendation explains any blockers. Re-review changed code after material revisions.
+
+## Stop and escalate
+
+Escalate critical or high-impact security, privacy, data-integrity or safety findings promptly. Do not approve around an unresolved critical issue. Pause if authorization, data ownership, release target or review scope is ambiguous. Do not perform intrusive testing outside the approved scope.
+
+## Not a substitute for
+
+This skill is not a penetration test, formal verification, accessibility certification, performance benchmark or operational readiness exercise. Recommend those activities when risk and scope justify them, and state when they were not performed.
+
