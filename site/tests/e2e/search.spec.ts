@@ -15,7 +15,7 @@ test('Ctrl or Command K opens semantic local search and Enter navigates to a res
   await search.press('Enter');
 
   await expect(page).toHaveURL(/\/ForgeKit\/guides\/quality-gates\/$/);
-  await expect(page.getByRole('heading', { name: 'Quality Gates' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Quality gates/i })).toBeVisible();
 });
 
 test('Escape closes search and restores focus to the search trigger', async ({ page }) => {
