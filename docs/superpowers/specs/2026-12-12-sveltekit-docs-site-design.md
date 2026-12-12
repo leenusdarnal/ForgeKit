@@ -13,7 +13,7 @@ The primary users are developers and AI coding agents evaluating or applying For
 
 ## Goals
 
-- Build the public UI with SvelteKit and TypeScript.
+- Build the public UI with SvelteKit and TypeScript, using Tailwind CSS v4 through its official Vite plugin.
 - Keep existing Markdown in `docs/`, `skills/`, `templates/` and `examples/` as the only source of documentation content.
 - Provide clear navigation by task and content type, with readable article pages, breadcrumbs, table of contents and previous/next navigation.
 - Provide client-side search over the generated documentation index.
@@ -51,7 +51,7 @@ The navigation manifest may contain labels, grouping and ordering, but must poin
 
 ## Visual and interaction direction
 
-Use a restrained but distinctive developer-documentation visual language: confident typography, generous reading width, high-contrast text, quiet layered surfaces, clear code blocks and a compact navigation system. The site should feel like a carefully designed developer workspace, not a generic marketing page or admin dashboard. Use a left sidebar on wide screens and an accessible collapsible navigation drawer on small screens. Keep the primary reading column dominant. Search should be easy to reach by keyboard and touch. Avoid oversized hero art, excessive gradients, noisy cards and marketing-style motion.
+Use a restrained but distinctive developer-documentation visual language built with Tailwind CSS v4: confident typography, generous reading width, high-contrast text, quiet layered surfaces, clear code blocks and a compact navigation system. The site should feel like a carefully designed developer workspace, not a generic marketing page or admin dashboard. Use a left sidebar on wide screens and an accessible collapsible navigation drawer on small screens. Keep the primary reading column dominant. Search should be easy to reach by keyboard and touch. Avoid oversized hero art, excessive gradients, noisy cards and marketing-style motion.
 
 ### Intuitive task-first experience
 
@@ -62,6 +62,10 @@ Use a restrained but distinctive developer-documentation visual language: confid
 - Article pages should show reading time, breadcrumb context, a compact table of contents, previous/next links and a small **Next step** panel. Related links must be explicitly curated in the content manifest, never guessed or generated at runtime.
 - Make copying feel effortless: provide copy controls for code blocks and copy-ready templates, with accessible confirmation feedback. Include a direct **View source on GitHub** link so advanced users can inspect or edit the canonical Markdown.
 - Add a small **Quick actions** menu for common destinations (Get started, search, all skills, templates, repository source). It should be keyboard accessible and must not duplicate the entire navigation.
+
+### Motion and navigation feel
+
+Use Svelte's built-in transitions and CSS animations rather than adding a separate animation framework. Keep motion purposeful and quick: a sliding/fading mobile navigation drawer with a dimmed backdrop, a gently animated active-navigation indicator, a short fade/translate for the command palette, and restrained page/section entrance transitions. Avoid layout-shifting effects, long stagger chains, parallax and continuously moving decoration. Read the user's reduced-motion preference and disable or simplify Svelte transitions in addition to CSS animations; do not rely only on a CSS media query for Svelte's Web Animations API transitions. Navigation must remain fully usable when motion is disabled.
 
 ### Signature details
 
@@ -90,7 +94,9 @@ Use semantic landmarks, a skip link, correctly nested headings, descriptive link
 - The 404 fallback is generated and contains a useful route back to the documentation.
 - Every navigation entry resolves to an existing canonical Markdown source.
 - Search finds titles and relevant body text without sending content to an external service.
+- Tailwind CSS v4 is integrated through `@tailwindcss/vite`; visual tokens are defined with the CSS-first `@theme` mechanism.
 - Mobile navigation, keyboard navigation, theme switching and route changes are usable.
+- Navigation drawer, active-route indicator and command palette animations are subtle, do not cause layout shifts, and respect `prefers-reduced-motion`.
 - The task-first home routes, project-journey links, contextual next steps, copy controls and GitHub source links are functional and grounded in the canonical content manifest.
 - The Ctrl/Cmd+K search flow works with keyboard-only input, provides useful excerpts and can be dismissed with Escape.
 - Markdown rendering blocks unsafe HTML and unsafe links.
