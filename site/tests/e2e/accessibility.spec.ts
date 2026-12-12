@@ -20,6 +20,7 @@ test('home and article reading views have no serious accessibility violations', 
 
 test('search dialog and keyboard navigation are accessible', async ({ page }) => {
   await page.goto('/');
+  await page.waitForFunction(() => document.documentElement.dataset.forgekitReady === 'true');
   await page.keyboard.press('Control+k');
   await expect(page.getByRole('dialog', { name: 'Search the ForgeKit library' })).toBeVisible();
   await expectNoSeriousAxeViolations(page);
