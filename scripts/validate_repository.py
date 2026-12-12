@@ -104,7 +104,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
         index += 1
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        if "\\t" in line:
+        if "\t" in line:
             raise ValidationError(f"{path}: tabs are not allowed in YAML frontmatter")
         if line[0].isspace():
             raise ValidationError(f"{path}: unexpected indentation in frontmatter")
@@ -125,7 +125,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
                 block_line = lines[index]
                 if block_line.strip() and not block_line.startswith(" "):
                     break
-                if "\\t" in block_line:
+                if "\t" in block_line:
                     raise ValidationError(f"{path}: tabs are not allowed in YAML frontmatter")
                 block_lines.append(block_line)
                 index += 1
@@ -440,12 +440,125 @@ def validate_workflow_action_pins(root: Path = ROOT) -> int:
     return checked
 
 
+def validate_workflow_security(root: Path = ROOT) -> None:
+    """Enforce least-privilege permissions and safe triggers in GitHub workflows.
+
+    This checks the constrained YAML patterns used by ForgeKit; it is not a
+    general-purpose YAML parser.
+    """
+    workflow_root = root / ".github" / "workflows"
+    if not workflow_root.is_dir():
+        raise ValidationError(".github/workflows directory is missing")
+
+    workflows = sorted(
+        path for path in workflow_root.iterdir()
+        if path.is_file() and path.suffix.lower() in {".yml", ".yaml"}
+    )
+    for workflow in workflows:
+        lines = workflow.read_text(encoding="utf-8").splitlines()
+        active = [line for line in lines if line.strip() and not line.lstrip().startswith("#")]
+        top_level_permissions = False
+
+        for index, line in enumerate(active):
+            if re.match(r"^\s{0,2}(?:pull_request_target|workflow_run):", line):
+                raise ValidationError(
+                    f"{workflow.relative_to(root)}: privileged or chained trigger "
+                    f"requires explicit security review: {line.strip()}"
+                )
+
+            if re.fullmatch(r"permissions:\s*", line):
+                if not line.startswith(" "):
+                    top_level_permissions = True
+                indent = len(line) - len(line.lstrip(" "))
+                permission_values: list[str] = []
+                for child in active[index + 1:]:
+                    if child.strip() and len(child) - len(child.lstrip(" ")) <= indent:
+                        break
+                    child_match = re.fullmatch(
+                        r"\s+([A-Za-z0-9_-]+):\s*([A-Za-z_-]+)\s*", child
+                    )
+                    if child_match:
+                        permission_values.append(child_match.group(2))
+                        if child_match.group(2) not in {"read", "none"}:
+                            raise ValidationError(
+                                f"{workflow.relative_to(root)}: workflow permissions "
+                                f"must be read-only or none, found {child_match.group(1)}: "
+                                f"{child_match.group(2)}"
+                            )
+                if not permission_values:
+                    raise ValidationError(
+                        f"{workflow.relative_to(root)}: permissions block must explicitly "
+                        "declare read-only permissions"
+                    )
+
+            if re.search(r"\bpermissions:\s*write-all\b|\bwrite-all\b", line):
+                raise ValidationError(
+                    f"{workflow.relative_to(root)}: write-all permissions are prohibited"
+                )
+
+            if re.match(r"^\s+uses:\s*actions/checkout@", line):
+                next_step = next(
+                    (
+                        cursor for cursor in range(index + 1, len(active))
+                        if re.match(r"^\s{6}-\s+", active[cursor])
+                    ),
+                    len(active),
+                )
+                checkout_block = active[index + 1:next_step]
+                if not any(
+                    re.fullmatch(r"\s+persist-credentials:\s*false\s*", item)
+                    for item in checkout_block
+                ):
+                    raise ValidationError(
+                        f"{workflow.relative_to(root)}: actions/checkout must set "
+                        "persist-credentials: false"
+                    )
+
+        # Never interpolate attacker-controlled event fields directly into shell.
+        untrusted_shell_context = re.compile(
+            r"\$\{\{\s*github\.event\."
+            r"(?:pull_request\.(?:title|body|head\.ref)|"
+            r"issue\.(?:title|body)|comment\.body|review\.body|"
+            r"discussion\.body|head_commit\.message)"
+        )
+        index = 0
+        while index < len(active):
+            run_match = re.match(r"^( *)(?:-\s*)?run:\s*(.*)$", active[index])
+            if not run_match:
+                index += 1
+                continue
+            indent = len(run_match.group(1))
+            command = run_match.group(2)
+            command_lines = [command]
+            index += 1
+            if command in {"|", "|-", "|+", ">", ">-", ">+"}:
+                while index < len(active):
+                    candidate = active[index]
+                    if candidate.strip() and len(candidate) - len(candidate.lstrip(" ")) <= indent:
+                        break
+                    command_lines.append(candidate)
+                    index += 1
+            if any(untrusted_shell_context.search(item) for item in command_lines):
+                raise ValidationError(
+                    f"{workflow.relative_to(root)}: untrusted GitHub event data must not "
+                    "be interpolated directly into a shell run command; pass it via env "
+                    "and quote/validate it in the script"
+                )
+
+        if not top_level_permissions:
+            raise ValidationError(
+                f"{workflow.relative_to(root)}: explicit top-level read-only "
+                "permissions are required"
+            )
+
+
 def main() -> int:
     try:
         validate_required_files()
         skill_count = validate_skills()
         skill_reference_count = validate_agent_skill_references()
         action_pin_count = validate_workflow_action_pins()
+        validate_workflow_security()
         link_count = validate_internal_markdown_links()
     except ValidationError as error:
         print(f"ERROR: {error}", file=sys.stderr)
