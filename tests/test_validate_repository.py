@@ -253,10 +253,38 @@ class SkillValidationTests(unittest.TestCase):
 
 
 class WorkflowSecurityValidationTests(unittest.TestCase):
-    def write_workflow(self, root: Path, content: str) -> None:
+    def write_workflow(
+        self, root: Path, content: str, filename: str = "ci.yml"
+    ) -> None:
         workflow = root / ".github" / "workflows"
         workflow.mkdir(parents=True, exist_ok=True)
-        (workflow / "ci.yml").write_text(content, encoding="utf-8")
+        (workflow / filename).write_text(content, encoding="utf-8")
+
+    def pages_workflow(self, deploy_permissions: str = (
+        "      pages: write\\n"
+        "      id-token: write\\n"
+    )) -> str:
+        return (
+            "name: Pages\\n"
+            "on:\\n  workflow_dispatch:\\n"
+            "permissions:\\n  contents: read\\n  pages: read\\n"
+            "jobs:\\n"
+            "  build:\\n"
+            "    runs-on: ubuntu-latest\\n"
+            "    steps:\\n"
+            "      - name: Checkout\\n"
+            "        uses: actions/checkout@0123456789abcdef0123456789abcdef01234567\\n"
+            "        with:\\n"
+            "          persist-credentials: false\\n"
+            "  deploy:\\n"
+            "    needs: build\\n"
+            "    runs-on: ubuntu-latest\\n"
+            "    permissions:\\n"
+            + deploy_permissions
+            + "    steps:\\n"
+            "      - name: Deploy\\n"
+            "        run: echo deploy\\n"
+        )
 
     def safe_workflow(self) -> str:
         return (
@@ -274,6 +302,62 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
             root = Path(temp)
             self.write_workflow(root, self.safe_workflow())
             validate_workflow_security(root)
+
+
+    def test_accepts_exact_pages_deploy_permissions(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.pages_workflow(), "pages.yml")
+            validate_workflow_security(root)
+
+    def test_rejects_pages_write_outside_deploy_job(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workflow = self.pages_workflow().replace(
+                "  build:\\n",
+                "  build:\\n"
+                "    permissions:\\n"
+                "      pages: write\\n"
+                "      id-token: write\\n",
+            )
+            self.write_workflow(root, workflow, "pages.yml")
+            with self.assertRaisesRegex(ValidationError, "must be read-only"):
+                validate_workflow_security(root)
+
+    def test_rejects_pages_permissions_in_other_workflow(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.pages_workflow(), "site-ci.yml")
+            with self.assertRaisesRegex(ValidationError, "must be read-only"):
+                validate_workflow_security(root)
+
+    def test_rejects_other_write_scope_in_pages_deploy_job(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            permissions = (
+                "      pages: write\\n"
+                "      id-token: write\\n"
+                "      contents: write\\n"
+            )
+            self.write_workflow(
+                root, self.pages_workflow(permissions), "pages.yml"
+            )
+            with self.assertRaisesRegex(ValidationError, "must be read-only"):
+                validate_workflow_security(root)
+
+    def test_rejects_duplicate_pages_permission_in_deploy_job(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            permissions = (
+                "      pages: write\\n"
+                "      pages: write\\n"
+                "      id-token: write\\n"
+            )
+            self.write_workflow(
+                root, self.pages_workflow(permissions), "pages.yml"
+            )
+            with self.assertRaisesRegex(ValidationError, "must be read-only"):
+                validate_workflow_security(root)
 
     def test_rejects_write_permissions(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
