@@ -12,6 +12,7 @@ from scripts.validate_repository import (
     validate_skill_frontmatter,
     validate_skill_sections,
     validate_skills,
+    validate_required_ci_job_name,
     validate_workflow_action_pins,
 )
 
@@ -131,6 +132,36 @@ class SkillValidationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             validate_skill_sections(path)
+    def test_ignores_contract_headings_inside_code_fences(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "~~~markdown\n"
+                "## Inputs\nFake\n"
+                "## Outputs\nFake\n"
+                "## Completion criteria\nFake\n"
+                "## Stop and escalate\nFake\n"
+                "## Not a substitute for\nFake\n"
+                "~~~\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "missing or empty"):
+                validate_skill_sections(path)
+
+    def test_rejects_empty_contract_section(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "## Inputs\n\n"
+                "## Outputs\nArtifact.\n"
+                "## Completion criteria\nEvidence.\n"
+                "## Stop and escalate\nRisk.\n"
+                "## Not a substitute for\nBoundaries.\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "Inputs"):
+                validate_skill_sections(path)
+
 
     def test_rejects_skill_missing_quality_contract_section(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -151,14 +182,34 @@ class SkillValidationTests(unittest.TestCase):
 
 
 class RepositoryConfigurationValidationTests(unittest.TestCase):
-    def test_validates_agent_skill_references(self) -> None:
+    def test_validates_all_required_agent_skill_references(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            skill = root / "skills" / "sample" / "SKILL.md"
-            skill.parent.mkdir(parents=True)
-            skill.write_text("---\nname: sample\n---\n", encoding="utf-8")
-            (root / "AGENTS.md").write_text("- skills/sample/SKILL.md\n", encoding="utf-8")
-            self.assertEqual(validate_agent_skill_references(root), 1)
+            names = (
+                "research-and-documentation",
+                "spec-driven-development",
+                "debug-and-verify",
+                "production-code-review",
+                "threat-modeling",
+            )
+            references = []
+            for name in names:
+                skill = root / "skills" / name / "SKILL.md"
+                skill.parent.mkdir(parents=True)
+                skill.write_text(f"---\nname: {name}\n---\n", encoding="utf-8")
+                references.append(f"- skills/{name}/SKILL.md")
+            (root / "AGENTS.md").write_text("\n".join(references) + "\n", encoding="utf-8")
+            self.assertEqual(validate_agent_skill_references(root), 5)
+
+    def test_rejects_incomplete_agent_skill_reference_list(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "AGENTS.md").write_text(
+                "- skills/research-and-documentation/SKILL.md\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "required skill references missing"):
+                validate_agent_skill_references(root)
 
     def test_rejects_missing_agent_skill_reference(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -166,6 +217,34 @@ class RepositoryConfigurationValidationTests(unittest.TestCase):
             (root / "AGENTS.md").write_text("- skills/missing/SKILL.md\n", encoding="utf-8")
             with self.assertRaisesRegex(ValidationError, "referenced skill file is missing"):
                 validate_agent_skill_references(root)
+
+    def test_accepts_canonical_required_ci_job_name(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workflow = root / ".github" / "workflows"
+            workflow.mkdir(parents=True)
+            (workflow / "ci.yml").write_text(
+                "jobs:\n"
+                "  repository-validation:\n"
+                "    name: Validate repository structure, skills and tests\n"
+                "    runs-on: ubuntu-latest\n",
+                encoding="utf-8",
+            )
+            validate_required_ci_job_name(root)
+
+    def test_rejects_changed_required_ci_job_name(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workflow = root / ".github" / "workflows"
+            workflow.mkdir(parents=True)
+            (workflow / "ci.yml").write_text(
+                "jobs:\n"
+                "  repository-validation:\n"
+                "    name: Renamed check\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "required job name"):
+                validate_required_ci_job_name(root)
 
     def test_accepts_full_sha_pinned_workflow_actions(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
