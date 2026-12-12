@@ -92,7 +92,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
     if not content.startswith("---\n"):
         raise ValidationError(f"{path}: must start with YAML frontmatter")
 
-    match = re.match(r"\\A---\n(.*?)\n---\n", content, flags=re.DOTALL)
+    match = re.match(r"\A---\n(.*?)\n---\n", content, flags=re.DOTALL)
     if not match:
         raise ValidationError(f"{path}: invalid or unterminated YAML frontmatter")
 
