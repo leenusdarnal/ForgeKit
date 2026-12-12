@@ -89,10 +89,10 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
     intentionally not a general-purpose YAML parser.
     """
     content = path.read_text(encoding="utf-8")
-    if not content.startswith("---\\n"):
+    if not content.startswith("---\n"):
         raise ValidationError(f"{path}: must start with YAML frontmatter")
 
-    match = re.match(r"\\A---\\n(.*?)\\n---\\n", content, flags=re.DOTALL)
+    match = re.match(r"\\A---\n(.*?)\n---\n", content, flags=re.DOTALL)
     if not match:
         raise ValidationError(f"{path}: invalid or unterminated YAML frontmatter")
 
@@ -139,7 +139,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
             value = (
                 " ".join(item.strip() for item in content_lines if item.strip())
                 if value.startswith(">")
-                else "\\n".join(content_lines).strip()
+                else "\n".join(content_lines).strip()
             )
         elif key == "description" and not value:
             raise ValidationError(f"{path}: description must not be empty")
