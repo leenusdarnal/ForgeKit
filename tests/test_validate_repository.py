@@ -10,6 +10,7 @@ from scripts.validate_repository import (
     validate_agent_skill_references,
     validate_internal_markdown_links,
     validate_skill_frontmatter,
+    validate_skill_sections,
     validate_skills,
     validate_workflow_action_pins,
 )
@@ -115,6 +116,34 @@ class SkillValidationTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValidationError, "frontmatter name"):
                 validate_skill_frontmatter(path, "sample-skill")
+
+
+    def test_accepts_skill_quality_contract_sections(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "# Example Skill\\n\\n"
+                "## Inputs\\nContext.\\n"
+                "## Outputs\\nArtifact.\\n"
+                "## Completion criteria\\nEvidence.\\n"
+                "## Stop and escalate\\nRisk.\\n"
+                "## Not a substitute for\\nBoundaries.\\n",
+                encoding="utf-8",
+            )
+            validate_skill_sections(path)
+
+    def test_rejects_skill_missing_quality_contract_section(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "## Inputs\\nContext.\\n"
+                "## Outputs\\nArtifact.\\n"
+                "## Completion criteria\\nEvidence.\\n"
+                "## Stop and escalate\\nRisk.\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "Not a substitute for"):
+                validate_skill_sections(path)
 
     def test_all_required_skills_have_frontmatter(self) -> None:
         repo_root = Path(__file__).resolve().parents[1]
