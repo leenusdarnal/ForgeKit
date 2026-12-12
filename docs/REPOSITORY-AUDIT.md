@@ -77,6 +77,8 @@ GitHub's repository rulesets API confirms that ruleset **Protect main branch** (
 - Require the GitHub Actions check **Validate repository structure, skills and tests** (`integration_id: 15368`).
 - Block branch deletion and non-fast-forward updates.
 - Configure no bypass actors; GitHub reports `current_user_can_bypass: never`.
+- The pull-request rule currently requires **zero approving reviews**; code-owner approval, last-push approval and review-thread resolution are not required, and stale approvals are not configured to be dismissed. This is not an independent human-review gate.
+- The required-check rule has `strict_required_status_checks_policy: false`; a PR branch is not required by this ruleset to be up to date with `main` before the required check can satisfy the rule. The check itself remains required. These are explicit policy choices; decide separately whether review approval or strict up-to-date enforcement is appropriate for the repository's maintainer model.
 
 The legacy branch-protection endpoint returned HTTP 403 to the connector, but the repository ruleset endpoint and individual ruleset were readable. The active ruleset is therefore directly verified; the legacy endpoint limitation does not prevent confirming the current ruleset configuration.
 
