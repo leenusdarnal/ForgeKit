@@ -149,21 +149,6 @@ After release, observe the system, handle incidents, update dependencies and doc
 
 **Exit gate:** The release is traceable, monitored and recoverable.
 
-## The agent's first task
-
-For a new project, do not ask the agent to immediately build the whole application. Give it the project brief and ask it to:
-1. inspect the repository and available context;
-2. restate the problem and success criteria;
-3. list confirmed facts, assumptions and unanswered questions;
-4. identify major risks and unknowns;
-5. research technology choices where needed;
-6. propose a minimal architecture and explain trade-offs;
-7. produce a phased plan with acceptance criteria and verification steps;
-8. wait for approval before consequential implementation.
-
-## Worked example
-
-See [Worked End-to-End Project Lifecycle](../examples/end-to-end-project-lifecycle.md) for a fictional, technology-neutral example that connects a project brief, feature specification, architecture decision, delivery slices, implementation evidence and verification report without inventing test results.
 
 ## Stage 11 — Maintain, archive or retire
 
@@ -181,6 +166,21 @@ After release, schedule risk-proportionate maintenance reviews. Reassess depende
 - No task is complete until its expected behavior is verified and reported honestly.
 - Follow docs/MAKE-NO-MISTAKES.md for every stage.
 
+## The agent's first task
+
+For a new project, do not ask the agent to immediately build the whole application. Give it the project brief and ask it to:
+1. inspect the repository and available context;
+2. restate the problem and success criteria;
+3. list confirmed facts, assumptions and unanswered questions;
+4. identify major risks and unknowns;
+5. research technology choices where needed;
+6. propose a minimal architecture and explain trade-offs;
+7. produce a phased plan with acceptance criteria and verification steps;
+8. wait for approval before consequential implementation.
+
+## Worked example
+
+See [Worked End-to-End Project Lifecycle](../examples/end-to-end-project-lifecycle.md) for a fictional, technology-neutral example that connects a project brief, feature specification, architecture decision, delivery slices, implementation evidence and verification report without inventing test results.
 
 ## Security and operational continuity checkpoints
 
