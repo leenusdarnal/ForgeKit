@@ -261,29 +261,29 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
         (workflow / filename).write_text(content, encoding="utf-8")
 
     def pages_workflow(self, deploy_permissions: str = (
-        "      pages: write\\n"
-        "      id-token: write\\n"
+        "      pages: write\n"
+        "      id-token: write\n"
     )) -> str:
         return (
-            "name: Pages\\n"
-            "on:\\n  workflow_dispatch:\\n"
-            "permissions:\\n  contents: read\\n  pages: read\\n"
-            "jobs:\\n"
-            "  build:\\n"
-            "    runs-on: ubuntu-latest\\n"
-            "    steps:\\n"
-            "      - name: Checkout\\n"
-            "        uses: actions/checkout@0123456789abcdef0123456789abcdef01234567\\n"
-            "        with:\\n"
-            "          persist-credentials: false\\n"
-            "  deploy:\\n"
-            "    needs: build\\n"
-            "    runs-on: ubuntu-latest\\n"
-            "    permissions:\\n"
+            "name: Pages\n"
+            "on:\n  workflow_dispatch:\n"
+            "permissions:\n  contents: read\n  pages: read\n"
+            "jobs:\n"
+            "  build:\n"
+            "    runs-on: ubuntu-latest\n"
+            "    steps:\n"
+            "      - name: Checkout\n"
+            "        uses: actions/checkout@0123456789abcdef0123456789abcdef01234567\n"
+            "        with:\n"
+            "          persist-credentials: false\n"
+            "  deploy:\n"
+            "    needs: build\n"
+            "    runs-on: ubuntu-latest\n"
+            "    permissions:\n"
             + deploy_permissions
-            + "    steps:\\n"
-            "      - name: Deploy\\n"
-            "        run: echo deploy\\n"
+            + "    steps:\n"
+            "      - name: Deploy\n"
+            "        run: echo deploy\n"
         )
 
     def safe_workflow(self) -> str:
@@ -314,11 +314,11 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             workflow = self.pages_workflow().replace(
-                "  build:\\n",
-                "  build:\\n"
-                "    permissions:\\n"
-                "      pages: write\\n"
-                "      id-token: write\\n",
+                "  build:\n",
+                "  build:\n"
+                "    permissions:\n"
+                "      pages: write\n"
+                "      id-token: write\n",
             )
             self.write_workflow(root, workflow, "pages.yml")
             with self.assertRaisesRegex(ValidationError, "must be read-only"):
@@ -335,9 +335,9 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             permissions = (
-                "      pages: write\\n"
-                "      id-token: write\\n"
-                "      contents: write\\n"
+                "      pages: write\n"
+                "      id-token: write\n"
+                "      contents: write\n"
             )
             self.write_workflow(
                 root, self.pages_workflow(permissions), "pages.yml"
@@ -349,9 +349,9 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             permissions = (
-                "      pages: write\\n"
-                "      pages: write\\n"
-                "      id-token: write\\n"
+                "      pages: write\n"
+                "      pages: write\n"
+                "      id-token: write\n"
             )
             self.write_workflow(
                 root, self.pages_workflow(permissions), "pages.yml"
