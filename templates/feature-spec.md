@@ -1,5 +1,12 @@
 # Feature Specification
 
+## Metadata
+- Specification ID:
+- Status: Draft / In review / Approved / Implemented / Superseded
+- Owner:
+- Related project brief and outcome IDs:
+- Related decision records:
+
 ## Summary
 [One-paragraph description]
 
@@ -16,8 +23,10 @@
 1. As a [user], I need [capability] so that [outcome].
 
 ## Requirements
+Give each requirement a stable ID and link it to one or more project outcome IDs. Keep requirements atomic and testable.
+
 ### Functional
-- [Requirement]
+- REQ-01 (OUT-01): [Requirement]
 
 ### Quality attributes
 - Security and privacy:
@@ -37,10 +46,16 @@
 - [Case and expected behavior]
 
 ## Acceptance criteria
-- [ ] Given [context], when [action], then [observable result].
+Give each criterion a stable ID and link it to the requirement it verifies.
+
+- [ ] AC-01 (REQ-01): Given [context], when [action], then [observable result].
 
 ## Verification strategy
-[Tests, procedures, environments and required evidence]
+Map each acceptance criterion to a test or procedure and the evidence that will demonstrate its result.
+
+| Acceptance criterion | Verification method | Evidence expected | Environment |
+|---|---|---|---|
+| AC-01 | [Test/procedure] | [Report, log, artifact] | [Environment] |
 
 ## Rollout, migration and rollback
 [Steps, safety checks and recovery]
