@@ -516,14 +516,14 @@ def validate_workflow_security(root: Path = ROOT) -> None:
 
         # Never interpolate attacker-controlled event fields directly into shell.
         untrusted_shell_context = re.compile(
-            r"\\$\\{\\{\\s*github\\.event\\."
-            r"(?:pull_request\\.(?:title|body|head\\.ref)|"
-            r"issue\\.(?:title|body)|comment\\.body|review\\.body|"
-            r"discussion\\.body|head_commit\\.message)"
+            r"\$\{\{\s*github\.event\."
+            r"(?:pull_request\.(?:title|body|head\.ref)|"
+            r"issue\.(?:title|body)|comment\.body|review\.body|"
+            r"discussion\.body|head_commit\.message)"
         )
         index = 0
         while index < len(active):
-            run_match = re.match(r"^( *)(?:-\\s*)?run:\\s*(.*)$", active[index])
+            run_match = re.match(r"^( *)(?:-\s*)?run:\s*(.*)$", active[index])
             if not run_match:
                 index += 1
                 continue
