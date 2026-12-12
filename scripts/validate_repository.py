@@ -23,6 +23,7 @@ REQUIRED_FILES = [
     "CONTRIBUTING.md",
     "SECURITY.md",
     "AGENTS.md",
+    "docs/PRODUCT-CHARTER.md",
     "docs/PROJECT-STARTER-GUIDE.md",
     "docs/PROJECT-SETUP.md",
     "docs/AI-AGENT-GUIDE.md",
