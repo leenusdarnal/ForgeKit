@@ -9,6 +9,7 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 - [x] Provide shared agent instructions and the mandatory Make No Mistakes standard.
 - [x] Provide a full project lifecycle guide, technology-selection guidance and architecture principles.
 - [x] Provide reusable project brief, agent instruction, kickoff, specification, plan, decision and verification templates.
+- [x] Add a first-project workflow with template selection, task-based skill guidance and honest skill-loading evidence.
 - [x] Provide reusable research, spec-driven development, debugging and production-review skills.
 - [x] Add a threat-modelling skill and security/supply-chain guide.
 - [x] Add the reference catalogue for owner-shared discovery links, MCP endpoints and official documentation.
