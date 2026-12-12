@@ -42,6 +42,40 @@ describe('renderMarkdown', () => {
     expect(result.plainText).toContain('Visible heading');
   });
 
+  it('rewrites relative Markdown links to published article routes and preserves fragments', () => {
+    const result = renderMarkdown(
+      '[Project setup](../docs/PROJECT-SETUP.md#ask-the-agent-to-plan-first)',
+      {
+        sourcePath: 'docs/PRODUCT-CHARTER.md',
+        basePath: '/ForgeKit',
+        records: [
+          {
+            section: 'guides',
+            slug: 'project-setup',
+            sourcePath: 'docs/PROJECT-SETUP.md',
+            summary: 'Project setup guide.',
+            related: []
+          }
+        ]
+      }
+    );
+
+    expect(result.html).toContain(
+      'href="/ForgeKit/guides/project-setup/#ask-the-agent-to-plan-first"'
+    );
+  });
+
+  it('sends unpublished relative Markdown links to their canonical GitHub source', () => {
+    const result = renderMarkdown(
+      '[Internal note](../private/INTERNAL.md)',
+      { sourcePath: 'docs/PRODUCT-CHARTER.md', records: [] }
+    );
+
+    expect(result.html).toContain(
+      'href="https://github.com/leenusdarnal/ForgeKit/blob/main/private/INTERNAL.md"'
+    );
+  });
+
   it('creates stable unique anchors for duplicate and Unicode headings', () => {
     const result = renderMarkdown('# Über Guide\n\n## Über Guide\n\n## Über Guide');
 
