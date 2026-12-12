@@ -42,6 +42,7 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 - [Reference sources and owner-shared links](docs/REFERENCE-SOURCES.md)
 - [Repository audit](docs/REPOSITORY-AUDIT.md)
 - [Owner-project pilot validation](docs/PILOT-VALIDATION.md)
+- [Developer adoption pilot](docs/DEVELOPER-ADOPTION-PILOT.md)
 - [GitHub Copilot cross-agent validation](docs/CROSS-AGENT-COPILOT-REPORT.md)
 - [ChatGPT cross-agent validation](docs/CROSS-AGENT-CHATGPT-REPORT.md)
 - [Claude cross-agent validation](docs/CROSS-AGENT-CLAUDE-REPORT.md)
