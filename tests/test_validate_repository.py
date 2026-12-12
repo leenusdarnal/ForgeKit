@@ -226,10 +226,24 @@ class RepositoryConfigurationValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValidationError, "required skill references missing"):
                 validate_agent_skill_references(root)
 
-    def test_rejects_missing_agent_skill_reference(self) -> None:
+    def test_rejects_missing_agent_skill_file(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            (root / "AGENTS.md").write_text("- skills/missing/SKILL.md\n", encoding="utf-8")
+            names = (
+                "research-and-documentation",
+                "spec-driven-development",
+                "debug-and-verify",
+                "production-code-review",
+                "threat-modeling",
+            )
+            references = []
+            for name in names:
+                skill = root / "skills" / name / "SKILL.md"
+                skill.parent.mkdir(parents=True)
+                if name != "threat-modeling":
+                    skill.write_text(f"---\nname: {name}\n---\n", encoding="utf-8")
+                references.append(f"- skills/{name}/SKILL.md")
+            (root / "AGENTS.md").write_text("\n".join(references) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValidationError, "referenced skill file is missing"):
                 validate_agent_skill_references(root)
 
