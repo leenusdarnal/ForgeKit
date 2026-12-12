@@ -69,6 +69,28 @@ Progressive enhancement is preferable to a hard dependency on newer browser moti
 
 In Svelte, the built-in transitions can be adapted using `prefersReducedMotion` from `svelte/motion`. For CSS-first entry and exit effects, modern CSS offers `@starting-style` and discrete transitions; use them only with a working non-animated fallback. Consider the View Transition API for meaningful page or layout continuity, not as a prerequisite for navigation.
 
+For example, a Svelte drawer can keep its behavior while reducing movement:
+
+```svelte
+<script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion';
+  import { fly } from 'svelte/transition';
+
+  let open = $state(false);
+</script>
+
+<button onclick={() => (open = !open)} aria-expanded={open}>
+  Toggle navigation
+</button>
+
+{#if open}
+  <nav transition:fly={{ x: prefersReducedMotion.current ? 0 : 20, duration: prefersReducedMotion.current ? 0 : 180 }}>
+    <a href="/guides/">Guides</a>
+  </nav>
+{/if}
+```
+
+
 ## 5. Component and tool selection
 
 Choose components from the interaction requirement and its accessibility contract.
