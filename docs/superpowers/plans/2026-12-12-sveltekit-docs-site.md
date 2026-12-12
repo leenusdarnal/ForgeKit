@@ -6,7 +6,7 @@
 
 **Architecture:** Add an isolated `site/` SvelteKit application that reads a curated, explicit catalogue of Markdown files from the repository at build time, sanitizes and prerenders every known page, and emits a local search index. The UI uses task-first navigation, a guided project-journey motif, keyboard-accessible search and copy actions, and a responsive reading layout; it remains a static presentation layer, not a new ForgeKit application scaffold.
 
-**Tech Stack:** SvelteKit 3.x, Svelte 5, TypeScript, Vite, `@sveltejs/adapter-static` 4.x, Node.js 26 LTS, npm lockfile, Marked, sanitize-html, Vitest, Playwright and axe-core. Exact compatible package versions must be pinned in `site/package-lock.json`.
+**Tech Stack:** SvelteKit 3.5.2, Svelte 5, TypeScript, Vite, `@sveltejs/adapter-static` 4.0.1, Node.js 26 LTS, npm lockfile, Marked, sanitize-html, Vitest, Playwright and axe-core. Recheck peer compatibility and pin the exact package graph in `site/package-lock.json`.
 
 **Spec:** `docs/superpowers/specs/2026-12-12-sveltekit-docs-site-design.md`
 
@@ -50,7 +50,7 @@
 - [ ] **Step 1: Add failing tests** named `test_accepts_exact_pages_deploy_permissions`, `test_rejects_pages_write_outside_deploy_job`, `test_rejects_pages_permissions_in_other_workflow`, and `test_rejects_other_write_scope_in_pages_deploy_job`. Use temporary workflow fixtures with top-level `contents: read`.
 - [ ] **Step 2: Run the focused tests** with `python -m unittest discover -s tests -p test_validate_repository.py -v`. Expected: the exact deploy case fails under the current validator; the prohibited cases remain rejected.
 - [ ] **Step 3: Implement the narrow exception** in `validate_workflow_security`. Determine the job context from the constrained indentation already used by ForgeKit workflows; do not add a general YAML parser or relax checks for any other workflow/job.
-- [ ] **Step 4: Run the focused tests and full Python suite** with `python -m unittest tests.test_validate_repository.WorkflowSecurityValidationTests -v` and `python -m unittest discover -s tests -v`. Expected: all pass.
+- [ ] **Step 4: Run the focused tests and full Python suite** with `python -m unittest discover -s tests -p test_validate_repository.py -v` and `python -m unittest discover -s tests -v`. Expected: all pass.
 - [ ] **Step 5: Commit** as `test: scope GitHub Pages permissions to deploy job`.
 
 ### Task 2: Create the isolated SvelteKit workspace
@@ -226,8 +226,8 @@
 
 - [SvelteKit static site generation and GitHub Pages guidance](https://svelte.dev/docs/kit/adapter-static) — adapter-static prerendering, project-site base paths, directory-style routes and the 404 fallback.
 - [SvelteKit prerendering and dynamic route entries](https://svelte.dev/docs/kit/page-options) — explicit `entries()` for known dynamic content routes and prerender behavior.
-- [SvelteKit package release](https://www.npmjs.com/package/@sveltejs/kit) — current stable 3.x release checked when preparing this plan.
-- [adapter-static package release](https://www.npmjs.com/package/@sveltejs/adapter-static) — current stable 4.x release checked when preparing this plan.
-- [Node.js release schedule](https://nodejs.org/en/about/previous-releases) — Node.js 26 is listed as an LTS line.
+- [SvelteKit 3.5.2 release](https://github.com/sveltejs/kit/releases) — current stable release checked when preparing this plan.
+- [adapter-static 4.0.1 package](https://www.npmjs.com/package/@sveltejs/adapter-static) — current stable 4.x release checked when preparing this plan.
+- [Node.js current downloads and release status](https://nodejs.org/en/download/current?view=Schedule) — Node.js 26 is listed as LTS.
 
 Exact package versions and action commit SHAs must be rechecked when implementing and committed in the lockfile/workflows; these links are reference checks, not a substitute for the build and CI evidence.
