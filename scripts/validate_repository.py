@@ -440,6 +440,29 @@ def validate_workflow_action_pins(root: Path = ROOT) -> int:
     return checked
 
 
+def _is_pages_deploy_permissions_block(
+    workflow: Path, active_lines: list[str], permission_index: int, indent: int
+) -> bool:
+    """Recognize only jobs.deploy.permissions in the dedicated Pages workflow."""
+    if workflow.name != "pages.yml" or indent != 4:
+        return False
+
+    in_jobs = False
+    current_job: str | None = None
+    for line in active_lines[:permission_index]:
+        line_indent = len(line) - len(line.lstrip(" "))
+        stripped = line.strip()
+        if line_indent == 0:
+            in_jobs = stripped == "jobs:"
+            current_job = None
+        elif in_jobs and line_indent == 2:
+            job_header = re.fullmatch(r"([A-Za-z0-9_-]+):", stripped)
+            if job_header:
+                current_job = job_header.group(1)
+
+    return in_jobs and current_job == "deploy"
+
+
 def validate_workflow_security(root: Path = ROOT) -> None:
     """Enforce least-privilege permissions and safe triggers in GitHub workflows.
 
@@ -458,38 +481,87 @@ def validate_workflow_security(root: Path = ROOT) -> None:
         lines = workflow.read_text(encoding="utf-8").splitlines()
         active = [line for line in lines if line.strip() and not line.lstrip().startswith("#")]
         top_level_permissions = False
+        pages_deploy_permission_blocks = 0
+        in_jobs = False
+        current_job: str | None = None
 
         for index, line in enumerate(active):
+            line_indent = len(line) - len(line.lstrip(" "))
+            stripped = line.strip()
+            if line_indent == 0:
+                in_jobs = stripped == "jobs:"
+                current_job = None
+            elif in_jobs and line_indent == 2:
+                job_header = re.fullmatch(r"([A-Za-z0-9_-]+):", stripped)
+                if job_header:
+                    current_job = job_header.group(1)
+
             if re.match(r"^\s{0,2}(?:pull_request_target|workflow_run):", line):
                 raise ValidationError(
                     f"{workflow.relative_to(root)}: privileged or chained trigger "
                     f"requires explicit security review: {line.strip()}"
                 )
 
-            if re.fullmatch(r"permissions:\s*", line):
-                if not line.startswith(" "):
+            permission_header = re.fullmatch(r"( *)permissions:\s*", line)
+            if permission_header:
+                indent = len(permission_header.group(1))
+                if indent == 0:
                     top_level_permissions = True
-                indent = len(line) - len(line.lstrip(" "))
-                permission_values: list[str] = []
+
+                permission_entries: list[tuple[str, str]] = []
                 for child in active[index + 1:]:
-                    if child.strip() and len(child) - len(child.lstrip(" ")) <= indent:
+                    child_indent = len(child) - len(child.lstrip(" "))
+                    if child_indent <= indent:
                         break
+                    if child_indent != indent + 2:
+                        continue
                     child_match = re.fullmatch(
-                        r"\s+([A-Za-z0-9_-]+):\s*([A-Za-z_-]+)\s*", child
+                        r" *([A-Za-z0-9_-]+):\s*([A-Za-z_-]+)\s*", child
                     )
                     if child_match:
-                        permission_values.append(child_match.group(2))
-                        if child_match.group(2) not in {"read", "none"}:
-                            raise ValidationError(
-                                f"{workflow.relative_to(root)}: workflow permissions "
-                                f"must be read-only or none, found {child_match.group(1)}: "
-                                f"{child_match.group(2)}"
-                            )
-                if not permission_values:
+                        permission_entries.append(
+                            (child_match.group(1), child_match.group(2))
+                        )
+
+                permission_keys = [key for key, _ in permission_entries]
+                if len(permission_keys) != len(set(permission_keys)):
+                    raise ValidationError(
+                        f"{workflow.relative_to(root)}: duplicate permission keys are prohibited"
+                    )
+                if not permission_entries:
                     raise ValidationError(
                         f"{workflow.relative_to(root)}: permissions block must explicitly "
                         "declare read-only permissions"
                     )
+
+                is_pages_deploy = (
+                    _is_pages_deploy_permissions_block(
+                        workflow, active, index, indent
+                    )
+                )
+                if is_pages_deploy:
+                    pages_deploy_permission_blocks += 1
+                    expected_pages_permissions = {
+                        "pages": "write",
+                        "id-token": "write",
+                    }
+                    if (
+                        pages_deploy_permission_blocks != 1
+                        or len(permission_entries) != 2
+                        or dict(permission_entries) != expected_pages_permissions
+                    ):
+                        raise ValidationError(
+                            f"{workflow.relative_to(root)}: Pages deploy permissions "
+                            "must contain exactly one pages: write and one id-token: write entry"
+                        )
+                else:
+                    for permission_name, permission_value in permission_entries:
+                        if permission_value not in {"read", "none"}:
+                            raise ValidationError(
+                                f"{workflow.relative_to(root)}: workflow permissions "
+                                f"must be read-only or none, found {permission_name}: "
+                                f"{permission_value}"
+                            )
 
             if re.search(r"\bpermissions:\s*write-all\b|\bwrite-all\b", line):
                 raise ValidationError(

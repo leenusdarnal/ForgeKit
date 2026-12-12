@@ -24,3 +24,11 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# SvelteKit documentation site
+site/node_modules/
+site/.svelte-kit/
+site/build/
+site/playwright-report/
+site/test-results/
+site/coverage/

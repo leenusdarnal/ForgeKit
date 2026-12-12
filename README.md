@@ -43,6 +43,8 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md)
 - [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md)
 - [Technology and stack selection](docs/STACK-SELECTION.md)
+- [Interface design and data visualization](docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md)
+- [GitHub Pages deployment guide](docs/GITHUB-PAGES-DEPLOYMENT.md)
 - [Architecture guide](docs/ARCHITECTURE.md)
 - [Quality gates](docs/QUALITY-GATES.md)
 - [Security and supply-chain guide](docs/SECURITY-AND-SUPPLY-CHAIN.md)
@@ -62,6 +64,12 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [Project handover template](templates/project-handover.md)
 - [Maintenance review template](templates/maintenance-review.md)
 - [Project retirement template](templates/project-retirement.md)
+
+## Documentation website
+
+The [ForgeKit documentation website](site/README.md) presents the canonical guides, skills, templates and examples in a searchable SvelteKit interface. The repository Markdown remains the source of truth.
+
+Publishing is owner-controlled and manually triggered. Follow the [GitHub Pages deployment guide](docs/GITHUB-PAGES-DEPLOYMENT.md) after merging the site to `main` and configuring the repository's Pages source as **GitHub Actions**. No automatic production deployment runs on a push or pull request.
 
 ## Repository map
 
