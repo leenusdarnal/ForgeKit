@@ -125,7 +125,7 @@
     preferencesReady = true;
 
     const handleGlobalKeydown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if ((event.metaKey || event.ctrlKey) && (event.key.toLowerCase() === 'k' || event.code === 'KeyK')) {
         event.preventDefault();
         void openSearch();
       }
@@ -135,10 +135,10 @@
       }
     };
 
-    window.addEventListener('keydown', handleGlobalKeydown);
+    window.addEventListener('keydown', handleGlobalKeydown, true);
     return () => {
       media.removeEventListener('change', updateSystemTheme);
-      window.removeEventListener('keydown', handleGlobalKeydown);
+      window.removeEventListener('keydown', handleGlobalKeydown, true);
     };
   });
 
@@ -266,8 +266,8 @@
 
 <header class="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xl">
   <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-    <a href={resolve('')} class="group inline-flex shrink-0 items-center gap-2.5 rounded-lg" aria-label="ForgeKit home">
-      <span class="flex size-8 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white shadow-sm shadow-brand/20 transition duration-200 group-hover:rotate-[-4deg]">F</span>
+    <a href={resolve('')} class="group inline-flex shrink-0 items-center gap-2.5 rounded-lg" >
+      <span class="flex size-8 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white shadow-sm shadow-brand/20 transition duration-200 group-hover:rotate-[-4deg]" aria-hidden="true">F</span>
       <span class="text-base font-semibold tracking-tight text-ink">ForgeKit</span>
     </a>
 
@@ -284,10 +284,10 @@
         type="button"
         class="search-trigger hidden min-w-40 items-center justify-between gap-4 rounded-xl border border-line bg-paper-raised px-3 py-2 text-left text-xs text-muted transition duration-200 hover:border-brand/40 hover:text-ink sm:flex"
         onclick={() => void openSearch()}
-        aria-label="Search ForgeKit, Control or Command K"
+        
       >
         <span class="inline-flex items-center gap-2"><span aria-hidden="true">⌕</span> Search ForgeKit</span>
-        <kbd class="rounded-md border border-line bg-paper px-1.5 py-0.5 font-sans text-[10px]">⌘ K</kbd>
+        <kbd aria-hidden="true" class="rounded-md border border-line bg-paper px-1.5 py-0.5 font-sans text-[10px]">⌘ K</kbd>
       </button>
       <button
         type="button"
@@ -295,7 +295,7 @@
         onclick={openPreferences}
         aria-label="Reading and appearance settings"
         title="Reading settings"
-      >Aa</button>
+      ><span aria-hidden="true">Aa</span></button>
       <a
         href="https://github.com/leenusdarnal/ForgeKit"
         target="_blank"
@@ -310,7 +310,7 @@
         aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
         aria-expanded={mobileNavOpen}
         aria-controls="mobile-navigation"
-      >{mobileNavOpen ? '✕' : '☰'}</button>
+      ><span aria-hidden="true">{mobileNavOpen ? '✕' : '☰'}</span></button>
     </div>
   </div>
 </header>
@@ -335,7 +335,7 @@
   >
     <div class="flex items-center justify-between">
       <span id="mobile-navigation-title" class="text-base font-semibold text-ink">Explore ForgeKit</span>
-      <button type="button" class="icon-button" onclick={closeMobileNavigation} aria-label="Close navigation menu">✕</button>
+      <button type="button" class="icon-button" onclick={closeMobileNavigation} aria-label="Close navigation menu"><span aria-hidden="true">✕</span></button>
     </div>
     <nav class="mt-8 flex flex-col gap-2">
       <a class="mobile-nav-link" href={resolve('guides/')} onclick={closeMobileNavigation}>Guides <span>↗</span></a>
@@ -345,8 +345,8 @@
       <a class="mobile-nav-link" href={resolve('about/')} onclick={closeMobileNavigation}>About <span>↗</span></a>
     </nav>
     <div class="mt-8 grid gap-2 border-t border-line pt-6">
-      <button type="button" class="mobile-nav-action" onclick={() => void openSearch()}>⌕ <span>Search the library</span> <kbd>⌘ K</kbd></button>
-      <button type="button" class="mobile-nav-action" onclick={openPreferences}>Aa <span>Reading settings</span></button>
+      <button type="button" class="mobile-nav-action" onclick={() => void openSearch()}><span aria-hidden="true">⌕</span> <span>Search the library</span> <kbd aria-hidden="true">⌘ K</kbd></button>
+      <button type="button" class="mobile-nav-action" onclick={openPreferences}><span aria-hidden="true">Aa</span> <span>Reading settings</span></button>
       <a class="mobile-nav-action" href="https://github.com/leenusdarnal/ForgeKit" target="_blank" rel="noreferrer">↗ <span>View on GitHub</span></a>
     </div>
     <p class="mt-auto text-xs leading-5 text-muted">A technology-neutral guide for building software with AI agents.</p>
@@ -461,7 +461,7 @@
       <h2 id="preferences-title" class="mt-1 text-xl font-semibold tracking-tight text-ink">Reading preferences</h2>
       <p class="mt-1 text-xs leading-5 text-muted">Saved only in this browser. No account required.</p>
     </div>
-    <button type="button" class="icon-button" onclick={closePreferences} aria-label="Close reading preferences">✕</button>
+    <button type="button" class="icon-button" onclick={closePreferences} aria-label="Close reading preferences"><span aria-hidden="true">✕</span></button>
   </div>
   <div class="space-y-5 p-5">
     <label class="preference-row">
