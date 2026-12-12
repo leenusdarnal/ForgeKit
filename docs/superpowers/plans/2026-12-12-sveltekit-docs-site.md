@@ -250,3 +250,5 @@ Exact package versions and action commit SHAs must be rechecked when implementin
 ## Execution Rulings
 
 - **Ruling (SvelteKit 3 configuration):** The original Task 2 file list included `site/svelte.config.js`. Current SvelteKit 3 migration guidance says that file is no longer supported and options must be passed to the `sveltekit()` Vite plugin. The plan now puts the adapter and `paths.base` in `site/vite.config.ts`; the cost if this ruling is wrong is limited to revisiting the config layout, not a runtime or content migration.
+
+- **Ruling (TypeScript compatibility):** The first lockfile bootstrap failed because `svelte-check@4.7.9` declares a peer range of TypeScript `^5.0.0 || ^6.0.0`, excluding TypeScript 7.0.2. The workspace now pins TypeScript 6.0.3, which lies inside the declared peer range. The cost if this is wrong is a tooling upgrade or compiler compatibility adjustment; do not bypass the peer check with `--force` or `--legacy-peer-deps`.
