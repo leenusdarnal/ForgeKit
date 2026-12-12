@@ -73,7 +73,7 @@
 - SvelteKit config reads `BASE_PATH` (default empty for local development) and passes it to `paths.base`. The `test` script runs Vitest; CI/focused runs pass `--run` to avoid watch mode.
 - Static adapter uses `fallback: '404.html'`; root layout exports `prerender = true` and `trailingSlash = 'always'`.
 
-- [ ] **Step 1: Create the minimum workspace and lockfile** with SvelteKit 3.x, Svelte 5, TypeScript, Vite, adapter-static 4.x, Marked, sanitize-html, Vitest, Playwright and axe-core. Pin exact compatible package versions in the generated lockfile; do not use floating versions in the committed manifest.
+- [ ] **Step 1: Create the minimum workspace and lockfile** with SvelteKit 3.5.2, Svelte 5, TypeScript, Vite, adapter-static 4.0.1, Marked, sanitize-html, Vitest, Playwright and axe-core. Pin exact compatible package versions in the generated lockfile; do not use floating versions in the committed manifest.
 - [ ] **Step 2: Add the static adapter and base-path configuration** in `site/svelte.config.js` and `site/src/routes/+layout.svelte`. Keep SSR enabled. Add a minimal route so the first build has a prerendered entry point.
 - [ ] **Step 3: Add ignore rules and developer instructions** for `site/node_modules/`, `site/.svelte-kit/`, `site/build/`, Playwright output and local reports. Document clean install and local run commands in `site/README.md`.
 - [ ] **Step 4: Verify the empty site workspace** with `cd site && npm ci && npm run check && BASE_PATH=/ForgeKit npm run build`. Expected: clean install, type/Svelte checks pass and adapter-static emits a build directory with the configured base path and `404.html`.
@@ -87,13 +87,12 @@
 - Create: `site/src/lib/server/markdown.ts`
 - Create: `site/src/lib/server/content.test.ts`
 - Create: `site/src/lib/server/markdown.test.ts`
-- Create: `site/src/lib/server/routes.test.ts`
 
 **Interfaces:**
 - `ContentRecord`: explicit `section`, `slug`, `sourcePath`, `summary`, `related` and optional `journeyStage` fields.
 - `Article`: a `ContentRecord` plus `title`, `markdown`, sanitized `html`, `plainText`, `headings` and computed `readingMinutes`.
 - `SearchDocument`: `title`, `section`, `href`, `headings: string[]` and full normalized `bodyText`, so matching is not limited to the opening excerpt.
-- `RouteEntry`: `{ section: string; slug: string }`; `SectionEntry`: `{ section: string }`.
+- `RouteEntry`: `{ section: string; slug: string }`; `SectionEntry`: `{ section: string }`. Duplicate route identifiers are rejected.
 - `loadArticles(repositoryRoot: string, records = contentCatalog): Promise<Article[]>`.
 - `loadArticle(section: string, slug: string, repositoryRoot: string, records = contentCatalog): Promise<Article | null>`.
 - `renderMarkdown(markdown: string): RenderedMarkdown`, where `RenderedMarkdown` contains sanitized HTML, plain text and heading records.
@@ -214,7 +213,7 @@
 - [ ] **Step 3: Add manual `pages.yml` deployment** with a build job and a separate deploy job. Use the official Pages configure/upload/deploy actions pinned to verified full commit SHAs. In the build job, pass `steps.pages.outputs.base_path` from `actions/configure-pages` into `BASE_PATH`; give the workflow top-level `contents: read` and `pages: read`, and put the only write permissions on the `deploy` job. Keep deploy behind a main-branch condition. Do not add push or pull-request deployment triggers.
 - [ ] **Step 4: Extend required-file validation and confirm the scoped permissions rule**. Re-run the permission tests from Task 1, including negative cases for top-level writes, wrong workflow, wrong job and extra write scopes.
 - [ ] **Step 5: Update the root README** with a clearly labelled documentation-site entry and a link to `site/README.md`. Document that the repository Markdown remains canonical and that publishing requires the owner to configure GitHub Pages and manually run the workflow.
-- [ ] **Step 6: Run repository checks** with `python -m unittest discover -s tests -v`, `python scripts/validate_repository.py`, and `cd site && npm ci && npm run check && npm test -- --run && npm run test:e2e && BASE_PATH=/ForgeKit npm run build`. Expected: all local checks pass.
+- [ ] **Step 6: Run repository checks** with `python -m unittest discover -s tests -v`, `python scripts/validate_repository.py`, and `cd site && npm ci && npm run check && npm test -- --run && npx playwright install --with-deps chromium && npm run test:e2e && BASE_PATH=/ForgeKit npm run build`. Expected: all local checks pass.
 - [ ] **Step 7: Commit** as `ci: validate and manually deploy the documentation site`.
 
 ### Task 8: Final branch audit and release handoff
@@ -226,8 +225,8 @@
 - [ ] **Step 2: Verify static artifacts**: every catalogue route exists, all internal links use the configured base path, `search-index.json` is present, `404.html` is generated, and unsafe Markdown test fixtures do not appear as executable output.
 - [ ] **Step 3: Run final checks**: `python -m unittest discover -s tests -v`, `python scripts/validate_repository.py`, and all site scripts from Task 7. Record full command outcomes.
 - [ ] **Step 4: Review GitHub Actions on the exact PR head**. Confirm both the required repository-validation job and site CI completed successfully; do not treat queued, skipped or stale-head runs as passing.
-- [ ] **Step 5: Open the implementation PR** with a concise summary, test evidence, preview/build artifact information where available, explicit note that Pages has not been published, and any remaining owner-side setup required.
-- [ ] **Step 6: Commit any final review fix separately** and re-run the relevant tests before handoff.
+- [ ] **Step 5: Commit any final review fix separately** and re-run the relevant tests before handoff.
+- [ ] **Step 6: Open the implementation PR** with a concise summary, test evidence, preview/build artifact information where available, explicit note that Pages has not been published, and any remaining owner-side setup required.
 
 ## Implementation References Checked (12 December 2026)
 
