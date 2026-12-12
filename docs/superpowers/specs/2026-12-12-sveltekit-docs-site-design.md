@@ -51,9 +51,23 @@ The navigation manifest may contain labels, grouping and ordering, but must poin
 
 ## Visual and interaction direction
 
-Use a restrained developer-documentation visual language: strong typography, generous reading width, high-contrast text, quiet surfaces, clear code blocks and a compact navigation system. Use a left sidebar on wide screens and an accessible collapsible navigation drawer on small screens. Keep the primary reading column dominant. Search should be easy to reach by keyboard and touch. Avoid decorative dashboards, oversized hero art, excessive gradients and marketing-style motion.
+Use a restrained but distinctive developer-documentation visual language: confident typography, generous reading width, high-contrast text, quiet layered surfaces, clear code blocks and a compact navigation system. The site should feel like a carefully designed developer workspace, not a generic marketing page or admin dashboard. Use a left sidebar on wide screens and an accessible collapsible navigation drawer on small screens. Keep the primary reading column dominant. Search should be easy to reach by keyboard and touch. Avoid oversized hero art, excessive gradients, noisy cards and marketing-style motion.
 
-Use semantic landmarks, a skip link, correctly nested headings, descriptive link text, keyboard-operable controls, focus indicators, accessible theme controls and sufficient contrast. Route changes must provide meaningful document titles and accessible focus/announcement behavior. Persist theme preference only where browser storage is available and avoid hydration mismatches.
+### Intuitive task-first experience
+
+- The home page should begin with a plain-language prompt such as **“What are you trying to do?”** and offer three clear routes: start a project, improve an existing project, or work with an AI agent. Each route should lead to a short, curated sequence of canonical ForgeKit guides and templates.
+- Keep a visible **Start here** path for first-time visitors. Show the next recommended reading step within that path, but do not add accounts, user tracking or stored completion progress.
+- Organize the global navigation around the user's tasks as well as the content types. Use plain labels, predictable placement and a clear active-page state; avoid forcing visitors to understand the repository's folder structure.
+- Make search a first-class navigation tool: support a visible search field, a Ctrl/Cmd+K shortcut, arrow-key result navigation, Enter to open and Escape to close. Results should show the matching page title, section and a useful excerpt. Search must remain local and work offline after the site loads.
+- Article pages should show reading time, breadcrumb context, a compact table of contents, previous/next links and a small **Next step** panel. Related links must be explicitly curated in the content manifest, never guessed or generated at runtime.
+- Make copying feel effortless: provide copy controls for code blocks and copy-ready templates, with accessible confirmation feedback. Include a direct **View source on GitHub** link so advanced users can inspect or edit the canonical Markdown.
+- Add a small **Quick actions** menu for common destinations (Get started, search, all skills, templates, repository source). It should be keyboard accessible and must not duplicate the entire navigation.
+
+### Signature details
+
+Use a subtle “project journey” visual on the home page: a compact sequence from **Understand → Plan → Build → Verify → Maintain**, linking each stage to the relevant canonical guides. This should reinforce ForgeKit's lifecycle approach without turning the page into a progress dashboard or prescribing a particular technology stack. Add clear, understated visual cues for copyable content, source links, estimated reading time and the next recommended step. Keep animation optional, brief and respectful of reduced-motion preferences.
+
+Use semantic landmarks, a skip link, correctly nested headings, descriptive link text, keyboard-operable controls, visible focus indicators, accessible theme controls and sufficient contrast. Route changes must provide meaningful document titles and accessible focus/announcement behavior. Persist theme preference only where browser storage is available and avoid hydration mismatches.
 
 ## Technical architecture
 
@@ -77,6 +91,8 @@ Use semantic landmarks, a skip link, correctly nested headings, descriptive link
 - Every navigation entry resolves to an existing canonical Markdown source.
 - Search finds titles and relevant body text without sending content to an external service.
 - Mobile navigation, keyboard navigation, theme switching and route changes are usable.
+- The task-first home routes, project-journey links, contextual next steps, copy controls and GitHub source links are functional and grounded in the canonical content manifest.
+- The Ctrl/Cmd+K search flow works with keyboard-only input, provides useful excerpts and can be dismissed with Escape.
 - Markdown rendering blocks unsafe HTML and unsafe links.
 - Existing Python unit tests and repository validation pass; new validator tests prove the workflow permission exception is narrow.
 - Site build and relevant link/accessibility checks pass in GitHub Actions on the pull request.
