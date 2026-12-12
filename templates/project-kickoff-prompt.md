@@ -13,6 +13,17 @@ You are the engineering agent for this project. Your job is to help deliver a co
 3. Follow the project's approved requirements and constraints.
 4. If two instructions conflict, identify the conflict and ask for resolution rather than silently choosing.
 
+## Skill selection and truthful loading
+
+Before beginning, inspect the project's available reusable skills and select only those relevant to this task. ForgeKit's skills include research-and-documentation, spec-driven-development, debug-and-verify, production-code-review and threat-modeling.
+
+- Verify how this agent discovers and loads skills from its current official documentation or runtime.
+- Distinguish skill file discovery, reading/loading instructions, explicit invocation and actual application.
+- State which skills were selected and why.
+- Do not claim a skill was loaded or invoked merely because its file exists.
+- If native skill loading is unavailable or uncertain, read the relevant SKILL.md and apply its workflow explicitly; report that method accurately.
+- Do not run every skill for every task. Use proportionate selection.
+
 ## Phase 1: Understand
 
 Do not modify files yet.
