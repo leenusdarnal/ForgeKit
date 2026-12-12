@@ -14,6 +14,7 @@ from scripts.validate_repository import (
     validate_skills,
     validate_required_ci_job_name,
     validate_workflow_action_pins,
+    validate_workflow_security,
 )
 
 
@@ -142,7 +143,7 @@ class SkillValidationTests(unittest.TestCase):
             path = Path(temp) / "SKILL.md"
             path.write_text(
                 "---\nname: sample-skill\ndescription: |\n"
-                "\\tA sufficiently detailed description for this reusable skill.\n"
+                "\tA sufficiently detailed description for this reusable skill.\n"
                 "---\n",
                 encoding="utf-8",
             )
@@ -249,6 +250,75 @@ class SkillValidationTests(unittest.TestCase):
     def test_all_required_skills_have_frontmatter(self) -> None:
         repo_root = Path(__file__).resolve().parents[1]
         self.assertGreaterEqual(validate_skills(repo_root), 5)
+
+
+class WorkflowSecurityValidationTests(unittest.TestCase):
+    def write_workflow(self, root: Path, content: str) -> None:
+        workflow = root / ".github" / "workflows"
+        workflow.mkdir(parents=True, exist_ok=True)
+        (workflow / "ci.yml").write_text(content, encoding="utf-8")
+
+    def safe_workflow(self) -> str:
+        return (
+            "name: CI\\n"
+            "on:\\n  pull_request:\\n    branches: [main]\\n"
+            "permissions:\\n  contents: read\\n"
+            "jobs:\\n  test:\\n    runs-on: ubuntu-latest\\n"
+            "    steps:\\n      - name: Checkout\\n"
+            "        uses: actions/checkout@0123456789abcdef0123456789abcdef01234567\\n"
+            "        with:\\n          persist-credentials: false\\n"
+        )
+
+    def test_accepts_least_privilege_workflow(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.safe_workflow())
+            validate_workflow_security(root)
+
+    def test_rejects_write_permissions(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.safe_workflow().replace(
+                "contents: read", "contents: write"
+            ))
+            with self.assertRaisesRegex(ValidationError, "must be read-only"):
+                validate_workflow_security(root)
+
+    def test_rejects_pull_request_target_trigger(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.safe_workflow().replace(
+                "pull_request:", "pull_request_target:"
+            ))
+            with self.assertRaisesRegex(ValidationError, "requires explicit security review"):
+                validate_workflow_security(root)
+
+    def test_rejects_workflow_run_trigger(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.safe_workflow().replace(
+                "pull_request:", "workflow_run:"
+            ))
+            with self.assertRaisesRegex(ValidationError, "requires explicit security review"):
+                validate_workflow_security(root)
+
+    def test_requires_top_level_permissions(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.safe_workflow().replace(
+                "permissions:\\n  contents: read\\n", ""
+            ))
+            with self.assertRaisesRegex(ValidationError, "explicit top-level"):
+                validate_workflow_security(root)
+
+    def test_requires_checkout_credentials_to_be_disabled(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.safe_workflow().replace(
+                "persist-credentials: false", "persist-credentials: true"
+            ))
+            with self.assertRaisesRegex(ValidationError, "persist-credentials: false"):
+                validate_workflow_security(root)
 
 
 class RepositoryConfigurationValidationTests(unittest.TestCase):
