@@ -22,7 +22,7 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 
 - [x] Document safe, user-approved tool and repository operations.
 - [x] Document how to adapt canonical instructions and portable skills across agents.
-- [ ] Validate skill discovery and use with at least two coding agents; tracked in [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2).
+- [x] Validate baseline skill discovery and use with at least two coding agents; evidence is recorded in the [Copilot report](CROSS-AGENT-COPILOT-REPORT.md) and [ChatGPT report](CROSS-AGENT-CHATGPT-REPORT.md), and completion is documented in [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2). The later skill quality-contract changes have not been re-tested across agents; any new trial requires explicit authorization.
 - [x] Add a technology-neutral worked example flowing from brief to specification, plan, implementation evidence and verification report. The example explicitly marks implementation/tests as not performed.
 
 ## Delivery and operations
@@ -30,10 +30,10 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 - [x] Add release readiness and project handover templates.
 - [x] Add a repeatable maintenance, dependency-update and project-retirement process.
 - [x] Complete a read-only pilot review of the five most recently committed non-forked owner repositories; see [PILOT-VALIDATION.md](PILOT-VALIDATION.md). This is a documentation/metadata/CI-evidence review, not a full code audit or end-to-end agent trial.
-- [ ] Complete end-to-end validation on at least two implemented projects using different technology stacks. Read-only repository reviews do not satisfy this item; the same bounded task must be executed, reviewed and tested with the selected coding agents.
+- [ ] Complete end-to-end validation on at least two implemented projects using different technology stacks. Read-only repository reviews do not satisfy this item; the same bounded task must be executed, reviewed and tested with the selected coding agents. Deferred: this would require a new agent trial, which has not been started.
 - [x] Complete a dated public-source review of the reference catalogue for reachability, ownership, licensing, maintenance signals, security/privacy caveats and pricing; see [REFERENCE-SOURCES.md](REFERENCE-SOURCES.md#7-dated-reference-catalogue-review-12-december-2026) and [PR #7](https://github.com/leenusdarnal/ForgeKit/pull/7). Recheck at least quarterly and before production adoption.
-- [x] Confirm GitHub reports main as a protected branch.
-- [ ] Verify the exact required status-check selection and enforcement; tracked in [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2).
+- [x] Confirm the active [Protect main branch ruleset](https://github.com/leenusdarnal/ForgeKit/rules/29303294) targets `refs/heads/main`, prevents deletion and non-fast-forward updates, and requires pull requests.
+- [x] Verify the exact required check and enforcement: `Validate repository structure, skills and tests` from GitHub Actions (integration ID `15368`) is required by the active ruleset. The intentionally failing [test PR #9](https://github.com/leenusdarnal/ForgeKit/pull/9) was closed unmerged after its required CI failed and GitHub reported merge blocking; see [CI run #48850256630](https://github.com/leenusdarnal/ForgeKit/actions/runs/48850256630) and the completed [governance issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2). The ruleset currently requires no approving review (`required_approving_review_count: 0`), and does not require the branch to be up to date (`strict_required_status_checks_policy: false`); these are explicit policy settings, not unverified assumptions.
 - [ ] Collect feedback and update the guide without turning examples into mandatory standards.
 
 ## Quality principle
