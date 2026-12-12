@@ -61,7 +61,7 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 
 ### Acceptance criteria
 
-- AC-01 (REQ-01, REQ-06): Given a valid title and HTTPS URL, when the user saves, then exactly one resource appears in the list.
+- AC-01 (REQ-01, REQ-06): Given a valid title and an absolute HTTP or HTTPS URL, when the user saves, then exactly one resource appears in the list.
 - AC-02 (REQ-02, REQ-07): Given a missing title or a title longer than 200 characters, when the user saves, then the system explains the validation error and creates no resource.
 - AC-03 (REQ-03, REQ-07): Given a relative, malformed or non-HTTP(S) URL, when the user saves, then the system rejects it and creates no resource.
 - AC-04 (REQ-05): Given an existing resource, when the user changes its status between read and unread, then the selected status is saved and remains correct after reload.
@@ -134,7 +134,7 @@ This example deliberately does not invent code, commit IDs, test output or deplo
 | AC-02 — Missing or overlong title creates no record | TEST-02: Validation test | Not run — no implementation |
 | AC-03 — Relative, malformed or unsupported URL rejected | TEST-03: Validation test | Not run — no implementation |
 | AC-04 — Read status survives reload | TEST-04: Integration test | Not run — no implementation |
-| AC-05 — Export is complete and parseable | TEST-05: Round-trip test | Not run — no implementation |
+| AC-05 — Export is complete and parseable | TEST-05: Export parser and completeness test | Not run — no implementation |
 | AC-06 — Title search returns matching resources | TEST-06: Search test | Not run — no implementation |
 | AC-07 — Optional note is retained when supplied | TEST-07: Persistence test | Not run — no implementation |
 
