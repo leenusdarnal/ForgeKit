@@ -123,6 +123,7 @@
     };
     media.addEventListener('change', updateSystemTheme);
     preferencesReady = true;
+    document.documentElement.dataset.forgekitReady = 'true';
 
     const handleGlobalKeydown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && (event.key.toLowerCase() === 'k' || event.code === 'KeyK')) {
