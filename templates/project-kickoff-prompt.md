@@ -46,12 +46,13 @@ Do not modify files yet.
 ## Phase 3: Plan
 
 Prepare a project-specific plan containing:
-- goals and explicit non-goals;
+- goals and explicit non-goals, linked to the project brief;
+- traceable IDs for outcomes, requirements, acceptance criteria, delivery slices and verification checks (use simple stable labels such as OUT-01, REQ-01, AC-01, SLICE-01 and TEST-01);
 - architecture and key interfaces;
 - milestones in small, independently verifiable slices;
 - dependencies and risks;
 - acceptance criteria for each slice;
-- tests and other verification evidence;
+- tests and other verification evidence, mapped back to acceptance criteria;
 - migration, rollout and rollback considerations.
 
 List what is blocked, what needs owner input and what can safely proceed. Ask only questions that block safe or correct progress.
@@ -88,9 +89,9 @@ After the plan is approved:
 ## Phase 6: Report
 
 Report:
-1. what changed and why;
+1. what changed and why, including the requirement and delivery-slice IDs addressed;
 2. acceptance criteria met and evidence;
-3. exact checks run and their results;
+3. exact checks run and their results, mapped to acceptance criteria where practical;
 4. checks not run and why;
 5. actual commit, CI or deployment references when available;
 6. unresolved defects, assumptions, limitations and risks;
