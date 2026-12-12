@@ -91,7 +91,7 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
   }
 
   const repositoryPath = href.startsWith('/')
-    ? posix.normalize(decodedPath.replace(/^\\/+/, ''))
+    ? posix.normalize(decodedPath.replace(/^\/+/, ''))
     : posix.normalize(posix.join(posix.dirname(sourcePath), decodedPath));
 
   if (
