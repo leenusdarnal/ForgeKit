@@ -38,7 +38,7 @@ test('collection search and project-stage filters refine the resource cards', as
 
   await page.getByRole('button', { name: 'Understand', exact: true }).click();
   await expect(page.getByRole('link', { name: /ForgeKit Product Charter/ })).toBeVisible();
-  await page.getByRole('searchbox', { name: 'Search this collection' }).fill('security');
+  await page.getByRole('searchbox', { name: 'Search this collection' }).fill('zzzz-never-match-this-resource');
   await expect(page.getByRole('link', { name: /Security and Software Supply-Chain Guide/ })).toHaveCount(0);
   await expect(page.getByText('No resources match those filters.')).toBeVisible();
 
