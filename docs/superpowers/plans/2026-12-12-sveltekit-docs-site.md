@@ -64,6 +64,7 @@
 - Create: `site/tsconfig.json`
 - Create: `site/src/app.html`
 - Create: `site/src/app.css`
+- Create: `site/src/routes/+layout.ts`
 - Create: `site/src/routes/+layout.svelte`
 - Create: `site/src/routes/+page.svelte` (minimal accessible placeholder, replaced in Task 5)
 - Create: `site/static/.nojekyll`
@@ -73,7 +74,7 @@
 **Interfaces:**
 - npm scripts: `dev`, `build`, `preview`, `check`, `test`, and `test:e2e`.
 - SvelteKit 3 configuration is passed through `sveltekit({...})` in `site/vite.config.ts`; no `svelte.config.js` is created. The `paths.base` value reads `BASE_PATH` for build/preview and is empty for development. The `test` script runs Vitest; CI/focused runs pass `--run` to avoid watch mode.
-- Static adapter uses `fallback: '404.html'`; root layout exports `prerender = true` and `trailingSlash = 'always'`.
+- Static adapter uses `fallback: '404.html'`; `site/src/routes/+layout.ts` exports `prerender = true` and `trailingSlash = 'always'`.
 
 - [ ] **Step 1: Create the minimum workspace and lockfile** with SvelteKit 3.5.2, Svelte 5, TypeScript, Vite, adapter-static 4.0.1, Marked, sanitize-html, Vitest, Playwright and axe-core. Pin exact compatible package versions in the generated lockfile; do not use floating versions in the committed manifest.
 - [ ] **Step 2: Add the static adapter and base-path configuration** in `site/svelte.config.js` and `site/src/routes/+layout.svelte`. Keep SSR enabled. Add a minimal route so the first build has a prerendered entry point.
