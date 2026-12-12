@@ -302,6 +302,19 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValidationError, "requires explicit security review"):
                 validate_workflow_security(root)
 
+    def test_rejects_untrusted_event_interpolation_in_shell(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workflow = self.safe_workflow().replace(
+                "persist-credentials: false\n",
+                "persist-credentials: false\n"
+                "      - name: Unsafe shell interpolation\n"
+                "        run: echo \"\${{ github.event.pull_request.title }}\"\n"
+            )
+            self.write_workflow(root, workflow)
+            with self.assertRaisesRegex(ValidationError, "must not be interpolated directly"):
+                validate_workflow_security(root)
+
     def test_requires_top_level_permissions(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
