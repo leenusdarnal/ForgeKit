@@ -3,6 +3,17 @@
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
+  let templateCopyStatus = $state('');
+
+  async function copyTemplateSource() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(data.article.markdown);
+      templateCopyStatus = 'Template copied';
+    } catch {
+      templateCopyStatus = 'Copy failed';
+    }
+  }
 </script>
 
 <svelte:head>
@@ -34,6 +45,15 @@
           rel="noreferrer"
           class="transition hover:text-brand"
         >View source on GitHub ↗</a>
+        {#if data.article.section === 'templates'}
+          <button
+            type="button"
+            class="font-semibold text-brand transition hover:underline"
+            onclick={() => void copyTemplateSource()}
+            aria-describedby="template-copy-status"
+          >Copy template</button>
+          <span id="template-copy-status" class="sr-only" role="status" aria-live="polite">{templateCopyStatus}</span>
+        {/if}
       </div>
     </header>
 
