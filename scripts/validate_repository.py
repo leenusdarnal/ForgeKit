@@ -24,6 +24,7 @@ REQUIRED_FILES = [
     "SECURITY.md",
     "AGENTS.md",
     "docs/PRODUCT-CHARTER.md",
+    "docs/FIRST-PROJECT-WORKFLOW.md",
     "docs/PROJECT-STARTER-GUIDE.md",
     "docs/PROJECT-SETUP.md",
     "docs/AI-AGENT-GUIDE.md",
