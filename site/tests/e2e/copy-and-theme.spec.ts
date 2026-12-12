@@ -33,3 +33,17 @@ test('code blocks have an accessible copy action', async ({ page, context }) => 
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain('prefersReducedMotion');
 });
+
+test('template pages provide a copy action for canonical Markdown', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('templates/project-brief/');
+
+  const copyButton = page.getByRole('button', { name: 'Copy template' });
+  await expect(copyButton).toBeVisible();
+  await copyButton.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Template copied' })).toBeVisible();
+
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied.length).toBeGreaterThan(80);
+  expect(copied).toContain('Project');
+});
