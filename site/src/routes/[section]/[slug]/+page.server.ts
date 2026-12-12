@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageServerLoad } from './$types';
-import { getArticleRouteEntries, loadArticle, loadArticles } from '$lib/server/content';
+import { getArticleRouteEntries, loadArticle, loadArticles } from '../../../lib/server/content';
 
 export const prerender = true;
 export const entries: EntryGenerator = () => getArticleRouteEntries();
