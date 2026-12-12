@@ -7,7 +7,7 @@ describe('content route entries', () => {
     const entries = getArticleRouteEntries();
 
     expect(entries).toHaveLength(contentCatalog.length);
-    expect(new Set(entries.map((entry) => `${entry.section}/${entry.slug}`).size).toBe(entries.length);
+    expect(new Set(entries.map((entry) => `${entry.section}/${entry.slug}`)).size).toBe(entries.length);
   });
 
   it('creates one section entry per distinct content section', () => {
