@@ -1,21 +1,29 @@
-name: ForgeKit site lockfile bootstrap
+name: ForgeKit site CI
 
 on:
   pull_request:
     branches: [main]
     paths:
-      - "site/package.json"
+      - "site/**"
+      - ".github/workflows/site-ci.yml"
+  push:
+    branches: [main]
+    paths:
       - "site/**"
       - ".github/workflows/site-ci.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: forgekit-site-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  bootstrap:
-    name: Generate and export npm lockfile (temporary)
+  site-validation:
+    name: Build and test documentation site
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -27,18 +35,14 @@ jobs:
         with:
           node-version: "26"
 
-      - name: Generate lockfile on the runner
+      - name: Install locked dependencies
         working-directory: site
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
-      - name: Export generated lockfile to the job log
-        run: |
-          python - <<'PY'
-          import base64
-          from pathlib import Path
+      - name: Run content-layer tests
+        working-directory: site
+        run: npm test -- --run src/lib/server
 
-          encoded = base64.b64encode(Path("site/package-lock.json").read_bytes()).decode("ascii")
-          for offset in range(0, len(encoded), 3600):
-              chunk = encoded[offset:offset + 3600]
-              print(f"LOCKCHUNK:{offset // 3600:04d}:{chunk}")
-          PY
+      - name: Check Svelte and TypeScript
+        working-directory: site
+        run: npm run check
