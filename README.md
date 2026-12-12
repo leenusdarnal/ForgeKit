@@ -36,6 +36,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 
 - [Product Charter](docs/PRODUCT-CHARTER.md)
 - [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md)
+- [Repository Setup Quick Guide](docs/PROJECT-SETUP.md)
 - [Complete project lifecycle](docs/PROJECT-STARTER-GUIDE.md)
 - [AI Agent Guide](docs/AI-AGENT-GUIDE.md)
 - [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md)
@@ -48,6 +49,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [Optional MCP integrations](docs/MCP-CONNECTIONS.md)
 - [Reference sources and owner-shared links](docs/REFERENCE-SOURCES.md)
 - [Repository audit](docs/REPOSITORY-AUDIT.md)
+- [ForgeKit roadmap](docs/REPOSITORY-ROADMAP.md)
 - [Owner-project pilot validation](docs/PILOT-VALIDATION.md)
 - [GitHub Copilot cross-agent validation](docs/CROSS-AGENT-COPILOT-REPORT.md)
 - [ChatGPT cross-agent validation](docs/CROSS-AGENT-CHATGPT-REPORT.md)
