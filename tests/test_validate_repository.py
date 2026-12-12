@@ -109,9 +109,9 @@ class SkillValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
             path.write_text(
-                "---\\nname: sample-skill\\nname: sample-skill\\n"
-                "description: A sufficiently detailed description for this reusable skill.\\n"
-                "---\\n",
+                "---\nname: sample-skill\nname: sample-skill\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "---\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValidationError, "duplicate frontmatter key"):
@@ -121,9 +121,9 @@ class SkillValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
             path.write_text(
-                "---\\nname: sample-skill\\nextra: value\\n"
-                "description: A sufficiently detailed description for this reusable skill.\\n"
-                "---\\n",
+                "---\nname: sample-skill\nextra: value\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "---\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValidationError, "unsupported frontmatter key"):
@@ -132,7 +132,7 @@ class SkillValidationTests(unittest.TestCase):
     def test_rejects_missing_description(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
-            path.write_text("---\\nname: sample-skill\\n---\\n", encoding="utf-8")
+            path.write_text("---\nname: sample-skill\n---\n", encoding="utf-8")
             with self.assertRaisesRegex(ValidationError, "missing required frontmatter"):
                 validate_skill_frontmatter(path, "sample-skill")
 
@@ -140,9 +140,9 @@ class SkillValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
             path.write_text(
-                "---\\nname: sample-skill\\ndescription: |\\n"
-                "\\tA sufficiently detailed description for this reusable skill.\\n"
-                "---\\n",
+                "---\nname: sample-skill\ndescription: |\n"
+                "\\tA sufficiently detailed description for this reusable skill.\n"
+                "---\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValidationError, "tabs are not allowed"):
@@ -152,9 +152,9 @@ class SkillValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
             path.write_text(
-                "---\\nname: sample-skill\\ndescription: |\\n"
-                " A sufficiently detailed description for this reusable skill.\\n"
-                "---\\n",
+                "---\nname: sample-skill\ndescription: |\n"
+                " A sufficiently detailed description for this reusable skill.\n"
+                "---\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValidationError, "indented by at least two spaces"):
