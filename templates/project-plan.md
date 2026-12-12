@@ -28,7 +28,7 @@
 
 ## Delivery phases
 
-### Phase 1 — [Name]
+### SLICE-01 — [Name]
 - Slice ID:
 - Related requirement / acceptance IDs:
 - Outcome:
@@ -38,7 +38,7 @@
 - Verification:
 - Risks and rollback:
 
-### Phase 2 — [Name]
+### SLICE-02 — [Name]
 - Slice ID:
 - Related requirement / acceptance IDs:
 - Outcome:
