@@ -77,7 +77,7 @@
 - Static adapter uses `fallback: '404.html'`; `site/src/routes/+layout.ts` exports `prerender = true` and `trailingSlash = 'always'`.
 
 - [ ] **Step 1: Create the minimum workspace and lockfile** with SvelteKit 3.5.2, Svelte 5, TypeScript, Vite, adapter-static 4.0.1, Marked, sanitize-html, Vitest, Playwright and axe-core. Pin exact compatible package versions in the generated lockfile; do not use floating versions in the committed manifest.
-- [ ] **Step 2: Add the static adapter and base-path configuration** in `site/svelte.config.js` and `site/src/routes/+layout.svelte`. Keep SSR enabled. Add a minimal route so the first build has a prerendered entry point.
+- [ ] **Step 2: Add the static adapter and base-path configuration** in `site/vite.config.ts` through the SvelteKit 3 `sveltekit({ adapter, paths })` plugin options. Keep SSR enabled. Add a minimal route so the first build has a prerendered entry point.
 - [ ] **Step 3: Add ignore rules and developer instructions** for `site/node_modules/`, `site/.svelte-kit/`, `site/build/`, Playwright output and local reports. Document clean install and local run commands in `site/README.md`.
 - [ ] **Step 4: Verify the empty site workspace** with `cd site && npm ci && npm run check && BASE_PATH=/ForgeKit npm run build`. Expected: clean install, type/Svelte checks pass and adapter-static emits a build directory with the configured base path and `404.html`.
 - [ ] **Step 5: Commit** as `build: add isolated SvelteKit static-site workspace`.
@@ -141,15 +141,6 @@
 
 **Files:**
 - Modify: `site/src/routes/+page.svelte`
-- Create: `site/src/lib/components/SiteNavigation.svelte`
-- Create: `site/src/lib/components/QuickActions.svelte`
-- Create: `site/src/lib/components/CommandPalette.svelte`
-- Create: `site/src/lib/components/ThemeToggle.svelte`
-- Create: `site/src/lib/components/CopyButton.svelte`
-- Create: `site/src/lib/actions/code-copy.ts`
-- Create: `site/src/lib/components/ProjectJourney.svelte`
-- Create: `site/src/lib/components/ArticleContents.svelte`
-- Create: `site/src/lib/components/NextStep.svelte`
 - Create: `site/src/lib/search/search.ts`
 - Create: `site/src/lib/search/search.test.ts`
 - Modify: `site/src/routes/[section]/+page.svelte`
@@ -160,19 +151,18 @@
 **Interfaces:**
 - `searchDocuments(index: SearchDocument[], query: string, limit = 8): SearchResult[]` is a pure local search function.
 - Command palette consumes the local `SearchDocument[]` endpoint, opens on Ctrl/Cmd+K, supports ArrowUp/ArrowDown, Enter and Escape, and restores focus to its trigger after closing.
-- `QuickActions.svelte` exposes a compact keyboard-accessible menu for Get Started, search, all skills, templates and repository source; it must not duplicate the full navigation.
-- `CopyButton.svelte` accepts explicit text and announces successful copying through an `aria-live` status.
-- `enhanceCodeBlocks(node: HTMLElement): { destroy(): void }` adds accessible copy controls to rendered `<pre>` blocks without allowing raw Markdown to inject buttons or event handlers.
-- Journey and NextStep links resolve only through catalogue route identifiers.
+- The global layout owns the sticky top navigation, animated mobile drawer, reader preference dialog and local search dialog.
+- Code enhancement adds accessible copy controls to sanitized rendered `<pre>` blocks; Markdown cannot inject controls or event handlers.
+- The article route loader derives previous/next and related entries only from explicit catalogue records. The article view renders its TOC and contextual next-step panel.
 
 - [ ] **Step 1: Write failing search tests** for case-insensitive matching, title/heading/body ranking, empty queries, useful snippets, result limits and no-results behavior.
 - [ ] **Step 2: Run search tests** with `cd site && npm test -- --run src/lib/search/search.test.ts`. Expected: fail before the pure search function exists.
 - [ ] **Step 3: Implement deterministic client-side search** without a network dependency beyond fetching the site's own prerendered index.
 - [ ] **Step 4: Build the home page around “What are you trying to do?”** with three direct paths—start a project, improve an existing project, or work with an AI agent—and a compact **Understand → Plan → Build → Verify → Maintain** journey linked to relevant guides.
-- [ ] **Step 5: Implement navigation and article reading flow**: persistent desktop sidebar, accessible mobile navigation, clear active state, a skip link, breadcrumbs, reading time, table of contents, previous/next links, curated Next step panel, meaningful document titles and route-change focus/announcement behavior, and a direct **View source on GitHub** link.
-- [ ] **Step 6: Implement the command palette and quick actions** with visible search, Ctrl/Cmd+K shortcut, arrow-key selection, Enter navigation, Escape dismissal, focus containment/restoration and useful title/section/excerpt result rows. Add the separate compact Quick actions menu for the curated destinations in the spec.
-- [ ] **Step 7: Implement copy actions and themes**. Provide copy controls for rendered code blocks and full copy-ready templates; use an accessible live status. Add light/dark theme choice with system preference fallback, persist the user's choice in browser storage when available, and avoid SSR hydration mismatch.
-- [ ] **Step 8: Apply the visual system**: calm high-contrast developer workspace, clear typography, restrained layered surfaces, generous reading width, polished spacing, responsive breakpoints, visible focus, and reduced-motion behavior. Avoid generic dashboard cards, oversized marketing art and excessive gradients. Use Svelte-native transitions for the mobile drawer (slide/fade with backdrop), active navigation indicator and command palette; keep them short, prevent layout shifts, and use `prefersReducedMotion` from `svelte/motion` to remove/reduce Web Animations API transitions. CSS animation rules must also honor `prefers-reduced-motion`.
+- [ ] **Step 5: Implement navigation and article reading flow**: sticky top navigation with clear active state, accessible animated mobile drawer, a skip link, breadcrumbs, reading time, table of contents, previous/next links, curated Next step panel, meaningful document titles and route-change announcement, and a direct **View source on GitHub** link.
+- [ ] **Step 6: Implement the command palette** with visible search, Ctrl/Cmd+K shortcut, arrow-key selection, Enter navigation, Escape dismissal, focus containment/restoration and useful title/section/excerpt result rows. On mobile, provide shortcuts to search and reader preferences within the navigation drawer rather than a second full menu.
+- [ ] **Step 7: Implement copy actions and reader preferences**. Add accessible code-copy controls and a copy action for canonical Markdown templates. Provide light/dark/system theme, text size, reading width and line spacing, validate persisted values, and keep preferences local to the browser. Avoid SSR hydration mismatch.
+- [ ] **Step 8: Apply the visual system**: calm high-contrast developer workspace, clear typography, restrained layered surfaces, generous reading width, polished spacing, responsive breakpoints, visible focus, and reduced-motion behavior. Use task-first cards and a linked project journey on the home page; use searchable/filterable cards with visible result counts and empty states in category pages. Avoid generic dashboards, oversized marketing art and excessive gradients. Use Svelte-native transitions for the mobile drawer and CSS transitions for focus/hover/dialog states; keep motion short, prevent layout shifts, and respect `prefersReducedMotion` from `svelte/motion` and CSS media queries.
 - [ ] **Step 9: Run unit and Svelte checks** with `cd site && npm test -- --run && npm run check`. Expected: search tests, component compilation and type checks pass.
 - [ ] **Step 10: Commit** as `feat: build task-first ForgeKit documentation UI`.
 
@@ -190,8 +180,8 @@
 - Playwright runs against the locally built static site using the `/ForgeKit/` base path.
 - axe-core checks the home page, one guide article and the command palette when open.
 
-- [ ] **Step 1: Write browser tests** for mobile navigation open/close animation, active-route indicator animation, command-palette entrance/exit, reduced-motion behavior, Ctrl/Cmd+K search keyboard flow, result navigation, Escape/focus restoration, Quick actions menu access, copy feedback, theme switching/persistence, reduced motion, route-change announcements and the base-path URL.
-- [ ] **Step 2: Add axe checks** for the home page, a long article and the open command palette; assert no serious or critical violations.
+- [ ] **Step 1: Write browser tests** for task-first home links, mobile navigation open/close, collection search and stage filters, command-palette keyboard flow, result navigation, Escape/focus restoration, copy feedback, reader preference persistence, reduced motion, route announcements and base-path URLs.
+- [ ] **Step 2: Add axe checks** for the home page, a long article and the open search dialog; assert no serious or critical violations.
 - [ ] **Step 3: Run the browser tests** with `cd site && npm run test:e2e`. Expected: test failures expose any missing interactions or accessibility issues.
 - [ ] **Step 4: Fix the observed defects** without suppressing axe rules or weakening assertions. Add regression coverage for each corrected issue.
 - [ ] **Step 5: Re-run all browser tests** with `cd site && npm run test:e2e`. Expected: all interaction and accessibility checks pass.
@@ -214,7 +204,7 @@
 - The repository validator's required-file list includes `site/package.json`, `site/package-lock.json`, `site/README.md`, the site entry route and both new workflows without changing the required CI job name.
 
 - [ ] **Step 1: Add the two workflow fixtures to validator tests** and confirm the existing validator rejects the Pages deploy permissions before the narrow exception.
-- [ ] **Step 2: Add `site-ci.yml`** using full SHA-pinned checkout and setup-node actions, Node 26 and reproducible npm install. Run `npm ci`, `npm run check`, `npm test -- --run`, `npx playwright install --with-deps chromium`, `npm run test:e2e` and `BASE_PATH=/ForgeKit npm run build`.
+- [ ] **Step 2: Add `site-ci.yml`** using full SHA-pinned checkout and setup-node actions, Node 26 and reproducible npm install. Run `npm ci`, the complete `npm test -- --run` suite, `npm run check`, `BASE_PATH=/ForgeKit npm run build`, `npx playwright install --with-deps chromium` and `npm run test:e2e`.
 - [ ] **Step 3: Add manual `pages.yml` deployment** with a build job and a separate deploy job. Use the official Pages configure/upload/deploy actions pinned to verified full commit SHAs. In the build job, pass `steps.pages.outputs.base_path` from `actions/configure-pages` into `BASE_PATH`; give the workflow top-level `contents: read` and `pages: read`, and put the only write permissions on the `deploy` job. Keep deploy behind a main-branch condition. Do not add push or pull-request deployment triggers.
 - [ ] **Step 4: Extend required-file validation and confirm the scoped permissions rule**. Re-run the permission tests from Task 1, including negative cases for top-level writes, wrong workflow, wrong job and extra write scopes.
 - [ ] **Step 5: Update the root README** with a clearly labelled documentation-site entry and a link to `site/README.md`. Document that the repository Markdown remains canonical and that publishing requires the owner to configure GitHub Pages and manually run the workflow.
