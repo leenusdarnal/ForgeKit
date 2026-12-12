@@ -38,3 +38,39 @@ Provide a concise decision brief:
 - implementation and verification consequences.
 
 This skill is language-, framework- and provider-neutral.
+
+## Inputs
+
+- The decision, implementation question or claim that needs evidence.
+- The project's requirements, constraints, current dependency versions and operating environment.
+- Any existing sources, research notes or decisions that must be checked.
+- The required freshness level for the decision.
+
+If the exact version, environment or decision context is unknown, identify that gap before drawing a compatibility conclusion.
+
+## Outputs
+
+Produce a decision brief containing:
+
+- research question and scope;
+- verified findings with source title, URL, publisher and access date;
+- exact product/library/specification versions and dates where relevant;
+- alternatives compared against stated project criteria;
+- recommendation and trade-offs, clearly labelled as analysis;
+- assumptions, conflicting evidence, unknowns and confidence limits;
+- implementation constraints and verification actions.
+
+For consequential decisions, keep a source ledger so another reviewer can reproduce the important checks.
+
+## Completion criteria
+
+The research task is complete only when the decision-relevant claims have traceable evidence, sources are appropriate to the claims, relevant version/date context is recorded, and unresolved uncertainty is visible. A list of search results alone is not a completed research brief.
+
+## Stop and escalate
+
+Stop and ask for clarification or owner input when the missing project context could reverse the recommendation, primary sources conflict on a high-impact point, licensing or regulatory interpretation is material, or a decision could cause data loss, security exposure or irreversible cost. State what is known and what evidence is missing.
+
+## Not a substitute for
+
+This skill does not approve product scope, make owner decisions, provide legal advice, certify security, or prove an implementation works. Use spec-driven development to turn findings into an approved plan, threat modeling for security scenarios, and verification to test the implemented result.
+
