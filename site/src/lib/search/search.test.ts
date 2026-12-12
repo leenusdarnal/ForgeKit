@@ -33,7 +33,8 @@ describe('searchDocuments', () => {
   it('matches case-insensitively across title, heading and body text', () => {
     expect(searchDocuments(index, 'PROJECT').map((item) => item.title)).toEqual([
       'Project brief',
-      'Project setup'
+      'Project setup',
+      'Quality gates'
     ]);
   });
 
