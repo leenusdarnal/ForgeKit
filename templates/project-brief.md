@@ -13,10 +13,16 @@ What problem are we solving? Describe the situation without prescribing a soluti
 Who experiences the problem? Include their needs, context and accessibility considerations.
 
 ## Desired outcomes
-What should users be able to achieve?
+Give each outcome a stable ID (for example, OUT-01) so later specifications, plans and verification reports can refer to it.
+
+- OUT-01 — [User-visible or operational outcome]
 
 ## Success measures
-How will we know the project is successful? Prefer observable measures.
+For each outcome, define how success will be observed. Prefer measurable or testable signals.
+
+| Outcome ID | Success measure | Baseline / target | How it will be measured |
+|---|---|---|---|
+| OUT-01 | [Measure] | [Known baseline / target / TBD] | [Method] |
 
 ## Scope
 ### In scope
@@ -46,6 +52,12 @@ List each assumption and how it can be verified.
 ## Open questions
 List only questions that affect scope, safety or key decisions.
 
+## Related artifacts
+- Feature specifications:
+- Delivery plan:
+- Decision records:
+
 ## Approval
 Owner:
 Date:
+Approval status / scope:

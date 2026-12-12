@@ -5,7 +5,9 @@ Quality gates are language- and tool-neutral. Select concrete commands and tools
 ## 1. Requirements and design
 
 - Every change maps to an approved requirement or documented maintenance need.
+- Verification reports identify which acceptance criteria were checked and link to actual evidence; unresolved criteria and accepted exceptions remain visible.
 - Acceptance criteria are observable and testable.
+- For work spanning multiple artifacts, maintain proportionate traceability from project outcomes to requirements, acceptance criteria, delivery slices, verification checks and evidence. Stable local IDs are sufficient; do not create paperwork for trivial changes.
 - Material assumptions, dependencies, interfaces and risks are documented.
 - Security, privacy, accessibility and failure behavior have been considered.
 - Threat modelling has been performed for sensitive, privileged or internet-exposed functionality.

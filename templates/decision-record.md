@@ -5,6 +5,8 @@
 - Date:
 - Status: Proposed / Accepted / Superseded
 - Owner:
+- Related project brief / requirement / specification IDs:
+- Supersedes / superseded by:
 
 ## Context
 What problem or constraint requires a decision?
@@ -30,7 +32,7 @@ What was chosen and why?
 Describe operational, security, cost, data, compatibility and maintenance consequences.
 
 ## Verification
-What evidence or experiment supports this decision?
+What evidence or experiment supports this decision? Record source links, exact versions, dates and experiment results where applicable. Distinguish planned validation from validation actually performed.
 
 ## Revisit conditions
 What new information would justify reconsidering it?

@@ -4,7 +4,9 @@
 
 ForgeKit helps take a project from an idea to a well-scoped, documented, tested and maintainable implementation—with an AI coding agent as a disciplined engineering partner.
 
-ForgeKit is intentionally guide-first. It is not an application scaffold, framework starter, programming-language template or prescribed technology stack. Use it with any language, framework, runtime, database, hosting provider or AI coding agent.
+ForgeKit is intentionally guide-first. Its core is the reusable project lifecycle guidance; optional evaluation capabilities assess whether agents follow that guidance, but do not replace it or turn ForgeKit into a universal agent leaderboard. It is not an application scaffold, framework starter, programming-language template or prescribed technology stack. Use it with any language, framework, runtime, database, hosting provider or AI coding agent.
+
+Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, boundaries, non-goals and decision principles.
 
 ## What ForgeKit provides
 
@@ -18,21 +20,26 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 
 ## Start here
 
-1. Read the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md).
-2. Fill in the [Project Brief](templates/project-brief.md).
-3. Adapt the [AI Agent Instructions](templates/agent-instructions.md) for the new repository.
-4. Read the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md).
-5. Copy and adapt the [Project Kickoff Prompt](templates/project-kickoff-prompt.md).
-6. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
-7. Use relevant skills from the skills directory throughout the project.
-8. Apply the [Quality Gates](docs/QUALITY-GATES.md) before merging and releasing.
-9. Complete the [Release Checklist](templates/release-checklist.md) and [Project Handover](templates/project-handover.md) where applicable.
+1. Read the [Product Charter](docs/PRODUCT-CHARTER.md) to understand ForgeKit's purpose and boundaries.
+2. Follow the [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) for the shortest practical setup path.
+3. Use the [Complete Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) for the full lifecycle and detailed rationale.
+4. Fill in the [Project Brief](templates/project-brief.md).
+5. Adapt the [AI Agent Instructions](templates/agent-instructions.md) for the new repository.
+6. Read the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md).
+7. Copy and adapt the [Project Kickoff Prompt](templates/project-kickoff-prompt.md).
+8. Ask the agent to inspect the repository and produce a project-specific plan before making substantial changes.
+9. Use only the skills relevant to the task; follow the [skill selection guide](docs/FIRST-PROJECT-WORKFLOW.md#3-choose-the-relevant-skills).
+10. Apply the [Quality Gates](docs/QUALITY-GATES.md) before merging and releasing.
+11. Complete the [Release Checklist](templates/release-checklist.md) and [Project Handover](templates/project-handover.md) where applicable.
 
 ## Quick navigation
 
+- [Product Charter](docs/PRODUCT-CHARTER.md)
+- [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md)
 - [Complete project lifecycle](docs/PROJECT-STARTER-GUIDE.md)
 - [AI Agent Guide](docs/AI-AGENT-GUIDE.md)
 - [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md)
+- [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md)
 - [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md)
 - [Technology and stack selection](docs/STACK-SELECTION.md)
 - [Architecture guide](docs/ARCHITECTURE.md)
@@ -65,11 +72,13 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 
 ## The five core skills
 
-1. Research and Documentation — verify facts, tools, versions and constraints using authoritative sources.
-2. Spec-Driven Development — turn requests into requirements, decisions, acceptance criteria and a delivery plan.
-3. Debug and Verify — find root causes, fix them minimally and prove the fix.
-4. Production Code Review — assess security, correctness, reliability, accessibility, maintainability and release readiness.
-5. Threat Modeling — identify assets, trust boundaries, credible threats, mitigations and verification.
+1. [Research and Documentation](skills/research-and-documentation/SKILL.md) — verify facts, tools, versions and constraints using authoritative sources.
+2. [Spec-Driven Development](skills/spec-driven-development/SKILL.md) — turn requests into requirements, decisions, acceptance criteria and a delivery plan.
+3. [Debug and Verify](skills/debug-and-verify/SKILL.md) — find root causes, fix them minimally and prove the fix.
+4. [Production Code Review](skills/production-code-review/SKILL.md) — assess security, correctness, reliability, accessibility, maintainability and release readiness.
+5. [Threat Modeling](skills/threat-modeling/SKILL.md) — identify assets, trust boundaries, credible threats, mitigations and verification.
+
+All five follow the [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md), which defines their required inputs, outputs, completion criteria and safety boundaries.
 
 ## Core promise
 

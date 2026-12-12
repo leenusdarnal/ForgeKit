@@ -29,7 +29,7 @@ Do not infer support from a filename used by another tool. Do not rely on old bl
 
 ## Reuse skills without assuming identical runtimes
 
-ForgeKit stores each reusable skill in a directory containing SKILL.md with a name and description in YAML frontmatter. The workflow text should remain portable and describe outcomes, required evidence and safety constraints rather than relying on one agent's private API.
+ForgeKit stores each reusable skill in a directory containing SKILL.md with a name and description in YAML frontmatter. Each skill defines its inputs, outputs, completion criteria, escalation boundaries and what it does not replace; see [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md). The workflow text should remain portable and describe outcomes, required evidence and safety constraints rather than relying on one agent's private API.
 
 When adapting skills:
 

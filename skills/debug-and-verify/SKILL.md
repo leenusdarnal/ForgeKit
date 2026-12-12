@@ -35,3 +35,41 @@ Do not guess, suppress symptoms or declare success without evidence. Preserve th
 ## When evidence is incomplete
 
 Stop before risky changes. State the evidence, uncertainty and safest next diagnostic step. Do not invent a root cause.
+
+## Inputs
+
+- The exact failure or unexpected behavior and its expected behavior.
+- Command or action, complete relevant logs, exit code and timestamp.
+- Commit/revision, environment, dependency versions and recent changes.
+- Reproduction steps, affected scope and known workarounds.
+- Relevant tests, CI run links or runtime evidence.
+
+If logs contain credentials or personal data, redact them before sharing or recording.
+
+## Outputs
+
+Produce a diagnosis record containing:
+
+- observed symptoms and reproduction status;
+- environment, revision and evidence examined;
+- the first meaningful failure and causal chain;
+- hypotheses tested and evidence for/against each;
+- confirmed root cause, or an explicit statement that it remains unknown;
+- minimal fix and regression coverage;
+- exact checks run, results and checks not run;
+- residual risk and next diagnostic action.
+
+Keep the original failure distinguishable from failures introduced during diagnosis or repair.
+
+## Completion criteria
+
+A fix is verified only when the original failure is retested against the intended revision/environment, relevant regression and surrounding checks pass, and the full diff is reviewed. If the original failure cannot be reproduced or target verification is unavailable, report the work as partially verified rather than complete.
+
+## Stop and escalate
+
+Stop before destructive data repair, production mutation, permission changes or costly operations without explicit authorization. Escalate when evidence suggests data corruption, active compromise, privacy exposure, safety impact or a failure beyond the authorized scope. Do not keep experimenting against production to force a reproduction.
+
+## Not a substitute for
+
+This skill does not replace incident command, forensic preservation, security incident response or a full production review. Use threat-modeling for systematic security risk analysis and production-code-review for independent assessment of the resulting change.
+

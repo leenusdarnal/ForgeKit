@@ -5,6 +5,8 @@
 - Project:
 - Version / release identifier:
 - Source commit:
+- Related project brief / specification IDs:
+- Verification report(s):
 - Target environment:
 - Release owner:
 - Planned date:
@@ -12,10 +14,11 @@
 ## Scope and readiness
 
 - [ ] Release scope and non-goals are clear.
+- [ ] Each in-scope acceptance criterion maps to a final verification result and evidence.
 - [ ] Acceptance criteria are met.
 - [ ] Known limitations and accepted risks are documented.
 - [ ] Complete diff and release artifacts have been reviewed.
-- [ ] Required approvals are recorded.
+- [ ] Required approvals are recorded, including explicit acceptance of any residual risk.
 
 ## Quality and security
 

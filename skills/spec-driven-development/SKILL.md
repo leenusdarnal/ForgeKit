@@ -45,3 +45,39 @@ For a new project or substantial change, use the relevant templates and cover:
 ## Completion
 
 A slice is complete only when its acceptance criteria are met, relevant verification has been performed, the diff has been reviewed and remaining limitations are disclosed.
+
+## Inputs
+
+- A project brief or feature request and the intended user outcome.
+- The current repository state, existing architecture and relevant instructions.
+- Constraints, dependencies, known risks, deadlines and owner decisions.
+- Existing acceptance criteria or tests, if any.
+
+For an incomplete request, first inspect available project context. Ask only for missing information that blocks safe or correct planning.
+
+## Outputs
+
+Produce the smallest useful specification and plan, with:
+
+- problem, users, goals and explicit non-goals;
+- confirmed requirements, assumptions and unresolved questions;
+- constraints, dependencies and important trust/data boundaries;
+- architecture decisions and alternatives where a decision is needed;
+- observable acceptance criteria, including important negative and failure cases;
+- small delivery slices with dependencies, verification evidence and rollback considerations;
+- owner approvals required before consequential work.
+
+Maintain traceability from each important outcome to a requirement, acceptance criterion and planned verification.
+
+## Completion criteria
+
+Planning is complete when the next slice is bounded, its acceptance criteria are observable, relevant risks and dependencies are explicit, and the owner knows which decisions require approval. A long specification is not inherently better than a concise one.
+
+## Stop and escalate
+
+Do not turn an unresolved assumption into an approved requirement. Pause when user intent conflicts, data ownership or authorization is unclear, a major architecture choice is not approved, or the plan implies destructive, irreversible, costly or externally visible work. Present the decision and its consequences.
+
+## Not a substitute for
+
+This skill does not implement the feature, prove feasibility, perform a threat assessment or verify code. Use research-and-documentation for uncertain external facts, threat-modeling for material security boundaries, and debug-and-verify or production-code-review during implementation and release.
+

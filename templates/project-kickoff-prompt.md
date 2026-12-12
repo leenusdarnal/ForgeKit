@@ -13,6 +13,17 @@ You are the engineering agent for this project. Your job is to help deliver a co
 3. Follow the project's approved requirements and constraints.
 4. If two instructions conflict, identify the conflict and ask for resolution rather than silently choosing.
 
+## Skill selection and truthful loading
+
+Before beginning, inspect the project's available reusable skills and select only those relevant to this task. ForgeKit's skills include research-and-documentation, spec-driven-development, debug-and-verify, production-code-review and threat-modeling.
+
+- Verify how this agent discovers and loads skills from its current official documentation or runtime.
+- Distinguish skill file discovery, reading/loading instructions, explicit invocation and actual application.
+- State which skills were selected and why.
+- Do not claim a skill was loaded or invoked merely because its file exists.
+- If native skill loading is unavailable or uncertain, read the relevant SKILL.md and apply its workflow explicitly; report that method accurately.
+- Do not run every skill for every task. Use proportionate selection.
+
 ## Phase 1: Understand
 
 Do not modify files yet.
@@ -35,12 +46,13 @@ Do not modify files yet.
 ## Phase 3: Plan
 
 Prepare a project-specific plan containing:
-- goals and explicit non-goals;
+- goals and explicit non-goals, linked to the project brief;
+- traceable IDs for outcomes, requirements, acceptance criteria, delivery slices and verification checks (use simple stable labels such as OUT-01, REQ-01, AC-01, SLICE-01 and TEST-01);
 - architecture and key interfaces;
 - milestones in small, independently verifiable slices;
 - dependencies and risks;
 - acceptance criteria for each slice;
-- tests and other verification evidence;
+- tests and other verification evidence, mapped back to acceptance criteria;
 - migration, rollout and rollback considerations.
 
 List what is blocked, what needs owner input and what can safely proceed. Ask only questions that block safe or correct progress.
@@ -77,9 +89,9 @@ After the plan is approved:
 ## Phase 6: Report
 
 Report:
-1. what changed and why;
+1. what changed and why, including the requirement and delivery-slice IDs addressed;
 2. acceptance criteria met and evidence;
-3. exact checks run and their results;
+3. exact checks run and their results, mapped to acceptance criteria where practical;
 4. checks not run and why;
 5. actual commit, CI or deployment references when available;
 6. unresolved defects, assumptions, limitations and risks;
