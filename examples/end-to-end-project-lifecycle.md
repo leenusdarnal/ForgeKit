@@ -56,6 +56,8 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 5. REQ-05 (OUT-03): The system records creation time and read status.
 6. REQ-06 (OUT-01): The resource is visible in the list after successful save.
 7. REQ-07 (OUT-01): Failed validation does not create a partial record.
+8. REQ-08 (OUT-02): The user can search saved resources by title.
+9. REQ-09 (OUT-04): The user can export all saved resources in the documented portable format.
 
 ### Acceptance criteria
 
@@ -63,7 +65,8 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 - AC-02 (REQ-02, REQ-07): Given a missing title, when the user saves, then the system explains the error and creates no resource.
 - AC-03 (REQ-03, REQ-07): Given a non-HTTP(S) URL, when the user saves, then the system rejects it and creates no resource.
 - AC-04 (REQ-05): Given an existing resource, when the user marks it read, then its read status changes and remains correct after reload.
-- AC-05 (OUT-04): Given a list of resources, when the user exports, then the export contains every saved resource and can be parsed by the documented format.
+- AC-05 (REQ-09): Given a list of resources, when the user exports, then the export contains every saved resource and can be parsed by the documented format.
+- AC-06 (REQ-08): Given saved resources, when the user searches by title, then matching resources are returned and non-matching resources are excluded.
 
 ### Failure and security considerations
 
@@ -93,7 +96,7 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 - Rollback: remove the new save path without altering existing data.
 
 ### SLICE-02 — List, search and read status
-- Related IDs: OUT-02, OUT-03, REQ-05; AC-04
+- Related IDs: OUT-02, OUT-03, REQ-05, REQ-08; AC-04, AC-06
 - Outcome: the user can retrieve and update saved resources.
 - Acceptance: title search returns matching items; read status survives reload.
 - Verification: unit and persistence tests, including empty and large lists.
@@ -101,7 +104,7 @@ Out of scope: shared accounts, social features, automatic article scraping, AI s
 - Rollback: restore the previous record state from the change transaction or backup.
 
 ### SLICE-03 — Export and release
-- Related IDs: OUT-04; AC-05
+- Related IDs: OUT-04, REQ-09; AC-05
 - Outcome: the user can leave the tool without losing their data.
 - Acceptance: exported records are complete and parseable.
 - Verification: round-trip export/import tests with special characters, empty notes and multiple records.
@@ -126,11 +129,12 @@ This example deliberately does not invent code, commit IDs, test output or deplo
 
 | Acceptance criterion | Method | Result in this teaching example |
 |---|---|---|
-| AC-01 — Valid resource saves exactly once | Persistence test | Not run — no implementation |
-| AC-02 — Missing title creates no record | Validation test | Not run — no implementation |
-| AC-03 — Unsupported URL scheme rejected | Validation test | Not run — no implementation |
-| AC-04 — Read status survives reload | Integration test | Not run — no implementation |
-| AC-05 — Export is complete and parseable | Round-trip test | Not run — no implementation |
+| AC-01 — Valid resource saves exactly once | TEST-01: Persistence test | Not run — no implementation |
+| AC-02 — Missing title creates no record | TEST-02: Validation test | Not run — no implementation |
+| AC-03 — Unsupported URL scheme rejected | TEST-03: Validation test | Not run — no implementation |
+| AC-04 — Read status survives reload | TEST-04: Integration test | Not run — no implementation |
+| AC-05 — Export is complete and parseable | TEST-05: Round-trip test | Not run — no implementation |
+| AC-06 — Title search returns matching resources | TEST-06: Search test | Not run — no implementation |
 
 **Conclusion:** Specification and delivery plan demonstrated. Implementation and verification are not performed. This is not a release approval.
 
@@ -138,10 +142,10 @@ This example deliberately does not invent code, commit IDs, test output or deplo
 
 | Brief outcome | Requirement | Acceptance evidence | Delivery slice |
 |---|---|---|---|
-| OUT-01 — Save resources | REQ-01–REQ-04, REQ-06–REQ-07 | AC-01–AC-03 | SLICE-01 |
-| OUT-02 — Find resources | List and title search requirement (to be assigned REQ ID in a full spec) | Search tests (not run) | SLICE-02 |
-| OUT-03 — Track reading | REQ-05 | AC-04 | SLICE-02 |
-| OUT-04 — Keep ownership of data | Export requirement (to be assigned REQ ID in a full spec) | AC-05 | SLICE-03 |
+| OUT-01 — Save resources | REQ-01–REQ-04, REQ-06–REQ-07 | AC-01–AC-03 / TEST-01–TEST-03 | SLICE-01 |
+| OUT-02 — Find resources | REQ-08 | AC-06 / TEST-06 | SLICE-02 |
+| OUT-03 — Track reading | REQ-05 | AC-04 / TEST-04 | SLICE-02 |
+| OUT-04 — Keep ownership of data | REQ-09 | AC-05 / TEST-05 | SLICE-03 |
 
 ## 8. Traceability conventions
 
