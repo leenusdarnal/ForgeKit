@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
@@ -20,7 +20,7 @@
 
 <main class="mx-auto w-full max-w-6xl px-6 py-14 sm:px-10">
   <div class="mb-10 max-w-2xl motion-enter">
-    <a href={base + '/'} class="text-sm font-medium text-muted transition hover:text-brand">ForgeKit / Home</a>
+    <a href={resolve('')} class="text-sm font-medium text-muted transition hover:text-brand">ForgeKit / Home</a>
     <p class="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-brand">Explore the library</p>
     <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
       {sectionNames[data.section] ?? data.section}
@@ -33,7 +33,7 @@
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {#each data.articles as article}
       <a
-        href={base + '/' + article.section + '/' + article.slug + '/'}
+        href={resolve(article.section + '/' + article.slug + '/')}
         class="group rounded-2xl border border-line bg-white/85 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/5 motion-safe:animate-[forgekit-enter_420ms_var(--ease-smooth)_both]"
       >
         <div class="mb-5 flex items-center justify-between">
