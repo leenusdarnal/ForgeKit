@@ -10,8 +10,8 @@
     parseReadingPreferences,
     resolveTheme,
     type ReadingPreferences
-  } from '$lib/preferences/reading';
-  import { searchDocuments, type SearchResult } from '$lib/search/search';
+  } from '../lib/preferences/reading';
+  import { searchDocuments, type SearchResult } from '../lib/search/search';
   import type { SearchDocument } from '../lib/server/content';
   import '../app.css';
 
@@ -280,6 +280,11 @@
       <span aria-hidden="true" class="text-lg text-brand">⌕</span>
       <input
         id="forgekit-search"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={searchResults.length > 0}
+        aria-controls="search-results"
+        aria-activedescendant={searchResults[selectedResult] ? 'search-option-' + selectedResult : undefined}
         bind:this={searchInput}
         bind:value={searchQuery}
         onkeydown={handleSearchKeydown}
@@ -293,7 +298,7 @@
     </div>
     <p class="mt-2 text-[11px] text-muted">Use ↑ ↓ to move, Enter to open. Search titles, headings and article text.</p>
   </div>
-  <div class="max-h-[min(55vh,26rem)] overflow-y-auto p-2" aria-live="polite">
+  <div id="search-results" role="listbox" aria-label="ForgeKit search results" class="max-h-[min(55vh,26rem)] overflow-y-auto p-2" aria-live="polite">
     {#if searchLoading}
       <p class="px-4 py-8 text-center text-sm text-muted">Loading the library…</p>
     {:else if searchError}
@@ -304,6 +309,8 @@
       {#each searchResults as result, index}
         <button
           type="button"
+          id={'search-option-' + index}
+          role="option"
           class="search-result"
           class:search-result-active={index === selectedResult}
           aria-selected={index === selectedResult}
