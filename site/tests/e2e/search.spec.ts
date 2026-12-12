@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('Ctrl or Command K opens semantic local search and Enter navigates to a result', async ({ page }) => {
   await page.goto('/');
+  await page.waitForFunction(() => document.documentElement.dataset.forgekitReady === 'true');
   await page.keyboard.press('Control+k');
 
   const dialog = page.getByRole('dialog', { name: 'Search the ForgeKit library' });
