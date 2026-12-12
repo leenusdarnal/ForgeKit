@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { renderMarkdown } from './markdown';
+
+describe('renderMarkdown', () => {
+  it('preserves common Markdown structures and safe links', () => {
+    const result = renderMarkdown(
+      '# Main title\n\n## A section\n\n- One\n- Two\n\n`code` and [safe](https://example.com).'
+    );
+
+    expect(result.html).toContain('<h1');
+    expect(result.html).toContain('<ul>');
+    expect(result.html).toContain('<code>code</code>');
+    expect(result.html).toContain('href="https://example.com"');
+    expect(result.headings.map((heading) => heading.text)).toEqual(['Main title', 'A section']);
+  });
+
+  it('strips executable raw HTML and inline event handlers', () => {
+    const result = renderMarkdown(
+      '<script>alert(1)</script><img src="https://example.com/x.png" onerror="alert(2)"><p onclick="alert(3)">Safe text</p>'
+    );
+
+    expect(result.html).not.toMatch(/<script|onerror|onclick|alert\(/i);
+    expect(result.html).toContain('Safe text');
+  });
+
+  it('rejects unsafe URL schemes and protocol-relative links', () => {
+    const result = renderMarkdown(
+      '[script](javascript:alert(1)) [data](data:text/html,evil) [protocol](//evil.example)'
+    );
+
+    expect(result.html).not.toContain('javascript:');
+    expect(result.html).not.toContain('data:text/html');
+    expect(result.html).not.toContain('href="//evil.example"');
+  });
+
+  it('ignores raw HTML elements entirely instead of trusting embedded markup', () => {
+    const result = renderMarkdown('<div><strong>unsafe wrapper</strong></div>\n\n# Visible heading');
+
+    expect(result.html).not.toContain('<div>');
+    expect(result.html).toContain('<h1');
+    expect(result.plainText).toContain('Visible heading');
+  });
+
+  it('creates stable unique anchors for duplicate and Unicode headings', () => {
+    const result = renderMarkdown('# Über Guide\n\n## Über Guide\n\n## Über Guide');
+
+    expect(result.headings.map((heading) => heading.id)).toEqual([
+      'über-guide',
+      'über-guide-1',
+      'über-guide-2'
+    ]);
+    expect(result.headings.map((heading) => heading.depth)).toEqual([1, 2, 2]);
+  });
+});
