@@ -60,7 +60,7 @@ export function searchDocuments(
       results.push({
         ...document,
         score,
-        excerpt: document.excerpt || makeExcerpt(document.bodyText, tokens)
+        excerpt: makeExcerpt(document.bodyText, tokens)
       });
     }
   }
