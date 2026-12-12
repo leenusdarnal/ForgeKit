@@ -148,6 +148,20 @@ class SkillValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValidationError, "missing or empty"):
                 validate_skill_sections(path)
 
+    def test_accepts_contract_content_under_subheadings(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "## Inputs\\n"
+                "### Required context\\nProject brief.\\n"
+                "## Outputs\\nArtifact.\\n"
+                "## Completion criteria\\nEvidence.\\n"
+                "## Stop and escalate\\nRisk.\\n"
+                "## Not a substitute for\\nBoundaries.\\n",
+                encoding="utf-8",
+            )
+            validate_skill_sections(path)
+
     def test_rejects_empty_contract_section(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
