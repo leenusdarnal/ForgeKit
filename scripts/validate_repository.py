@@ -152,15 +152,30 @@ def _frontmatter_descriptions(frontmatter: str) -> list[str]:
 
 
 def validate_skill_sections(path: Path) -> None:
-    """Require every skill to define its input, output and safety contract."""
-    content = path.read_text(encoding="utf-8")
-    headings = set(
-        re.findall(r"^## (.+?)\s*$", content, flags=re.MULTILINE)
-    )
-    missing = [section for section in REQUIRED_SKILL_SECTIONS if section not in headings]
+    """Require each contract section to exist outside code fences and contain content."""
+    lines = _without_code(path.read_text(encoding="utf-8").splitlines())
+    sections: dict[str, list[str]] = {}
+    current_heading: str | None = None
+
+    for line in lines:
+        heading = re.match(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$", line)
+        if heading:
+            level = len(heading.group(1))
+            title = heading.group(2).strip()
+            if level == 2:
+                current_heading = title
+                sections.setdefault(title, [])
+            continue
+        if current_heading is not None:
+            sections[current_heading].append(line)
+
+    missing = [
+        section for section in REQUIRED_SKILL_SECTIONS
+        if section not in sections or not any(line.strip() for line in sections[section])
+    ]
     if missing:
         raise ValidationError(
-            f"{path}: missing required skill sections: {', '.join(missing)}"
+            f"{path}: missing or empty required skill sections: {', '.join(missing)}"
         )
 
 
@@ -330,14 +345,58 @@ def validate_agent_skill_references(root: Path = ROOT) -> int:
         content,
         flags=re.MULTILINE,
     )
-    if not references:
-        raise ValidationError("AGENTS.md: no skill file references found")
+    expected = {f"skills/{name}/SKILL.md" for name in REQUIRED_SKILLS}
+    actual = set(references)
+    missing = sorted(expected - actual)
+    duplicates = sorted({item for item in references if references.count(item) > 1})
+    if missing:
+        raise ValidationError(
+            "AGENTS.md: required skill references missing: " + ", ".join(missing)
+        )
+    if duplicates:
+        raise ValidationError(
+            "AGENTS.md: duplicate skill references: " + ", ".join(duplicates)
+        )
 
     for reference in references:
         if not (root / reference).is_file():
             raise ValidationError(f"AGENTS.md: referenced skill file is missing: {reference}")
 
     return len(references)
+
+
+def validate_required_ci_job_name(root: Path = ROOT) -> None:
+    """Protect the exact GitHub Actions job name required by the main ruleset."""
+    workflow = root / ".github" / "workflows" / "ci.yml"
+    lines = workflow.read_text(encoding="utf-8").splitlines()
+    in_jobs = False
+    in_required_job = False
+    found_name = False
+
+    for line in lines:
+        if line == "jobs:":
+            in_jobs = True
+            continue
+        if not in_jobs:
+            continue
+        if re.match(r"^\S", line):
+            break
+        if re.match(r"^  [A-Za-z0-9_-]+:\s*$", line):
+            in_required_job = line.strip() == "repository-validation:"
+            continue
+        if in_required_job:
+            match = re.match(r"^    name:\s*(.*?)\s*$", line)
+            if match:
+                found_name = match.group(1).strip('"') == (
+                    "Validate repository structure, skills and tests"
+                )
+                break
+
+    if not found_name:
+        raise ValidationError(
+            ".github/workflows/ci.yml: required job name must remain "
+            "'Validate repository structure, skills and tests'"
+        )
 
 
 def validate_workflow_action_pins(root: Path = ROOT) -> int:
