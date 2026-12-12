@@ -390,7 +390,7 @@
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={searchResults.length > 0}
-        aria-controls="search-results"
+        aria-controls={searchResults.length > 0 ? 'search-results' : undefined}
         aria-activedescendant={searchResults[selectedResult] ? 'search-option-' + selectedResult : undefined}
         bind:this={searchInput}
         bind:value={searchQuery}
@@ -405,14 +405,20 @@
     </div>
     <p class="mt-2 text-[11px] text-muted">Use ↑ ↓ to move, Enter to open. Search titles, headings and article text.</p>
   </div>
-  <div id="search-results" role="listbox" aria-label="ForgeKit search results" class="max-h-[min(55vh,26rem)] overflow-y-auto p-2" aria-live="polite">
-    {#if searchLoading}
+  {#if searchLoading}
+    <div class="max-h-[min(55vh,26rem)] p-2" aria-live="polite">
       <p class="px-4 py-8 text-center text-sm text-muted">Loading the library…</p>
-    {:else if searchError}
+    </div>
+  {:else if searchError}
+    <div class="max-h-[min(55vh,26rem)] p-2" role="status">
       <p class="px-4 py-8 text-center text-sm text-muted">Search could not load. Check your connection and try again.</p>
-    {:else if searchQuery.trim() && searchResults.length === 0}
+    </div>
+  {:else if searchQuery.trim() && searchResults.length === 0}
+    <div class="max-h-[min(55vh,26rem)] p-2" role="status">
       <p class="px-4 py-8 text-center text-sm text-muted">No matches. Try a different phrase.</p>
-    {:else if searchResults.length > 0}
+    </div>
+  {:else if searchResults.length > 0}
+    <div id="search-results" role="listbox" aria-label="ForgeKit search results" class="max-h-[min(55vh,26rem)] overflow-y-auto p-2">
       {#each searchResults as result, index}
         <button
           type="button"
@@ -434,13 +440,15 @@
           <span aria-hidden="true" class="text-muted">↵</span>
         </button>
       {/each}
-    {:else}
+    </div>
+  {:else}
+    <div class="max-h-[min(55vh,26rem)] p-2">
       <div class="px-4 py-8 text-center">
         <p class="text-sm font-medium text-ink">Find your next step.</p>
         <p class="mt-1 text-xs text-muted">Search the guides, skills, templates and examples.</p>
       </div>
-    {/if}
-  </div>
+    </div>
+  {/if}
   <div class="flex items-center justify-between border-t border-line px-4 py-3 text-[10px] text-muted">
     <span>ForgeKit local search</span>
     <span>{searchIndex.length} resources indexed</span>
