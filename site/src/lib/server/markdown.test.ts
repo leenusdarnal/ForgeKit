@@ -16,11 +16,12 @@ describe('renderMarkdown', () => {
 
   it('strips executable raw HTML and inline event handlers', () => {
     const result = renderMarkdown(
-      '<script>alert(1)</script><img src="https://example.com/x.png" onerror="alert(2)"><p onclick="alert(3)">Safe text</p>'
+      '<script>alert(1)</script><img src="https://example.com/x.png" onerror="alert(2)"><p onclick="alert(3)">Unsafe raw text</p>\n\nSafe Markdown text.'
     );
 
     expect(result.html).not.toMatch(/<script|onerror|onclick|alert\(/i);
-    expect(result.html).toContain('Safe text');
+    expect(result.html).toContain('Safe Markdown text');
+    expect(result.html).not.toContain('Unsafe raw text');
   });
 
   it('rejects unsafe URL schemes and protocol-relative links', () => {
