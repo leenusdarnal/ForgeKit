@@ -4,6 +4,7 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 
 ## Guide foundation
 
+- [x] Publish a product charter preserving the guide-first core and defining agent-work evaluation as an optional supporting capability; see [PRODUCT-CHARTER.md](PRODUCT-CHARTER.md).
 - [x] Define ForgeKit as language-agnostic and guide-first.
 - [x] Provide shared agent instructions and the mandatory Make No Mistakes standard.
 - [x] Provide a full project lifecycle guide, technology-selection guidance and architecture principles.
