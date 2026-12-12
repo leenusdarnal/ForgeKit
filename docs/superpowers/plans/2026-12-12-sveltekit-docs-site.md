@@ -87,14 +87,18 @@
 - Create: `site/src/lib/server/markdown.ts`
 - Create: `site/src/lib/server/content.test.ts`
 - Create: `site/src/lib/server/markdown.test.ts`
+- Create: `site/src/lib/server/routes.test.ts`
 
 **Interfaces:**
 - `ContentRecord`: explicit `section`, `slug`, `sourcePath`, `summary`, `related` and optional `journeyStage` fields.
 - `Article`: a `ContentRecord` plus `title`, `markdown`, sanitized `html`, `plainText`, `headings` and computed `readingMinutes`.
+- `SearchDocument`: `title`, `section`, `href`, `headings: string[]` and full normalized `bodyText`, so matching is not limited to the opening excerpt.
+- `RouteEntry`: `{ section: string; slug: string }`; `SectionEntry`: `{ section: string }`.
 - `loadArticles(repositoryRoot: string, records = contentCatalog): Promise<Article[]>`.
 - `loadArticle(section: string, slug: string, repositoryRoot: string, records = contentCatalog): Promise<Article | null>`.
 - `renderMarkdown(markdown: string): RenderedMarkdown`, where `RenderedMarkdown` contains sanitized HTML, plain text and heading records.
-- `buildSearchIndex(articles: Article[]): SearchDocument[]`, with title, section, route, heading text and a short body excerpt.
+- `buildSearchIndex(articles: Article[]): SearchDocument[]`, with title, section, route, heading text and normalized body text.
+- `getArticleRouteEntries(records = contentCatalog): RouteEntry[]` and `getSectionRouteEntries(records = contentCatalog): SectionEntry[]`.
 
 - [ ] **Step 1: Write failing catalogue tests** for successful loading of a known document, missing source files, unknown routes, traversal paths and symlink escape. The catalogue must include the five skills and curated entries from `docs/`, `templates/` and `examples/`; exclude build instructions and internal-only implementation artifacts unless explicitly approved for publication.
 - [ ] **Step 2: Write failing Markdown tests** proving that headings, code, safe links and lists survive rendering, while script tags, inline event handlers, unsafe URL schemes and unsafe embedded HTML are removed. Test duplicate and Unicode heading IDs.
@@ -108,6 +112,7 @@
 ### Task 4: Add prerendered content routes and route discovery
 
 **Files:**
+- Test: `site/src/lib/server/routes.test.ts`
 - Create: `site/src/routes/[section]/+page.server.ts`
 - Create: `site/src/routes/[section]/+page.svelte`
 - Create: `site/src/routes/[section]/[slug]/+page.server.ts`
@@ -118,14 +123,14 @@
 - Modify: `site/src/routes/+layout.svelte`
 
 **Interfaces:**
-- Section route exposes a generated `entries()` list for each catalogue section and loads its article summaries.
-- Article route exposes `entries()` for every `{ section, slug }` in the catalogue and returns one Article or a 404.
+- Section route exposes a generated `entries()` list from `getSectionRouteEntries()` and loads its article summaries.
+- Article route exposes `entries()` from `getArticleRouteEntries()` for every `{ section, slug }` in the catalogue and returns one Article or a 404.
 - `GET /search-index.json` returns the deterministic `SearchDocument[]` generated in Task 3 and is prerendered.
 - All internal links use SvelteKit's base-path-aware path helpers.
 
-- [ ] **Step 1: Add route tests** that compare all catalogue routes to generated static routes, verify each article route renders its own title/source, and verify an unknown route produces a not-found response/page.
-- [ ] **Step 2: Run route tests** with `cd site && npm test -- --run src/routes`. Expected: fail before route loaders and entries exist.
-- [ ] **Step 3: Implement section and article loaders** using only Task 3 interfaces. A configured catalogue record whose source is missing must fail the build; an unknown URL must show the 404 page.
+- [ ] **Step 1: Add route tests** in `routes.test.ts` for stable section and article entries, duplicate routes, and route resolution. Add a browser-level unknown-route assertion in Task 6.
+- [ ] **Step 2: Run route tests** with `cd site && npm test -- --run src/lib/server/routes.test.ts`. Expected: fail before route-entry functions exist.
+- [ ] **Step 3: Implement section and article loaders** using only Task 3 interfaces and the route-entry functions. A configured catalogue record whose source is missing must fail the build; an unknown URL must show the 404 page.
 - [ ] **Step 4: Implement the prerendered search-index endpoint** and a short Get Started path composed of links to existing canonical content, not copied or rewritten guide text.
 - [ ] **Step 5: Build with the project base path** using `cd site && BASE_PATH=/ForgeKit npm run build`. Expected: every catalogue page and `search-index.json` is emitted as a static file; the build includes `404.html`; no unprerendered route warning remains.
 - [ ] **Step 6: Commit** as `feat: prerender canonical ForgeKit guide routes`.
@@ -138,6 +143,7 @@
 - Create: `site/src/lib/components/CommandPalette.svelte`
 - Create: `site/src/lib/components/ThemeToggle.svelte`
 - Create: `site/src/lib/components/CopyButton.svelte`
+- Create: `site/src/lib/actions/code-copy.ts`
 - Create: `site/src/lib/components/ProjectJourney.svelte`
 - Create: `site/src/lib/components/ArticleContents.svelte`
 - Create: `site/src/lib/components/NextStep.svelte`
@@ -151,7 +157,8 @@
 **Interfaces:**
 - `searchDocuments(index: SearchDocument[], query: string, limit = 8): SearchResult[]` is a pure local search function.
 - Command palette consumes the local `SearchDocument[]` endpoint, opens on Ctrl/Cmd+K, supports ArrowUp/ArrowDown, Enter and Escape, and restores focus to its trigger after closing.
-- Copy controls accept explicit text and announce successful copying through an `aria-live` status.
+- `CopyButton.svelte` accepts explicit text and announces successful copying through an `aria-live` status.
+- `enhanceCodeBlocks(node: HTMLElement): { destroy(): void }` adds accessible copy controls to rendered `<pre>` blocks without allowing raw Markdown to inject buttons or event handlers.
 - Journey and NextStep links resolve only through catalogue route identifiers.
 
 - [ ] **Step 1: Write failing search tests** for case-insensitive matching, title/heading/body ranking, empty queries, useful snippets, result limits and no-results behavior.
@@ -200,11 +207,11 @@
 - `site-ci.yml` runs on pull requests and pushes to main with top-level `contents: read`, Node 26, `npm ci`, Svelte/type checks, unit tests, browser tests and a production build.
 - `pages.yml` is triggered only by `workflow_dispatch`; it builds the static site and deploys from main to the GitHub Pages environment.
 - Only `jobs.deploy.permissions` in `pages.yml` may grant `pages: write` and `id-token: write`.
-- The repository validator's required-file list includes the new workflow and site entry files without changing the required CI job name.
+- The repository validator's required-file list includes `site/package.json`, `site/package-lock.json`, `site/README.md`, the site entry route and both new workflows without changing the required CI job name.
 
 - [ ] **Step 1: Add the two workflow fixtures to validator tests** and confirm the existing validator rejects the Pages deploy permissions before the narrow exception.
 - [ ] **Step 2: Add `site-ci.yml`** using full SHA-pinned checkout and setup-node actions, Node 26 and reproducible npm install. Run `npm ci`, `npm run check`, `npm test -- --run`, `npx playwright install --with-deps chromium`, `npm run test:e2e` and `BASE_PATH=/ForgeKit npm run build`.
-- [ ] **Step 3: Add manual `pages.yml` deployment** with a build job and a separate deploy job. Use the official Pages configure/upload/deploy actions pinned to verified full commit SHAs. In the build job, pass `steps.pages.outputs.base_path` from `actions/configure-pages` into `BASE_PATH`; keep deploy behind a main-branch condition. Do not add push or pull-request deployment triggers.
+- [ ] **Step 3: Add manual `pages.yml` deployment** with a build job and a separate deploy job. Use the official Pages configure/upload/deploy actions pinned to verified full commit SHAs. In the build job, pass `steps.pages.outputs.base_path` from `actions/configure-pages` into `BASE_PATH`; give the workflow top-level `contents: read` and `pages: read`, and put the only write permissions on the `deploy` job. Keep deploy behind a main-branch condition. Do not add push or pull-request deployment triggers.
 - [ ] **Step 4: Extend required-file validation and confirm the scoped permissions rule**. Re-run the permission tests from Task 1, including negative cases for top-level writes, wrong workflow, wrong job and extra write scopes.
 - [ ] **Step 5: Update the root README** with a clearly labelled documentation-site entry and a link to `site/README.md`. Document that the repository Markdown remains canonical and that publishing requires the owner to configure GitHub Pages and manually run the workflow.
 - [ ] **Step 6: Run repository checks** with `python -m unittest discover -s tests -v`, `python scripts/validate_repository.py`, and `cd site && npm ci && npm run check && npm test -- --run && npm run test:e2e && BASE_PATH=/ForgeKit npm run build`. Expected: all local checks pass.
