@@ -122,12 +122,12 @@ class SkillValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
             path.write_text(
-                "# Example Skill\\n\\n"
-                "## Inputs\\nContext.\\n"
-                "## Outputs\\nArtifact.\\n"
-                "## Completion criteria\\nEvidence.\\n"
-                "## Stop and escalate\\nRisk.\\n"
-                "## Not a substitute for\\nBoundaries.\\n",
+                "# Example Skill\n\n"
+                "## Inputs\nContext.\n"
+                "## Outputs\nArtifact.\n"
+                "## Completion criteria\nEvidence.\n"
+                "## Stop and escalate\nRisk.\n"
+                "## Not a substitute for\nBoundaries.\n",
                 encoding="utf-8",
             )
             validate_skill_sections(path)
@@ -136,10 +136,10 @@ class SkillValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
             path.write_text(
-                "## Inputs\\nContext.\\n"
-                "## Outputs\\nArtifact.\\n"
-                "## Completion criteria\\nEvidence.\\n"
-                "## Stop and escalate\\nRisk.\\n",
+                "## Inputs\nContext.\n"
+                "## Outputs\nArtifact.\n"
+                "## Completion criteria\nEvidence.\n"
+                "## Stop and escalate\nRisk.\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValidationError, "Not a substitute for"):
