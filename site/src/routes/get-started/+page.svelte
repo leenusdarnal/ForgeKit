@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
 
   const steps = [
     { number: '01', title: 'Understand the outcome', text: 'Clarify the problem, users, constraints and what success means.', href: '/guides/product-charter/', link: 'Read the Product Charter' },
@@ -16,7 +16,7 @@
 </svelte:head>
 
 <main class="mx-auto w-full max-w-5xl px-6 py-14 sm:px-10">
-  <a href={base + '/'} class="text-sm font-medium text-muted transition hover:text-brand">← Back to ForgeKit</a>
+  <a href={resolve('')} class="text-sm font-medium text-muted transition hover:text-brand">← Back to ForgeKit</a>
   <header class="motion-enter mt-10 max-w-3xl">
     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Your first project</p>
     <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">A clear path from idea to delivery.</h1>
