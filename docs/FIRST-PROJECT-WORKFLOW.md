@@ -36,7 +36,7 @@ Use the skills as workflows, not as a checklist that must all run on every task.
 | Pre-merge, pre-release or production readiness | [Production Code Review](../skills/production-code-review/SKILL.md) | Review actual changes and release risks |
 | Sensitive data, privileged actions or internet-facing features | [Threat Modeling](../skills/threat-modeling/SKILL.md) | Identify assets, trust boundaries and credible threats |
 
-Before claiming a skill was used, the agent must state whether it discovered the skill, read/loaded its instructions, invoked/applied its workflow and what evidence shows the workflow influenced the work. If the agent cannot prove automatic discovery or invocation, it must say so and use the skill instructions explicitly in task context. Do not confuse a file being present with a skill being loaded or applied.
+Each skill defines the inputs it needs, outputs it should produce, completion criteria and escalation boundaries. See the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md). Before claiming a skill was used, the agent must state whether it discovered the skill, read/loaded its instructions, invoked/applied its workflow and what evidence shows the workflow influenced the work. If the agent cannot prove automatic discovery or invocation, it must say so and use the skill instructions explicitly in task context. Do not confuse a file being present with a skill being loaded or applied.
 
 **Output:** a short list of relevant skills and the reason each applies.
 
