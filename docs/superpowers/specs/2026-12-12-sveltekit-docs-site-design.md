@@ -51,7 +51,7 @@ The navigation manifest may contain labels, grouping and ordering, but must poin
 
 ## Visual and interaction direction
 
-Use a restrained but distinctive developer-documentation visual language built with Tailwind CSS v4: confident typography, generous reading width, high-contrast text, quiet layered surfaces, clear code blocks and a compact navigation system. The site should feel like a carefully designed developer workspace, not a generic marketing page or admin dashboard. Use a left sidebar on wide screens and an accessible collapsible navigation drawer on small screens. Keep the primary reading column dominant. Search should be easy to reach by keyboard and touch. Avoid oversized hero art, excessive gradients, noisy cards and marketing-style motion.
+Use a restrained but distinctive developer-documentation visual language built with Tailwind CSS v4: confident typography, generous reading width, high-contrast text, quiet layered surfaces, clear code blocks and a compact navigation system. The site should feel like a carefully designed developer workspace, not a generic marketing page or admin dashboard. Use a compact sticky top navigation on wide screens and an accessible animated navigation drawer on small screens. Keep the primary reading column dominant. Search should be easy to reach by keyboard and touch. Avoid oversized hero art, excessive gradients, noisy cards and marketing-style motion.
 
 ### Intuitive task-first experience
 
@@ -61,7 +61,7 @@ Use a restrained but distinctive developer-documentation visual language built w
 - Make search a first-class navigation tool: support a visible search field, a Ctrl/Cmd+K shortcut, arrow-key result navigation, Enter to open and Escape to close. Results should show the matching page title, section and a useful excerpt. Search must remain local and work offline after the site loads.
 - Article pages should show reading time, breadcrumb context, a compact table of contents, previous/next links and a small **Next step** panel. Related links must be explicitly curated in the content manifest, never guessed or generated at runtime.
 - Make copying feel effortless: provide copy controls for code blocks and copy-ready templates, with accessible confirmation feedback. Include a direct **View source on GitHub** link so advanced users can inspect or edit the canonical Markdown.
-- Add a small **Quick actions** menu for common destinations (Get started, search, all skills, templates, repository source). It should be keyboard accessible and must not duplicate the entire navigation.
+- On small screens, expose the most-used actions (search, reading preferences and repository source) alongside the compact navigation links; do not add a second full navigation or an unnecessary command hierarchy.
 
 ### Motion and navigation feel
 
@@ -71,7 +71,7 @@ Use Svelte's built-in transitions and CSS animations rather than adding a separa
 
 Use a subtle “project journey” visual on the home page: a compact sequence from **Understand → Plan → Build → Verify → Maintain**, linking each stage to the relevant canonical guides. This should reinforce ForgeKit's lifecycle approach without turning the page into a progress dashboard or prescribing a particular technology stack. Add clear, understated visual cues for copyable content, source links, estimated reading time and the next recommended step. Keep animation optional, brief and respectful of reduced-motion preferences.
 
-Use semantic landmarks, a skip link, correctly nested headings, descriptive link text, keyboard-operable controls, visible focus indicators, accessible theme controls and sufficient contrast. Route changes must provide meaningful document titles and accessible focus/announcement behavior. Persist theme preference only where browser storage is available and avoid hydration mismatches.
+Use semantic landmarks, a skip link, correctly nested headings, descriptive link text, keyboard-operable controls, visible focus indicators, accessible theme and reading controls, correct dialog/listbox semantics and sufficient contrast. Route changes must provide meaningful document titles and an accessible announcement. Persist reader preferences only where browser storage is available and avoid hydration mismatches.
 
 ## Technical architecture
 
@@ -93,11 +93,11 @@ Use semantic landmarks, a skip link, correctly nested headings, descriptive link
 - The project-site base path works for navigation, assets, search and internal links.
 - The 404 fallback is generated and contains a useful route back to the documentation.
 - Every navigation entry resolves to an existing canonical Markdown source.
-- Search finds titles and relevant body text without sending content to an external service.
+- Search finds titles, headings and relevant body text without sending content to an external service; result excerpts are generated around the matching text.
 - Tailwind CSS v4 is integrated through `@tailwindcss/vite`; visual tokens are defined with the CSS-first `@theme` mechanism.
-- Mobile navigation, keyboard navigation, theme switching and route changes are usable.
+- Mobile navigation, keyboard navigation, theme switching, reading-size/width/line-height controls and route changes are usable.
 - Navigation drawer, active-route indicator and command palette animations are subtle, do not cause layout shifts, and respect `prefers-reduced-motion`.
-- The task-first home routes, project-journey links, contextual next steps, copy controls and GitHub source links are functional and grounded in the canonical content manifest.
+- The task-first home routes, project-journey links, search/filterable collections, reader preferences, contextual next/previous links, code/template copy controls and GitHub source links are functional and grounded in the canonical content manifest.
 - The Ctrl/Cmd+K search flow works with keyboard-only input, provides useful excerpts and can be dismissed with Escape.
 - Markdown rendering blocks unsafe HTML and unsafe links.
 - Existing Python unit tests and repository validation pass; new validator tests prove the workflow permission exception is narrow.
@@ -110,3 +110,13 @@ Use semantic landmarks, a skip link, correctly nested headings, descriptive link
 - Do not assume a custom domain; use the GitHub Pages project URL initially.
 - Prefer a small dependency set and no database or paid services.
 - Choose exact Markdown parser, sanitizer, search implementation and component structure during the implementation plan, based on current compatibility and security documentation.
+
+## Reference research incorporated (12 December 2026)
+
+The two supplied sites were inspected as complementary patterns, not templates to clone:
+
+- [Joy of Code](https://joyofcode.xyz/) informed the long-form article shell, reader preferences, Ctrl/Cmd+K search, focused code presentation and reduced-motion transitions. Its [entry/exit transitions article](https://joyofcode.xyz/entry-and-exit-css-transitions) demonstrates modern CSS transitions and interruptible motion; its [Shiki Magic Move article](https://joyofcode.xyz/how-shiki-magic-move-works) is a reference for richer code-diff animation, but a heavy animated-code dependency is not part of this site.
+- [Made with Svelte](https://madewithsvelte.com/) informed taxonomy-led discovery, searchable/filterable collections, card summaries and related resources. Its [UI Components](https://madewithsvelte.com/ui-component) and [Charts](https://madewithsvelte.com/charts) catalogues are treated as tool-discovery examples, not as a requirement to add a component registry or a chart library to ForgeKit.
+- Accessibility patterns were deliberately strengthened beyond some observed reference-site details: native dialogs, labelled controls, listbox semantics, focus restoration, keyboard navigation and reduced-motion behavior are acceptance requirements.
+
+A stack-neutral [Interface Design and Data Visualization Guide](../../INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) was added to ForgeKit's documentation. It explains task-first IA, reader experiences, motion/accessibility, component selection and choosing charts from the question and data shape.
