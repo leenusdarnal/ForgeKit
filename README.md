@@ -4,7 +4,9 @@
 
 ForgeKit helps take a project from an idea to a well-scoped, documented, tested and maintainable implementation—with an AI coding agent as a disciplined engineering partner.
 
-ForgeKit is intentionally guide-first. It is not an application scaffold, framework starter, programming-language template or prescribed technology stack. Use it with any language, framework, runtime, database, hosting provider or AI coding agent.
+ForgeKit is intentionally guide-first. Its core is the reusable project lifecycle guidance; optional evaluation capabilities assess whether agents follow that guidance, but do not replace it or turn ForgeKit into a universal agent leaderboard. It is not an application scaffold, framework starter, programming-language template or prescribed technology stack. Use it with any language, framework, runtime, database, hosting provider or AI coding agent.
+
+Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, boundaries, non-goals and decision principles.
 
 ## What ForgeKit provides
 
@@ -30,6 +32,7 @@ ForgeKit is intentionally guide-first. It is not an application scaffold, framew
 
 ## Quick navigation
 
+- [Product Charter](docs/PRODUCT-CHARTER.md)
 - [Complete project lifecycle](docs/PROJECT-STARTER-GUIDE.md)
 - [AI Agent Guide](docs/AI-AGENT-GUIDE.md)
 - [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md)
