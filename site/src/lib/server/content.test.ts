@@ -3,9 +3,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadArticle, loadArticles } from './content';
+import type { ContentRecord } from '../content/catalog';
 
 const roots: string[] = [];
-const record = {
+const record: ContentRecord = {
   section: 'guides',
   slug: 'sample-guide',
   sourcePath: 'docs/sample-guide.md',
