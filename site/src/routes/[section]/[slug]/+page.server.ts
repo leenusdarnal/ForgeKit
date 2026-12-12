@@ -13,6 +13,12 @@ export const load: PageServerLoad = async ({ params }) => {
   const relatedArticles = article.related
     .map((route) => articles.find((item) => item.section + '/' + item.slug === route))
     .filter((item) => item !== undefined);
+  const sectionArticles = articles.filter((item) => item.section === article.section);
+  const currentIndex = sectionArticles.findIndex((item) => item.slug === article.slug);
+  const previousArticle = currentIndex > 0 ? sectionArticles[currentIndex - 1] : null;
+  const nextArticle = currentIndex >= 0 && currentIndex < sectionArticles.length - 1
+    ? sectionArticles[currentIndex + 1]
+    : null;
 
-  return { article, relatedArticles };
+  return { article, relatedArticles, previousArticle, nextArticle };
 };
