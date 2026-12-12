@@ -309,7 +309,7 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
                 "persist-credentials: false\n",
                 "persist-credentials: false\n"
                 "      - name: Unsafe shell interpolation\n"
-                "        run: echo \"\${{ github.event.pull_request.title }}\"\n"
+                "        run: echo \"${{ github.event.pull_request.title }}\"\n"
             )
             self.write_workflow(root, workflow)
             with self.assertRaisesRegex(ValidationError, "must not be interpolated directly"):
