@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { buildSearchIndex, loadArticles } from '$lib/server/content';
+import { buildSearchIndex, loadArticles } from '../../lib/server/content';
 
 export const prerender = true;
 
