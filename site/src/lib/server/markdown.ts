@@ -83,16 +83,19 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
 
   if (target.origin !== 'https://forgekit.invalid') return href;
 
+  const rawPath = href.split(/[?#]/, 1)[0];
   let decodedPath: string;
   try {
-    decodedPath = decodeURIComponent(target.pathname);
+    decodedPath = decodeURIComponent(rawPath);
   } catch {
     return '#';
   }
 
-  const repositoryPath = href.startsWith('/')
-    ? posix.normalize(decodedPath.replace(/^\/+/, ''))
-    : posix.normalize(posix.join(posix.dirname(sourcePath), decodedPath));
+  const repositoryPath = posix.normalize(
+    decodedPath.startsWith('/')
+      ? decodedPath.replace(/^\/+/, '')
+      : posix.join(posix.dirname(sourcePath), decodedPath)
+  );
 
   if (
     repositoryPath === '.' ||
