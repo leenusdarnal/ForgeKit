@@ -1,6 +1,6 @@
 # ForgeKit SvelteKit Documentation Site — Design
 
-**Status:** Proposed for review  
+**Status:** Implemented on `feat/sveltekit-docs-site`; PR #27 remains open for review  
 **Date:** 2026-12-12
 
 ## Intent
@@ -83,7 +83,7 @@ Use semantic landmarks, a skip link, correctly nested headings, descriptive link
 - Prerender all known content routes. Configure the GitHub Pages base path from `BASE_PATH`, use directory-style routes where appropriate, and generate a `404.html` fallback.
 - Use `npm ci` with a committed lockfile and pin GitHub Actions to full commit SHAs.
 - Keep repository CI's required check name unchanged. Add a separate site build check so the static build is verified on pull requests.
-- Add a manually triggered deployment workflow initially. It must use least privilege, with `pages: write` and `id-token: write` granted only to the deploy job. Do not publish automatically until GitHub Pages is configured and the owner explicitly enables the production trigger.
+- Add a manually triggered deployment workflow guarded to the `main` branch. It must use least privilege, with `pages: write` and `id-token: write` granted only to the deploy job. Configure the repository's Pages source as GitHub Actions before the owner explicitly runs it. Do not publish automatically.
 - Extend the repository validator narrowly to allow only the required GitHub Pages deploy-job permissions in the dedicated deployment workflow; all other workflow permissions remain read-only or none. Add unit tests for both the permitted Pages case and prohibited broader write permissions.
 
 ## Release and acceptance criteria
