@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-async function expectNoSeriousAxeViolations(page: Parameters<typeof test>[0] extends never ? never : any) {
+async function expectNoSeriousAxeViolations(page: Page) {
   const results = await new AxeBuilder({ page }).analyze();
   const serious = results.violations.filter((violation) =>
     violation.impact === 'critical' || violation.impact === 'serious'
