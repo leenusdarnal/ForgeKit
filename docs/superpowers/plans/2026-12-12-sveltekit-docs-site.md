@@ -60,7 +60,6 @@
 **Files:**
 - Create: `site/package.json`
 - Create: `site/package-lock.json`
-- Create: `site/svelte.config.js`
 - Create: `site/vite.config.ts`
 - Create: `site/tsconfig.json`
 - Create: `site/src/app.html`
@@ -73,7 +72,7 @@
 
 **Interfaces:**
 - npm scripts: `dev`, `build`, `preview`, `check`, `test`, and `test:e2e`.
-- SvelteKit config reads `BASE_PATH` (default empty for local development) and passes it to `paths.base`. The `test` script runs Vitest; CI/focused runs pass `--run` to avoid watch mode.
+- SvelteKit 3 configuration is passed through `sveltekit({...})` in `site/vite.config.ts`; no `svelte.config.js` is created. The `paths.base` value reads `BASE_PATH` for build/preview and is empty for development. The `test` script runs Vitest; CI/focused runs pass `--run` to avoid watch mode.
 - Static adapter uses `fallback: '404.html'`; root layout exports `prerender = true` and `trailingSlash = 'always'`.
 
 - [ ] **Step 1: Create the minimum workspace and lockfile** with SvelteKit 3.5.2, Svelte 5, TypeScript, Vite, adapter-static 4.0.1, Marked, sanitize-html, Vitest, Playwright and axe-core. Pin exact compatible package versions in the generated lockfile; do not use floating versions in the committed manifest.
@@ -245,3 +244,8 @@
 - [Node.js current downloads and release status](https://nodejs.org/en/download/current?view=Schedule) — Node.js 26 is listed as LTS.
 
 Exact package versions and action commit SHAs must be rechecked when implementing and committed in the lockfile/workflows; these links are reference checks, not a substitute for the build and CI evidence.
+
+
+## Execution Rulings
+
+- **Ruling (SvelteKit 3 configuration):** The original Task 2 file list included `site/svelte.config.js`. Current SvelteKit 3 migration guidance says that file is no longer supported and options must be passed to the `sveltekit()` Vite plugin. The plan now puts the adapter and `paths.base` in `site/vite.config.ts`; the cost if this ruling is wrong is limited to revisiting the config layout, not a runtime or content migration.
