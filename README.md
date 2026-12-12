@@ -39,6 +39,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [Complete project lifecycle](docs/PROJECT-STARTER-GUIDE.md)
 - [AI Agent Guide](docs/AI-AGENT-GUIDE.md)
 - [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md)
+- [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md)
 - [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md)
 - [Technology and stack selection](docs/STACK-SELECTION.md)
 - [Architecture guide](docs/ARCHITECTURE.md)
@@ -71,11 +72,13 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 
 ## The five core skills
 
-1. Research and Documentation — verify facts, tools, versions and constraints using authoritative sources.
-2. Spec-Driven Development — turn requests into requirements, decisions, acceptance criteria and a delivery plan.
-3. Debug and Verify — find root causes, fix them minimally and prove the fix.
-4. Production Code Review — assess security, correctness, reliability, accessibility, maintainability and release readiness.
-5. Threat Modeling — identify assets, trust boundaries, credible threats, mitigations and verification.
+1. [Research and Documentation](skills/research-and-documentation/SKILL.md) — verify facts, tools, versions and constraints using authoritative sources.
+2. [Spec-Driven Development](skills/spec-driven-development/SKILL.md) — turn requests into requirements, decisions, acceptance criteria and a delivery plan.
+3. [Debug and Verify](skills/debug-and-verify/SKILL.md) — find root causes, fix them minimally and prove the fix.
+4. [Production Code Review](skills/production-code-review/SKILL.md) — assess security, correctness, reliability, accessibility, maintainability and release readiness.
+5. [Threat Modeling](skills/threat-modeling/SKILL.md) — identify assets, trust boundaries, credible threats, mitigations and verification.
+
+All five follow the [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md), which defines their required inputs, outputs, completion criteria and safety boundaries.
 
 ## Core promise
 
