@@ -1,5 +1,7 @@
 import sanitizeHtml from 'sanitize-html';
+import { posix } from 'node:path';
 import { Marked, Renderer, marked, type Tokens } from 'marked';
+import type { ContentRecord } from '../content/catalog';
 
 export interface HeadingRecord {
   depth: number;
@@ -57,12 +59,75 @@ function plainTextFromHtml(html: string): string {
     .trim();
 }
 
-export function renderMarkdown(markdown: string): RenderedMarkdown {
+export interface RenderMarkdownOptions {
+  sourcePath?: string;
+  basePath?: string;
+  records?: readonly ContentRecord[];
+}
+
+function canonicalSourceHref(sourcePath: string, suffix: string): string {
+  const encodedPath = sourcePath.split('/').map(encodeURIComponent).join('/');
+  return 'https://github.com/leenusdarnal/ForgeKit/blob/main/' + encodedPath + suffix;
+}
+
+function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): string {
+  const sourcePath = options.sourcePath;
+  if (!sourcePath || !href || href.startsWith('#')) return href;
+
+  let target: URL;
+  try {
+    target = new URL(href, 'https://forgekit.invalid/' + sourcePath);
+  } catch {
+    return '#';
+  }
+
+  if (target.origin !== 'https://forgekit.invalid') return href;
+
+  let decodedPath: string;
+  try {
+    decodedPath = decodeURIComponent(target.pathname);
+  } catch {
+    return '#';
+  }
+
+  const repositoryPath = href.startsWith('/')
+    ? posix.normalize(decodedPath.replace(/^\\/+/, ''))
+    : posix.normalize(posix.join(posix.dirname(sourcePath), decodedPath));
+
+  if (
+    repositoryPath === '.' ||
+    repositoryPath === '..' ||
+    repositoryPath.startsWith('../') ||
+    repositoryPath.startsWith('/')
+  ) {
+    return '#';
+  }
+
+  const suffix = target.search + target.hash;
+  if (repositoryPath.toLowerCase().endsWith('.md')) {
+    const record = options.records?.find((item) => item.sourcePath === repositoryPath);
+    if (record) {
+      const base = (options.basePath ?? '').replace(/^\\/+|\\/+$/g, '');
+      const prefix = base ? '/' + base : '';
+      return prefix + '/' + record.section + '/' + record.slug + '/' + suffix;
+    }
+  }
+
+  return canonicalSourceHref(repositoryPath, suffix);
+}
+
+export function renderMarkdown(markdown: string, options: RenderMarkdownOptions = {}): RenderedMarkdown {
   const headings: HeadingRecord[] = [];
   const usedIds = new Map<string, number>();
   const renderer = new Renderer();
 
   renderer.html = () => '';
+  renderer.link = function (this: Renderer, token: Tokens.Link): string {
+    const href = resolveMarkdownHref(token.href, options);
+    const title = token.title ? ' title="' + escapeHtml(token.title) + '"' : '';
+    const text = this.parser.parseInline(token.tokens) as string;
+    return '<a href="' + escapeHtml(href) + '"' + title + '>' + text + '</a>';
+  };
   renderer.heading = (token: Tokens.Heading): string => {
     const text = stripInlineMarkdown(token.text);
     const baseId = slugify(text);
