@@ -6,7 +6,7 @@
 
 **Architecture:** Add an isolated `site/` SvelteKit application that reads a curated, explicit catalogue of Markdown files from the repository at build time, sanitizes and prerenders every known page, and emits a local search index. The UI uses task-first navigation, a guided project-journey motif, keyboard-accessible search and copy actions, and a responsive reading layout; it remains a static presentation layer, not a new ForgeKit application scaffold.
 
-**Tech Stack:** SvelteKit 3.5.2, Svelte 5, TypeScript, Vite, `@sveltejs/adapter-static` 4.0.1, Node.js 26 LTS, npm lockfile, Marked, sanitize-html, Vitest, Playwright and axe-core. Recheck peer compatibility and pin the exact package graph in `site/package-lock.json`.
+**Tech Stack:** SvelteKit 3.5.2, Svelte 5, TypeScript, Vite, Tailwind CSS 4.3.5 with `@tailwindcss/vite` 4.3.5, `@sveltejs/adapter-static` 4.0.1, Node.js 26 LTS, npm lockfile, Marked, sanitize-html, Vitest, Playwright and axe-core. Recheck peer compatibility and pin the exact package graph in `site/package-lock.json`.
 
 **Spec:** `docs/superpowers/specs/2026-12-12-sveltekit-docs-site-design.md`
 
@@ -21,6 +21,8 @@
 - Keep search local; it must not call an external search service or transmit user queries.
 - Keep the site free of accounts, database, CMS, telemetry, analytics, ratings and user progress tracking.
 - Use Node.js 26 LTS and `npm ci` with the committed lockfile.
+- Use Tailwind CSS v4 through `@tailwindcss/vite`; keep theme configuration CSS-first with `@theme` in `site/src/app.css`.
+- Use Svelte-native transitions and CSS for motion; do not add a separate animation framework. Every motion-heavy interaction must respect the user's reduced-motion preference.
 - Pin every external GitHub Action to a full 40-character commit SHA.
 - Preserve the exact required CI job name: `Validate repository structure, skills and tests`.
 - Allow `pages: write` and `id-token: write` only in the dedicated `deploy` job in `.github/workflows/pages.yml`; all other workflow permissions remain `read` or `none`.
@@ -62,6 +64,7 @@
 - Create: `site/vite.config.ts`
 - Create: `site/tsconfig.json`
 - Create: `site/src/app.html`
+- Create: `site/src/app.css`
 - Create: `site/src/routes/+layout.svelte`
 - Create: `site/src/routes/+page.svelte` (minimal accessible placeholder, replaced in Task 5)
 - Create: `site/static/.nojekyll`
@@ -169,7 +172,7 @@
 - [ ] **Step 5: Implement navigation and article reading flow**: persistent desktop sidebar, accessible mobile navigation, clear active state, a skip link, breadcrumbs, reading time, table of contents, previous/next links, curated Next step panel, meaningful document titles and route-change focus/announcement behavior, and a direct **View source on GitHub** link.
 - [ ] **Step 6: Implement the command palette and quick actions** with visible search, Ctrl/Cmd+K shortcut, arrow-key selection, Enter navigation, Escape dismissal, focus containment/restoration and useful title/section/excerpt result rows. Add the separate compact Quick actions menu for the curated destinations in the spec.
 - [ ] **Step 7: Implement copy actions and themes**. Provide copy controls for rendered code blocks and full copy-ready templates; use an accessible live status. Add light/dark theme choice with system preference fallback, persist the user's choice in browser storage when available, and avoid SSR hydration mismatch.
-- [ ] **Step 8: Apply the visual system**: calm high-contrast developer workspace, clear typography, restrained layered surfaces, generous reading width, polished spacing, responsive breakpoints, visible focus, and reduced-motion behavior. Avoid generic dashboard cards, oversized marketing art and excessive gradients.
+- [ ] **Step 8: Apply the visual system**: calm high-contrast developer workspace, clear typography, restrained layered surfaces, generous reading width, polished spacing, responsive breakpoints, visible focus, and reduced-motion behavior. Avoid generic dashboard cards, oversized marketing art and excessive gradients. Use Svelte-native transitions for the mobile drawer (slide/fade with backdrop), active navigation indicator and command palette; keep them short, prevent layout shifts, and use `prefersReducedMotion` from `svelte/motion` to remove/reduce Web Animations API transitions. CSS animation rules must also honor `prefers-reduced-motion`.
 - [ ] **Step 9: Run unit and Svelte checks** with `cd site && npm test -- --run && npm run check`. Expected: search tests, component compilation and type checks pass.
 - [ ] **Step 10: Commit** as `feat: build task-first ForgeKit documentation UI`.
 
@@ -187,7 +190,7 @@
 - Playwright runs against the locally built static site using the `/ForgeKit/` base path.
 - axe-core checks the home page, one guide article and the command palette when open.
 
-- [ ] **Step 1: Write browser tests** for mobile navigation open/close, active-route indication, Ctrl/Cmd+K search keyboard flow, result navigation, Escape/focus restoration, Quick actions menu access, copy feedback, theme switching/persistence, reduced motion, route-change announcements and the base-path URL.
+- [ ] **Step 1: Write browser tests** for mobile navigation open/close animation, active-route indicator animation, command-palette entrance/exit, reduced-motion behavior, Ctrl/Cmd+K search keyboard flow, result navigation, Escape/focus restoration, Quick actions menu access, copy feedback, theme switching/persistence, reduced motion, route-change announcements and the base-path URL.
 - [ ] **Step 2: Add axe checks** for the home page, a long article and the open command palette; assert no serious or critical violations.
 - [ ] **Step 3: Run the browser tests** with `cd site && npm run test:e2e`. Expected: test failures expose any missing interactions or accessibility issues.
 - [ ] **Step 4: Fix the observed defects** without suppressing axe rules or weakening assertions. Add regression coverage for each corrected issue.
@@ -232,6 +235,9 @@
 
 ## Implementation References Checked (12 December 2026)
 
+- [Tailwind CSS with SvelteKit](https://tailwindcss.com/docs/installation/framework-guides/sveltekit) — the official v4 setup uses `@tailwindcss/vite`, `tailwindcss()` in `vite.config.ts`, and `@import "tailwindcss"` in `app.css`.
+- [Tailwind CSS 4.3.5](https://www.npmjs.com/package/tailwindcss) and [@tailwindcss/vite 4.3.5](https://www.npmjs.com/package/@tailwindcss/vite) — current npm package versions checked 12 December 2026.
+- [Svelte reduced-motion transition guidance](https://svelte.dev/docs/svelte/svelte-motion) — use Svelte's `prefersReducedMotion` for transitions driven by the Web Animations API.
 - [SvelteKit static site generation and GitHub Pages guidance](https://svelte.dev/docs/kit/adapter-static) — adapter-static prerendering, project-site base paths, directory-style routes and the 404 fallback.
 - [SvelteKit prerendering and dynamic route entries](https://svelte.dev/docs/kit/page-options) — explicit `entries()` for known dynamic content routes and prerender behavior.
 - [SvelteKit 3.5.2 release](https://github.com/sveltejs/kit/releases) — current stable release checked when preparing this plan.
