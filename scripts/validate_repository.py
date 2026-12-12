@@ -514,6 +514,37 @@ def validate_workflow_security(root: Path = ROOT) -> None:
                         "persist-credentials: false"
                     )
 
+        # Never interpolate attacker-controlled event fields directly into shell.
+        untrusted_shell_context = re.compile(
+            r"\\$\\{\\{\\s*github\\.event\\."
+            r"(?:pull_request\\.(?:title|body|head\\.ref)|"
+            r"issue\\.(?:title|body)|comment\\.body|review\\.body|"
+            r"discussion\\.body|head_commit\\.message)"
+        )
+        index = 0
+        while index < len(active):
+            run_match = re.match(r"^( *)(?:-\\s*)?run:\\s*(.*)$", active[index])
+            if not run_match:
+                index += 1
+                continue
+            indent = len(run_match.group(1))
+            command = run_match.group(2)
+            command_lines = [command]
+            index += 1
+            if command in {"|", "|-", "|+", ">", ">-", ">+"}:
+                while index < len(active):
+                    candidate = active[index]
+                    if candidate.strip() and len(candidate) - len(candidate.lstrip(" ")) <= indent:
+                        break
+                    command_lines.append(candidate)
+                    index += 1
+            if any(untrusted_shell_context.search(item) for item in command_lines):
+                raise ValidationError(
+                    f"{workflow.relative_to(root)}: untrusted GitHub event data must not "
+                    "be interpolated directly into a shell run command; pass it via env "
+                    "and quote/validate it in the script"
+                )
+
         if not top_level_permissions:
             raise ValidationError(
                 f"{workflow.relative_to(root)}: explicit top-level read-only "
