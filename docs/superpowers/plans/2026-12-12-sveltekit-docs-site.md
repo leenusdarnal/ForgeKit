@@ -47,7 +47,7 @@
 - Add a small private helper that identifies only the `permissions` block nested under `jobs.deploy` in the exact file `.github/workflows/pages.yml`.
 - That one block may contain exactly `pages: write` and `id-token: write`; no other write permission or location is allowed.
 
-- [ ] **Step 1: Add failing tests** named `test_accepts_exact_pages_deploy_permissions`, `test_rejects_pages_write_outside_deploy_job`, `test_rejects_pages_permissions_in_other_workflow`, and `test_rejects_other_write_scope_in_pages_deploy_job`. Use temporary workflow fixtures with top-level `contents: read`.
+- [ ] **Step 1: Add failing tests** named `test_accepts_exact_pages_deploy_permissions`, `test_rejects_pages_write_outside_deploy_job`, `test_rejects_pages_permissions_in_other_workflow`, `test_rejects_other_write_scope_in_pages_deploy_job`, and `test_rejects_duplicate_pages_permission_in_deploy_job`. Use temporary workflow fixtures with top-level `contents: read`.
 - [ ] **Step 2: Run the focused tests** with `python -m unittest discover -s tests -p test_validate_repository.py -v`. Expected: the exact deploy case fails under the current validator; the prohibited cases remain rejected.
 - [ ] **Step 3: Implement the narrow exception** in `validate_workflow_security`. Determine the job context from the constrained indentation already used by ForgeKit workflows; do not add a general YAML parser or relax checks for any other workflow/job.
 - [ ] **Step 4: Run the focused tests and full Python suite** with `python -m unittest discover -s tests -p test_validate_repository.py -v` and `python -m unittest discover -s tests -v`. Expected: all pass.
@@ -139,6 +139,7 @@
 **Files:**
 - Modify: `site/src/routes/+page.svelte`
 - Create: `site/src/lib/components/SiteNavigation.svelte`
+- Create: `site/src/lib/components/QuickActions.svelte`
 - Create: `site/src/lib/components/CommandPalette.svelte`
 - Create: `site/src/lib/components/ThemeToggle.svelte`
 - Create: `site/src/lib/components/CopyButton.svelte`
@@ -156,6 +157,7 @@
 **Interfaces:**
 - `searchDocuments(index: SearchDocument[], query: string, limit = 8): SearchResult[]` is a pure local search function.
 - Command palette consumes the local `SearchDocument[]` endpoint, opens on Ctrl/Cmd+K, supports ArrowUp/ArrowDown, Enter and Escape, and restores focus to its trigger after closing.
+- `QuickActions.svelte` exposes a compact keyboard-accessible menu for Get Started, search, all skills, templates and repository source; it must not duplicate the full navigation.
 - `CopyButton.svelte` accepts explicit text and announces successful copying through an `aria-live` status.
 - `enhanceCodeBlocks(node: HTMLElement): { destroy(): void }` adds accessible copy controls to rendered `<pre>` blocks without allowing raw Markdown to inject buttons or event handlers.
 - Journey and NextStep links resolve only through catalogue route identifiers.
@@ -164,9 +166,9 @@
 - [ ] **Step 2: Run search tests** with `cd site && npm test -- --run src/lib/search/search.test.ts`. Expected: fail before the pure search function exists.
 - [ ] **Step 3: Implement deterministic client-side search** without a network dependency beyond fetching the site's own prerendered index.
 - [ ] **Step 4: Build the home page around “What are you trying to do?”** with three direct paths—start a project, improve an existing project, or work with an AI agent—and a compact **Understand → Plan → Build → Verify → Maintain** journey linked to relevant guides.
-- [ ] **Step 5: Implement navigation and article reading flow**: persistent desktop sidebar, accessible mobile navigation, clear active state, breadcrumbs, reading time, table of contents, previous/next links, curated Next step panel and direct **View source on GitHub** link.
-- [ ] **Step 6: Implement the command palette** with visible search, Ctrl/Cmd+K shortcut, arrow-key selection, Enter navigation, Escape dismissal, focus containment/restoration and useful title/section/excerpt result rows.
-- [ ] **Step 7: Implement copy actions and themes**. Provide copy controls for rendered code blocks and full copy-ready templates; use an accessible live status. Add light/dark theme choice with system preference fallback and no SSR hydration mismatch.
+- [ ] **Step 5: Implement navigation and article reading flow**: persistent desktop sidebar, accessible mobile navigation, clear active state, a skip link, breadcrumbs, reading time, table of contents, previous/next links, curated Next step panel, meaningful document titles and route-change focus/announcement behavior, and a direct **View source on GitHub** link.
+- [ ] **Step 6: Implement the command palette and quick actions** with visible search, Ctrl/Cmd+K shortcut, arrow-key selection, Enter navigation, Escape dismissal, focus containment/restoration and useful title/section/excerpt result rows. Add the separate compact Quick actions menu for the curated destinations in the spec.
+- [ ] **Step 7: Implement copy actions and themes**. Provide copy controls for rendered code blocks and full copy-ready templates; use an accessible live status. Add light/dark theme choice with system preference fallback, persist the user's choice in browser storage when available, and avoid SSR hydration mismatch.
 - [ ] **Step 8: Apply the visual system**: calm high-contrast developer workspace, clear typography, restrained layered surfaces, generous reading width, polished spacing, responsive breakpoints, visible focus, and reduced-motion behavior. Avoid generic dashboard cards, oversized marketing art and excessive gradients.
 - [ ] **Step 9: Run unit and Svelte checks** with `cd site && npm test -- --run && npm run check`. Expected: search tests, component compilation and type checks pass.
 - [ ] **Step 10: Commit** as `feat: build task-first ForgeKit documentation UI`.
@@ -185,7 +187,7 @@
 - Playwright runs against the locally built static site using the `/ForgeKit/` base path.
 - axe-core checks the home page, one guide article and the command palette when open.
 
-- [ ] **Step 1: Write browser tests** for mobile navigation open/close, active-route indication, Ctrl/Cmd+K search keyboard flow, result navigation, Escape/focus restoration, copy feedback, theme switching, reduced motion and the base-path URL.
+- [ ] **Step 1: Write browser tests** for mobile navigation open/close, active-route indication, Ctrl/Cmd+K search keyboard flow, result navigation, Escape/focus restoration, Quick actions menu access, copy feedback, theme switching/persistence, reduced motion, route-change announcements and the base-path URL.
 - [ ] **Step 2: Add axe checks** for the home page, a long article and the open command palette; assert no serious or critical violations.
 - [ ] **Step 3: Run the browser tests** with `cd site && npm run test:e2e`. Expected: test failures expose any missing interactions or accessibility issues.
 - [ ] **Step 4: Fix the observed defects** without suppressing axe rules or weakening assertions. Add regression coverage for each corrected issue.
