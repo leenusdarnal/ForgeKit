@@ -2,6 +2,7 @@
   import { onMount, tick } from 'svelte';
   import { afterNavigate, goto } from '$app/navigation';
   import { resolve } from '$app/paths';
+  import { page } from '$app/state';
   import { fade, fly } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
   import {
@@ -22,7 +23,11 @@
   let preferencesReady = $state(false);
   let systemPrefersDark = $state(false);
   let mobileNavOpen = $state(false);
+  let restoreMobileFocus = false;
+  let routeAnnouncement = $state('');
 
+  let mobileDrawer: HTMLElement;
+  let mobileNavTrigger: HTMLButtonElement;
   let searchDialog: HTMLDialogElement;
   let preferencesDialog: HTMLDialogElement;
   let searchInput: HTMLInputElement;
@@ -35,6 +40,11 @@
 
   const searchResults = $derived(searchDocuments(searchIndex, searchQuery, 8));
   const motionDuration = $derived(prefersReducedMotion.current ? 0 : 180);
+  const activeSection = $derived(
+    ['guides', 'skills', 'templates', 'examples', 'about'].find((section) =>
+      page.url.pathname.startsWith(resolve(section + '/'))
+    ) ?? ''
+  );
 
   function enhanceCodeBlocks() {
     const blocks = document.querySelectorAll<HTMLPreElement>('.article-content pre');
@@ -79,11 +89,27 @@
   }
 
   afterNavigate(() => {
-    void tick().then(enhanceCodeBlocks);
+    void tick().then(() => {
+      enhanceCodeBlocks();
+      routeAnnouncement = document.querySelector('main h1')?.textContent?.trim() || document.title;
+    });
+  });
+
+  $effect(() => {
+    if (mobileNavOpen) {
+      restoreMobileFocus = true;
+      void tick().then(() => mobileDrawer?.querySelector<HTMLElement>('button, a[href]')?.focus());
+    } else if (restoreMobileFocus) {
+      restoreMobileFocus = false;
+      mobileNavTrigger?.focus();
+    }
   });
 
   onMount(() => {
-    void tick().then(enhanceCodeBlocks);
+    void tick().then(() => {
+      enhanceCodeBlocks();
+      routeAnnouncement = document.querySelector('main h1')?.textContent?.trim() || document.title;
+    });
     try {
       preferences = parseReadingPreferences(localStorage.getItem(preferenceStorageKey));
     } catch {
@@ -195,6 +221,33 @@
     preferences = { ...DEFAULT_READING_PREFERENCES };
   }
 
+  function handleMobileDrawerKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      mobileNavOpen = false;
+      return;
+    }
+
+    if (event.key !== 'Tab' || !mobileDrawer) return;
+    const focusable = Array.from(
+      mobileDrawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+    );
+    if (focusable.length === 0) {
+      event.preventDefault();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function closeMobileNavigation() {
     mobileNavOpen = false;
   }
@@ -219,11 +272,11 @@
     </a>
 
     <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
-      <a class="site-nav-link" href={resolve('guides/')}>Guides</a>
-      <a class="site-nav-link" href={resolve('skills/')}>Skills</a>
-      <a class="site-nav-link" href={resolve('templates/')}>Templates</a>
-      <a class="site-nav-link" href={resolve('examples/')}>Examples</a>
-      <a class="site-nav-link" href={resolve('about/')}>About</a>
+      <a class="site-nav-link" class:site-nav-link-active={activeSection === 'guides'} aria-current={activeSection === 'guides' ? 'page' : undefined} href={resolve('guides/')}>Guides</a>
+      <a class="site-nav-link" class:site-nav-link-active={activeSection === 'skills'} aria-current={activeSection === 'skills' ? 'page' : undefined} href={resolve('skills/')}>Skills</a>
+      <a class="site-nav-link" class:site-nav-link-active={activeSection === 'templates'} aria-current={activeSection === 'templates' ? 'page' : undefined} href={resolve('templates/')}>Templates</a>
+      <a class="site-nav-link" class:site-nav-link-active={activeSection === 'examples'} aria-current={activeSection === 'examples' ? 'page' : undefined} href={resolve('examples/')}>Examples</a>
+      <a class="site-nav-link" class:site-nav-link-active={activeSection === 'about'} aria-current={activeSection === 'about' ? 'page' : undefined} href={resolve('about/')}>About</a>
     </nav>
 
     <div class="flex shrink-0 items-center gap-2">
@@ -252,6 +305,7 @@
       <button
         type="button"
         class="icon-button lg:hidden"
+        bind:this={mobileNavTrigger}
         onclick={() => (mobileNavOpen = !mobileNavOpen)}
         aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
         aria-expanded={mobileNavOpen}
@@ -270,12 +324,17 @@
   ></div>
   <aside
     id="mobile-navigation"
+    bind:this={mobileDrawer}
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mobile-navigation-title"
+    onkeydown={handleMobileDrawerKeydown}
     class="fixed right-0 top-0 z-50 flex h-dvh w-[min(88vw,22rem)] flex-col border-l border-line bg-paper-raised p-6 shadow-2xl lg:hidden"
     transition:fly={{ x: prefersReducedMotion.current ? 0 : 28, duration: motionDuration }}
     aria-label="Mobile navigation"
   >
     <div class="flex items-center justify-between">
-      <span class="text-base font-semibold text-ink">Explore ForgeKit</span>
+      <span id="mobile-navigation-title" class="text-base font-semibold text-ink">Explore ForgeKit</span>
       <button type="button" class="icon-button" onclick={closeMobileNavigation} aria-label="Close navigation menu">✕</button>
     </div>
     <nav class="mt-8 flex flex-col gap-2">
@@ -297,6 +356,7 @@
 <main id="main-content">
   {@render children()}
 </main>
+<p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{routeAnnouncement}</p>
 
 <footer class="border-t border-line bg-paper/70">
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10">
