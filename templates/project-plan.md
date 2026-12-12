@@ -1,7 +1,14 @@
 # Project Delivery Plan
 
+## Metadata
+- Plan ID:
+- Status: Draft / Approved / In progress / Complete / Superseded
+- Owner:
+- Related project brief:
+- Related specifications:
+
 ## Outcome
-[What will be delivered and for whom]
+[What will be delivered and for whom; cite outcome IDs]
 
 ## Scope and non-goals
 ### In scope
@@ -22,6 +29,8 @@
 ## Delivery phases
 
 ### Phase 1 — [Name]
+- Slice ID:
+- Related requirement / acceptance IDs:
 - Outcome:
 - Tasks:
 - Dependencies:
@@ -30,6 +39,8 @@
 - Risks and rollback:
 
 ### Phase 2 — [Name]
+- Slice ID:
+- Related requirement / acceptance IDs:
 - Outcome:
 - Tasks:
 - Dependencies:
@@ -42,6 +53,7 @@
 |---|---|---|---|
 
 ## Tracking
+Use the slice/task IDs above consistently in issues, commits or progress notes where practical. Update status only when supported by evidence.
 - Completed:
 - In progress:
 - Blocked:
