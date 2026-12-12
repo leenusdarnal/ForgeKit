@@ -15,7 +15,7 @@ test('mobile navigation opens, navigates and closes', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
 
-  const drawer = page.getByRole('complementary', { name: 'Mobile navigation' });
+  const drawer = page.getByRole('dialog', { name: 'Explore ForgeKit' });
   await expect(drawer).toBeVisible();
   await drawer.getByRole('link', { name: /Templates/ }).click();
   await expect(page).toHaveURL(/\/ForgeKit\/templates\/$/);
@@ -27,9 +27,9 @@ test('mobile navigation remains usable when reduced motion is requested', async 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
-  await expect(page.getByRole('complementary', { name: 'Mobile navigation' })).toBeVisible();
-  await page.getByRole('button', { name: 'Close navigation menu' }).click();
-  await expect(page.getByRole('complementary', { name: 'Mobile navigation' })).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: 'Explore ForgeKit' })).toBeVisible();
+  await page.getByRole('dialog', { name: 'Explore ForgeKit' }).getByRole('button', { name: 'Close navigation menu' }).click();
+  await expect(page.getByRole('dialog', { name: 'Explore ForgeKit' })).toHaveCount(0);
 });
 
 test('collection search and project-stage filters refine the resource cards', async ({ page }) => {
@@ -39,9 +39,9 @@ test('collection search and project-stage filters refine the resource cards', as
   await page.getByRole('button', { name: 'Understand', exact: true }).click();
   await expect(page.getByRole('link', { name: /Product charter/ })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search this collection' }).fill('security');
-  await expect(page.getByRole('link', { name: /Security and supply chain/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Security and Software Supply-Chain Guide/ })).toHaveCount(0);
   await expect(page.getByText('No resources match those filters.')).toBeVisible();
 
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page.getByRole('link', { name: /Security and supply chain/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Security and Software Supply-Chain Guide/ })).toBeVisible();
 });
