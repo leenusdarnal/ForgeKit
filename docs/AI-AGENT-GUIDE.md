@@ -74,6 +74,8 @@ Never invent APIs, tool output, version compatibility or test results.
 - Avoid unnecessary dependencies, abstractions and unrelated refactors.
 - Preserve backward compatibility unless a breaking change is explicitly intended.
 - Add tests for new behavior and regression tests for defects.
+- When a task changes a user interface, read and apply the [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md) and the [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md). Inspect existing tokens and components before introducing new ones; define the primary user task, hierarchy and relevant interaction states; and preserve the project's existing visual language unless a redesign is requested.
+- Verify the actual interface at relevant narrow and wide content widths with realistic content. Include keyboard, focus, zoom, reduced-motion and empty/loading/error states where applicable. Distinguish source inspection from browser-based visual verification in the final report.
 - Update docs, examples and migration instructions when behavior changes.
 - Keep a task checklist and update its status based on actual evidence.
 

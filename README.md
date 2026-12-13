@@ -44,6 +44,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md)
 - [Technology and stack selection](docs/STACK-SELECTION.md)
 - [Interface design and data visualization](docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md)
+- [Design system and interface quality](docs/DESIGN-SYSTEM-GUIDE.md)
 - [GitHub Pages deployment guide](docs/GITHUB-PAGES-DEPLOYMENT.md)
 - [Architecture guide](docs/ARCHITECTURE.md)
 - [Quality gates](docs/QUALITY-GATES.md)
