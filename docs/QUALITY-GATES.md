@@ -37,7 +37,21 @@ Choose applicable checks from the project's own tools:
 
 Do not add meaningless tests simply to increase coverage. Tests should prove behavior, constraints or regression protection.
 
-## 4. Interface and visual quality\n\nFor changes that affect a user interface, apply the [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md) and verify the relevant criteria:\n\n- The interface is organized around a stated user task and has a clear visual hierarchy.\n- Existing design tokens and components are reused; new tokens and variants have a documented purpose.\n- Spacing, typography, colour, surfaces and responsive behavior are consistent and usable with realistic content.\n- Empty, loading, error, success, disabled and permission states are covered where applicable.\n- Keyboard operation, visible focus, text resizing/zoom, contrast, assistive-technology labels and reduced-motion behavior are checked.\n- Browser-based visual review is recorded separately from code inspection and automated tests.\n- Any deferred visual or accessibility issue is reported rather than hidden.\n\nDo not require screenshot automation for every trivial change. Capture screenshots or use visual regression checks when the scope and available project tooling justify them.\n\n## 5. Security and operations
+## 4. Interface and visual quality
+
+For changes that affect a user interface, apply the [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md) and verify the relevant criteria:
+
+- The interface is organized around a stated user task and has a clear visual hierarchy.
+- Existing design tokens and components are reused; new tokens and variants have a documented purpose.
+- Spacing, typography, colour, surfaces and responsive behavior are consistent and usable with realistic content.
+- Empty, loading, error, success, disabled and permission states are covered where applicable.
+- Keyboard operation, visible focus, text resizing/zoom, contrast, assistive-technology labels and reduced-motion behavior are checked.
+- Browser-based visual review is recorded separately from code inspection and automated tests.
+- Any deferred visual or accessibility issue is reported rather than hidden.
+
+Do not require screenshot automation for every trivial change. Capture screenshots or use visual regression checks when the scope and available project tooling justify them.
+
+## 5. Security and operations
 
 - Authentication and authorization are tested at trust boundaries.
 - Inputs, outputs and external integrations are validated.
