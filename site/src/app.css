@@ -455,3 +455,9 @@ html[data-theme="dark"] .bg-ink {
   outline-color: #a5b4fc;
 }
 
+
+/* ForgeKit CI contrast correction */
+html:not([data-theme="dark"]) .text-muted { color: #475569; }
+html[data-theme="dark"] .text-muted { color: #cbd5e1; }
+.article-content .code-copy-button { background: #334155; color: #f8fafc; }
+.article-content .code-copy-button:hover { background: #1e293b; color: #fff; }
