@@ -37,7 +37,7 @@ Choose applicable checks from the project's own tools:
 
 Do not add meaningless tests simply to increase coverage. Tests should prove behavior, constraints or regression protection.
 
-## 4. Security and operations
+## 4. Interface and visual quality\n\nFor changes that affect a user interface, apply the [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md) and verify the relevant criteria:\n\n- The interface is organized around a stated user task and has a clear visual hierarchy.\n- Existing design tokens and components are reused; new tokens and variants have a documented purpose.\n- Spacing, typography, colour, surfaces and responsive behavior are consistent and usable with realistic content.\n- Empty, loading, error, success, disabled and permission states are covered where applicable.\n- Keyboard operation, visible focus, text resizing/zoom, contrast, assistive-technology labels and reduced-motion behavior are checked.\n- Browser-based visual review is recorded separately from code inspection and automated tests.\n- Any deferred visual or accessibility issue is reported rather than hidden.\n\nDo not require screenshot automation for every trivial change. Capture screenshots or use visual regression checks when the scope and available project tooling justify them.\n\n## 5. Security and operations
 
 - Authentication and authorization are tested at trust boundaries.
 - Inputs, outputs and external integrations are validated.
@@ -47,7 +47,7 @@ Do not add meaningless tests simply to increase coverage. Tests should prove beh
 - Backup, restore, retention, deletion, recovery and rollback are understood where applicable.
 - Monitoring, alerting and operational ownership are defined for production systems.
 
-## 5. Release readiness
+## 6. Release readiness
 
 - All required acceptance criteria pass.
 - Blocking defects are resolved or explicitly accepted by the responsible owner.
@@ -56,7 +56,7 @@ Do not add meaningless tests simply to increase coverage. Tests should prove beh
 - Known limitations and post-release checks are recorded.
 - A handover owner and operational documentation are identified where applicable.
 
-## 6. Repository documentation gate
+## 7. Repository documentation gate
 
 For a guide, toolkit or reusable-agent repository:
 
@@ -78,11 +78,11 @@ python scripts/validate_repository.py
 
 The local validator does not check external link reachability, licensing, live service availability or third-party security. Review those separately and record the date and evidence.
 
-## 7. Maintenance and retirement gate
+## 8. Maintenance and retirement gate
 
 For maintained projects, follow docs/MAINTENANCE-AND-RETIREMENT.md and record the review using templates/maintenance-review.md. Before archiving or decommissioning a project, use templates/project-retirement.md and verify data disposition, access revocation, endpoint shutdown and billing changes with evidence.
 
-## 8. Honest completion report
+## 9. Honest completion report
 
 Use templates/verification-report.md. State what changed, which checks ran with exact commands or procedures and results, what was not run and why, actual CI run/commit evidence when applicable, and remaining defects, risks and assumptions.
 
