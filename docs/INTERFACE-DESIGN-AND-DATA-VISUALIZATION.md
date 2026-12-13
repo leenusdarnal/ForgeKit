@@ -2,7 +2,7 @@
 
 This guide helps teams design interfaces that make a task easier to understand and complete. It covers information architecture, interaction feedback, motion, reading controls, component discovery and data visualization.
 
-It is technology-neutral. Frameworks, component libraries and chart packages are implementation choices, not design requirements.
+It is technology-neutral. Frameworks, component libraries and chart packages are implementation choices, not design requirements. For practical agent instructions on visual hierarchy, spacing, typography, semantic colour, surfaces, responsive behavior and a reusable visual QA checklist, see the [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md).
 
 ## 1. Start with the task
 
