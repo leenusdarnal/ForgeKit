@@ -87,6 +87,18 @@ test('mobile navigation dialog passes accessibility checks', async ({ page }) =>
   await expectNoSeriousAxeViolations(page);
 });
 
+test('footer navigation links have 44px touch targets on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const footer = page.locator('footer');
+  const links = footer.getByRole('link');
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) {
+    const bounds = await link.boundingBox();
+    expect(bounds?.height, 'footer links should be at least 44px high').toBeGreaterThanOrEqual(44);
+  }
+});
+
 test('desktop navigation and search controls have 44px touch targets', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
