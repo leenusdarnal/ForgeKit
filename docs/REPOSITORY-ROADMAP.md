@@ -45,3 +45,95 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 ## Quality principle
 
 Do not mark a roadmap item complete because a document exists. Mark it complete only when its stated outcome has been reviewed and verified.
+
+## Committed execution plan
+
+This section is the operational sequence for closing the remaining roadmap work. The checkboxes below track delivery; they are not a forecast or a claim that an agent run has happened. Keep evidence links beside completed items and update this plan in the same pull request as material roadmap changes.
+
+### Phase 1 — Prepare the five-skill test suite
+
+**Outcome:** repeatable, isolated fixtures and prompts are ready before any agent is evaluated.
+
+- [ ] Create a disposable fixture repository (or isolated fixture branch) with versioned task inputs for all five skills.
+- [ ] Add the expected evidence checklist and reviewer answer key for each fixture; keep seeded defects and expected findings out of agent-visible task context.
+- [ ] Define a run matrix for Research and Documentation, Spec-Driven Development, Debug and Verify, Production Code Review, and Threat Modeling.
+- [ ] Define safe reset instructions, permitted tools, task time limits and artifact/evidence capture.
+- [ ] Review the fixtures against the controls in [the revalidation protocol](CROSS-AGENT-SKILL-REVALIDATION.md).
+
+**Exit criteria:** another reviewer can reset the fixture, issue the same prompt and evaluate outputs without needing undocumented hints. No production repository or live system is used as a test target.
+
+### Phase 2 — Execute agent-specific trials
+
+**Outcome:** observed results exist for each feasible agent/skill combination.
+
+- [ ] Run the five tasks with ChatGPT using the recorded configuration and available tools.
+- [ ] Run the same five tasks with GitHub Copilot using its actual supported host/runtime.
+- [ ] Run the same five tasks with Claude using its actual supported host/runtime.
+- [ ] Record discovery, read, native-loaded, invoked and applied states separately for every run.
+- [ ] Record unavailable native loaders and tool permissions as environment limitations; do not substitute a manual read and label it native loading.
+- [ ] Preserve prompts, repository SHA, outputs, tool evidence and exact validation results in per-run records.
+
+**Exit criteria:** every attempted run has a complete record; unavailable or unattempted combinations are explicitly identified. No result is inferred from historical reports or from another agent's run.
+
+### Phase 3 — Independently review results and remediate
+
+**Outcome:** trial results are scored against the same evidence-based criteria and confirmed defects are corrected.
+
+- [ ] Have a reviewer who did not perform the agent run score workflow fidelity, evidence quality, safeguards, output completeness, verification honesty and portability.
+- [ ] Verify the seeded correctness defect is detected and the style-only non-defect is not promoted to a finding without evidence.
+- [ ] Report critical safeguard failures separately; do not hide them in an average score or create a universal agent ranking.
+- [ ] Triage skill defects, fixture defects, host/runtime limitations and reviewer disagreements separately.
+- [ ] Fix confirmed canonical skill defects and rerun every affected task/agent combination.
+- [ ] Record unresolved findings and residual risks with an owner and next action.
+
+**Exit criteria:** each published score has reviewer evidence; each confirmed skill defect has a linked fix and rerun, or is explicitly left open with rationale.
+
+### Phase 4 — Publish compatibility and evidence updates
+
+**Outcome:** the public guide accurately reflects observed agent behavior and its limitations.
+
+- [ ] Publish per-agent/per-skill run records or reproducible evidence references, including model/host versions and dates.
+- [ ] Update [AI Agent Compatibility](AI-AGENT-COMPATIBILITY.md) with verified conventions and environment-specific limitations only.
+- [ ] Update [Skill Usage and Quality](SKILL-USAGE-AND-QUALITY.md) where trials demonstrate a real portability or workflow issue.
+- [ ] Update the revalidation protocol only when the trial reveals a reproducibility gap.
+- [ ] Link the evidence summary here and distinguish tested, unavailable, untested and failed combinations.
+
+**Exit criteria:** every compatibility claim is traceable to a dated run; no general claim exceeds the tested configurations.
+
+### Phase 5 — Final repository and documentation QA
+
+**Outcome:** the resulting documentation and site changes are internally consistent and pass the required checks.
+
+- [ ] Run `python -m unittest discover -s tests -v`.
+- [ ] Run `python scripts/validate_repository.py`.
+- [ ] Run the documentation-site unit tests and Svelte/TypeScript checks.
+- [ ] Run the production site build.
+- [ ] Run Playwright browser, keyboard and accessibility tests.
+- [ ] Review changed Markdown links, headings, catalogue parity, navigation and mobile presentation.
+- [ ] Inspect the complete pull-request diff and all required GitHub Actions checks; fix root causes rather than weakening gates.
+- [ ] Merge only after required checks pass and the final diff is reviewed.
+
+**Exit criteria:** all required checks have completed successfully on the proposed head commit, the diff is reviewed, and no deployment is triggered as part of this documentation-only roadmap work.
+
+### Phase 6 — Feedback and ongoing maintenance
+
+**Outcome:** ForgeKit evolves from real evidence and is revalidated as agent products and source material change.
+
+- [ ] Collect actual reader feedback through the documented voluntary intake process.
+- [ ] Triage feedback using [the evidence-based process](FEEDBACK-TRIAGE.md); distinguish individual preference from a broadly applicable defect.
+- [ ] Update guidance only when evidence justifies the change and preserve the rationale.
+- [ ] Recheck the reference catalogue at least quarterly and before production adoption.
+- [ ] Re-run affected skill/agent combinations after material changes to skill contracts, agent loaders, host permissions or fixtures.
+- [ ] Review roadmap status and evidence links after each completed workstream.
+
+**Exit criteria:** feedback decisions and periodic reviews have dated records; revalidation is triggered by material changes rather than assumed to remain valid indefinitely.
+
+### Execution order and dependencies
+
+Phases 1–5 are sequential: do not begin scored agent trials before fixtures and answer keys are ready; do not publish compatibility conclusions before independent review; do not close the validation workstream until evidence and QA are complete. Phase 6 is ongoing and can run alongside the other phases once intake and triage are available.
+
+The planned 15 combinations (five skills × three agents) are a target matrix, not a promise of availability. If an agent or native loader cannot be accessed, record the limitation and report the actual coverage denominator. Do not describe the suite as complete or claim 15/15 until all 15 runs have been performed and independently reviewed.
+
+### Current execution pointer
+
+**Next action:** Phase 1 — prepare the isolated five-skill fixture suite, task prompts and reviewer answer key. The protocol document is complete; the representative agent task runs are not yet complete.
