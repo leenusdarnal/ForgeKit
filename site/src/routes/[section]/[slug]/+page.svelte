@@ -203,7 +203,7 @@
         <a href={resolve('get-started/')} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
           <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
           <span class="mt-2 block text-lg font-semibold">Start a project</span>
-          <span class="mt-2 block text-sm leading-6 text-white/70">{data.article.summary}</span>
+          <span class="mt-2 block text-sm leading-6 text-white/70">Follow the quick-start path through ForgeKit.</span>
           <span class="mt-4 inline-block text-sm font-semibold">Get started →</span>
         </a>
       {/if}
