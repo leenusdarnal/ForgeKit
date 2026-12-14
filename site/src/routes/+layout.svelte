@@ -550,7 +550,7 @@
     </div>
   </div>
   <div class="flex items-center justify-between border-t border-line p-4">
-    <button type="button" class="inline-flex min-h-11 items-center rounded-lg px-3 text-xs font-semibold text-muted transition hover:bg-brand-soft hover:text-brand" onclick={resetPreferences}>Reset to defaults</button>
-    <button type="button" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand/90" onclick={closePreferences}>Done</button>
+    <button type="button" class="inline-flex min-h-12 items-center rounded-lg px-3 text-xs font-semibold text-muted transition hover:bg-brand-soft hover:text-brand" onclick={resetPreferences}>Reset to defaults</button>
+    <button type="button" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand/90" onclick={closePreferences}>Done</button>
   </div>
 </dialog>
