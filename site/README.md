@@ -10,6 +10,7 @@ The SvelteKit site is a presentation and discovery layer over ForgeKit's canonic
 - Collection search and project-stage filters.
 - Reader preferences for system/light/dark theme, text size, reading width and line spacing. Preferences are stored locally in the current browser.
 - Responsive navigation with reduced-motion support, modal mobile-drawer focus handling and background isolation, active-section announcements, article table of contents, contextual next/previous links and copy actions for code blocks and canonical templates.
+- Responsive browser coverage for the home page, guide collection and article layout at 320, 360, 390, 768, 1024 and 1440 CSS pixels, checking document/body overflow and main-content bounds.
 - A companion guide to interface design, motion, component discovery and data visualization.
 
 ## Local development
