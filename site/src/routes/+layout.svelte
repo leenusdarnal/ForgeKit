@@ -363,9 +363,9 @@
   </div>
 {/if}
 
-<main id="main-content">
+<div id="main-content" tabindex="-1">
   {@render children()}
-</main>
+</div>
 <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{routeAnnouncement}</p>
 
 <footer class="border-t border-line bg-paper/70">
