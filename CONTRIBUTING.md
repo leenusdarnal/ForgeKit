@@ -31,6 +31,24 @@ python scripts/validate_repository.py
 
 The validator checks required files, skill frontmatter, local Markdown destinations and Markdown heading fragments. Review external URLs manually; local validation does not prove that external websites are reachable or current.
 
+## Documentation-site changes
+
+The SvelteKit documentation site lives in `site/`; its source content remains the canonical Markdown in `docs/`, `skills/`, `templates/` and `examples/`.
+
+Use Node.js 26 or later and run the checks from the site directory:
+
+~~~sh
+cd site
+npm ci
+npm test -- --run
+npm run check
+BASE_PATH=/ForgeKit npm run build
+npx playwright install chromium
+npm run test:e2e
+~~~
+
+The site CI runs these same unit, Svelte/TypeScript, production-build and Playwright checks for relevant pull requests. Browser tests cover keyboard interaction and accessibility as well as navigation and responsive behavior. If a browser test fails, reproduce the failure and fix its cause; do not weaken or skip the check to obtain a green run. Production Pages deployment is a separate, manually triggered workflow and is not part of pull-request validation.
+
 ## Pull requests
 
 A pull request should explain the problem, summarize the change, link relevant sources or issues, list checks actually run and disclose any limitations. Review the complete diff, including generated or renamed files. Do not mark a check as passed when it was skipped or not run.

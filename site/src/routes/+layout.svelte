@@ -273,7 +273,7 @@
 
 <a href="#main-content" class="skip-link">Skip to content</a>
 
-<header class="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xl">
+<header inert={mobileNavOpen} class="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xl">
   <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
     <a href={resolve('')} class="group inline-flex shrink-0 items-center gap-2.5 rounded-lg" >
       <span class="flex size-8 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white shadow-sm shadow-brand/20 transition duration-200 group-hover:rotate-[-4deg]" aria-hidden="true">F</span>
@@ -347,12 +347,12 @@
       <span id="mobile-navigation-title" class="text-base font-semibold text-ink">Explore ForgeKit</span>
       <button type="button" class="icon-button" onclick={closeMobileNavigation} aria-label="Close navigation menu"><span aria-hidden="true">✕</span></button>
     </div>
-    <nav class="mt-8 flex flex-col gap-2">
-      <a class="mobile-nav-link" href={resolve('guides/')} onclick={closeMobileNavigation}>Guides <span>↗</span></a>
-      <a class="mobile-nav-link" href={resolve('skills/')} onclick={closeMobileNavigation}>Skills <span>↗</span></a>
-      <a class="mobile-nav-link" href={resolve('templates/')} onclick={closeMobileNavigation}>Templates <span>↗</span></a>
-      <a class="mobile-nav-link" href={resolve('examples/')} onclick={closeMobileNavigation}>Examples <span>↗</span></a>
-      <a class="mobile-nav-link" href={resolve('about/')} onclick={closeMobileNavigation}>About <span>↗</span></a>
+    <nav aria-label="Mobile navigation" class="mt-8 flex flex-col gap-2">
+      <a class="mobile-nav-link" href={resolve('guides/')} aria-current={activeSection === 'guides' ? 'page' : undefined} onclick={closeMobileNavigation}>Guides <span>↗</span></a>
+      <a class="mobile-nav-link" href={resolve('skills/')} aria-current={activeSection === 'skills' ? 'page' : undefined} onclick={closeMobileNavigation}>Skills <span>↗</span></a>
+      <a class="mobile-nav-link" href={resolve('templates/')} aria-current={activeSection === 'templates' ? 'page' : undefined} onclick={closeMobileNavigation}>Templates <span>↗</span></a>
+      <a class="mobile-nav-link" href={resolve('examples/')} aria-current={activeSection === 'examples' ? 'page' : undefined} onclick={closeMobileNavigation}>Examples <span>↗</span></a>
+      <a class="mobile-nav-link" href={resolve('about/')} aria-current={activeSection === 'about' ? 'page' : undefined} onclick={closeMobileNavigation}>About <span>↗</span></a>
     </nav>
     <div class="mt-8 grid gap-2 border-t border-line pt-6">
       <button type="button" class="mobile-nav-action" onclick={() => void openSearch()}><span aria-hidden="true">⌕</span> <span>Search the library</span> <kbd aria-hidden="true">{searchShortcut}</kbd></button>
@@ -363,12 +363,12 @@
   </div>
 {/if}
 
-<div id="main-content" tabindex="-1">
+<div id="main-content" tabindex="-1" inert={mobileNavOpen}>
   {@render children()}
 </div>
 <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{routeAnnouncement}</p>
 
-<footer class="border-t border-line bg-paper/70">
+<footer inert={mobileNavOpen} class="border-t border-line bg-paper/70">
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10">
     <p><span class="font-semibold text-ink">ForgeKit</span> · Build software properly, whatever your stack.</p>
     <div class="flex flex-wrap gap-x-5 gap-y-2">

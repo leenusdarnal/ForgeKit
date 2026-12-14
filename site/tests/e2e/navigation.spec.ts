@@ -32,6 +32,25 @@ test('mobile navigation remains usable when reduced motion is requested', async 
   await expect(page.getByRole('dialog', { name: 'Explore ForgeKit' })).toHaveCount(0);
 });
 
+test('mobile navigation isolates the background and identifies the current section', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('templates/');
+  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+
+  const drawer = page.getByRole('dialog', { name: 'Explore ForgeKit' });
+  await expect(drawer).toBeVisible();
+  await expect(page.locator('header')).toHaveAttribute('inert', '');
+  await expect(page.locator('#main-content')).toHaveAttribute('inert', '');
+  await expect(page.locator('footer')).toHaveAttribute('inert', '');
+  await expect(drawer.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: /Templates/ }))
+    .toHaveAttribute('aria-current', 'page');
+
+  await page.keyboard.press('Escape');
+  await expect(drawer).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeFocused();
+  await expect(page.locator('#main-content')).not.toHaveAttribute('inert', '');
+});
+
 test('collection search and project-stage filters refine the resource cards', async ({ page }) => {
   await page.goto('guides/');
   await expect(page.getByRole('heading', { name: 'Guides' })).toBeVisible();
