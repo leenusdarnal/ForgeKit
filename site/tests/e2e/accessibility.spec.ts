@@ -146,6 +146,18 @@ test('long code samples can wrap on narrow screens without changing copied text'
   const wrapButton = codeBlock.getByRole('button', { name: 'Wrap code lines' });
   await expect(wrapButton).toHaveAttribute('aria-pressed', 'false');
 
+  const [blockBounds, wrapBounds] = await Promise.all([
+    codeBlock.boundingBox(),
+    wrapButton.boundingBox()
+  ]);
+  expect(blockBounds).not.toBeNull();
+  expect(wrapBounds).not.toBeNull();
+  expect(wrapBounds!.height).toBeGreaterThanOrEqual(44);
+  expect(wrapBounds!.x).toBeGreaterThanOrEqual(blockBounds!.x);
+  expect(wrapBounds!.x + wrapBounds!.width).toBeLessThanOrEqual(
+    blockBounds!.x + blockBounds!.width + 1
+  );
+
   await wrapButton.click();
   await expect(wrapButton).toHaveAttribute('aria-pressed', 'true');
   await expect(wrapButton).toHaveAttribute('aria-label', 'Use horizontal scrolling for code lines');
