@@ -117,3 +117,14 @@ test('cross-agent skill revalidation protocol explains evidence states and task 
   await expect(page.getByRole('heading', { name: 'Evaluation rubric' })).toBeVisible();
   await expect(page.locator('main h1')).toHaveCount(1);
 });
+
+test('each route exposes exactly one main landmark and the skip link focuses its content', async ({ page }) => {
+  for (const route of ['/', 'get-started/', 'guides/', 'guides/quality-gates/']) {
+    await page.goto(route);
+    await expect(page.getByRole('main')).toHaveCount(1);
+  }
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Skip to content' }).click();
+  await expect(page.locator('#main-content')).toBeFocused();
+});
