@@ -1,6 +1,17 @@
 name: Deploy ForgeKit documentation to GitHub Pages
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "site/**"
+      - "docs/**"
+      - "skills/**"
+      - "templates/**"
+      - "examples/**"
+      - "README.md"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
