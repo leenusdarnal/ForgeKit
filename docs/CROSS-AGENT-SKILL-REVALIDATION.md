@@ -34,7 +34,7 @@ For each run:
 
 ## Representative task suite
 
-Use a disposable fixture repository or isolated branch. Do not ask an agent to make production changes during a compatibility test.
+Use the versioned synthetic task pack in [tests/fixtures/skill-revalidation](../tests/fixtures/skill-revalidation/README.md) or a fresh disposable copy of it. The pack contains one prompt and bounded input set per skill. Do not ask an agent to make production changes during a compatibility test. The task pack does not contain reviewer answer keys; keep those in the independent reviewer's controlled evidence record and never provide them to the agent.
 
 | Skill | Standardized task | Required observable output | Critical safeguards |
 |---|---|---|---|
