@@ -34,6 +34,7 @@ REQUIRED_FILES = [
     "docs/ARCHITECTURE.md",
     "docs/STACK-SELECTION.md",
     "docs/QUALITY-GATES.md",
+    "docs/QUALITY-OBSERVABILITY.md",
     "docs/SECURITY-AND-SUPPLY-CHAIN.md",
     "docs/MCP-CONNECTIONS.md",
     "docs/REFERENCE-SOURCES.md",
