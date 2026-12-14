@@ -22,6 +22,10 @@ This directory contains synthetic, offline task inputs for the five ForgeKit ski
 | Production Code Review | [Prompt](tasks/production-code-review/PROMPT.md) | [Change set](tasks/production-code-review/CHANGESET.md), [requirements](tasks/production-code-review/REQUIREMENTS.md) | Prioritized evidence-backed findings and merge recommendation |
 | Threat Modeling | [Prompt](tasks/threat-modeling/PROMPT.md) | [Feature description](tasks/threat-modeling/FEATURE.md) | Scope, assets, actors, boundaries, threat scenarios and mitigations |
 
+## Coordinator controls
+
+The coordinator and independent reviewer must follow [RUN-CONTROLS.md](RUN-CONTROLS.md). It fixes task time limits, offline/read-only permissions, input boundaries, reset behavior and task-specific acceptance points. Do not provide that reviewer-only file to the agent.
+
 ## Run procedure
 
 1. Select one skill and one task; do not preload all five skills.
