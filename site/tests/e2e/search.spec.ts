@@ -30,3 +30,32 @@ test('Escape closes search and restores focus to the search trigger', async ({ p
   await expect(page.getByRole('dialog', { name: 'Search the ForgeKit library' })).toBeHidden();
   await expect(trigger).toBeFocused();
 });
+
+
+test('search offers a retry after a failed index request', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/search-index.json', async (route) => {
+    requests += 1;
+    if (requests === 1) {
+      await route.fulfill({ status: 503, body: 'Temporarily unavailable' });
+      return;
+    }
+    await route.continue();
+  });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: /Search ForgeKit/ }).click();
+
+  const dialog = page.getByRole('dialog', { name: 'Search the ForgeKit library' });
+  await expect(dialog.getByText('Search could not load.')).toBeVisible();
+  const retry = dialog.getByRole('button', { name: 'Try again' });
+  await expect(retry).toBeVisible();
+  await retry.click();
+
+  await expect(dialog.getByText(/resources indexed/)).toBeVisible();
+  await expect(dialog.getByRole('combobox')).toBeFocused();
+  await expect.poll(() => requests).toBe(2);
+
+  await dialog.getByRole('combobox').fill('quality gates');
+  await expect(dialog.getByRole('option').first()).toContainText('Quality gates');
+});
