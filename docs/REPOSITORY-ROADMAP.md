@@ -22,8 +22,13 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 
 - [x] Document safe, user-approved tool and repository operations.
 - [x] Document how to adapt canonical instructions and portable skills across agents.
-- [x] Record cross-agent repository inspection and skill-reading behavior with at least two coding agents; see the [Copilot report](CROSS-AGENT-COPILOT-REPORT.md), [ChatGPT report](CROSS-AGENT-CHATGPT-REPORT.md), [Claude report](CROSS-AGENT-CLAUDE-REPORT.md) and completed [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2). These reports distinguish reading from native skill loading; the later skill quality-contract changes have not been re-tested across agents.
+- [x] Record cross-agent repository inspection and skill-reading behavior with at least two coding agents; see the [Copilot report](CROSS-AGENT-COPILOT-REPORT.md), [ChatGPT report](CROSS-AGENT-CHATGPT-REPORT.md), [Claude report](CROSS-AGENT-CLAUDE-REPORT.md) and completed [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2). These reports distinguish reading from native skill loading; they are not executions of the later skill quality contracts.
+- [x] Define a reproducible five-skill cross-agent revalidation protocol with standardized tasks, evidence states, safeguards and independent scoring; see [CROSS-AGENT-SKILL-REVALIDATION.md](CROSS-AGENT-SKILL-REVALIDATION.md). This completes protocol design only; actual agent runs remain open.
 - [x] Add a technology-neutral worked example flowing from brief to specification, plan, implementation evidence and verification report. The example explicitly marks implementation/tests as not performed.
+
+## Agent workflow validation status
+
+- [ ] Execute the five-skill representative task suite with the planned agents, preserve per-run evidence, and independently review the results. Static repository validation and historical file-reading reports do not satisfy this item.
 
 ## Delivery and operations
 
