@@ -1,0 +1,61 @@
+name: Documentation feedback
+description: Share feedback about a guide, skill, template or example.
+title: "Feedback: "
+labels: ["documentation-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve ForgeKit. Please focus on a concrete task or experience. Feedback is reviewed against ForgeKit's language-, framework-, platform- and agent-neutral principles.
+  - type: input
+    id: resource
+    attributes:
+      label: Resource or page
+      description: Name the guide, skill, template or example. Include its URL when possible.
+      placeholder: "https://leenusdarnal.github.io/ForgeKit/guides/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: What kind of feedback is this?
+      options:
+        - Something is unclear or difficult to follow
+        - A step, example or template is missing
+        - Information appears outdated or incorrect
+        - Accessibility or usability issue
+        - Suggestion for improvement
+        - Something works particularly well
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What were you trying to do?
+      description: Describe the task, project context and where you encountered the issue or benefit.
+      placeholder: "I was trying to..."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should we know?
+      description: Include the confusing passage, missing case, evidence or proposed change. Avoid secrets and personal data.
+      placeholder: "The current guidance says... / I expected..."
+    validations:
+      required: true
+  - type: textarea
+    id: broader_applicability
+    attributes:
+      label: Does this apply beyond one project?
+      description: Explain whether this is broadly useful or specific to a particular stack, tool, team or environment.
+      placeholder: "This applies broadly because... / This is specific to..."
+    validations:
+      required: false
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Review context
+      options:
+        - label: I understand that feedback may be adapted or declined to preserve ForgeKit's neutral, evidence-based guidance.
+          required: true
