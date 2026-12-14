@@ -6,36 +6,78 @@
   let { data }: { data: PageData } = $props();
   let templateCopyStatus = $state('');
   let activeHeadingId = $state('');
+  let readingProgress = $state(0);
+  let showBackToTop = $state(false);
 
   const tocHeadings = $derived(data.article.headings.filter((heading) => heading.depth > 1));
   // Canonical URLs always point to the published GitHub Pages location.
-  const canonicalUrl = new URL(
-    data.article.section + '/' + data.article.slug + '/',
-    'https://leenusdarnal.github.io/ForgeKit/'
-  ).href;
+  const canonicalUrl = $derived(
+    new URL(
+      data.article.section + '/' + data.article.slug + '/',
+      'https://leenusdarnal.github.io/ForgeKit/'
+    ).href
+  );
 
   onMount(() => {
+    const article = document.querySelector<HTMLElement>('[data-article-shell]');
+    if (!article) return;
+
     const articleHeadings = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-article-content] h2[id], [data-article-content] h3[id], [data-article-content] h4[id]')
+      article.querySelectorAll<HTMLElement>('[data-article-content] h2[id], [data-article-content] h3[id], [data-article-content] h4[id]')
     );
-    if (!articleHeadings.length) return;
+    let animationFrame = 0;
+    let headingObserver: IntersectionObserver | undefined;
 
-    activeHeadingId = articleHeadings[0].id;
-    if (!('IntersectionObserver' in window)) return;
+    const updateReadingState = () => {
+      if (animationFrame) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) activeHeadingId = (visible[0].target as HTMLElement).id;
-      },
-      { rootMargin: '-12% 0px -72% 0px', threshold: 0 }
-    );
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        const bounds = article.getBoundingClientRect();
+        const articleTop = window.scrollY + bounds.top;
+        const scrollableDistance = bounds.height - window.innerHeight;
+        const distanceScrolled = window.scrollY - articleTop;
+        const progress = scrollableDistance > 0 ? (distanceScrolled / scrollableDistance) * 100 : 0;
 
-    articleHeadings.forEach((heading) => observer.observe(heading));
-    return () => observer.disconnect();
+        readingProgress = Math.round(Math.min(100, Math.max(0, progress)));
+        showBackToTop = window.scrollY >= Math.max(480, window.innerHeight * 0.75);
+      });
+    };
+
+    updateReadingState();
+    window.addEventListener('scroll', updateReadingState, { passive: true });
+    window.addEventListener('resize', updateReadingState);
+
+    if (articleHeadings.length > 0) {
+      activeHeadingId = articleHeadings[0].id;
+
+      if ('IntersectionObserver' in window) {
+        headingObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible[0]) activeHeadingId = (visible[0].target as HTMLElement).id;
+          },
+          { rootMargin: '-12% 0px -72% 0px', threshold: 0 }
+        );
+
+        articleHeadings.forEach((heading) => headingObserver?.observe(heading));
+      }
+    }
+
+    return () => {
+      window.removeEventListener('scroll', updateReadingState);
+      window.removeEventListener('resize', updateReadingState);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      headingObserver?.disconnect();
+    };
   });
+
+  function backToTop() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  }
 
   async function copyTemplateSource() {
     try {
@@ -62,8 +104,26 @@
   <meta name="twitter:description" content={data.article.summary} />
 </svelte:head>
 
+<div
+  class="article-reading-progress"
+  role="progressbar"
+  aria-label="Article reading progress"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow={readingProgress}
+  aria-valuetext={readingProgress + '% read'}
+>
+  <span style={`transform: scaleX(${readingProgress / 100})`}></span>
+</div>
+{#if showBackToTop}
+  <button type="button" class="article-back-to-top" onclick={backToTop} aria-label="Back to top" title="Back to top">
+    <span aria-hidden="true">↑</span>
+  </button>
+{/if}
+
+
 <main class="mx-auto grid w-full max-w-7xl gap-12 px-6 py-12 sm:px-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
-  <article class="min-w-0 motion-enter">
+  <article class="min-w-0 motion-enter" data-article-shell>
     <nav aria-label="Breadcrumb" class="mb-10 flex flex-wrap items-center gap-2 text-sm text-muted">
       <a href={resolve('')} class="transition hover:text-brand">Home</a>
       <span aria-hidden="true">/</span>
