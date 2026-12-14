@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { base, resolve } from '$app/paths';
+  import { resolve } from '$app/paths';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
@@ -8,7 +8,7 @@
   let activeHeadingId = $state('');
 
   const tocHeadings = $derived(data.article.headings.filter((heading) => heading.depth > 1));
-  const canonicalUrl = 'https://leenusdarnal.github.io' + base + '/' + data.article.section + '/' + data.article.slug + '/';
+  const canonicalUrl = new URL(data.article.section + '/' + data.article.slug + '/', 'https://leenusdarnal.github.io' + import.meta.env.BASE_URL).href;
 
   onMount(() => {
     const articleHeadings = Array.from(
