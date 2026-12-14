@@ -48,6 +48,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [GitHub Pages deployment guide](docs/GITHUB-PAGES-DEPLOYMENT.md)
 - [Architecture guide](docs/ARCHITECTURE.md)
 - [Quality gates](docs/QUALITY-GATES.md)
+- [Documentation feedback and triage](docs/FEEDBACK-TRIAGE.md)
 - [Security and supply-chain guide](docs/SECURITY-AND-SUPPLY-CHAIN.md)
 - [Optional MCP integrations](docs/MCP-CONNECTIONS.md)
 - [Reference sources and owner-shared links](docs/REFERENCE-SOURCES.md)

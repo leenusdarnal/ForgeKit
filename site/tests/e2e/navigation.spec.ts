@@ -99,3 +99,12 @@ test('article pages provide a contextual documentation feedback path', async ({ 
   await expect(feedback).toHaveAttribute('href', /title=Feedback%3A%20Quality%20gates/);
   await expect(page.getByRole('heading', { name: 'Was this guide useful?' })).toBeVisible();
 });
+
+
+test('feedback triage guide is published with its review principles', async ({ page }) => {
+  await page.goto('guides/feedback-triage/');
+  await expect(page.getByRole('heading', { name: 'Documentation feedback and triage' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Evaluate evidence and generality' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Decide and record' })).toBeVisible();
+  await expect(page.locator('main h1')).toHaveCount(1);
+});
