@@ -18,6 +18,20 @@ test('home and article reading views have no serious accessibility violations', 
   await expectNoSeriousAxeViolations(page);
 });
 
+
+test('programmatically focused route headings do not show a focus ring while keyboard controls retain one', async ({ page }) => {
+  await page.goto('/');
+
+  const heading = page.locator('#main-content h1');
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveCSS('outline-style', 'none');
+
+  await page.keyboard.press('Tab');
+  const focusedControl = page.locator(':focus-visible');
+  await expect(focusedControl).toBeVisible();
+  await expect(focusedControl).toHaveCSS('outline-style', 'solid');
+});
+
 test('search dialog and keyboard navigation are accessible', async ({ page }) => {
   await page.goto('/');
   await page.waitForFunction(() => document.documentElement.dataset.forgekitReady === 'true');
