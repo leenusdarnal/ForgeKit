@@ -111,4 +111,36 @@ describe('renderMarkdown', () => {
     ]);
     expect(result.headings.map((heading) => heading.depth)).toEqual([1, 2, 2]);
   });
+
+  it('resolves local static image assets through the configured site base path', () => {
+    const result = renderMarkdown(
+      '![A system context diagram](../site/static/diagrams/system-context.svg "System context")',
+      { sourcePath: 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md', basePath: '/ForgeKit' }
+    );
+
+    expect(result.html).toContain(
+      '<img src="/ForgeKit/diagrams/system-context.svg" alt="A system context diagram" title="System context">'
+    );
+  });
+
+  it('rejects local image paths outside the published static asset directory', () => {
+    const result = renderMarkdown(
+      '![Private file](../private/secret.svg)',
+      { sourcePath: 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md', basePath: '/ForgeKit' }
+    );
+
+    expect(result.html).toContain('<img src="#" alt="Private file">');
+    expect(result.html).not.toContain('/private/secret.svg');
+  });
+
+  it('preserves external image URLs while escaping alternative text', () => {
+    const result = renderMarkdown(
+      '![Diagram &lt;overview&gt;](https://example.com/diagram.svg)',
+      { sourcePath: 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md' }
+    );
+
+    expect(result.html).toContain('src="https://example.com/diagram.svg"');
+    expect(result.html).toContain('alt="Diagram &amp;lt;overview&amp;gt;"');
+  });
+
 });
