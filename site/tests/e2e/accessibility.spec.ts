@@ -72,6 +72,31 @@ test('search opened from the mobile drawer restores focus to the menu trigger', 
   await expect(menuTrigger).toBeFocused();
 });
 
+test('reading preferences dialog restores focus to its opener', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'Reading and appearance settings' });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Reading preferences' });
+  await expect(dialog).toBeVisible();
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test('reading preferences opened from mobile drawer restores focus to menu trigger', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menuTrigger = page.getByRole('button', { name: 'Open navigation menu' });
+  await menuTrigger.click();
+  await page.getByRole('button', { name: 'Reading settings' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Reading preferences' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(menuTrigger).toBeFocused();
+});
+
 test('mobile navigation dialog passes accessibility checks', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
