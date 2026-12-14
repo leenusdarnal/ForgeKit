@@ -235,13 +235,20 @@
     if (returnTarget?.isConnected) returnTarget.focus();
   }
 
+  function moveSearchSelection(direction: 1 | -1) {
+    selectedResult = (selectedResult + direction + searchResults.length) % searchResults.length;
+    void tick().then(() => {
+      document.getElementById('search-option-' + selectedResult)?.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
   function handleSearchKeydown(event: KeyboardEvent) {
     if (event.key === 'ArrowDown' && searchResults.length > 0) {
       event.preventDefault();
-      selectedResult = (selectedResult + 1) % searchResults.length;
+      moveSearchSelection(1);
     } else if (event.key === 'ArrowUp' && searchResults.length > 0) {
       event.preventDefault();
-      selectedResult = (selectedResult - 1 + searchResults.length) % searchResults.length;
+      moveSearchSelection(-1);
     } else if (event.key === 'Enter' && searchResults[selectedResult]) {
       event.preventDefault();
       chooseResult(searchResults[selectedResult]);
@@ -444,6 +451,7 @@
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={searchResults.length > 0}
+        aria-busy={searchLoading}
         aria-controls={searchResults.length > 0 ? 'search-results' : undefined}
         aria-activedescendant={searchResults[selectedResult] ? 'search-option-' + selectedResult : undefined}
         bind:this={searchInput}
@@ -471,8 +479,10 @@
       </button>
     </div>
   {:else if searchQuery.trim() && searchResults.length === 0}
-    <div class="max-h-[min(55vh,26rem)] p-2" role="status">
-      <p class="px-4 py-8 text-center text-sm text-muted">No matches. Try a different phrase.</p>
+    <div class="max-h-[min(55vh,26rem)] p-5 text-center" role="status" aria-live="polite">
+      <p class="text-sm font-semibold text-ink">No matches found</p>
+      <p class="mt-1 text-xs text-muted">Try a shorter phrase or clear your search to browse all resources.</p>
+      <button type="button" class="search-retry-button mt-4" onclick={() => { searchQuery = ''; searchInput?.focus(); }}>Clear search</button>
     </div>
   {:else if searchResults.length > 0}
     <div id="search-results" role="listbox" aria-label="ForgeKit search results" class="max-h-[min(55vh,26rem)] overflow-y-auto p-2">
