@@ -45,10 +45,10 @@ test('mobile navigation remains within the viewport on representative route type
     await page.getByRole('button', { name: 'Open navigation menu' }).click();
     const drawer = page.getByRole('dialog', { name: 'Explore ForgeKit' });
     await expect(drawer).toBeVisible();
-    const bounds = await drawer.boundingBox();
-    expect(bounds).not.toBeNull();
-    expect(bounds!.x).toBeGreaterThanOrEqual(0);
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(321);
+    await expect.poll(async () => {
+      const bounds = await drawer.boundingBox();
+      return Boolean(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 320);
+    }, { message: 'mobile navigation should settle fully inside the viewport' }).toBe(true);
     await page.keyboard.press('Escape');
     await expect(drawer).toHaveCount(0);
   }
