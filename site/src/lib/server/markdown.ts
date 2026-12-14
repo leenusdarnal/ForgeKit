@@ -100,7 +100,7 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
 
   const repositoryPath = posix.normalize(
     decodedPath.startsWith('/')
-      ? decodedPath.replace(/^\/+/, '')
+      ? decodedPath.replace(/^[/]+/, '')
       : posix.join(posix.dirname(sourcePath), decodedPath)
   );
 
@@ -117,7 +117,7 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
   if (repositoryPath.toLowerCase().endsWith('.md')) {
     const record = options.records?.find((item) => item.sourcePath === repositoryPath);
     if (record) {
-      const base = (options.basePath ?? '').replace(/^\/+|\/+$/g, '');
+  const base = (options.basePath ?? '').replace(/^[/]+|[/]+$/g, '');
       const prefix = base ? '/' + base : '';
       return prefix + '/' + record.section + '/' + record.slug + '/' + suffix;
     }
@@ -148,7 +148,7 @@ function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): 
 
   const repositoryPath = posix.normalize(
     decodedPath.startsWith('/')
-      ? decodedPath.replace(/^\\/+/, '')
+      ? decodedPath.replace(/^[/]+/, '')
       : posix.join(posix.dirname(sourcePath), decodedPath)
   );
   if (
@@ -164,7 +164,7 @@ function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): 
     .split('/')
     .map(encodeURIComponent)
     .join('/');
-  const base = (options.basePath ?? '').replace(/^\\/+|\\/+$/g, '');
+  const base = (options.basePath ?? '').replace(/^[/]+|[/]+$/g, '');
   const prefix = base ? '/' + base : '';
   return prefix + '/' + assetPath + target.search + target.hash;
 }
