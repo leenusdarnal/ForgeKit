@@ -192,7 +192,7 @@
                   href={'#' + heading.id}
                   aria-current={activeHeadingId === heading.id ? 'location' : undefined}
                   class:toc-link-active={activeHeadingId === heading.id}
-                  class="block rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-paper hover:text-brand"
+                  class="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-paper hover:text-brand"
                 >{heading.text}</a>
               </li>
             {/each}

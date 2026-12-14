@@ -109,6 +109,13 @@ test('long mobile table of contents scrolls independently without taking over th
 
   const links = toc.getByRole('navigation', { name: 'On this page' });
   await expect(links).toBeVisible();
+  const tocLinks = await links.getByRole('link').all();
+  expect(tocLinks.length).toBeGreaterThan(0);
+  for (const link of tocLinks) {
+    const bounds = await link.boundingBox();
+    expect(bounds?.height, 'mobile table-of-contents links should be at least 44px high').toBeGreaterThanOrEqual(44);
+  }
+
   const metrics = await links.evaluate((element) => ({
     clientHeight: element.clientHeight,
     scrollHeight: element.scrollHeight,
