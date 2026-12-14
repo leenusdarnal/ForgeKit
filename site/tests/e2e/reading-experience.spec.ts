@@ -159,3 +159,47 @@ test('wide Markdown tables are named keyboard-scrollable regions on mobile', asy
   }));
   expect(pageWidth.document).toBeLessThanOrEqual(pageWidth.viewport);
 });
+
+
+test('documentation articles use a clean, readable print layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ media: 'print' });
+  await page.goto('about/repository-audit/');
+
+  const article = page.locator('.article-content');
+  await expect(article).toBeVisible();
+  await expect(page.locator('header')).toBeHidden();
+  await expect(page.locator('footer')).toBeHidden();
+  await expect(page.locator('.article-sidebar')).toBeHidden();
+  await expect(page.locator('.article-reading-progress')).toBeHidden();
+  await expect(page.locator('.article-back-to-top')).toBeHidden();
+
+  const printMetrics = await page.evaluate(() => ({
+    bodyBackground: getComputedStyle(document.body).backgroundColor,
+    bodyColor: getComputedStyle(document.body).color,
+    articleWidth: getComputedStyle(document.querySelector('.article-content')!).width,
+    tableOverflow: getComputedStyle(document.querySelector('.table-scroll-region')!).overflowX
+  }));
+  expect(printMetrics.bodyBackground).toBe('rgb(255, 255, 255)');
+  expect(printMetrics.bodyColor).toBe('rgb(17, 24, 39)');
+  expect(Number.parseFloat(printMetrics.articleWidth)).toBeGreaterThan(0);
+  expect(printMetrics.tableOverflow).toBe('visible');
+
+  const table = article.locator('.table-scroll-region table').first();
+  await expect(table).toBeVisible();
+  expect(await table.evaluate((element) => getComputedStyle(element).minWidth)).toBe('0px');
+
+  await page.goto('skills/debug-and-verify/');
+  const codeBlock = page.locator('.article-content pre').first();
+  await expect(codeBlock).toBeVisible();
+  const codeStyles = await codeBlock.evaluate((element) => ({
+    background: getComputedStyle(element).backgroundColor,
+    color: getComputedStyle(element).color,
+    whiteSpace: getComputedStyle(element).whiteSpace,
+    overflow: getComputedStyle(element).overflow
+  }));
+  expect(codeStyles.background).toBe('rgb(243, 244, 246)');
+  expect(codeStyles.color).toBe('rgb(17, 24, 39)');
+  expect(codeStyles.whiteSpace).toBe('pre-wrap');
+  expect(codeStyles.overflow).toBe('visible');
+});
