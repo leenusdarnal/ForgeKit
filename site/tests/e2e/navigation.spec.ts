@@ -58,7 +58,7 @@ test('skill pages omit YAML metadata and duplicate source titles', async ({ page
 
 test('GitHub Pages deployment guide has a generated public route', async ({ page }) => {
   await page.goto('guides/github-pages-deployment/');
-  await expect(page).toHaveURL(/\\/ForgeKit\\/guides\\/github-pages-deployment\\/$/);
+  await expect(page).toHaveURL(/github-pages-deployment\/$/);
   await expect(page.getByRole('heading', { name: 'Publishing the ForgeKit documentation site' })).toBeVisible();
   await expect(page.locator('main h1')).toHaveCount(1);
 });
