@@ -1,4 +1,4 @@
-import { buildSitemapXml } from '$lib/server/discovery';
+import { buildSitemapXml } from '../../lib/server/discovery';
 
 export const prerender = true;
 
