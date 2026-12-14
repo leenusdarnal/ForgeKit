@@ -138,4 +138,4 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 
 ### Current execution pointer
 
-**Next action:** Phase 2 — complete and independently review the five-task runs for ChatGPT and GitHub Copilot. Claude is deferred. Fixture preparation is complete; the current reports are available, but their control deviations and reviewer independence still need to be assessed.
+**Next action:** Phase 3 — obtain an independent reviewer to score the ChatGPT and GitHub Copilot first-attempt reports using the [independent review worksheet](reports/skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md) and [reviewer controls](../tests/fixtures/skill-revalidation/RUN-CONTROLS.md). Phase 2 evidence reconciliation is prepared, but the reports remain control-deviant and are not yet independently scored. Claude is deferred.
