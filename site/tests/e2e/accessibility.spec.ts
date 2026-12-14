@@ -62,3 +62,41 @@ test('mobile layout does not create page-level horizontal overflow', async ({ pa
   const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(hasOverflow).toBe(false);
 });
+
+
+test('worked diagrams remain named, readable and accessible across narrow and wide viewports', async ({ page }) => {
+  const viewports = [320, 360, 390, 768, 1024, 1440];
+
+  for (const width of viewports) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('guides/interface-design-and-data-visualization/');
+    const diagrams = page.locator('.article-content img[src*="/diagrams/"]');
+
+    await expect(diagrams).toHaveCount(3);
+    for (const diagram of await diagrams.all()) {
+      await expect(diagram).toBeVisible();
+      await expect(diagram).toHaveAttribute('alt', /.+/);
+      const dimensions = await diagram.evaluate((element: HTMLImageElement) => ({
+        complete: element.complete,
+        naturalWidth: element.naturalWidth,
+        width: element.getBoundingClientRect().width,
+        parentWidth: element.parentElement?.getBoundingClientRect().width ?? 0
+      }));
+      expect(dimensions.complete).toBe(true);
+      expect(dimensions.naturalWidth).toBeGreaterThan(0);
+      expect(dimensions.width).toBeLessThanOrEqual(dimensions.parentWidth + 1);
+    }
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow, 'horizontal page overflow at ' + width + 'px').toBe(false);
+
+    if (width === 320 || width === 1440) await expectNoSeriousAxeViolations(page);
+  }
+});
+
+test('diagram alternatives expose meaningful accessible names', async ({ page }) => {
+  await page.goto('guides/interface-design-and-data-visualization/');
+  await expect(page.getByRole('img', { name: /System context diagram showing a maintainer/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Sequence diagram showing a browser save request/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Decision flow showing request validation/ })).toBeVisible();
+});

@@ -152,3 +152,25 @@ test('each route exposes exactly one main landmark and the skip link focuses its
   await page.keyboard.press('Enter');
   await expect(page.locator('#main-content')).toBeFocused();
 });
+
+
+test('home, collection and article layouts stay within common viewport widths', async ({ page }) => {
+  const routes = ['/', 'guides/', 'guides/interface-design-and-data-visualization/'];
+  const widths = [320, 360, 390, 768, 1024, 1440];
+
+  for (const route of routes) {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      const dimensions = await page.evaluate(() => ({
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth
+      }));
+      expect(
+        dimensions.document,
+        'horizontal overflow on ' + route + ' at ' + width + 'px'
+      ).toBeLessThanOrEqual(dimensions.viewport);
+      await expect(page.locator('main')).toBeVisible();
+    }
+  }
+});
