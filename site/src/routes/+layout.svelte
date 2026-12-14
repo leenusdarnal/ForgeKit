@@ -12,7 +12,7 @@
     resolveTheme,
     type ReadingPreferences
   } from '../lib/preferences/reading';
-  import { searchDocuments, type SearchResult } from '../lib/search/search';
+  import { highlightMatches, searchDocuments, type SearchResult } from '../lib/search/search';
   import type { SearchDocument } from '../lib/server/content';
   import '../app.css';
 
@@ -442,7 +442,10 @@
               {result.title}
               <span class="rounded-full bg-brand-soft px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-brand">{result.section}</span>
             </span>
-            <span class="line-clamp-2 text-xs leading-5 text-muted">{result.excerpt}</span>
+            {#if result.matchedHeading}
+              <span class="text-[11px] font-medium text-brand">In: {#each highlightMatches(result.matchedHeading, searchQuery) as segment}<span class:search-match={segment.matched}>{segment.text}</span>{/each}</span>
+            {/if}
+            <span class="line-clamp-2 text-xs leading-5 text-muted">{#each highlightMatches(result.excerpt, searchQuery) as segment}<span class:search-match={segment.matched}>{segment.text}</span>{/each}</span>
           </span>
           <span aria-hidden="true" class="text-muted">↵</span>
         </button>
