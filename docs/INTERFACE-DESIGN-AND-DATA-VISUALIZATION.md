@@ -184,3 +184,59 @@ The following are examples and discovery resources, not required dependencies:
 - [Svelte motion: prefersReducedMotion](https://svelte.dev/docs/svelte/svelte-motion#prefersReducedMotion) — adapt Svelte transitions to a user's motion preference.
 
 Always verify current documentation, release activity and compatibility before adopting a tool.
+
+
+## 8. Design diagrams as explanations
+
+A diagram should answer a specific question, not merely turn prose into boxes. Select its form from the relationship the reader needs to understand.
+
+| Reader's question | Diagram form | Include |
+|---|---|---|
+| What are the major parts and boundaries? | System context or architecture | Actors, containers, trust boundaries, interfaces and ownership |
+| How does information move? | Data-flow or integration map | Sources, transformations, stores, consumers and direction |
+| What happens over time? | Sequence or timeline | Ordered events, participants, durations and important delays |
+| What happens when a condition changes? | State machine | States, triggering events, guards and valid transitions |
+| Who does what, and when? | Swimlane or service blueprint | Roles, hand-offs, customer-visible steps and backstage work |
+| What depends on what? | Dependency graph | Direction, critical dependencies, cycles and ownership |
+| How do tasks progress? | Process flow or decision tree | Actions, decisions, exception paths and terminal outcomes |
+| How do values compare or distribute? | Chart, matrix or heatmap | Measures, units, scale, categories and source |
+| How do requirements connect to delivery? | Traceability map | Stable IDs linking needs, design decisions, implementation and tests |
+
+Do not default to a row of identical rounded rectangles. Use the visual grammar that matches the subject: sequence for order, lanes for responsibility, arrows for flow, boundaries for trust or ownership, and aligned columns for comparison. A diagram's structure should carry meaning even when colour is removed.
+
+### Editorial quality rules
+
+- Give the diagram one clear title that states the subject or conclusion.
+- Establish hierarchy with position, grouping, type and whitespace before adding decoration.
+- Use a restrained accent to draw attention to the one important path, decision or risk; do not assign a different bright colour to every node.
+- Keep labels short and specific. Explain unfamiliar abbreviations and distinguish current state from proposed state.
+- Make direction, scope, ownership and boundaries explicit. Avoid crossing lines where layout can clarify the relationship.
+- Include a legend only when a symbol or encoding is not self-explanatory.
+- Use consistent shapes for consistent meanings; do not use shape variation as decoration.
+- Show exceptions and failure paths when they affect the decision or operational outcome.
+- Prefer a small number of readable diagrams over one dense poster. Split by audience or question when necessary.
+
+### Accessible and portable diagrams
+
+- Provide a meaningful title and a concise description of the diagram's key relationship or takeaway.
+- Keep an equivalent explanation in surrounding text; a screen reader must not be left with an unexplained image or blank SVG.
+- Do not encode meaning with colour alone. Pair status or category with labels, patterns, line styles or symbols.
+- Ensure labels remain readable at mobile widths and browser zoom. If the diagram is too wide, provide a deliberate scroll region and a useful text alternative rather than shrinking it until unreadable.
+- Keep motion optional and off by default. Animate only when movement explains sequence, change or focus; respect reduced-motion preferences and preserve a complete static version.
+- When a standalone offline artifact is required, prefer self-contained HTML/SVG with no remote fonts, scripts or runtime dependencies. Otherwise use the project's existing rendering and publishing path.
+- Record the source data, assumptions, date and owner for diagrams that describe live systems, metrics or operational processes.
+
+A diagram-generation skill or tool can help select a form and produce a first draft, but it does not replace content review, accessibility checks or verification against the real system. Treat generated output as a proposal until its labels, relationships and data are checked.
+
+### Diagram review checklist
+
+- [ ] The diagram answers one identifiable reader question.
+- [ ] Its form matches the relationship being explained.
+- [ ] The main path or important conclusion is visually obvious without relying on a rainbow palette.
+- [ ] Direction, boundaries, roles and exceptions are accurate.
+- [ ] Labels, legend and units are understandable at the intended size.
+- [ ] A text description or equivalent explanation is available.
+- [ ] Colour is not the only carrier of meaning.
+- [ ] Static output remains complete when motion is disabled.
+- [ ] Source, date and assumptions are recorded when the diagram is evidence-bearing.
+
