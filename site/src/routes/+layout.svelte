@@ -32,6 +32,7 @@
   let searchDialog: HTMLDialogElement;
   let searchReturnFocus: HTMLElement | null = null;
   let preferencesDialog: HTMLDialogElement;
+  let preferencesReturnFocus: HTMLElement | null = null;
   let searchInput: HTMLInputElement;
   let searchIndex = $state<SearchDocument[]>([]);
   let searchQuery = $state('');
@@ -253,12 +254,24 @@
   }
 
   function openPreferences() {
+    if (!preferencesDialog?.open) {
+      const active = document.activeElement;
+      preferencesReturnFocus = active instanceof HTMLElement && !mobileDrawer?.contains(active)
+        ? active
+        : mobileNavTrigger;
+      preferencesDialog.showModal();
+    }
     mobileNavOpen = false;
-    if (!preferencesDialog?.open) preferencesDialog.showModal();
   }
 
   function closePreferences() {
     if (preferencesDialog?.open) preferencesDialog.close();
+  }
+
+  function onPreferencesClose() {
+    const returnTarget = preferencesReturnFocus;
+    preferencesReturnFocus = null;
+    if (returnTarget?.isConnected) returnTarget.focus();
   }
 
   function resetPreferences() {
@@ -506,6 +519,7 @@
   bind:this={preferencesDialog}
   class="site-dialog preferences-dialog"
   aria-labelledby="preferences-title"
+  onclose={onPreferencesClose}
   onclick={(event) => {
     if (event.target === preferencesDialog) closePreferences();
   }}
