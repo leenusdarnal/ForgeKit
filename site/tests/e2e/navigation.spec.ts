@@ -174,3 +174,27 @@ test('home, collection and article layouts stay within common viewport widths', 
     }
   }
 });
+
+
+test('not-found page offers useful recovery routes', async ({ page }) => {
+  const response = await page.goto('this-page-does-not-exist-for-the-404-test/');
+  expect(response?.status()).toBe(404);
+
+  await expect(page).toHaveTitle(/Page not found · ForgeKit/);
+  await expect(page.getByRole('heading', { name: 'This page is not here.' })).toBeVisible();
+
+  const navigation = page.getByRole('navigation', { name: 'Helpful pages' });
+  await expect(navigation.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/ForgeKit/');
+  await expect(navigation.getByRole('link', { name: 'Get started' })).toHaveAttribute(
+    'href',
+    '/ForgeKit/get-started/'
+  );
+  await expect(navigation.getByRole('link', { name: 'Browse guides' })).toHaveAttribute(
+    'href',
+    '/ForgeKit/guides/'
+  );
+  await expect(navigation.getByRole('link', { name: 'Explore templates' })).toHaveAttribute(
+    'href',
+    '/ForgeKit/templates/'
+  );
+});
