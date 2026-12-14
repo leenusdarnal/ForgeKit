@@ -19,6 +19,15 @@
 <svelte:head>
   <title>{data.article.title} · ForgeKit</title>
   <meta name="description" content={data.article.summary} />
+  <link rel="canonical" href={'https://leenusdarnal.github.io' + resolve(data.article.section + '/' + data.article.slug + '/')} />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ForgeKit" />
+  <meta property="og:title" content={data.article.title + ' · ForgeKit'} />
+  <meta property="og:description" content={data.article.summary} />
+  <meta property="og:url" content={'https://leenusdarnal.github.io' + resolve(data.article.section + '/' + data.article.slug + '/')} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={data.article.title + ' · ForgeKit'} />
+  <meta name="twitter:description" content={data.article.summary} />
 </svelte:head>
 
 <main class="mx-auto grid w-full max-w-7xl gap-12 px-6 py-12 sm:px-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
@@ -39,19 +48,9 @@
       <p class="mt-5 max-w-3xl text-lg leading-8 text-muted">{data.article.summary}</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted">
         <span>{data.article.readingMinutes} min read</span>
-        <a
-          href={'https://github.com/leenusdarnal/ForgeKit/blob/main/' + data.article.sourcePath}
-          target="_blank"
-          rel="noreferrer"
-          class="transition hover:text-brand"
-        >View source on GitHub ↗</a>
+        <a href={'https://github.com/leenusdarnal/ForgeKit/blob/main/' + data.article.sourcePath} target="_blank" rel="noreferrer" class="transition hover:text-brand">View source on GitHub ↗</a>
         {#if data.article.section === 'templates'}
-          <button
-            type="button"
-            class="font-semibold text-brand transition hover:underline"
-            onclick={() => void copyTemplateSource()}
-            aria-describedby="template-copy-status"
-          >Copy template</button>
+          <button type="button" class="font-semibold text-brand transition hover:underline" onclick={() => void copyTemplateSource()} aria-describedby="template-copy-status">Copy template</button>
           <span id="template-copy-status" class="sr-only" role="status" aria-live="polite">{templateCopyStatus}</span>
         {/if}
       </div>

@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { contentCatalog } from '../content/catalog';
+import { buildLlmsTxt, buildRobotsTxt, buildSitemapXml, getPublicUrl } from './discovery';
+
+describe('site discovery documents', () => {
+  it('builds canonical URLs with the GitHub Pages project base path', () => {
+    expect(getPublicUrl('guides/product-charter/', '/ForgeKit')).toBe('https://leenusdarnal.github.io/ForgeKit/guides/product-charter/');
+  });
+
+  it('includes the homepage, section indexes and every article in the sitemap', () => {
+    const sitemap = buildSitemapXml(contentCatalog, '/ForgeKit');
+    expect(sitemap).toContain('https://leenusdarnal.github.io/ForgeKit/');
+    expect(sitemap).toContain('https://leenusdarnal.github.io/ForgeKit/guides/');
+    for (const record of contentCatalog) {
+      expect(sitemap).toContain('https://leenusdarnal.github.io/ForgeKit/' + record.section + '/' + record.slug + '/');
+    }
+  });
+
+  it('publishes the sitemap URL in robots.txt', () => {
+    expect(buildRobotsTxt('/ForgeKit')).toContain('Sitemap: https://leenusdarnal.github.io/ForgeKit/sitemap.xml');
+  });
+
+  it('creates an llms.txt catalogue with summaries and source attribution', () => {
+    const llms = buildLlmsTxt(contentCatalog, '/ForgeKit');
+    expect(llms).toContain('# ForgeKit');
+    expect(llms).toContain('technology-neutral');
+    expect(llms).toContain('https://github.com/leenusdarnal/ForgeKit');
+    expect(llms).toContain('https://leenusdarnal.github.io/ForgeKit/guides/product-charter/');
+  });
+});
