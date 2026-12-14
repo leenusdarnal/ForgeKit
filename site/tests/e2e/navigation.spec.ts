@@ -88,3 +88,14 @@ test('client-side route changes move focus to the new page heading', async ({ pa
   await expect(heading).toBeFocused();
   await expect(heading).toHaveAttribute('tabindex', '-1');
 });
+
+
+test('article pages provide a contextual documentation feedback path', async ({ page }) => {
+  await page.goto('guides/quality-gates/');
+  const feedback = page.getByRole('link', { name: 'Give feedback' });
+  await expect(feedback).toBeVisible();
+  await expect(feedback).toHaveAttribute('target', '_blank');
+  await expect(feedback).toHaveAttribute('href', /template=documentation-feedback\.yml/);
+  await expect(feedback).toHaveAttribute('href', /title=Feedback%3A%20Quality%20gates/);
+  await expect(page.getByRole('heading', { name: 'Was this guide useful?' })).toBeVisible();
+});
