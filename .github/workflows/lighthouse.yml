@@ -1,0 +1,66 @@
+name: Lighthouse baseline
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forgekit-lighthouse-baseline
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Measure deployed documentation experience
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Install pinned Lighthouse CLI
+        run: npm install --global lighthouse@13.8.0
+
+      - name: Run mobile Lighthouse audit
+        run: |
+          lighthouse https://leenusdarnal.github.io/ForgeKit/ \
+            --chrome-flags="--headless --no-sandbox" \
+            --preset=desktop=false \
+            --output=json --output=html \
+            --output-path=./lighthouse-mobile
+
+      - name: Run desktop Lighthouse audit
+        run: |
+          lighthouse https://leenusdarnal.github.io/ForgeKit/ \
+            --chrome-flags="--headless --no-sandbox" \
+            --preset=desktop \
+            --output=json --output=html \
+            --output-path=./lighthouse-desktop
+
+      - name: Publish baseline summary
+        if: always()
+        run: |
+          node --input-type=module <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          import fs from 'node:fs';
+          console.log('# Lighthouse baseline');
+          for (const [label, file] of [['Mobile', 'lighthouse-mobile.report.json'], ['Desktop', 'lighthouse-desktop.report.json']]) {
+            if (!fs.existsSync(file)) { console.log(`- ${label}: report unavailable`); continue; }
+            const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const score = key => Math.round((report.categories?.[key]?.score ?? 0) * 100);
+            console.log(`## ${label}`);
+            console.log(`- Performance: ${score('performance')}`);
+            console.log(`- Accessibility: ${score('accessibility')}`);
+            console.log(`- Best practices: ${score('best-practices')}`);
+            console.log(`- SEO: ${score('seo')}`);
+          }
+          NODE
