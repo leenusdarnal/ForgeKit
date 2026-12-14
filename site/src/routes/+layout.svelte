@@ -328,6 +328,7 @@
     bind:this={mobileDrawer}
     role="dialog"
     aria-modal="true"
+    tabindex="-1"
     aria-labelledby="mobile-navigation-title"
     onkeydown={handleMobileDrawerKeydown}
     class="fixed right-0 top-0 z-50 flex h-dvh w-[min(88vw,22rem)] flex-col border-l border-line bg-paper-raised p-6 shadow-2xl lg:hidden"
