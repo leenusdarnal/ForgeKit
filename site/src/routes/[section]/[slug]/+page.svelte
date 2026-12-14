@@ -11,10 +11,12 @@
 
   const tocHeadings = $derived(data.article.headings.filter((heading) => heading.depth > 1));
   // Canonical URLs always point to the published GitHub Pages location.
-  const canonicalUrl = new URL(
-    data.article.section + '/' + data.article.slug + '/',
-    'https://leenusdarnal.github.io/ForgeKit/'
-  ).href;
+  const canonicalUrl = $derived(
+    new URL(
+      data.article.section + '/' + data.article.slug + '/',
+      'https://leenusdarnal.github.io/ForgeKit/'
+    ).href
+  );
 
   onMount(() => {
     const article = document.querySelector<HTMLElement>('[data-article-shell]');
