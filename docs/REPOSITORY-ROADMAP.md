@@ -28,7 +28,7 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 
 ## Agent workflow validation status
 
-- [ ] Execute the five-skill representative task suite with ChatGPT and GitHub Copilot, preserve per-run evidence, and independently review the results. Claude is deferred and is not a blocker for the current two-agent scope. Static repository validation and historical file-reading reports do not satisfy this item.
+- [ ] Execute the five-skill representative task suite with ChatGPT and GitHub Copilot, preserve per-run evidence, and independently review the results. This workstream is **deferred for now**; Claude is also deferred and is not a blocker for the current two-agent scope. Static repository validation and historical file-reading reports do not satisfy this item.
 
 ## Delivery and operations
 
@@ -40,7 +40,7 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 - [x] Confirm the active [Protect main branch ruleset](https://github.com/leenusdarnal/ForgeKit/rules/29303294) targets `refs/heads/main`, prevents deletion and non-fast-forward updates, and requires pull requests.
 - [x] Verify the exact required check and enforcement: `Validate repository structure, skills and tests` from GitHub Actions (integration ID `15368`) is required by the active ruleset. The intentionally failing [test PR #9](https://github.com/leenusdarnal/ForgeKit/pull/9) was closed unmerged after its required CI failed and GitHub reported merge blocking; see [CI run #48850256630](https://github.com/leenusdarnal/ForgeKit/actions/runs/48850256630) and the completed [governance issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2). The ruleset currently requires no approving review (`required_approving_review_count: 0`), and does not require the branch to be up to date (`strict_required_status_checks_policy: false`); these are explicit policy settings, not unverified assumptions.
 - [x] Add a voluntary, page-specific documentation feedback intake and an evidence-based triage process; see [FEEDBACK-TRIAGE.md](FEEDBACK-TRIAGE.md). This establishes an intake and review method, but does not claim that real reader feedback has already been collected.
-- [ ] Collect feedback and update the guide without turning examples into mandatory standards.
+- [ ] Collect feedback and update the guide without turning examples into mandatory standards. **Deferred:** no independent reader feedback or adoption sessions are being claimed at this time.
 
 ## Quality principle
 
@@ -66,9 +66,10 @@ This section is the operational sequence for closing the remaining roadmap work.
 
 **Outcome:** observed results exist for each feasible agent/skill combination.
 
+**Status: deferred.** Do not start a scored run until the controlled execution can be carried out with the required evidence capture and review capacity.
+
 - [ ] Run the five tasks with ChatGPT using the recorded configuration and available tools.
 - [ ] Run the same five tasks with GitHub Copilot using its actual supported host/runtime.
-- [ ] Run the same five tasks with Claude using its actual supported host/runtime.
 - [ ] Record discovery, read, native-loaded, invoked and applied states separately for every run.
 - [ ] Record unavailable native loaders and tool permissions as environment limitations; do not substitute a manual read and label it native loading.
 - [ ] Preserve prompts, repository SHA, outputs, tool evidence and exact validation results in per-run records.
@@ -80,6 +81,8 @@ This section is the operational sequence for closing the remaining roadmap work.
 ### Phase 3 — Independently review results and remediate
 
 **Outcome:** trial results are scored against the same evidence-based criteria and confirmed defects are corrected.
+
+**Status: deferred by owner request.** The reviewer worksheet is prepared; no independent scores or completion claims are made until a reviewer is available.
 
 - [ ] Have a reviewer who did not perform the agent run score workflow fidelity, evidence quality, safeguards, output completeness, verification honesty and portability.
 - [ ] Verify the seeded correctness defect is detected and the style-only non-defect is not promoted to a finding without evidence.
@@ -121,6 +124,8 @@ This section is the operational sequence for closing the remaining roadmap work.
 
 **Outcome:** ForgeKit evolves from real evidence and is revalidated as agent products and source material change.
 
+**Status: feedback collection and developer adoption pilot deferred.** The voluntary intake and triage process remain available; no participant sessions or independent feedback are claimed.
+
 - [ ] Collect actual reader feedback through the documented voluntary intake process.
 - [ ] Triage feedback using [the evidence-based process](FEEDBACK-TRIAGE.md); distinguish individual preference from a broadly applicable defect.
 - [ ] Update guidance only when evidence justifies the change and preserve the rationale.
@@ -138,4 +143,4 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 
 ### Current execution pointer
 
-**Next action:** Phase 3 — obtain an independent reviewer to score the ChatGPT and GitHub Copilot first-attempt reports using the [independent review worksheet](reports/skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md) and [reviewer controls](../tests/fixtures/skill-revalidation/RUN-CONTROLS.md). Phase 2 evidence reconciliation is prepared, but the reports remain control-deviant and are not yet independently scored. Claude is deferred.
+**Current execution pointer:** continue with independent documentation-site and repository quality improvements that do not depend on agent trials, independent reviewers or external participants. Phases 2–4 and the feedback-collection portion of Phase 6 are deferred; their checkboxes remain open. The reviewer worksheet and existing reports are preserved for resumption. Claude remains deferred and excluded from the current denominator.

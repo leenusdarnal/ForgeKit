@@ -25,6 +25,7 @@
   let mobileNavOpen = $state(false);
   let restoreMobileFocus = false;
   let routeAnnouncement = $state('');
+  let searchShortcut = $state('Ctrl K');
 
   let mobileDrawer = $state<HTMLElement>();
   let mobileNavTrigger: HTMLButtonElement;
@@ -120,6 +121,8 @@
     } catch {
       preferences = { ...DEFAULT_READING_PREFERENCES };
     }
+
+    searchShortcut = /mac|iphone|ipad|ipod/i.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     systemPrefersDark = media.matches;
@@ -293,7 +296,7 @@
         
       >
         <span class="inline-flex items-center gap-2"><span aria-hidden="true">⌕</span> Search ForgeKit</span>
-        <kbd aria-hidden="true" class="rounded-md border border-line bg-paper px-1.5 py-0.5 font-sans text-[10px]">⌘ K</kbd>
+        <kbd aria-hidden="true" class="rounded-md border border-line bg-paper px-1.5 py-0.5 font-sans text-[10px]">{searchShortcut}</kbd>
       </button>
       <button
         type="button"
@@ -352,7 +355,7 @@
       <a class="mobile-nav-link" href={resolve('about/')} onclick={closeMobileNavigation}>About <span>↗</span></a>
     </nav>
     <div class="mt-8 grid gap-2 border-t border-line pt-6">
-      <button type="button" class="mobile-nav-action" onclick={() => void openSearch()}><span aria-hidden="true">⌕</span> <span>Search the library</span> <kbd aria-hidden="true">⌘ K</kbd></button>
+      <button type="button" class="mobile-nav-action" onclick={() => void openSearch()}><span aria-hidden="true">⌕</span> <span>Search the library</span> <kbd aria-hidden="true">{searchShortcut}</kbd></button>
       <button type="button" class="mobile-nav-action" onclick={openPreferences}><span aria-hidden="true">Aa</span> <span>Reading settings</span></button>
       <a class="mobile-nav-action" href="https://github.com/leenusdarnal/ForgeKit" target="_blank" rel="noreferrer">↗ <span>View on GitHub</span></a>
     </div>
