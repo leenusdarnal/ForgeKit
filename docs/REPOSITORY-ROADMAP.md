@@ -28,7 +28,7 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 
 ## Agent workflow validation status
 
-- [ ] Execute the five-skill representative task suite with the planned agents, preserve per-run evidence, and independently review the results. Static repository validation and historical file-reading reports do not satisfy this item.
+- [ ] Execute the five-skill representative task suite with ChatGPT and GitHub Copilot, preserve per-run evidence, and independently review the results. Claude is deferred and is not a blocker for the current two-agent scope. Static repository validation and historical file-reading reports do not satisfy this item.
 
 ## Delivery and operations
 
@@ -73,7 +73,9 @@ This section is the operational sequence for closing the remaining roadmap work.
 - [ ] Record unavailable native loaders and tool permissions as environment limitations; do not substitute a manual read and label it native loading.
 - [ ] Preserve prompts, repository SHA, outputs, tool evidence and exact validation results in per-run records.
 
-**Exit criteria:** every attempted run has a complete record; unavailable or unattempted combinations are explicitly identified. No result is inferred from historical reports or from another agent's run.
+**Current scope:** ChatGPT and GitHub Copilot only (10 agent/skill combinations). Claude is deferred until its environment and availability permit a controlled run; it is outside the current completion denominator.
+
+**Exit criteria:** every attempted run in the current two-agent scope has a complete record; unavailable or unattempted combinations are explicitly identified. No result is inferred from historical reports or from another agent's run.
 
 ### Phase 3 — Independently review results and remediate
 
@@ -132,8 +134,8 @@ This section is the operational sequence for closing the remaining roadmap work.
 
 Phases 1–5 are sequential: do not begin scored agent trials before fixtures and answer keys are ready; do not publish compatibility conclusions before independent review; do not close the validation workstream until evidence and QA are complete. Phase 6 is ongoing and can run alongside the other phases once intake and triage are available.
 
-The planned 15 combinations (five skills × three agents) are a target matrix, not a promise of availability. If an agent or native loader cannot be accessed, record the limitation and report the actual coverage denominator. Do not describe the suite as complete or claim 15/15 until all 15 runs have been performed and independently reviewed.
+The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot). Claude is deferred and excluded from this scope and denominator; it may be added later through a separately recorded roadmap change. If an agent or native loader cannot be accessed, record the limitation and report the actual coverage denominator. Do not describe the current suite as complete or claim 10/10 until all 10 runs have been performed and independently reviewed.
 
 ### Current execution pointer
 
-**Next action:** Phase 2 — run the five tasks with each accessible agent configuration and preserve per-run evidence. Fixture preparation is complete; no agent trial has yet been performed.
+**Next action:** Phase 2 — complete and independently review the five-task runs for ChatGPT and GitHub Copilot. Claude is deferred. Fixture preparation is complete; the current reports are available, but their control deviations and reviewer independence still need to be assessed.
