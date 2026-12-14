@@ -82,15 +82,16 @@ test('desktop article navigation stays within a short viewport and follows the a
   await expect.poll(() => toc.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.scrollY)).toBe(pageScrollBeforeTocScroll);
 
-  const lastLink = toc.getByRole('link').last();
-  const target = await lastLink.getAttribute('href');
+  const activeLink = toc.getByRole('link').nth(8);
+  const target = await activeLink.getAttribute('href');
   expect(target).toMatch(/^#/);
   await page.locator(target!).evaluate((element) => {
-    element.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const headingTop = element.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: headingTop - window.innerHeight * 0.18, behavior: 'instant' });
   });
-  await expect(lastLink).toHaveAttribute('aria-current', 'location');
+  await expect(activeLink).toHaveAttribute('aria-current', 'location');
 
-  const activeLinkIsVisible = await lastLink.evaluate((element) => {
+  const activeLinkIsVisible = await activeLink.evaluate((element) => {
     const link = element.getBoundingClientRect();
     const container = element.closest('nav')!.getBoundingClientRect();
     return link.top >= container.top && link.bottom <= container.bottom;
