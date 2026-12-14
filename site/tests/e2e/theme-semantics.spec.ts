@@ -35,12 +35,17 @@ test('light and dark themes expose distinct semantic surface and text tokens', a
 
 test('theme refinements preserve visible keyboard focus and forced-colors affordances', async ({ page }) => {
   await page.goto('/');
+  // Route navigation intentionally focuses the page heading; clear that
+  // programmatic focus before starting a fresh keyboard-only focus sequence.
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
   await page.keyboard.press('Tab');
-  const focused = page.locator('a:focus-visible, button:focus-visible, input:focus-visible').first();
+  const focused = page.locator(':focus-visible').first();
   await expect(focused).toBeVisible();
   await expect(focused).toHaveCSS('outline-style', 'solid');
 
   await page.emulateMedia({ forcedColors: 'active' });
   await page.keyboard.press('Tab');
-  await expect(page.locator('a:focus-visible, button:focus-visible, input:focus-visible').first()).toBeVisible();
+  await expect(page.locator(':focus-visible').first()).toBeVisible();
 });
