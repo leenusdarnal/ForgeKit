@@ -7,6 +7,7 @@
 - **Environment:** Linux `6.12.115-adc.6`, `x86_64`.
 - **Run window:** 2026-12-14 01:26:06–01:37:21 UTC. The environment supplied UTC timestamps. Per-test elapsed times were not exposed; no run was observed to exceed the 15-minute limit.
 - **Repository:** `https://github.com/leenusdarnal/ForgeKit`
+- **Published documentation route:** `/about/copilot-skill-revalidation`.
 - **Branch:** `test/skill-revalidation-fixtures`
 - **Exact fixture commit:** `74f10abb481cd8f254d4fd45c08a08951286774bfbde85b1844c5510a670f2ec` (64-character commit ID)
 - **PR metadata checked:** #37 is open; head branch and SHA match the specified branch and commit.
