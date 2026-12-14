@@ -133,3 +133,7 @@ For substantial work, use an explicit sequence rather than moving directly from 
 
 This loop draws on established practices such as iterative design, small implementation plans, isolated branches, red/green/refactor testing, systematic debugging and evidence-based review. It is original, agent-neutral ForgeKit guidance; no third-party plugin, skill pack or runtime is required.
 
+### Further reading
+
+- [obra/superpowers](https://github.com/obra/superpowers) — an open-source, agent-oriented methodology with skills for brainstorming, planning, test-driven development, systematic debugging, code review and branch completion. Use it as an implementation reference, not as a required dependency or a substitute for ForgeKit's project-specific safeguards.
+
