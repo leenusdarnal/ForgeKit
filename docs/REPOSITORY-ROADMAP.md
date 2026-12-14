@@ -109,16 +109,18 @@ This section is the operational sequence for closing the remaining roadmap work.
 
 **Outcome:** the resulting documentation and site changes are internally consistent and pass the required checks.
 
-- [ ] Run `python -m unittest discover -s tests -v`.
-- [ ] Run `python scripts/validate_repository.py`.
-- [ ] Run the documentation-site unit tests and Svelte/TypeScript checks.
-- [ ] Run the production site build.
-- [ ] Run Playwright browser, keyboard and accessibility tests.
-- [ ] Review changed Markdown links, headings, catalogue parity, navigation and mobile presentation.
-- [ ] Inspect the complete pull-request diff and all required GitHub Actions checks; fix root causes rather than weakening gates.
-- [ ] Merge only after required checks pass and the final diff is reviewed.
+**Status: complete — verified on 14 December 2026.** The exact post-merge commit `520813b6a5f932cc09d74fcb4faa12129a4d33d7db7abb1d58ec4b3ccea5c111` passed both required push workflows:
 
-**Exit criteria:** all required checks have completed successfully on the proposed head commit, the diff is reviewed, and no deployment is triggered as part of this documentation-only roadmap work.
+- [x] Run `python -m unittest discover -s tests -v` — 46 tests passed in [ForgeKit CI run #49199802926](https://github.com/leenusdarnal/ForgeKit/actions/runs/49199802926).
+- [x] Run `python scripts/validate_repository.py` — 144 local Markdown/HTML links, all required files, skills, references and workflow controls validated in [ForgeKit CI run #49199802926](https://github.com/leenusdarnal/ForgeKit/actions/runs/49199802926).
+- [x] Run the documentation-site unit tests and Svelte/TypeScript checks — 35 tests passed across 6 files; `svelte-check` reported 0 errors and 0 warnings in [ForgeKit site CI run #49199802917](https://github.com/leenusdarnal/ForgeKit/actions/runs/49199802917).
+- [x] Run the production site build — GitHub Pages base-path build succeeded in [ForgeKit site CI run #49199802917](https://github.com/leenusdarnal/ForgeKit/actions/runs/49199802917).
+- [x] Run Playwright browser, keyboard and accessibility tests — all 22 Chromium tests passed, including axe checks, mobile navigation, reduced-motion behavior, keyboard search, route focus, skip-link focus and single-main-landmark coverage in [ForgeKit site CI run #49199802917](https://github.com/leenusdarnal/ForgeKit/actions/runs/49199802917).
+- [x] Review changed Markdown links, headings, catalogue parity, navigation and mobile presentation — the repository validator checked 144 local links and heading anchors; site unit tests verify every public Markdown source is catalogued exactly once, route uniqueness and generated discovery documents; browser tests cover mobile navigation, collection filters, article TOC and responsive overflow.
+- [x] Inspect the complete pull-request diff and all required GitHub Actions checks; fix root causes rather than weakening gates — PR [#43](https://github.com/leenusdarnal/ForgeKit/pull/43) was reviewed and both required workflows passed on its exact head before merge.
+- [x] Merge only after required checks pass and the final diff is reviewed — PR [#43](https://github.com/leenusdarnal/ForgeKit/pull/43) merged as `520813b6a5f932cc09d74fcb4faa12129a4d33d7db7abb1d58ec4b3ccea5c111`.
+
+**Exit criteria:** met. All required checks completed successfully on the proposed head and the post-merge commit; the final diff was reviewed. No deployment was triggered.
 
 ### Phase 6 — Feedback and ongoing maintenance
 
