@@ -57,11 +57,24 @@ test('collection search and project-stage filters refine the resource cards', as
 
   await page.getByRole('button', { name: 'Understand', exact: true }).click();
   await expect(page.getByRole('link', { name: /ForgeKit Product Charter/ })).toBeVisible();
-  await page.getByRole('searchbox', { name: 'Search this collection' }).fill('zzzz-never-match-this-resource');
+  const searchbox = page.getByRole('searchbox', { name: 'Search this collection' });
+  await searchbox.fill('zzzz-never-match-this-resource');
   await expect(page.getByRole('link', { name: /Security and Software Supply-Chain Guide/ })).toHaveCount(0);
-  await expect(page.getByText('No resources match those filters.')).toBeVisible();
+  await expect(page.getByText('No resources match “zzzz-never-match-this-resource”.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Clear all' })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Clear filters' }).click();
+  const clearSearch = page.getByRole('button', { name: 'Clear search' });
+  const clearSearchBounds = await clearSearch.boundingBox();
+  expect(clearSearchBounds?.height).toBeGreaterThanOrEqual(44);
+  await clearSearch.click();
+  await expect(searchbox).toHaveValue('');
+  await expect(page.getByRole('link', { name: /ForgeKit Product Charter/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Clear all' })).toBeVisible();
+
+  await searchbox.fill('zzzz-never-match-this-resource');
+  await page.getByRole('button', { name: 'Clear all' }).click();
+  await expect(searchbox).toHaveValue('');
+  await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('link', { name: /Security and Software Supply-Chain Guide/ })).toBeVisible();
 });
 
