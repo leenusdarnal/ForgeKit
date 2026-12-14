@@ -9,23 +9,16 @@ on:
       - "skills/**"
       - "templates/**"
       - "examples/**"
+      - "README.md"
       - ".github/workflows/site-ci.yml"
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - "docs/**"
-      - "skills/**"
-      - "templates/**"
-      - "examples/**"
-      - ".github/workflows/site-ci.yml"
+      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read
 
 concurrency:
   group: forgekit-site-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   site-validation:
