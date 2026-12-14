@@ -67,10 +67,29 @@
           type="search"
         />
         {#if query}
-          <button type="button" class="text-xs font-semibold text-muted hover:text-brand" onclick={() => (query = '')}>Clear</button>
+          <button
+            type="button"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 text-xs font-semibold text-muted transition hover:bg-brand-soft hover:text-brand"
+            aria-label="Clear search"
+            onclick={() => (query = '')}
+          >Clear</button>
         {/if}
       </label>
-      <p class="shrink-0 text-xs tabular-nums text-muted" aria-live="polite">Showing {filteredArticles.length} of {data.articles.length}</p>
+      <div class="flex shrink-0 items-center gap-3">
+        <p class="text-xs tabular-nums text-muted" aria-live="polite">
+          Showing {filteredArticles.length} of {data.articles.length} {data.articles.length === 1 ? 'resource' : 'resources'}
+        </p>
+        {#if query.trim() || selectedStage !== 'All'}
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-line px-3 text-xs font-semibold text-muted transition hover:border-brand/40 hover:text-brand"
+            onclick={() => {
+              query = '';
+              selectedStage = 'All';
+            }}
+          >Clear all</button>
+        {/if}
+      </div>
     </div>
 
     {#if stages.length > 0}
@@ -122,8 +141,14 @@
     </div>
   {:else}
     <div class="rounded-2xl border border-dashed border-line bg-paper-raised px-6 py-14 text-center">
-      <p class="text-base font-semibold text-ink">No resources match those filters.</p>
-      <p class="mt-2 text-sm text-muted">Try a broader search or clear the project-stage filter.</p>
+      <p class="text-base font-semibold text-ink">
+        {#if query.trim()}
+          No resources match “{query.trim()}”.
+        {:else}
+          No resources are available for this project stage yet.
+        {/if}
+      </p>
+      <p class="mt-2 text-sm text-muted">Adjust your search or clear the active filters to see more resources.</p>
       <button
         type="button"
         class="mt-5 rounded-lg border border-line px-4 py-2 text-xs font-semibold text-ink transition hover:border-brand/40 hover:text-brand"
