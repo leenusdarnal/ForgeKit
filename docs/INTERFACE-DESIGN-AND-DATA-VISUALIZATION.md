@@ -181,6 +181,7 @@ The following are examples and discovery resources, not required dependencies:
 - [Joy of Code: The Magic Behind Shiki Magic Move Code Animations](https://joyofcode.xyz/how-shiki-magic-move-works) — token-based code changes and how a renderer can animate enter, move and leave states.
 - [Made with Svelte: UI Components](https://madewithsvelte.com/ui-component) — a category-led way to discover Svelte interface components and libraries.
 - [Made with Svelte: Charts](https://madewithsvelte.com/charts) — a category-led discovery list for chart and visualization tools.
+- [Diagram Design](https://diagramdesign.dev/) — an open-source reference for choosing diagram forms and applying editorial hierarchy, restrained colour and accessible HTML/SVG output. Treat generated diagrams as drafts that still require content and accessibility review.
 - [Svelte motion: prefersReducedMotion](https://svelte.dev/docs/svelte/svelte-motion#prefersReducedMotion) — adapt Svelte transitions to a user's motion preference.
 
 Always verify current documentation, release activity and compatibility before adopting a tool.
