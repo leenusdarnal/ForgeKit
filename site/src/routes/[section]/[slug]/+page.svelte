@@ -24,7 +24,7 @@
     if (!article) return;
 
     const articleHeadings = Array.from(
-      article.querySelectorAll<HTMLElement>('[data-article-content] h2[id], [data-article-content] h3[id], [data-article-content] h4[id]')
+      article.querySelectorAll<HTMLElement>('[data-article-content] h2[id], [data-article-content] h3[id], [data-article-content] h4[id], [data-article-content] h5[id], [data-article-content] h6[id]')
     );
     let animationFrame = 0;
     let headingObserver: IntersectionObserver | undefined;
