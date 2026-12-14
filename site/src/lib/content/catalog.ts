@@ -55,6 +55,7 @@ export const contentCatalog: ContentRecord[] = [
   { section: 'about', slug: 'pilot-validation', sourcePath: 'docs/PILOT-VALIDATION.md', summary: 'Review the documented scope and evidence from the ForgeKit pilot.', related: ['about/repository-roadmap', 'about/repository-audit'] },
   { section: 'about', slug: 'cross-agent-copilot-report', sourcePath: 'docs/CROSS-AGENT-COPILOT-REPORT.md', summary: 'Inspect the recorded GitHub Copilot repository and skill validation.', related: ['about/cross-agent-chatgpt-report', 'about/cross-agent-claude-report'] },
   { section: 'about', slug: 'cross-agent-chatgpt-report', sourcePath: 'docs/CROSS-AGENT-CHATGPT-REPORT.md', summary: 'Inspect the recorded ChatGPT repository and skill validation.', related: ['about/cross-agent-copilot-report', 'about/cross-agent-claude-report'] },
+  { section: 'about', slug: 'chatgpt-skill-revalidation', sourcePath: 'docs/reports/skill-revalidation/chatgpt/REPORT.md', summary: 'Review ChatGPT’s manual five-skill task evaluation, evidence states and run limitations.', related: ['guides/cross-agent-skill-revalidation', 'about/cross-agent-copilot-report'] },
   { section: 'about', slug: 'cross-agent-claude-report', sourcePath: 'docs/CROSS-AGENT-CLAUDE-REPORT.md', summary: 'Inspect the recorded Claude repository and skill validation.', related: ['about/cross-agent-copilot-report', 'about/cross-agent-chatgpt-report'] }
 ];
 
