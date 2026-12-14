@@ -58,6 +58,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [GitHub Copilot cross-agent validation](docs/CROSS-AGENT-COPILOT-REPORT.md)
 - [ChatGPT cross-agent validation](docs/CROSS-AGENT-CHATGPT-REPORT.md)
 - [Claude cross-agent validation](docs/CROSS-AGENT-CLAUDE-REPORT.md)
+- [Cross-agent skill revalidation protocol](docs/CROSS-AGENT-SKILL-REVALIDATION.md)
 - [Maintenance and project retirement](docs/MAINTENANCE-AND-RETIREMENT.md)
 - [Worked end-to-end example](examples/end-to-end-project-lifecycle.md)
 - [Project kickoff prompt](templates/project-kickoff-prompt.md)
