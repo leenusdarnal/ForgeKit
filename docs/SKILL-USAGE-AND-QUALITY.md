@@ -32,12 +32,15 @@ These sections complement the skill-specific workflow and safeguards. They do no
 
 For each selected skill, distinguish these states:
 
-- **Discovered:** the agent found the skill or its path.
-- **Loaded/read:** the agent accessed the skill instructions in its task context.
-- **Invoked:** the agent explicitly started the skill using a supported runtime or followed the instructions directly.
-- **Applied:** the work product shows the workflow was used and its relevant safeguards were followed.
+- **Discovered:** the agent identified the skill path and source.
+- **Read:** the agent accessed the relevant instructions.
+- **Loaded:** host/runtime evidence shows the skill entered active context through its supported loader.
+- **Invoked:** a native invocation event or explicit manual-follow instruction is recorded.
+- **Applied:** the work product demonstrates the workflow and its safeguards.
 
-Do not claim a later state based only on an earlier one. If the agent has no native skill runtime, it can still apply the workflow by reading the relevant `SKILL.md` and following it explicitly. Report that accurately; do not pretend native invocation occurred.
+Do not infer a later state from an earlier one. If no native loader exists, record Loaded as not available and assess manual application separately. Reading a file is not native loading; manual application is not native invocation.
+
+Use the [Cross-agent skill revalidation protocol](CROSS-AGENT-SKILL-REVALIDATION.md) for standardized tasks, evidence capture and independent scoring.
 
 ## Evidence and reporting
 
@@ -69,4 +72,4 @@ Keep skills concise enough to use during real work. Add detail only when it chan
 
 ## What validation can and cannot prove
 
-ForgeKit's repository validator checks the presence of required skill sections and valid skill metadata. It does not prove that an AI agent discovered, loaded, invoked or correctly applied a skill. Those behaviors require observation in the actual agent and environment; cross-agent validation remains a separate roadmap item.
+ForgeKit's repository validator checks required skill sections and metadata. It does not prove that an AI agent discovered, loaded, invoked or correctly applied a skill. Those behaviors require observation in the actual agent and environment. The revalidation protocol defines how to collect that evidence; actual representative task runs remain a separate, open roadmap item.
