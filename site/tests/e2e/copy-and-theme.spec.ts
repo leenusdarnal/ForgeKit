@@ -1,3 +1,5 @@
+import { expect, test } from '@playwright/test';
+
 test('reading preference controls have usable mobile touch targets and reset safely', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -28,8 +30,6 @@ test('reading preference controls have usable mobile touch targets and reset saf
   await expect(selectors.nth(2)).toHaveValue('comfortable');
   await expect(selectors.nth(3)).toHaveValue('1.7');
 });
-
-import { expect, test } from '@playwright/test';
 
 test('reading settings change theme and typography and persist in this browser', async ({ page }) => {
   await page.goto('/');
