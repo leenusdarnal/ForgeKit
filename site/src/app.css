@@ -462,3 +462,27 @@ html:not([data-theme="dark"]) .text-muted { color: #475569; }
 html[data-theme="dark"] .text-muted { color: #cbd5e1; }
 .article-content .code-copy-button { background: #334155; color: #f8fafc; }
 .article-content .code-copy-button:hover { background: #1e293b; color: #fff; }
+
+
+.mobile-toc summary::-webkit-details-marker { display: none; }
+.mobile-toc summary::marker { content: ""; }
+.toc-link-active {
+  background: var(--color-brand-soft);
+  color: var(--color-brand) !important;
+  font-weight: 700;
+}
+
+
+.search-match {
+  border-radius: 0.2rem;
+  background: color-mix(in oklab, var(--color-brand), transparent 82%);
+  color: var(--color-ink);
+  font-weight: 750;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html[data-theme="dark"] .search-match {
+  background: color-mix(in oklab, var(--color-brand), transparent 68%);
+  color: #fff;
+}

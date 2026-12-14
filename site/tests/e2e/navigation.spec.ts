@@ -62,3 +62,29 @@ test('GitHub Pages deployment guide has a generated public route', async ({ page
   await expect(page.getByRole('heading', { name: 'Publishing the ForgeKit documentation site' })).toBeVisible();
   await expect(page.locator('main h1')).toHaveCount(1);
 });
+
+
+test('article table of contents is available on mobile and follows the active section', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('guides/project-starter-guide/');
+  const toc = page.locator('details.mobile-toc');
+  await expect(toc).toBeVisible();
+  await toc.locator('summary').click();
+  const tocNav = toc.getByRole('navigation', { name: 'On this page' });
+  await expect(tocNav).toBeVisible();
+  const firstLink = tocNav.getByRole('link').first();
+  const target = await firstLink.getAttribute('href');
+  expect(target).toMatch(/^#/);
+  await firstLink.click();
+  await expect(page).toHaveURL(new RegExp('project-starter-guide/'));
+  await expect(firstLink).toHaveAttribute('aria-current', 'location');
+});
+
+
+test('client-side route changes move focus to the new page heading', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: /Start a project/ }).first().click();
+  const heading = page.locator('#main-content h1');
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveAttribute('tabindex', '-1');
+});
