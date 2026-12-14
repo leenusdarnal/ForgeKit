@@ -312,7 +312,7 @@
     <div class="flex shrink-0 items-center gap-2">
       <button
         type="button"
-        class="search-trigger hidden min-w-40 items-center justify-between gap-4 rounded-xl border border-line bg-paper-raised px-3 py-2 text-left text-xs text-muted transition duration-200 hover:border-brand/40 hover:text-ink sm:flex"
+        class="search-trigger hidden min-h-11 min-w-40 items-center justify-between gap-4 rounded-xl border border-line bg-paper-raised px-3 py-2 text-left text-xs text-muted transition duration-200 hover:border-brand/40 hover:text-ink sm:flex"
         onclick={() => void openSearch()}
         
       >
