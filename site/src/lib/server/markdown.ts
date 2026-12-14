@@ -209,7 +209,7 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
   const parsed = parser.parse(stripYamlFrontmatter(markdown));
   if (typeof parsed !== 'string') throw new Error('Markdown parser returned an asynchronous result unexpectedly.');
 
-  const html = sanitizeHtml(parsed, {
+  const sanitizedHtml = sanitizeHtml(parsed, {
     allowedTags: [
       'a', 'blockquote', 'br', 'code', 'del', 'em', 'h1', 'h2', 'h3', 'h4',
       'h5', 'h6', 'hr', 'img', 'li', 'ol', 'p', 'pre', 's', 'strong',
@@ -225,6 +225,20 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
     allowedSchemesAppliedToAttributes: ['href', 'src'],
     allowProtocolRelative: false,
     disallowedTagsMode: 'completelyDiscard'
+  });
+
+  // Add keyboard-scrollable wrappers only after sanitization so raw source HTML
+  // cannot introduce region roles, labels or focusable containers.
+  const html = sanitizedHtml.replace(/<table>([\\s\\S]*?)<\\/table>/g, (_match, tableMarkup: string) => {
+    const headers = Array.from(tableMarkup.matchAll(/<th\\b[^>]*>([\\s\\S]*?)<\\/th>/gi))
+      .map((match) => plainTextFromHtml(match[1]).slice(0, 48))
+      .filter(Boolean)
+      .slice(0, 3);
+    const label = headers.length > 0
+      ? 'Scrollable table: ' + headers.join(', ')
+      : 'Scrollable data table';
+    return '<div class="table-scroll-region" role="region" tabindex="0" aria-label="' + escapeHtml(label) + '">' +
+      '<table>' + tableMarkup + '</table></div>';
   });
 
   return { html, plainText: plainTextFromHtml(html), headings };
