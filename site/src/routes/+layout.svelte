@@ -312,7 +312,7 @@
     <div class="flex shrink-0 items-center gap-2">
       <button
         type="button"
-        class="search-trigger hidden min-w-40 items-center justify-between gap-4 rounded-xl border border-line bg-paper-raised px-3 py-2 text-left text-xs text-muted transition duration-200 hover:border-brand/40 hover:text-ink sm:flex"
+        class="search-trigger hidden min-h-11 min-w-40 items-center justify-between gap-4 rounded-xl border border-line bg-paper-raised px-3 py-2 text-left text-xs text-muted transition duration-200 hover:border-brand/40 hover:text-ink sm:flex"
         onclick={() => void openSearch()}
         
       >
@@ -550,7 +550,7 @@
     </div>
   </div>
   <div class="flex items-center justify-between border-t border-line p-4">
-    <button type="button" class="inline-flex min-h-11 items-center rounded-lg px-3 text-xs font-semibold text-muted transition hover:bg-brand-soft hover:text-brand" onclick={resetPreferences}>Reset to defaults</button>
-    <button type="button" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand/90" onclick={closePreferences}>Done</button>
+    <button type="button" class="inline-flex min-h-12 items-center rounded-lg px-3 text-xs font-semibold text-muted transition hover:bg-brand-soft hover:text-brand" onclick={resetPreferences}>Reset to defaults</button>
+    <button type="button" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand/90" onclick={closePreferences}>Done</button>
   </div>
 </dialog>

@@ -18,6 +18,20 @@ test('home and article reading views have no serious accessibility violations', 
   await expectNoSeriousAxeViolations(page);
 });
 
+
+test('programmatically focused route headings do not show a focus ring while keyboard controls retain one', async ({ page }) => {
+  await page.goto('/');
+
+  const heading = page.locator('#main-content h1');
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveCSS('outline-style', 'none');
+
+  await page.keyboard.press('Tab');
+  const focusedControl = page.locator(':focus-visible');
+  await expect(focusedControl).toBeVisible();
+  await expect(focusedControl).toHaveCSS('outline-style', 'solid');
+});
+
 test('search dialog and keyboard navigation are accessible', async ({ page }) => {
   await page.goto('/');
   await page.waitForFunction(() => document.documentElement.dataset.forgekitReady === 'true');
@@ -32,6 +46,25 @@ test('mobile navigation dialog passes accessibility checks', async ({ page }) =>
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await expect(page.getByRole('dialog', { name: 'Explore ForgeKit' })).toBeVisible();
   await expectNoSeriousAxeViolations(page);
+});
+
+test('desktop navigation and search controls have 44px touch targets', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
+  const links = await navigation.getByRole('link').all();
+  expect(links.length).toBeGreaterThan(0);
+
+  for (const link of links) {
+    const bounds = await link.boundingBox();
+    expect(bounds?.height, 'primary navigation links should be at least 44px high').toBeGreaterThanOrEqual(44);
+  }
+
+  const search = page.locator('.search-trigger');
+  await expect(search).toBeVisible();
+  const searchBounds = await search.boundingBox();
+  expect(searchBounds?.height, 'desktop search trigger should be at least 44px high').toBeGreaterThanOrEqual(44);
 });
 
 test('interactive icon and code-copy controls have 44px hit areas', async ({ page }) => {
