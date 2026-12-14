@@ -1,4 +1,4 @@
-import { buildRobotsTxt } from '$lib/server/discovery';
+import { buildRobotsTxt } from '../../lib/server/discovery';
 
 export const prerender = true;
 
