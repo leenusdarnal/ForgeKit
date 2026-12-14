@@ -33,17 +33,17 @@ jobs:
 
       - name: Run mobile Lighthouse audit
         run: |
-          lighthouse https://leenusdarnal.github.io/ForgeKit/ \
-            --chrome-flags="--headless --no-sandbox" \
-            --output=json --output=html \
+          lighthouse https://leenusdarnal.github.io/ForgeKit/ \\
+            --chrome-flags="--headless --no-sandbox" \\
+            --output=json --output=html \\
             --output-path=./lighthouse-mobile
 
       - name: Run desktop Lighthouse audit
         run: |
-          lighthouse https://leenusdarnal.github.io/ForgeKit/ \
-            --chrome-flags="--headless --no-sandbox" \
-            --preset=desktop \
-            --output=json --output=html \
+          lighthouse https://leenusdarnal.github.io/ForgeKit/ \\
+            --chrome-flags="--headless --no-sandbox" \\
+            --preset=desktop \\
+            --output=json --output=html \\
             --output-path=./lighthouse-desktop
 
       - name: Publish baseline summary
@@ -63,3 +63,16 @@ jobs:
             console.log(`- SEO: ${score('seo')}`);
           }
           NODE
+
+      - name: Archive Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-reports-${{ github.run_id }}
+          path: |
+            lighthouse-mobile.report.json
+            lighthouse-mobile.report.html
+            lighthouse-desktop.report.json
+            lighthouse-desktop.report.html
+          if-no-files-found: warn
+          retention-days: 30
