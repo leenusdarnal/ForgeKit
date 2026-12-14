@@ -36,6 +36,7 @@ REQUIRED_FILES = [
     "docs/QUALITY-GATES.md",
     "docs/QUALITY-OBSERVABILITY.md",
     "docs/FEEDBACK-TRIAGE.md",
+    "docs/CROSS-AGENT-SKILL-REVALIDATION.md",
     "docs/SECURITY-AND-SUPPLY-CHAIN.md",
     "docs/MCP-CONNECTIONS.md",
     "docs/REFERENCE-SOURCES.md",
