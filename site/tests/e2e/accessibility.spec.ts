@@ -103,6 +103,8 @@ test('diagram alternatives expose meaningful accessible names', async ({ page })
 
 
 test('home, collection and article templates pass axe and viewport bounds at every supported width', async ({ page }) => {
+  // Make contrast measurements deterministic and exercise the site's reduced-motion support.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const routes = ['/', 'guides/', 'guides/quality-gates/'];
   const widths = [320, 360, 390, 768, 1024, 1440];
 
