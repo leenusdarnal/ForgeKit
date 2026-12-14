@@ -100,7 +100,7 @@ test('collection resources can be sorted without losing the active project-stage
     items.map((item) => {
       const label = Array.from(item.querySelectorAll('span'))
         .map((span) => span.textContent?.trim() ?? '')
-        .find((text) => /^\\d+ min read$/.test(text));
+        .find((text) => /^\d+ min read$/.test(text));
       return Number(label?.split(' ')[0] ?? NaN);
     })
   );
@@ -112,7 +112,7 @@ test('collection resources can be sorted without losing the active project-stage
     items.map((item) => {
       const label = Array.from(item.querySelectorAll('span'))
         .map((span) => span.textContent?.trim() ?? '')
-        .find((text) => /^\\d+ min read$/.test(text));
+        .find((text) => /^\d+ min read$/.test(text));
       return Number(label?.split(' ')[0] ?? NaN);
     })
   );
