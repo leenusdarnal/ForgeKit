@@ -1,11 +1,28 @@
-import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { loadArticle, loadArticles } from './content';
-import type { ContentRecord } from '../content/catalog';
+import { contentCatalog, type ContentRecord } from '../content/catalog';
 
 const roots: string[] = [];
+const repositoryRoot = resolve(process.cwd(), '..');
+const intentionallyUnpublishedSources = new Set([
+  // Internal implementation artifacts; public guides, skills, templates and examples must be catalogued.
+  'docs/superpowers/plans/2026-12-12-sveltekit-docs-site.md',
+  'docs/superpowers/specs/2026-12-12-sveltekit-docs-site-design.md'
+]);
+
+async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {
+  const entries = await readdir(join(root, directory), { withFileTypes: true });
+  const nested = await Promise.all(entries.map(async (entry) => {
+    const sourcePath = join(directory, entry.name).split('\\').join('/');
+    if (entry.isDirectory()) return listMarkdownFiles(root, sourcePath);
+    return entry.isFile() && entry.name.toLowerCase().endsWith('.md') ? [sourcePath] : [];
+  }));
+  return nested.flat();
+}
+
 const record: ContentRecord = {
   section: 'guides',
   slug: 'sample-guide',
@@ -28,14 +45,20 @@ afterEach(async () => {
 describe('loadArticles', () => {
   it('loads an explicit Markdown source and derives article metadata', async () => {
     const root = await createRepository();
-    await writeFile(join(root, record.sourcePath), '# Sample Guide\n\nA short article with useful content.', 'utf8');
+    await writeFile(
+      join(root, record.sourcePath),
+      '---\nname: sample-guide\ndescription: A sample guide with enough detail for loader regression coverage.\n---\n\n# Sample Guide\n\n## First section\n\nA short article with useful content.',
+      'utf8'
+    );
 
     const [article] = await loadArticles(root, [record]);
 
     expect(article.title).toBe('Sample Guide');
     expect(article.plainText).toContain('useful content');
     expect(article.readingMinutes).toBe(1);
-    expect(article.html).toContain('<h1');
+    expect(article.html).not.toContain('<h1');
+    expect(article.html).not.toContain('name: sample-guide');
+    expect(article.html).toContain('<h2 id="first-section">First section</h2>');
   });
 
   it('rejects a catalog entry whose source file is missing', async () => {
@@ -63,11 +86,27 @@ describe('loadArticles', () => {
 });
 
 describe('canonical repository catalogue', () => {
-  it('loads all published Markdown from the repository root during build and tests', async () => {
+  it('loads the expected published Markdown from the repository root', async () => {
     const articles = await loadArticles();
 
     expect(articles.length).toBeGreaterThan(0);
     expect(articles.some((article) => article.sourcePath === 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md')).toBe(true);
+  });
+
+  it('maps every public Markdown source exactly once and declares internal exclusions', async () => {
+    const sourceRoots = ['docs', 'skills', 'templates', 'examples'];
+    const discovered = (await Promise.all(
+      sourceRoots.map((directory) => listMarkdownFiles(repositoryRoot, directory))
+    )).flat().sort();
+
+    expect([...intentionallyUnpublishedSources].every((source) => discovered.includes(source))).toBe(true);
+
+    const expectedPublicSources = discovered
+      .filter((source) => !intentionallyUnpublishedSources.has(source))
+      .sort();
+    const catalogSources = contentCatalog.map((content) => content.sourcePath).sort();
+
+    expect(catalogSources).toEqual(expectedPublicSources);
   });
 });
 

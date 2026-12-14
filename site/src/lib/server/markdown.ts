@@ -63,6 +63,13 @@ export interface RenderMarkdownOptions {
   sourcePath?: string;
   basePath?: string;
   records?: readonly ContentRecord[];
+  omitFirstH1?: boolean;
+}
+
+function stripYamlFrontmatter(markdown: string): string {
+  const match = markdown.match(/^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
+  if (!match || !/^(?:name|title|description):[ \t]*/m.test(match[1])) return markdown;
+  return markdown.slice(match[0].length);
 }
 
 function canonicalSourceHref(sourcePath: string, suffix: string): string {
@@ -123,6 +130,7 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
   const headings: HeadingRecord[] = [];
   const usedIds = new Map<string, number>();
   const renderer = new Renderer();
+  let omittedFirstH1 = false;
 
   renderer.html = () => '';
   renderer.link = function (this: Renderer, token: Tokens.Link): string {
@@ -132,6 +140,10 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
     return '<a href="' + escapeHtml(href) + '"' + title + '>' + text + '</a>';
   };
   renderer.heading = (token: Tokens.Heading): string => {
+    if (options.omitFirstH1 && token.depth === 1 && !omittedFirstH1) {
+      omittedFirstH1 = true;
+      return '';
+    }
     const text = stripInlineMarkdown(token.text);
     const baseId = slugify(text);
     const occurrence = usedIds.get(baseId) ?? 0;
@@ -143,7 +155,7 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
   };
 
   const parser = new Marked({ gfm: true, renderer });
-  const parsed = parser.parse(markdown);
+  const parsed = parser.parse(stripYamlFrontmatter(markdown));
   if (typeof parsed !== 'string') throw new Error('Markdown parser returned an asynchronous result unexpectedly.');
 
   const html = sanitizeHtml(parsed, {

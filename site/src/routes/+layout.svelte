@@ -26,7 +26,7 @@
   let restoreMobileFocus = false;
   let routeAnnouncement = $state('');
 
-  let mobileDrawer: HTMLElement;
+  let mobileDrawer = $state<HTMLElement>();
   let mobileNavTrigger: HTMLButtonElement;
   let searchDialog: HTMLDialogElement;
   let preferencesDialog: HTMLDialogElement;
@@ -323,11 +323,12 @@
     transition:fade={{ duration: motionDuration }}
     onclick={closeMobileNavigation}
   ></div>
-  <aside
+  <div
     id="mobile-navigation"
     bind:this={mobileDrawer}
     role="dialog"
     aria-modal="true"
+    tabindex="-1"
     aria-labelledby="mobile-navigation-title"
     onkeydown={handleMobileDrawerKeydown}
     class="fixed right-0 top-0 z-50 flex h-dvh w-[min(88vw,22rem)] flex-col border-l border-line bg-paper-raised p-6 shadow-2xl lg:hidden"
@@ -351,7 +352,7 @@
       <a class="mobile-nav-action" href="https://github.com/leenusdarnal/ForgeKit" target="_blank" rel="noreferrer">↗ <span>View on GitHub</span></a>
     </div>
     <p class="mt-auto text-xs leading-5 text-muted">A technology-neutral guide for building software with AI agents.</p>
-  </aside>
+  </div>
 {/if}
 
 <main id="main-content">
