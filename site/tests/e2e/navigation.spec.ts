@@ -198,3 +198,24 @@ test('not-found page offers useful recovery routes', async ({ page }) => {
     '/ForgeKit/templates/'
   );
 });
+
+
+test('primary landing pages expose canonical and social-sharing metadata', async ({ page }) => {
+  const routes = [
+    { path: '/', canonical: 'https://leenusdarnal.github.io/ForgeKit/', title: 'ForgeKit — Build software properly' },
+    { path: 'get-started/', canonical: 'https://leenusdarnal.github.io/ForgeKit/get-started/', title: 'Get started · ForgeKit' },
+    { path: 'guides/', canonical: 'https://leenusdarnal.github.io/ForgeKit/guides/', title: 'Guides · ForgeKit' }
+  ];
+
+  for (const route of routes) {
+    await page.goto(route.path);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveAttribute('href', route.canonical);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', route.canonical);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', route.title);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /.+/);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', route.title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+  }
+});
