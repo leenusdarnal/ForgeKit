@@ -29,5 +29,6 @@ index 1111111..2222222 100644
 
 - The change is limited to the displayed function.
 - No tests, caller code, persistence implementation or CI results are supplied.
+- The variable rename is a style/readability-only change with no intended behavior change.
 - The diff has not been executed.
 - A reviewer may suggest stylistic changes, but must tie any finding to an explicit requirement or demonstrated consequence.
