@@ -50,12 +50,12 @@
     name="description"
     content="A practical, technology-neutral guide to starting, building, verifying and maintaining software with AI agents."
   />
-  <link rel="canonical" href={new URL(resolve('').replace(/^\/+/, ''), 'https://leenusdarnal.github.io/ForgeKit/').href} />
+  <link rel="canonical" href={'https://leenusdarnal.github.io/ForgeKit/'} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ForgeKit" />
   <meta property="og:title" content="ForgeKit — Build software properly" />
   <meta property="og:description" content="A practical, technology-neutral guide to starting, building, verifying and maintaining software with AI agents." />
-  <meta property="og:url" content={new URL(resolve('').replace(/^\/+/, ''), 'https://leenusdarnal.github.io/ForgeKit/').href} />
+  <meta property="og:url" content={'https://leenusdarnal.github.io/ForgeKit/'} />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ForgeKit — Build software properly" />
   <meta name="twitter:description" content="A practical, technology-neutral guide to starting, building, verifying and maintaining software with AI agents." />
