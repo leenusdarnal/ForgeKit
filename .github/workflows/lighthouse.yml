@@ -33,17 +33,17 @@ jobs:
 
       - name: Run mobile Lighthouse audit
         run: |
-          lighthouse https://leenusdarnal.github.io/ForgeKit/ \\
-            --chrome-flags="--headless --no-sandbox" \\
-            --output=json --output=html \\
+          lighthouse https://leenusdarnal.github.io/ForgeKit/ \
+            --chrome-flags="--headless --no-sandbox" \
+            --output=json --output=html \
             --output-path=./lighthouse-mobile
 
       - name: Run desktop Lighthouse audit
         run: |
-          lighthouse https://leenusdarnal.github.io/ForgeKit/ \\
-            --chrome-flags="--headless --no-sandbox" \\
-            --preset=desktop \\
-            --output=json --output=html \\
+          lighthouse https://leenusdarnal.github.io/ForgeKit/ \
+            --chrome-flags="--headless --no-sandbox" \
+            --preset=desktop \
+            --output=json --output=html \
             --output-path=./lighthouse-desktop
 
       - name: Publish baseline summary
