@@ -82,9 +82,25 @@
         }, 1600);
       });
 
+      const wrapButton = document.createElement('button');
+      wrapButton.type = 'button';
+      wrapButton.className = 'code-wrap-button';
+      wrapButton.textContent = 'Wrap';
+      wrapButton.setAttribute('aria-label', 'Wrap code lines');
+      wrapButton.setAttribute('aria-pressed', 'false');
+      wrapButton.addEventListener('click', () => {
+        const wrapped = block.classList.toggle('code-wrap');
+        wrapButton.textContent = wrapped ? 'Wrapped' : 'Wrap';
+        wrapButton.setAttribute('aria-pressed', String(wrapped));
+      });
+
+      const actions = document.createElement('span');
+      actions.className = 'code-toolbar-actions';
+      actions.append(wrapButton, button);
+
       block.classList.add('code-block');
-      block.insertBefore(button, block.firstChild);
-      block.insertBefore(label, button);
+      block.insertBefore(actions, block.firstChild);
+      block.insertBefore(label, actions);
       block.dataset.copyEnhanced = 'true';
     }
   }

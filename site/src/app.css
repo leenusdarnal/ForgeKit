@@ -430,38 +430,56 @@ html[data-theme="dark"] .bg-ink {
   letter-spacing: 0.12em;
 }
 
-.code-copy-button {
+.code-toolbar-actions {
   position: absolute;
   top: 0.6rem;
   right: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.code-toolbar-actions button {
+  position: static;
+  min-height: 2.75rem;
   border: 1px solid rgb(148 163 184 / 30%);
   border-radius: 0.5rem;
   background: rgb(255 255 255 / 7%);
-  min-height: 2.75rem;
   padding: 0.45rem 0.75rem;
   color: #cbd5e1;
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 0.75rem;
   font-weight: 650;
+  white-space: nowrap;
   transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
-.code-copy-button:hover {
+.code-toolbar-actions button:hover {
   border-color: rgb(148 163 184 / 65%);
   background: rgb(255 255 255 / 14%);
   color: #fff;
 }
 
-.code-copy-button:focus-visible {
-  outline-color: #a5b4fc;
+.code-toolbar-actions button:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.article-content pre.code-wrap {
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 
 /* ForgeKit CI contrast correction */
 html:not([data-theme="dark"]) .text-muted { color: #475569; }
 html[data-theme="dark"] .text-muted { color: #cbd5e1; }
-.article-content .code-copy-button { background: #334155; color: #f8fafc; }
-.article-content .code-copy-button:hover { background: #1e293b; color: #fff; }
+.article-content .code-copy-button,
+.article-content .code-wrap-button { background: #334155; color: #f8fafc; }
+.article-content .code-copy-button:hover,
+.article-content .code-wrap-button:hover { background: #1e293b; color: #fff; }
 
 
 .mobile-toc summary::-webkit-details-marker { display: none; }
