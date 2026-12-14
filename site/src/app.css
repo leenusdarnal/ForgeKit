@@ -471,3 +471,18 @@ html[data-theme="dark"] .text-muted { color: #cbd5e1; }
   color: var(--color-brand) !important;
   font-weight: 700;
 }
+
+
+.search-match {
+  border-radius: 0.2rem;
+  background: color-mix(in oklab, var(--color-brand), transparent 82%);
+  color: var(--color-ink);
+  font-weight: 750;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html[data-theme="dark"] .search-match {
+  background: color-mix(in oklab, var(--color-brand), transparent 68%);
+  color: #fff;
+}
