@@ -6,7 +6,7 @@ The SvelteKit site is a presentation and discovery layer over ForgeKit's canonic
 
 - Task-first entry points for starting a project, improving an existing project or working with an AI agent.
 - A linked Understand → Plan → Build → Verify → Maintain project journey.
-- Search across local content with Ctrl/Cmd+K and keyboard navigation.
+- Search across local content with Ctrl/Cmd+K and keyboard navigation; a failed index request exposes an in-dialog retry action.
 - Collection search and project-stage filters.
 - Reader preferences for system/light/dark theme, text size, reading width and line spacing. Preferences are stored locally in the current browser.
 - Responsive navigation with reduced-motion support, modal mobile-drawer focus handling and background isolation, active-section announcements, article table of contents, contextual next/previous links and copy actions for code blocks and canonical templates.
