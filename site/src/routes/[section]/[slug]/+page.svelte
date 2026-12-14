@@ -1,9 +1,36 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
   let templateCopyStatus = $state('');
+  let activeHeadingId = $state('');
+
+  const tocHeadings = $derived(data.article.headings.filter((heading) => heading.depth > 1));
+
+  onMount(() => {
+    const articleHeadings = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-article-content] h2[id], [data-article-content] h3[id], [data-article-content] h4[id]')
+    );
+    if (!articleHeadings.length) return;
+
+    activeHeadingId = articleHeadings[0].id;
+    if (!('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) activeHeadingId = (visible[0].target as HTMLElement).id;
+      },
+      { rootMargin: '-12% 0px -72% 0px', threshold: 0 }
+    );
+
+    articleHeadings.forEach((heading) => observer.observe(heading));
+    return () => observer.disconnect();
+  });
 
   async function copyTemplateSource() {
     try {
@@ -56,6 +83,29 @@
       </div>
     </header>
 
+    {#if tocHeadings.length > 0}
+      <details class="mobile-toc mb-8 rounded-xl border border-line bg-paper-raised p-4 lg:hidden">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink">
+          <span>On this page</span>
+          <span class="max-w-[65%] truncate text-right text-xs font-medium text-brand">{tocHeadings.find((heading) => heading.id === activeHeadingId)?.text ?? tocHeadings[0].text}</span>
+        </summary>
+        <nav aria-label="On this page" class="mt-3 border-t border-line pt-3">
+          <ol class="grid gap-1">
+            {#each tocHeadings as heading}
+              <li style={'padding-left:' + ((heading.depth - 2) * 0.7) + 'rem'}>
+                <a
+                  href={'#' + heading.id}
+                  aria-current={activeHeadingId === heading.id ? 'location' : undefined}
+                  class:toc-link-active={activeHeadingId === heading.id}
+                  class="block rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-paper hover:text-brand"
+                >{heading.text}</a>
+              </li>
+            {/each}
+          </ol>
+        </nav>
+      </details>
+    {/if}
+
     <div class="article-content max-w-none" data-article-content>
       {@html data.article.html}
     </div>
@@ -97,16 +147,23 @@
 
   <aside class="hidden lg:block">
     <div class="sticky top-8 space-y-6">
-      <div class="rounded-2xl border border-line bg-white/75 p-5">
-        <p class="text-xs font-semibold uppercase tracking-wide text-muted">In this guide</p>
-        <ol class="mt-4 space-y-3">
-          {#each data.article.headings.filter((heading) => heading.depth > 1) as heading}
-            <li class="text-sm leading-5 text-muted transition hover:text-brand" style={'padding-left:' + ((heading.depth - 2) * 0.65) + 'rem'}>
-              <a href={'#' + heading.id}>{heading.text}</a>
-            </li>
-          {/each}
-        </ol>
-      </div>
+      {#if tocHeadings.length > 0}
+        <nav aria-label="On this page" class="rounded-2xl border border-line bg-white/75 p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">In this guide</p>
+          <ol class="mt-4 space-y-2">
+            {#each tocHeadings as heading}
+              <li class="text-sm leading-5 transition" style={'padding-left:' + ((heading.depth - 2) * 0.65) + 'rem'}>
+                <a
+                  href={'#' + heading.id}
+                  aria-current={activeHeadingId === heading.id ? 'location' : undefined}
+                  class:toc-link-active={activeHeadingId === heading.id}
+                  class="block rounded-md px-2 py-1.5 text-muted transition hover:text-brand"
+                >{heading.text}</a>
+              </li>
+            {/each}
+          </ol>
+        </nav>
+      {/if}
       {#if data.nextArticle}
         <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
           <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>

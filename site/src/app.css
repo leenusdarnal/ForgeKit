@@ -462,3 +462,12 @@ html:not([data-theme="dark"]) .text-muted { color: #475569; }
 html[data-theme="dark"] .text-muted { color: #cbd5e1; }
 .article-content .code-copy-button { background: #334155; color: #f8fafc; }
 .article-content .code-copy-button:hover { background: #1e293b; color: #fff; }
+
+
+.mobile-toc summary::-webkit-details-marker { display: none; }
+.mobile-toc summary::marker { content: ""; }
+.toc-link-active {
+  background: var(--color-brand-soft);
+  color: var(--color-brand) !important;
+  font-weight: 700;
+}
