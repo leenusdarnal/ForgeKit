@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { searchDocuments } from './search';
+import { highlightMatches, searchDocuments } from './search';
 import type { SearchDocument } from '../server/content';
 
 const index: SearchDocument[] = [
@@ -50,6 +50,29 @@ describe('searchDocuments', () => {
   it('includes a useful excerpt for body matches', () => {
     const result = searchDocuments(index, 'implementation')[0];
     expect(result.excerpt.toLowerCase()).toContain('implementation');
+  });
+
+  it('returns the most relevant matching heading as search context', () => {
+    const result = searchDocuments(index, 'agent plan')[0];
+    expect(result.matchedHeading).toBe('Ask the agent to plan first');
+  });
+
+  it('highlights case-insensitive query terms while preserving unmatched text', () => {
+    expect(highlightMatches('Build with Agents safely', 'agents build')).toEqual([
+      { text: 'Build', matched: true },
+      { text: ' with ', matched: false },
+      { text: 'Agents', matched: true },
+      { text: ' safely', matched: false }
+    ]);
+  });
+
+  it('treats query punctuation literally and leaves empty queries unchanged', () => {
+    expect(highlightMatches('Use C++ (not C)', 'C++')).toEqual([
+      { text: 'Use ', matched: false },
+      { text: 'C++', matched: true },
+      { text: ' (not C)', matched: false }
+    ]);
+    expect(highlightMatches('No match', '')).toEqual([{ text: 'No match', matched: false }]);
   });
 
   it('returns no results for blank input and respects a non-negative result limit', () => {
