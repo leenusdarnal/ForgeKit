@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./interactions.css";
 
 @theme {
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -743,5 +744,80 @@ main :is(h1, h2, h3, h4, p) {
 
   .article-content pre {
     font-size: max(0.78em, 0.8125rem);
+  }
+}
+
+
+/* Theme-aware semantic tokens keep controls and content surfaces coherent. */
+:root {
+  --surface-page: var(--color-paper);
+  --surface-raised: var(--color-paper-raised);
+  --surface-subtle: color-mix(in oklab, var(--color-paper), var(--color-brand-soft) 24%);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-muted);
+  --border-subtle: var(--color-line);
+  --focus-ring: var(--color-brand);
+  --selection-bg: color-mix(in oklab, var(--color-brand), white 78%);
+  --overlay-scrim: rgb(15 23 42 / 44%);
+}
+
+html[data-theme="dark"] {
+  --surface-subtle: color-mix(in oklab, var(--color-paper-raised), var(--color-brand-soft) 32%);
+  --selection-bg: color-mix(in oklab, var(--color-brand), transparent 62%);
+  --overlay-scrim: rgb(0 0 0 / 62%);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline-color: color-mix(in oklab, var(--focus-ring), var(--surface-page) 12%);
+}
+
+.site-dialog::backdrop {
+  background: var(--overlay-scrim);
+}
+
+.site-dialog[open]::backdrop {
+  background: var(--overlay-scrim);
+}
+
+html[data-theme="dark"] .site-nav-link:hover,
+html[data-theme="dark"] .mobile-nav-link:hover,
+html[data-theme="dark"] .filter-chip:hover,
+html[data-theme="dark"] .search-result:hover,
+html[data-theme="dark"] .search-result-active {
+  background-color: var(--surface-subtle);
+}
+
+html[data-theme="dark"] .preference-select,
+html[data-theme="dark"] .filter-chip,
+html[data-theme="dark"] .mobile-nav-link,
+html[data-theme="dark"] .icon-button {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .article-content code:not(pre code) {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .article-content th {
+  background-color: var(--surface-subtle);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .site-nav-link-active,
+  .filter-chip-active,
+  .toc-link-active {
+    outline: 1px solid Highlight;
   }
 }
