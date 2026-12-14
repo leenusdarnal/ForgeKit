@@ -123,3 +123,31 @@ test('long mobile table of contents scrolls independently without taking over th
   await expect.poll(() => links.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.scrollY)).toBe(pageScrollBeforeTocScroll);
 });
+
+
+test('wide Markdown tables are named keyboard-scrollable regions on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('about/repository-audit/');
+
+  const tableRegion = page.getByRole('region', { name: 'Scrollable table: ID, Severity, Finding' }).first();
+  await expect(tableRegion).toBeVisible();
+
+  const dimensions = await tableRegion.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+    overflowX: getComputedStyle(element).overflowX
+  }));
+  expect(dimensions.overflowX).toBe('auto');
+  expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
+
+  await tableRegion.focus();
+  await expect(tableRegion).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => tableRegion.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+
+  const pageWidth = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(pageWidth.document).toBeLessThanOrEqual(pageWidth.viewport);
+});
