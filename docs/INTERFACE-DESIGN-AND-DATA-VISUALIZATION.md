@@ -249,19 +249,19 @@ The following diagrams are deliberately small, technology-neutral examples. Use 
 
 #### 1. System context: show ownership and trust boundaries
 
-![System context diagram showing a maintainer, web workspace, project API, database and external identity provider. Solid arrows show application data flow; a dashed arrow shows authentication delegation.](/ForgeKit/diagrams/system-context.svg)
+![System context diagram showing a maintainer, web workspace, project API, database and external identity provider. Solid arrows show application data flow; a dashed arrow shows authentication delegation.](../site/static/diagrams/system-context.svg)
 
 Use this form when a reader needs to understand scope, external dependencies and trust boundaries before implementation. Keep the people and external services outside the application boundary; label the protocol or responsibility on each connection. Do not imply that a boundary is a security control unless the system actually enforces it.
 
 #### 2. Sequence: show an interaction in time
 
-![Sequence diagram showing a browser save request, API session verification, database write, commit confirmation and saved response.](/ForgeKit/diagrams/save-sequence.svg)
+![Sequence diagram showing a browser save request, API session verification, database write, commit confirmation and saved response.](../site/static/diagrams/save-sequence.svg)
 
 Use a sequence when order, ownership or a round trip matters. Number messages in reading order, distinguish requests from responses with line styles, and include the failure, timeout or retry path whenever it changes the design. The example omits those production branches to stay readable; add them before using it as an implementation specification.
 
 #### 3. Decision flow: make exception paths visible
 
-![Decision flow showing request validation, a successful processing path and an actionable correction-and-resubmission path for invalid requests.](/ForgeKit/diagrams/validation-decision.svg)
+![Decision flow showing request validation, a successful processing path and an actionable correction-and-resubmission path for invalid requests.](../site/static/diagrams/validation-decision.svg)
 
 Use a decision flow when a condition changes what happens next. Label every branch, make terminal outcomes explicit and return recoverable errors to a useful correction step. A flow that shows only the happy path is not a complete operational explanation.
 
