@@ -52,8 +52,20 @@ test('mobile navigation isolates the background and identifies the current secti
 });
 
 test('collection search and project-stage filters refine the resource cards', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('guides/');
   await expect(page.getByRole('heading', { name: 'Guides' })).toBeVisible();
+
+  const stageGroup = page.getByRole('group', { name: 'Project stage' });
+  await expect(stageGroup).toBeVisible();
+  const stageTargetSizes = await stageGroup.getByRole('button').evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const rect = button.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
+    })
+  );
+  expect(stageTargetSizes.length).toBeGreaterThan(1);
+  expect(stageTargetSizes.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
 
   await page.getByRole('button', { name: 'Understand', exact: true }).click();
   await expect(page.getByRole('link', { name: /ForgeKit Product Charter/ })).toBeVisible();
