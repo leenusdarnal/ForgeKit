@@ -39,6 +39,34 @@ describe('renderMarkdown', () => {
     expect(result.headings.map((heading) => heading.text)).toEqual(['Workflow']);
   });
 
+  it('wraps Markdown tables in named keyboard-scrollable regions', () => {
+    const result = renderMarkdown(
+      [
+        '| ID | Severity | Finding |',
+        '|---|---|---|',
+        '| FK-AUD-01 | High | CI failed before validation |'
+      ].join('\\n')
+    );
+
+    expect(result.html).toContain(
+      '<div class="table-scroll-region" role="region" tabindex="0" aria-label="Scrollable table: ID, Severity, Finding">'
+    );
+    expect(result.html).toContain('<table>');
+    expect(result.html).toContain('</table></div>');
+    expect(result.plainText).toContain('FK-AUD-01');
+  });
+
+  it('does not preserve raw HTML focus or ARIA attributes in table cells', () => {
+    const result = renderMarkdown(
+      '| Name | State |\\n|---|---|\\n| <span tabindex="0" aria-label="injected" onclick="alert(1)">Example</span> | Ready |'
+    );
+
+    expect(result.html).toContain('class="table-scroll-region"');
+    expect(result.html).not.toContain('tabindex="0" aria-label="injected"');
+    expect(result.html).not.toContain('onclick');
+    expect(result.html).not.toContain('alert(1)');
+  });
+
   it('strips executable raw HTML and inline event handlers', () => {
     const result = renderMarkdown(
       '<script>alert(1)</script><img src="https://example.com/x.png" onerror="alert(2)"><p onclick="alert(3)">Unsafe raw text</p>\n\nSafe Markdown text.'
