@@ -40,6 +40,38 @@ test('search dialog and keyboard navigation are accessible', async ({ page }) =>
   await expectNoSeriousAxeViolations(page);
 });
 
+test('search dialog restores focus to its opener after Escape and close', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const trigger = page.locator('.search-trigger');
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Search the ForgeKit library' });
+  await expect(dialog).toBeVisible();
+  await expect(page.getByRole('combobox')).toBeFocused();
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await page.getByRole('button', { name: 'Close search' }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test('search opened from the mobile drawer restores focus to the menu trigger', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menuTrigger = page.getByRole('button', { name: 'Open navigation menu' });
+  await menuTrigger.click();
+  await page.getByRole('button', { name: /Search the library/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Search the ForgeKit library' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(menuTrigger).toBeFocused();
+});
+
 test('mobile navigation dialog passes accessibility checks', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
