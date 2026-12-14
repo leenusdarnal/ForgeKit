@@ -146,3 +146,12 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 ### Current execution pointer
 
 **Current execution pointer:** continue with independent documentation-site and repository quality improvements that do not depend on agent trials, independent reviewers or external participants. Phases 2–4 and the feedback-collection portion of Phase 6 are deferred; their checkboxes remain open. The reviewer worksheet and existing reports are preserved for resumption. Claude remains deferred and excluded from the current denominator.
+
+
+### Independent documentation-site improvements — 14 December 2026
+
+- [x] Add practical, reusable system-context, sequence and decision-flow SVG examples to the published interface-design guide. The examples are illustrative, include descriptive alternatives, and explain how to adapt assumptions and exception paths. Local Markdown images are resolved only from `site/static/` and respect the configured Pages base path.
+- [x] Expand browser coverage for the diagram article and the home, collection and article page templates at 320, 360, 390, 768, 1024 and 1440 CSS pixels. Verify image loading, meaningful accessible names, page overflow and serious/critical axe findings.
+- [x] Add Markdown renderer unit coverage for local asset resolution, rejection of local paths outside the published static directory, and escaped alternative text.
+- [x] Verify the proposed changes in [PR #48](https://github.com/leenusdarnal/ForgeKit/pull/48). On exact head `c38353494404d44263afbe8d826fa2141102a73d97c3541a28473bcd0ac5084d`, [ForgeKit CI](https://github.com/leenusdarnal/ForgeKit/actions/runs/49229669103) passed 46 repository tests and validated 148 local Markdown/HTML links, 5 skills, 5 AGENTS.md references, 15 pinned workflow actions and 44 required files. [Site CI](https://github.com/leenusdarnal/ForgeKit/actions/runs/49229669107) passed 38 unit tests, Svelte/TypeScript checks with 0 errors and 0 warnings, the GitHub Pages production build, and all 26 Chromium browser/accessibility tests.
+- [ ] Merge PR #48 after review. The PR remains open; no production deployment was triggered.
