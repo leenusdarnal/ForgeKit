@@ -208,6 +208,7 @@ html[data-theme="dark"] .bg-ink {
 
 .mobile-nav-action {
   display: flex;
+  min-height: 2.75rem;
   align-items: center;
   gap: 0.8rem;
   border-radius: 0.75rem;

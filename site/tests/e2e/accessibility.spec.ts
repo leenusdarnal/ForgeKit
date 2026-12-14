@@ -44,7 +44,14 @@ test('mobile navigation dialog passes accessibility checks', async ({ page }) =>
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
-  await expect(page.getByRole('dialog', { name: 'Explore ForgeKit' })).toBeVisible();
+  const drawer = page.getByRole('dialog', { name: 'Explore ForgeKit' });
+  await expect(drawer).toBeVisible();
+  const actions = drawer.locator('.mobile-nav-action');
+  await expect(actions).toHaveCount(3);
+  for (const action of await actions.all()) {
+    const bounds = await action.boundingBox();
+    expect(bounds?.height, 'mobile drawer action targets should be at least 44px high').toBeGreaterThanOrEqual(44);
+  }
   await expectNoSeriousAxeViolations(page);
 });
 
