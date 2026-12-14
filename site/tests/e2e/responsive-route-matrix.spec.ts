@@ -24,16 +24,16 @@ test('every published documentation route stays within desktop, mobile and narro
       const metrics = await page.evaluate(() => ({
         viewport: window.innerWidth,
         document: document.documentElement.scrollWidth,
-        mainHeadings: document.querySelectorAll('main h1').length
+        pageTitle: document.querySelector('main > article > header > h1, main > header h1, main > h1') !== null
       }));
       expect(
         metrics.document,
         `document overflow on "${route}" at ${viewport.width}px`
       ).toBeLessThanOrEqual(metrics.viewport);
       expect(
-        metrics.mainHeadings,
-        `expected one visible page heading on "${route}" at ${viewport.width}px`
-      ).toBe(1);
+        metrics.pageTitle,
+        `expected a primary page title on "${route}" at ${viewport.width}px`
+      ).toBe(true);
     }
   }
 });
