@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { resolve } from '$app/paths';
+  import { base, resolve } from '$app/paths';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
@@ -8,6 +8,7 @@
   let activeHeadingId = $state('');
 
   const tocHeadings = $derived(data.article.headings.filter((heading) => heading.depth > 1));
+  const canonicalUrl = 'https://leenusdarnal.github.io' + base + '/' + data.article.section + '/' + data.article.slug + '/';
 
   onMount(() => {
     const articleHeadings = Array.from(
@@ -46,12 +47,12 @@
 <svelte:head>
   <title>{data.article.title} · ForgeKit</title>
   <meta name="description" content={data.article.summary} />
-  <link rel="canonical" href={'https://leenusdarnal.github.io' + resolve(data.article.section + '/' + data.article.slug + '/')} />
+  <link rel="canonical" href={canonicalUrl} />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="ForgeKit" />
   <meta property="og:title" content={data.article.title + ' · ForgeKit'} />
   <meta property="og:description" content={data.article.summary} />
-  <meta property="og:url" content={'https://leenusdarnal.github.io' + resolve(data.article.section + '/' + data.article.slug + '/')} />
+  <meta property="og:url" content={canonicalUrl} />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content={data.article.title + ' · ForgeKit'} />
   <meta name="twitter:description" content={data.article.summary} />
