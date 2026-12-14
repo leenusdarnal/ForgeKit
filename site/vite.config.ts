@@ -9,6 +9,7 @@ type BasePath = '' | `/${string}`;
 const base = (isDev || !configuredBase ? '' : '/' + configuredBase) as BasePath;
 
 export default defineConfig({
+  base: base ? base + '/' : '/',
   plugins: [
     tailwindcss(),
     sveltekit({

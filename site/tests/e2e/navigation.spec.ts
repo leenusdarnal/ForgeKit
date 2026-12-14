@@ -219,3 +219,18 @@ test('primary landing pages expose canonical and social-sharing metadata', async
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
   }
 });
+
+test('article pages expose route-specific canonical and social-sharing metadata', async ({ page }) => {
+  await page.goto('guides/quality-gates/');
+
+  const canonicalUrl = 'https://leenusdarnal.github.io/ForgeKit/guides/quality-gates/';
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonicalUrl);
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'ForgeKit');
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonicalUrl);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Quality gates · ForgeKit');
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /.+/);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Quality gates · ForgeKit');
+  await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', /.+/);
+});
