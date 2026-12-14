@@ -17,12 +17,12 @@ index 1111111..2222222 100644
 +    if len(records) >= MAX_BATCH_SIZE:
          raise ValueError("batch too large")
  
-     accepted = 0
+     accepted_count = 0
      for record in records:
          repository.insert(record)
-         accepted += 1
+         accepted_count += 1
  
-     return {"accepted": accepted}
+     return {"accepted": accepted_count}
 ```
 
 ## Additional context
