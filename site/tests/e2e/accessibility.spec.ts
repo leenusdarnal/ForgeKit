@@ -34,6 +34,25 @@ test('mobile navigation dialog passes accessibility checks', async ({ page }) =>
   await expectNoSeriousAxeViolations(page);
 });
 
+test('desktop navigation and search controls have 44px touch targets', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
+  const links = await navigation.getByRole('link').all();
+  expect(links.length).toBeGreaterThan(0);
+
+  for (const link of links) {
+    const bounds = await link.boundingBox();
+    expect(bounds?.height, 'primary navigation links should be at least 44px high').toBeGreaterThanOrEqual(44);
+  }
+
+  const search = page.locator('.search-trigger');
+  await expect(search).toBeVisible();
+  const searchBounds = await search.boundingBox();
+  expect(searchBounds?.height, 'desktop search trigger should be at least 44px high').toBeGreaterThanOrEqual(44);
+});
+
 test('interactive icon and code-copy controls have 44px hit areas', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
