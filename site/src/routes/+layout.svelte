@@ -90,15 +90,11 @@
       wrapButton.setAttribute('aria-pressed', 'false');
       wrapButton.addEventListener('click', () => {
         const wrapped = block.classList.toggle('code-wrap');
-        wrapButton.textContent = wrapped ? 'Scroll' : 'Wrap';
-        wrapButton.setAttribute(
-          'aria-label',
-          wrapped ? 'Use horizontal scrolling for code lines' : 'Wrap code lines'
-        );
+        wrapButton.textContent = wrapped ? 'Wrapped' : 'Wrap';
         wrapButton.setAttribute('aria-pressed', String(wrapped));
       });
 
-      const actions = document.createElement('div');
+      const actions = document.createElement('span');
       actions.className = 'code-toolbar-actions';
       actions.append(wrapButton, button);
 
