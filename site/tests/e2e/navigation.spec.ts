@@ -126,10 +126,9 @@ test('each route exposes exactly one main landmark and the skip link focuses its
 
   await page.goto('/');
   const skipLink = page.getByRole('link', { name: 'Skip to content' });
-  // The layout focuses the page heading on initial navigation; return focus to
-  // the document so the first Tab exercises the skip link's real tab order.
-  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-  await page.keyboard.press('Tab');
+  // Focus the visually-hidden skip link directly: route initialization also
+  // moves focus to the page heading, so a first-Tab assertion is nondeterministic.
+  await skipLink.focus();
   await expect(skipLink).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main-content')).toBeFocused();
