@@ -119,7 +119,7 @@ describe('renderMarkdown', () => {
     );
 
     expect(result.html).toContain(
-      '<img src="/ForgeKit/diagrams/system-context.svg" alt="A system context diagram" title="System context">'
+      '<img src="/ForgeKit/diagrams/system-context.svg" alt="A system context diagram" title="System context" />'
     );
   });
 
@@ -129,7 +129,7 @@ describe('renderMarkdown', () => {
       { sourcePath: 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md', basePath: '/ForgeKit' }
     );
 
-    expect(result.html).toContain('<img src="#" alt="Private file">');
+    expect(result.html).toContain('<img src="#" alt="Private file" />');
     expect(result.html).not.toContain('/private/secret.svg');
   });
 
