@@ -95,6 +95,11 @@ html[data-theme="dark"] .bg-ink {
   outline-offset: 3px;
 }
 
+/* Route headings receive programmatic focus for navigation announcements, not keyboard interaction. */
+#main-content h1:focus {
+  outline: none;
+}
+
 .skip-link {
   position: fixed;
   z-index: 100;
