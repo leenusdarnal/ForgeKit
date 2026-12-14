@@ -1,5 +1,5 @@
-import { loadArticles } from '$lib/server/content';
-import { buildLlmsTxt } from '$lib/server/discovery';
+import { loadArticles } from '../../lib/server/content';
+import { buildLlmsTxt } from '../../lib/server/discovery';
 
 export const prerender = true;
 
