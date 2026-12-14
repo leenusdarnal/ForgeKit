@@ -285,3 +285,25 @@ Never claim a visual or accessibility audit was completed when only source code 
 - [Make No Mistakes Standard](MAKE-NO-MISTAKES.md) — evidence, safe changes and honest completion reporting.
 
 This guide is original ForgeKit guidance informed by general interface-design principles. It does not reproduce a third-party book or require any specific design product, framework or library.
+
+
+## 16. Diagram visual language
+
+Treat diagrams as designed communication, not as an exception to the interface system. Reuse the product's typography, spacing rhythm, semantic colours and contrast rules, while allowing the diagram's structure to be determined by its subject.
+
+For diagrams and technical illustrations:
+
+- Establish a clear reading order and a single focal point.
+- Use one restrained accent for the critical path, selected state or key risk; keep supporting elements neutral.
+- Prefer alignment, grouping, whitespace and line weight over decorative cards, gradients or repeated badges.
+- Give identical concepts identical visual treatment throughout a diagram set.
+- Use colour tokens with sufficient contrast, and pair colour with text or shape.
+- Keep diagram labels in the same typographic family and tone as the surrounding product.
+- Do not force every diagram into the same template: architecture, sequence, state, data flow, dependency and timeline diagrams communicate different relationships.
+- Keep diagrams legible at the smallest supported content width; provide scrolling and a text equivalent when a dense diagram cannot reflow.
+- Default to static diagrams. Any animation must explain a meaningful transition, respect reduced motion and leave all information available without movement.
+
+Review the rendered artifact at its actual display size. A diagram that looks polished when zoomed in may be unusable in an article, on a phone or when exported.
+
+See [the diagram selection and accessibility guidance](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md#8-design-diagrams-as-explanations) for diagram forms, editorial rules and a review checklist.
+

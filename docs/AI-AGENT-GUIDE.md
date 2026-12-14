@@ -105,3 +105,35 @@ Never say "done", "fixed", "verified", "deployed" or "CI passed" unless the evid
 ## 10. Respect the human owner
 
 The agent may propose, research, implement and verify. The human owner decides product priorities, accepts material trade-offs and authorizes risky actions. Surface consequential choices; do not silently make them.
+
+
+## 11. Use a disciplined implementation loop
+
+For substantial work, use an explicit sequence rather than moving directly from a request to code. Scale the ceremony to risk: a one-line documentation correction does not need a formal design document, while a multi-file feature or migration usually does.
+
+1. **Frame the outcome.** Clarify the user problem, intended outcome, constraints, non-goals and evidence of success. Ask only blocking questions; label assumptions.
+2. **Inspect the baseline.** Read repository instructions, current implementation, tests, recent changes and relevant project decisions. Record the starting revision and existing failures.
+3. **Agree on the approach.** Compare realistic options and state the smallest suitable design. Obtain owner approval for consequential product, architecture, security, cost or compatibility choices.
+4. **Write an executable plan.** Break substantial work into small reviewable slices. Each slice names expected files or boundaries, acceptance criteria, dependencies and exact verification steps.
+5. **Isolate the change.** Use a dedicated branch. Use a separate worktree when parallel work or concurrent tasks could interfere with the working tree. Confirm a clean baseline before editing.
+6. **Test before changing behavior.** For behavior changes, write or identify a regression test first where practical, observe that it fails for the expected reason, implement the smallest change, and rerun the test. Refactor only while the tests remain green. For documentation-only changes, validate links, structure and examples instead of inventing meaningless unit tests.
+7. **Implement in small slices.** Keep each change coherent, avoid speculative abstractions and unrelated cleanup, and update the plan when evidence changes the scope.
+8. **Review independently.** Compare the result with the approved requirements and plan. Inspect security, correctness, maintainability, accessibility, edge cases and unintended changes. Resolve critical findings before proceeding.
+9. **Verify the target revision.** Run focused checks, then the relevant full suite and build. Inspect hosted CI for the exact proposed commit. A local pass is not a hosted CI pass.
+10. **Finish transparently.** Review the complete diff, report what changed and what did not, list exact checks and outcomes, disclose skipped or blocked work, and present the branch or pull request for the owner's merge decision.
+
+### Workflow safeguards
+
+- Do not dispatch parallel agents for tightly coupled tasks or when they would edit the same files. Parallelize only bounded work with explicit ownership and a final integration review.
+- Do not create a worktree, subtask or review ceremony merely to imitate a tool-specific workflow; use them when they reduce interference or improve evidence.
+- Do not claim test-driven development when no failing test was observed. Record a justified exception when a test-first approach is impractical.
+- Do not treat a plan, generated artifact, code review or green CI badge as proof of requirements that it does not test.
+- Do not merge, deploy, publish, delete or change external state without the required owner authorization.
+- Keep the process portable: tool-specific skill names, subagent features, slash commands and plugin installation steps are optional adapters, not ForgeKit requirements.
+
+This loop draws on established practices such as iterative design, small implementation plans, isolated branches, red/green/refactor testing, systematic debugging and evidence-based review. It is original, agent-neutral ForgeKit guidance; no third-party plugin, skill pack or runtime is required.
+
+### Further reading
+
+- [obra/superpowers](https://github.com/obra/superpowers) — an open-source, agent-oriented methodology with skills for brainstorming, planning, test-driven development, systematic debugging, code review and branch completion. Use it as an implementation reference, not as a required dependency or a substitute for ForgeKit's project-specific safeguards.
+
