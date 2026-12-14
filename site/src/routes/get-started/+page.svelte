@@ -13,12 +13,12 @@
 <svelte:head>
   <title>Get started · ForgeKit</title>
   <meta name="description" content="A practical five-step path for starting a project with ForgeKit." />
-  <link rel="canonical" href={'https://leenusdarnal.github.io' + resolve('get-started/')} />
+  <link rel="canonical" href={new URL(resolve('get-started/'), 'https://leenusdarnal.github.io/ForgeKit/').href} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ForgeKit" />
   <meta property="og:title" content="Get started · ForgeKit" />
   <meta property="og:description" content="A practical five-step path for starting a project with ForgeKit." />
-  <meta property="og:url" content={'https://leenusdarnal.github.io' + resolve('get-started/')} />
+  <meta property="og:url" content={new URL(resolve('get-started/'), 'https://leenusdarnal.github.io/ForgeKit/').href} />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Get started · ForgeKit" />
   <meta name="twitter:description" content="A practical five-step path for starting a project with ForgeKit." />
