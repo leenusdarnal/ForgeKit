@@ -6,6 +6,7 @@
   let { data }: { data: PageData } = $props();
   let templateCopyStatus = $state('');
   let activeHeadingId = $state('');
+  let desktopToc = $state<HTMLElement>();
   let readingProgress = $state(0);
   let showBackToTop = $state(false);
 
@@ -27,6 +28,7 @@
     );
     let animationFrame = 0;
     let headingObserver: IntersectionObserver | undefined;
+    let articleResizeObserver: ResizeObserver | undefined;
 
     const updateReadingState = () => {
       if (animationFrame) return;
@@ -48,6 +50,11 @@
     window.addEventListener('scroll', updateReadingState, { passive: true });
     window.addEventListener('resize', updateReadingState);
 
+    if ('ResizeObserver' in window) {
+      articleResizeObserver = new ResizeObserver(updateReadingState);
+      articleResizeObserver.observe(article);
+    }
+
     if (articleHeadings.length > 0) {
       activeHeadingId = articleHeadings[0].id;
 
@@ -57,7 +64,11 @@
             const visible = entries
               .filter((entry) => entry.isIntersecting)
               .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-            if (visible[0]) activeHeadingId = (visible[0].target as HTMLElement).id;
+            if (visible[0]) {
+              const headingId = (visible[0].target as HTMLElement).id;
+              activeHeadingId = headingId;
+              keepActiveTocLinkVisible(headingId);
+            }
           },
           { rootMargin: '-12% 0px -72% 0px', threshold: 0 }
         );
@@ -69,10 +80,29 @@
     return () => {
       window.removeEventListener('scroll', updateReadingState);
       window.removeEventListener('resize', updateReadingState);
+      articleResizeObserver?.disconnect();
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
       headingObserver?.disconnect();
     };
   });
+
+  function keepActiveTocLinkVisible(headingId: string) {
+    const container = desktopToc;
+    if (!container) return;
+
+    const activeLink = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+      .find((link) => link.getAttribute('href') === '#' + headingId);
+    if (!activeLink) return;
+
+    const containerBounds = container.getBoundingClientRect();
+    const linkBounds = activeLink.getBoundingClientRect();
+
+    if (linkBounds.top < containerBounds.top) {
+      container.scrollTop -= containerBounds.top - linkBounds.top + 8;
+    } else if (linkBounds.bottom > containerBounds.bottom) {
+      container.scrollTop += linkBounds.bottom - containerBounds.bottom + 8;
+    }
+  }
 
   function backToTop() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,7 +184,7 @@
           <span>On this page</span>
           <span class="max-w-[65%] truncate text-right text-xs font-medium text-brand">{tocHeadings.find((heading) => heading.id === activeHeadingId)?.text ?? tocHeadings[0].text}</span>
         </summary>
-        <nav aria-label="On this page" class="mt-3 border-t border-line pt-3">
+        <nav aria-label="On this page" class="mobile-toc-links mt-3 border-t border-line pt-3">
           <ol class="grid gap-1">
             {#each tocHeadings as heading}
               <li style={'padding-left:' + ((heading.depth - 2) * 0.7) + 'rem'}>
@@ -227,9 +257,9 @@
   </article>
 
   <aside class="hidden lg:block">
-    <div class="sticky top-8 space-y-6">
+    <div class="article-sidebar">
       {#if tocHeadings.length > 0}
-        <nav aria-label="On this page" class="rounded-2xl border border-line bg-white/75 p-5">
+        <nav bind:this={desktopToc} aria-label="On this page" class="article-sidebar-toc rounded-2xl border border-line bg-white/75 p-5">
           <p class="text-xs font-semibold uppercase tracking-wide text-muted">In this guide</p>
           <ol class="mt-4 space-y-2">
             {#each tocHeadings as heading}
@@ -246,7 +276,7 @@
         </nav>
       {/if}
       {#if data.nextArticle}
-        <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
+        <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="article-sidebar-next block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
           <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
           <span class="mt-2 block text-lg font-semibold">{data.nextArticle.title}</span>
           <span class="mt-2 block text-sm leading-6 text-white/70">{data.nextArticle.summary}</span>
