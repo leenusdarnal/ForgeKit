@@ -63,6 +63,12 @@ jobs:
           BASE_PATH: /ForgeKit
         run: npm run build
 
+      - name: Cache Playwright browsers
+        uses: actions/cache@0c45773b623bea8c8e75f6c82b208c3cf94ea4f9 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('site/package-lock.json') }}
+
       - name: Install Playwright Chromium
         working-directory: site
         run: npx playwright install --with-deps chromium
