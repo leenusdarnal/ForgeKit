@@ -54,9 +54,9 @@ This section is the operational sequence for closing the remaining roadmap work.
 
 **Outcome:** repeatable, isolated fixtures and prompts are ready before any agent is evaluated.
 
-- [ ] Create a disposable fixture repository (or isolated fixture branch) with versioned task inputs for all five skills.
+- [x] Create an isolated fixture branch with versioned synthetic task inputs for all five skills; see [the five-skill task pack](../tests/fixtures/skill-revalidation/README.md).
 - [ ] Add the expected evidence checklist and reviewer answer key for each fixture; keep seeded defects and expected findings out of agent-visible task context.
-- [ ] Define a run matrix for Research and Documentation, Spec-Driven Development, Debug and Verify, Production Code Review, and Threat Modeling.
+- [x] Define the five-skill run matrix and task prompts in the versioned [task pack](../tests/fixtures/skill-revalidation/README.md).
 - [ ] Define safe reset instructions, permitted tools, task time limits and artifact/evidence capture.
 - [ ] Review the fixtures against the controls in [the revalidation protocol](CROSS-AGENT-SKILL-REVALIDATION.md).
 
@@ -136,4 +136,4 @@ The planned 15 combinations (five skills × three agents) are a target matrix, n
 
 ### Current execution pointer
 
-**Next action:** Phase 1 — prepare the isolated five-skill fixture suite, task prompts and reviewer answer key. The protocol document is complete; the representative agent task runs are not yet complete.
+**Next action:** finish Phase 1 by completing independent reviewer checklists/answer-key handling, tool-permission and time-limit controls, and a documented fixture review. The synthetic task pack and five prompts are now versioned; no agent trial has yet been performed.
