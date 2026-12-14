@@ -234,3 +234,14 @@ test('article pages expose route-specific canonical and social-sharing metadata'
   await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Quality gates · ForgeKit');
   await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', /.+/);
 });
+
+test('homepage names the interface design guide without an unexplained acronym', async ({ page }) => {
+  await page.goto('/');
+  const guideLink = page.getByRole('link', { name: 'Read the interface design guide' });
+  await expect(guideLink).toBeVisible();
+  await expect(guideLink).toHaveAttribute(
+    'href',
+    '/ForgeKit/guides/interface-design-and-data-visualization/'
+  );
+});
+
