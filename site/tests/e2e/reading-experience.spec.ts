@@ -13,6 +13,13 @@ test('article reading progress tracks scroll and Back to top is keyboard accessi
   await expect.poll(async () => Number(await progress.getAttribute('aria-valuenow'))).toBeGreaterThan(0);
   await expect.poll(async () => Number(await progress.getAttribute('aria-valuenow'))).toBeLessThan(100);
 
+  const progressBeforeResize = Number(await progress.getAttribute('aria-valuenow'));
+  await page.getByRole('button', { name: 'Reading and appearance settings' }).click();
+  const preferences = page.getByRole('dialog', { name: 'Reading preferences' });
+  await preferences.getByRole('combobox').nth(1).selectOption('20');
+  await preferences.getByRole('button', { name: 'Done' }).click();
+  await expect.poll(async () => Number(await progress.getAttribute('aria-valuenow'))).not.toBe(progressBeforeResize);
+
   const backToTop = page.getByRole('button', { name: 'Back to top' });
   await expect(backToTop).toBeVisible();
   const hitArea = await backToTop.boundingBox();
@@ -39,4 +46,109 @@ test('reading controls are limited to article detail pages', async ({ page }) =>
   await page.goto('guides/');
   await expect(page.getByRole('progressbar', { name: 'Article reading progress' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Back to top' })).toHaveCount(0);
+});
+
+
+test('desktop article navigation stays within a short viewport and follows the active heading', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 600 });
+  await page.goto('about/repository-roadmap/');
+
+  const sidebar = page.locator('.article-sidebar');
+  const toc = sidebar.getByRole('navigation', { name: 'On this page' });
+  const nextStep = sidebar.locator('.article-sidebar-next');
+
+  await expect(sidebar).toBeVisible();
+  await expect(toc).toBeVisible();
+  await expect(nextStep).toBeVisible();
+
+  const initialMetrics = await toc.evaluate((element) => ({
+    clientHeight: element.clientHeight,
+    scrollHeight: element.scrollHeight,
+    overflowY: getComputedStyle(element).overflowY
+  }));
+  expect(initialMetrics.overflowY).toBe('auto');
+  expect(initialMetrics.scrollHeight).toBeGreaterThan(initialMetrics.clientHeight);
+
+  const viewportHeight = await page.evaluate(() => window.innerHeight);
+  const nextStepBounds = await nextStep.boundingBox();
+  expect(nextStepBounds).not.toBeNull();
+  expect(nextStepBounds!.y).toBeGreaterThanOrEqual(0);
+  expect(nextStepBounds!.y + nextStepBounds!.height).toBeLessThanOrEqual(viewportHeight);
+
+  const pageScrollBeforeTocScroll = await page.evaluate(() => window.scrollY);
+  await toc.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
+  await expect.poll(() => toc.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(pageScrollBeforeTocScroll);
+
+  const activeLink = toc.getByRole('link').nth(8);
+  const target = await activeLink.getAttribute('href');
+  expect(target).toMatch(/^#/);
+  await page.locator(target!).evaluate((element) => {
+    const headingTop = element.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: headingTop - window.innerHeight * 0.18, behavior: 'instant' });
+  });
+  await expect(activeLink).toHaveAttribute('aria-current', 'location');
+
+  const activeLinkIsVisible = await activeLink.evaluate((element) => {
+    const link = element.getBoundingClientRect();
+    const container = element.closest('nav')!.getBoundingClientRect();
+    return link.top >= container.top && link.bottom <= container.bottom;
+  });
+  expect(activeLinkIsVisible).toBe(true);
+});
+
+test('long mobile table of contents scrolls independently without taking over the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto('about/repository-roadmap/');
+
+  const toc = page.locator('details.mobile-toc');
+  await expect(toc).toBeVisible();
+  await toc.locator('summary').click();
+
+  const links = toc.getByRole('navigation', { name: 'On this page' });
+  await expect(links).toBeVisible();
+  const metrics = await links.evaluate((element) => ({
+    clientHeight: element.clientHeight,
+    scrollHeight: element.scrollHeight,
+    overflowY: getComputedStyle(element).overflowY
+  }));
+  expect(metrics.overflowY).toBe('auto');
+  expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+
+  const pageScrollBeforeTocScroll = await page.evaluate(() => window.scrollY);
+  await links.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
+  await expect.poll(() => links.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(pageScrollBeforeTocScroll);
+});
+
+
+test('wide Markdown tables are named keyboard-scrollable regions on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('about/repository-audit/');
+
+  const tableRegion = page.getByRole('region', { name: 'Scrollable table: ID, Severity, Finding' }).first();
+  await expect(tableRegion).toBeVisible();
+
+  const dimensions = await tableRegion.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+    overflowX: getComputedStyle(element).overflowX
+  }));
+  expect(dimensions.overflowX).toBe('auto');
+  expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
+
+  await tableRegion.focus();
+  await expect(tableRegion).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => tableRegion.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+
+  const pageWidth = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(pageWidth.document).toBeLessThanOrEqual(pageWidth.viewport);
 });
