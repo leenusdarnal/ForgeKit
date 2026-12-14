@@ -675,3 +675,73 @@ html:not([data-theme="dark"]) .text-brand {
     padding: 1rem;
   }
 }
+
+
+/* Shared reading typography and spacing rhythm. Keep roles semantic and fluid. */
+:root {
+  --type-body: clamp(1rem, 0.0rem + 1vw, 1.0625rem);
+  --type-page-title: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);
+  --type-section-title: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  --space-content: clamp(1rem, 0.7rem + 1vw, 1.5rem);
+  --space-section: clamp(2.5rem, 1.8rem + 2.2vw, 4rem);
+}
+
+body {
+  font-size: var(--type-body);
+  line-height: 1.55;
+}
+
+main :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+main :is(h1, h2, h3, h4, p) {
+  overflow-wrap: break-word;
+}
+
+.article-content {
+  line-height: var(--reader-line-height);
+  font-size: var(--reader-font-size);
+  text-wrap: pretty;
+}
+
+.article-content h1 {
+  margin-block: 2.25em 0.85em;
+  font-size: clamp(1.8em, 1.45em + 1.1vw, 2.35em);
+}
+
+.article-content h2 {
+  margin-block: 2.35em 0.75em;
+  font-size: clamp(1.4em, 1.2em + 0.55vw, 1.7em);
+}
+
+.article-content h3 {
+  margin-block: 1.8em 0.6em;
+  font-size: clamp(1.12em, 1.05em + 0.25vw, 1.25em);
+}
+
+.article-content :is(ul, ol) {
+  padding-inline-start: 1.55em;
+}
+
+.article-content li + li {
+  margin-block-start: 0.45em;
+}
+
+.article-content > :first-child {
+  margin-block-start: 0;
+}
+
+.article-content > :last-child {
+  margin-block-end: 0;
+}
+
+@media (max-width: 640px) {
+  .article-content h2 {
+    scroll-margin-top: 5rem;
+  }
+
+  .article-content pre {
+    font-size: max(0.78em, 0.8125rem);
+  }
+}
