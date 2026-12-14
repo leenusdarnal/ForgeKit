@@ -127,3 +127,40 @@ test('home, collection and article templates pass axe and viewport bounds at eve
     }
   }
 });
+
+test('long code samples can wrap on narrow screens without changing copied text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('guides/interface-design-and-data-visualization/');
+
+  const codeBlocks = page.locator('.article-content pre');
+  await expect(codeBlocks.first().locator('.code-wrap-button')).toBeVisible();
+
+  const overflowingIndex = await codeBlocks.evaluateAll((elements) =>
+    elements.findIndex((element) => element.scrollWidth > element.clientWidth + 1)
+  );
+  expect(overflowingIndex, 'the guide should include a long code sample at 320px').toBeGreaterThanOrEqual(0);
+
+  const codeBlock = codeBlocks.nth(overflowingIndex);
+  const code = codeBlock.locator('code');
+  const originalText = await code.textContent();
+  const wrapButton = codeBlock.getByRole('button', { name: 'Wrap code lines' });
+  await expect(wrapButton).toHaveAttribute('aria-pressed', 'false');
+
+  await wrapButton.click();
+  await expect(wrapButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(wrapButton).toHaveAttribute('aria-label', 'Use horizontal scrolling for code lines');
+  await expect(codeBlock).toHaveClass(/code-wrap/);
+
+  const wrappedDimensions = await codeBlock.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth
+  }));
+  expect(wrappedDimensions.scrollWidth).toBeLessThanOrEqual(wrappedDimensions.clientWidth + 1);
+  expect(await code.textContent()).toBe(originalText);
+
+  await wrapButton.click();
+  await expect(wrapButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(codeBlock).not.toHaveClass(/code-wrap/);
+  expect(await code.textContent()).toBe(originalText);
+});
+
