@@ -273,10 +273,6 @@
 
 <svelte:head>
   <title>ForgeKit — Build software properly with AI agents</title>
-  <meta
-    name="description"
-    content="A practical, technology-neutral guide to starting, building, verifying and maintaining software with AI agents."
-  />
   <meta name="theme-color" content="#f7f8fa" />
 </svelte:head>
 

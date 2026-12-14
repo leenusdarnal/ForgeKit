@@ -32,6 +32,15 @@
 <svelte:head>
   <title>{sectionNames[data.section] ?? data.section} · ForgeKit</title>
   <meta name="description" content="Browse the ForgeKit {sectionNames[data.section] ?? data.section} collection." />
+  <link rel="canonical" href={'https://leenusdarnal.github.io/ForgeKit/' + data.section + '/'} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ForgeKit" />
+  <meta property="og:title" content={(sectionNames[data.section] ?? data.section) + ' · ForgeKit'} />
+  <meta property="og:description" content="Browse the ForgeKit {sectionNames[data.section] ?? data.section} collection." />
+  <meta property="og:url" content={'https://leenusdarnal.github.io/ForgeKit/' + data.section + '/'} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={(sectionNames[data.section] ?? data.section) + ' · ForgeKit'} />
+  <meta name="twitter:description" content="Browse the ForgeKit {sectionNames[data.section] ?? data.section} collection." />
 </svelte:head>
 
 <main class="mx-auto w-full max-w-6xl px-6 py-14 sm:px-10">
