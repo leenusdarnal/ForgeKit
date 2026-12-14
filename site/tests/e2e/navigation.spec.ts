@@ -78,6 +78,58 @@ test('collection search and project-stage filters refine the resource cards', as
   await expect(page.getByRole('link', { name: /Security and Software Supply-Chain Guide/ })).toBeVisible();
 });
 
+test('collection resources can be sorted without losing the active project-stage filter', async ({ page }) => {
+  await page.goto('guides/');
+
+  const sort = page.getByRole('combobox', { name: 'Sort resources' });
+  const cards = page.locator('main .grid > a');
+  await expect(sort).toHaveValue('recommended');
+  const recommendedTitles = await cards.locator('h2').allTextContents();
+  expect(recommendedTitles.length).toBeGreaterThan(1);
+
+  await sort.selectOption('title');
+  const titleSorted = await cards.locator('h2').allTextContents();
+  expect(titleSorted).toEqual(
+    [...titleSorted].sort((left, right) =>
+      left.localeCompare(right, 'en', { sensitivity: 'base', numeric: true })
+    )
+  );
+
+  await sort.selectOption('shortest');
+  const shortestDurations = await cards.evaluateAll((items) =>
+    items.map((item) => {
+      const label = Array.from(item.querySelectorAll('span'))
+        .map((span) => span.textContent?.trim() ?? '')
+        .find((text) => /^\\d+ min read$/.test(text));
+      return Number(label?.split(' ')[0] ?? NaN);
+    })
+  );
+  expect(shortestDurations.every(Number.isFinite)).toBe(true);
+  expect(shortestDurations).toEqual([...shortestDurations].sort((left, right) => left - right));
+
+  await sort.selectOption('longest');
+  const longestDurations = await cards.evaluateAll((items) =>
+    items.map((item) => {
+      const label = Array.from(item.querySelectorAll('span'))
+        .map((span) => span.textContent?.trim() ?? '')
+        .find((text) => /^\\d+ min read$/.test(text));
+      return Number(label?.split(' ')[0] ?? NaN);
+    })
+  );
+  expect(longestDurations).toEqual(
+    [...longestDurations].sort((left, right) => right - left)
+  );
+
+  await sort.selectOption('recommended');
+  await expect(cards.locator('h2')).toHaveText(recommendedTitles);
+
+  await page.getByRole('button', { name: 'Understand', exact: true }).click();
+  const filteredCount = await cards.count();
+  await sort.selectOption('longest');
+  await expect(page.getByRole('button', { name: 'Understand', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(cards).toHaveCount(filteredCount);
+});
+
 test('skill pages omit YAML metadata and duplicate source titles', async ({ page }) => {
   await page.goto('skills/spec-driven-development/');
   const article = page.locator('.article-content');
