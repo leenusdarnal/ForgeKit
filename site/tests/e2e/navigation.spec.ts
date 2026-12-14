@@ -79,3 +79,12 @@ test('article table of contents is available on mobile and follows the active se
   await expect(page).toHaveURL(new RegExp('project-starter-guide/'));
   await expect(firstLink).toHaveAttribute('aria-current', 'location');
 });
+
+
+test('client-side route changes move focus to the new page heading', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: /Start a project/ }).first().click();
+  const heading = page.locator('#main-content h1');
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveAttribute('tabindex', '-1');
+});

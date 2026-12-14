@@ -91,7 +91,12 @@
   afterNavigate(() => {
     void tick().then(() => {
       enhanceCodeBlocks();
-      routeAnnouncement = document.querySelector('main h1')?.textContent?.trim() || document.title;
+      const pageHeading = document.querySelector<HTMLElement>('#main-content h1');
+      if (pageHeading && !page.url.hash) {
+        pageHeading.setAttribute('tabindex', '-1');
+        pageHeading.focus({ preventScroll: true });
+      }
+      routeAnnouncement = pageHeading?.textContent?.trim() || document.title;
     });
   });
 
