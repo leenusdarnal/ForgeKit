@@ -14,6 +14,31 @@ describe('renderMarkdown', () => {
     expect(result.headings.map((heading) => heading.text)).toEqual(['Main title', 'A section']);
   });
 
+  it('strips leading skill frontmatter and can omit the duplicate document title', () => {
+    const result = renderMarkdown(
+      [
+        '---',
+        'name: spec-driven-development',
+        'description: A reusable planning workflow for substantial software changes.',
+        '---',
+        '',
+        '# Spec-Driven Development',
+        '',
+        '## Workflow',
+        '',
+        'Plan, implement and verify.'
+      ].join('\n'),
+      { omitFirstH1: true }
+    );
+
+    expect(result.html).not.toContain('name: spec-driven-development');
+    expect(result.html).not.toContain('description: A reusable planning workflow');
+    expect(result.html).not.toContain('<h1');
+    expect(result.html).toContain('<h2 id="workflow">Workflow</h2>');
+    expect(result.plainText).not.toContain('name:');
+    expect(result.headings.map((heading) => heading.text)).toEqual(['Workflow']);
+  });
+
   it('strips executable raw HTML and inline event handlers', () => {
     const result = renderMarkdown(
       '<script>alert(1)</script><img src="https://example.com/x.png" onerror="alert(2)"><p onclick="alert(3)">Unsafe raw text</p>\n\nSafe Markdown text.'

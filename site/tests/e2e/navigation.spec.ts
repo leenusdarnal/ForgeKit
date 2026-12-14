@@ -45,3 +45,20 @@ test('collection search and project-stage filters refine the resource cards', as
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.getByRole('link', { name: /Security and Software Supply-Chain Guide/ })).toBeVisible();
 });
+
+test('skill pages omit YAML metadata and duplicate source titles', async ({ page }) => {
+  await page.goto('skills/spec-driven-development/');
+  const article = page.locator('.article-content');
+  await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(article).not.toContainText('name: spec-driven-development');
+  await expect(article).not.toContainText('description: Turn project ideas and feature requests');
+  await expect(article.locator('h1')).toHaveCount(0);
+  await expect(article.getByRole('heading', { name: 'Workflow' })).toBeVisible();
+});
+
+test('GitHub Pages deployment guide has a generated public route', async ({ page }) => {
+  await page.goto('guides/github-pages-deployment/');
+  await expect(page).toHaveURL(/\\/ForgeKit\\/guides\\/github-pages-deployment\\/$/);
+  await expect(page.getByRole('heading', { name: 'Publishing the ForgeKit documentation site' })).toBeVisible();
+  await expect(page.locator('main h1')).toHaveCount(1);
+});

@@ -159,8 +159,8 @@ html[data-theme="dark"] .bg-ink {
 
 .icon-button {
   display: inline-flex;
-  min-width: 2.35rem;
-  height: 2.35rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--color-line);
@@ -437,10 +437,11 @@ html[data-theme="dark"] .bg-ink {
   border: 1px solid rgb(148 163 184 / 30%);
   border-radius: 0.5rem;
   background: rgb(255 255 255 / 7%);
-  padding: 0.35rem 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
   color: #cbd5e1;
   font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 650;
   transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }

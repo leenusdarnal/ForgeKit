@@ -26,6 +26,36 @@ test('search dialog and keyboard navigation are accessible', async ({ page }) =>
   await expectNoSeriousAxeViolations(page);
 });
 
+test('mobile navigation dialog passes accessibility checks', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+  await expect(page.getByRole('dialog', { name: 'Explore ForgeKit' })).toBeVisible();
+  await expectNoSeriousAxeViolations(page);
+});
+
+test('interactive icon and code-copy controls have 44px hit areas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const iconSizes = await page.locator('.icon-button:visible').evaluateAll((elements) =>
+    elements.map((element) => {
+      const rect = element.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
+    })
+  );
+  expect(iconSizes.length).toBeGreaterThan(0);
+  expect(iconSizes.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
+
+  await page.goto('guides/interface-design-and-data-visualization/');
+  const copyButton = page.locator('.code-copy-button').first();
+  await expect(copyButton).toBeVisible();
+  const copySize = await copyButton.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    return { width: rect.width, height: rect.height };
+  });
+  expect(copySize.height).toBeGreaterThanOrEqual(44);
+});
+
 test('mobile layout does not create page-level horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('guides/interface-design-and-data-visualization/');

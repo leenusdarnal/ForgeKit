@@ -70,12 +70,13 @@ async function loadOne(record: ContentRecord, rootRealPath: string): Promise<Art
   const resolvedPath = await realpath(resolve(rootRealPath, record.sourcePath));
   assertContainedPath(rootRealPath, resolvedPath);
   const markdown = await readFile(resolvedPath, 'utf8');
+  const title = deriveTitle(markdown, record.slug);
   const rendered = renderMarkdown(markdown, {
     sourcePath: record.sourcePath,
     records: contentCatalog,
-    basePath: process.env.BASE_PATH ?? ''
+    basePath: process.env.BASE_PATH ?? '',
+    omitFirstH1: true
   });
-  const title = deriveTitle(markdown, record.slug);
   const wordCount = rendered.plainText.split(/\s+/).filter(Boolean).length;
 
   return {
