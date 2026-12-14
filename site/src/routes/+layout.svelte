@@ -403,9 +403,9 @@
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10">
     <p><span class="font-semibold text-ink">ForgeKit</span> · Build software properly, whatever your stack.</p>
     <div class="flex flex-wrap gap-x-5 gap-y-2">
-      <a class="transition hover:text-brand" href={resolve('guides/')}>Guides</a>
-      <a class="transition hover:text-brand" href={resolve('get-started/')}>Get started</a>
-      <a class="transition hover:text-brand" href="https://github.com/leenusdarnal/ForgeKit" target="_blank" rel="noreferrer">Source ↗</a>
+      <a class="inline-flex min-h-11 items-center transition hover:text-brand" href={resolve('guides/')}>Guides</a>
+      <a class="inline-flex min-h-11 items-center transition hover:text-brand" href={resolve('get-started/')}>Get started</a>
+      <a class="inline-flex min-h-11 items-center transition hover:text-brand" href="https://github.com/leenusdarnal/ForgeKit" target="_blank" rel="noreferrer">Source ↗</a>
     </div>
   </div>
 </footer>
