@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Example system context for a project workspace</title>
+  <desc id="desc">A project maintainer uses a web workspace. The workspace calls a project API, which reads and writes a project database. An identity provider authenticates the maintainer. A dashed boundary marks the application trust boundary.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="none" stroke="#475569" stroke-width="1.4"/></marker></defs>
+  <rect x="28" y="28" width="904" height="384" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="54" y="62" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#334155">PROJECT WORKSPACE · APPLICATION BOUNDARY</text>
+  <rect x="58" y="164" width="170" height="104" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
+  <text x="143" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0f172a">Maintainer</text>
+  <text x="143" y="232" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#475569">Person / browser</text>
+  <rect x="310" y="164" width="180" height="104" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="400" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">Web workspace</text>
+  <text x="400" y="232" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#1e40af">UI / session</text>
+  <rect x="570" y="164" width="160" height="104" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="650" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">Project API</text>
+  <text x="650" y="232" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#1e40af">Rules / validation</text>
+  <rect x="770" y="164" width="132" height="104" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="836" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#14532d">Database</text>
+  <text x="836" y="232" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#166534">Project data</text>
+  <path d="M228 216 H300 M490 216 H560 M730 216 H760" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="264" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">Uses</text>
+  <text x="525" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">HTTPS</text>
+  <text x="745" y="198" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">SQL</text>
+  <rect x="326" y="316" width="148" height="64" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="400" y="342" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#9a3412">Identity provider</text>
+  <text x="400" y="362" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#9a3412">Authentication</text>
+  <path d="M400 268 V306" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="420" y="294" font-family="system-ui,sans-serif" font-size="12" fill="#9a3412">OIDC</text>
+  <text x="56" y="394" font-family="system-ui,sans-serif" font-size="12" fill="#475569">Solid arrows: application data flow · Dashed arrow: identity delegation</text>
+</svg>
