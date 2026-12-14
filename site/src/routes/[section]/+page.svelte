@@ -6,6 +6,7 @@
   let { data }: { data: PageData } = $props();
   let query = $state('');
   let selectedStage = $state<JourneyStage | 'All'>('All');
+  let sortOrder = $state<'recommended' | 'title' | 'shortest' | 'longest'>('recommended');
 
   const sectionNames: Record<string, string> = {
     guides: 'Guides',
@@ -27,6 +28,25 @@
       return matchesStage && matchesQuery;
     })
   );
+
+  const sortedArticles = $derived.by(() => {
+    const articles = [...filteredArticles];
+    const compareTitles = (left: (typeof articles)[number], right: (typeof articles)[number]) =>
+      left.title.localeCompare(right.title, 'en', { sensitivity: 'base', numeric: true });
+
+    if (sortOrder === 'title') return articles.sort(compareTitles);
+    if (sortOrder === 'shortest') {
+      return articles.sort((left, right) =>
+        left.readingMinutes - right.readingMinutes || compareTitles(left, right)
+      );
+    }
+    if (sortOrder === 'longest') {
+      return articles.sort((left, right) =>
+        right.readingMinutes - left.readingMinutes || compareTitles(left, right)
+      );
+    }
+    return articles;
+  });
 </script>
 
 <svelte:head>
@@ -113,11 +133,27 @@
         {/each}
       </div>
     {/if}
+
+    <div class="mt-4 flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
+      <label class="flex min-h-11 items-center gap-2 text-xs font-medium text-muted">
+        <span>Sort by</span>
+        <select
+          aria-label="Sort resources"
+          bind:value={sortOrder}
+          class="min-h-11 min-w-[11rem] rounded-xl border border-line bg-paper px-3 text-xs font-semibold text-ink outline-none transition hover:border-brand/40 focus:border-brand"
+        >
+          <option value="recommended">Recommended</option>
+          <option value="title">Title: A to Z</option>
+          <option value="shortest">Shortest read</option>
+          <option value="longest">Longest read</option>
+        </select>
+      </label>
+    </div>
   </section>
 
-  {#if filteredArticles.length > 0}
+  {#if sortedArticles.length > 0}
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {#each filteredArticles as article}
+      {#each sortedArticles as article}
         <a
           href={resolve(article.section + '/' + article.slug + '/')}
           class="group rounded-2xl border border-line bg-paper-raised p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/5"
