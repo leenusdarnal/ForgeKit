@@ -117,7 +117,7 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
   if (repositoryPath.toLowerCase().endsWith('.md')) {
     const record = options.records?.find((item) => item.sourcePath === repositoryPath);
     if (record) {
-  const base = (options.basePath ?? '').replace(/^[/]+|[/]+$/g, '');
+      const base = (options.basePath ?? '').replace(/^[/]+|[/]+$/g, '');
       const prefix = base ? '/' + base : '';
       return prefix + '/' + record.section + '/' + record.slug + '/' + suffix;
     }
@@ -160,7 +160,8 @@ function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): 
     return '#';
   }
 
-  const assetPath = repositoryPath.slice('site/static/'.length)
+  const assetPath = repositoryPath
+    .slice('site/static/'.length)
     .split('/')
     .map(encodeURIComponent)
     .join('/');
