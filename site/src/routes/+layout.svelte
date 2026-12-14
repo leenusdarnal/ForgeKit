@@ -173,6 +173,10 @@
     await tick();
     searchInput?.focus();
 
+    await loadSearchIndex();
+  }
+
+  async function loadSearchIndex() {
     if (searchLoaded || searchLoading) return;
     searchLoading = true;
     searchError = false;
@@ -186,6 +190,11 @@
     } finally {
       searchLoading = false;
     }
+  }
+
+  async function retrySearch() {
+    await loadSearchIndex();
+    if (searchLoaded) searchInput?.focus();
   }
 
   function closeSearch() {
@@ -420,8 +429,11 @@
       <p class="px-4 py-8 text-center text-sm text-muted">Loading the library…</p>
     </div>
   {:else if searchError}
-    <div class="max-h-[min(55vh,26rem)] p-2" role="status">
-      <p class="px-4 py-8 text-center text-sm text-muted">Search could not load. Check your connection and try again.</p>
+    <div class="search-error-state max-h-[min(55vh,26rem)] p-5" role="status" aria-live="polite">
+      <p class="text-center text-sm text-muted">Search could not load. Check your connection, then try again.</p>
+      <button type="button" class="search-retry-button" onclick={() => void retrySearch()}>
+        Try again
+      </button>
     </div>
   {:else if searchQuery.trim() && searchResults.length === 0}
     <div class="max-h-[min(55vh,26rem)] p-2" role="status">
