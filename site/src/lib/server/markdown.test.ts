@@ -135,12 +135,12 @@ describe('renderMarkdown', () => {
 
   it('preserves external image URLs while escaping alternative text', () => {
     const result = renderMarkdown(
-      '![Diagram &lt;overview&gt;](https://example.com/diagram.svg)',
+      '![Diagram & overview](https://example.com/diagram.svg)',
       { sourcePath: 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md' }
     );
 
     expect(result.html).toContain('src="https://example.com/diagram.svg"');
-    expect(result.html).toContain('alt="Diagram &amp;lt;overview&amp;gt;"');
+    expect(result.html).toContain('alt="Diagram &amp; overview"');
   });
 
 });
