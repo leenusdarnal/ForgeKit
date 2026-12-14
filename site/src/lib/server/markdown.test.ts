@@ -45,7 +45,7 @@ describe('renderMarkdown', () => {
         '| ID | Severity | Finding |',
         '|---|---|---|',
         '| FK-AUD-01 | High | CI failed before validation |'
-      ].join('\\n')
+      ].join('\n')
     );
 
     expect(result.html).toContain(
@@ -58,7 +58,7 @@ describe('renderMarkdown', () => {
 
   it('does not preserve raw HTML focus or ARIA attributes in table cells', () => {
     const result = renderMarkdown(
-      '| Name | State |\\n|---|---|\\n| <span tabindex="0" aria-label="injected" onclick="alert(1)">Example</span> | Ready |'
+      '| Name | State |\n|---|---|\n| <span tabindex="0" aria-label="injected" onclick="alert(1)">Example</span> | Ready |'
     );
 
     expect(result.html).toContain('class="table-scroll-region"');
