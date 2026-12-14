@@ -30,6 +30,7 @@
   let mobileDrawer = $state<HTMLElement>();
   let mobileNavTrigger: HTMLButtonElement;
   let searchDialog: HTMLDialogElement;
+  let searchReturnFocus: HTMLElement | null = null;
   let preferencesDialog: HTMLDialogElement;
   let searchInput: HTMLInputElement;
   let searchIndex = $state<SearchDocument[]>([]);
@@ -184,6 +185,12 @@
   });
 
   async function openSearch() {
+    if (!searchDialog?.open) {
+      const active = document.activeElement;
+      searchReturnFocus = active instanceof HTMLElement && !mobileDrawer?.contains(active)
+        ? active
+        : mobileNavTrigger;
+    }
     mobileNavOpen = false;
     if (!searchDialog?.open) searchDialog.showModal();
     await tick();
@@ -222,6 +229,9 @@
   function onSearchClose() {
     searchQuery = '';
     selectedResult = 0;
+    const returnTarget = searchReturnFocus;
+    searchReturnFocus = null;
+    if (returnTarget?.isConnected) returnTarget.focus();
   }
 
   function handleSearchKeydown(event: KeyboardEvent) {
