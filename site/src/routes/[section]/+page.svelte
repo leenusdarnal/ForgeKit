@@ -113,25 +113,27 @@
     </div>
 
     {#if stages.length > 0}
-      <div class="mt-4 flex flex-wrap items-center gap-2" aria-label="Filter by project stage">
-        <span class="mr-1 text-[10px] font-bold uppercase tracking-wide text-muted">Project stage</span>
-        <button
-          type="button"
-          class="filter-chip"
-          class:filter-chip-active={selectedStage === 'All'}
-          aria-pressed={selectedStage === 'All'}
-          onclick={() => (selectedStage = 'All')}
-        >All</button>
-        {#each stages as stage}
+      <fieldset class="mt-4 min-w-0 border-0 p-0">
+        <legend class="mb-2 text-[10px] font-bold uppercase tracking-wide text-muted">Project stage</legend>
+        <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
             class="filter-chip"
-            class:filter-chip-active={selectedStage === stage}
-            aria-pressed={selectedStage === stage}
-            onclick={() => (selectedStage = stage)}
-          >{stage}</button>
-        {/each}
-      </div>
+            class:filter-chip-active={selectedStage === 'All'}
+            aria-pressed={selectedStage === 'All'}
+            onclick={() => (selectedStage = 'All')}
+          >All</button>
+          {#each stages as stage}
+            <button
+              type="button"
+              class="filter-chip"
+              class:filter-chip-active={selectedStage === stage}
+              aria-pressed={selectedStage === stage}
+              onclick={() => (selectedStage = stage)}
+            >{stage}</button>
+          {/each}
+        </div>
+      </fieldset>
     {/if}
 
     <div class="mt-4 flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
@@ -187,7 +189,7 @@
       <p class="mt-2 text-sm text-muted">Adjust your search or clear the active filters to see more resources.</p>
       <button
         type="button"
-        class="mt-5 rounded-lg border border-line px-4 py-2 text-xs font-semibold text-ink transition hover:border-brand/40 hover:text-brand"
+        class="mt-5 min-h-11 rounded-lg border border-line px-4 py-2 text-xs font-semibold text-ink transition hover:border-brand/40 hover:text-brand"
         onclick={() => {
           query = '';
           selectedStage = 'All';
