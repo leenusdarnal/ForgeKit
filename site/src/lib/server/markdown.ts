@@ -229,8 +229,8 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
 
   // Add keyboard-scrollable wrappers only after sanitization so raw source HTML
   // cannot introduce region roles, labels or focusable containers.
-  const html = sanitizedHtml.replace(/<table>([\\s\\S]*?)<\\/table>/g, (_match, tableMarkup: string) => {
-    const headers = Array.from(tableMarkup.matchAll(/<th\\b[^>]*>([\\s\\S]*?)<\\/th>/gi))
+  const html = sanitizedHtml.replace(/<table>([\s\S]*?)<\/table>/g, (_match, tableMarkup: string) => {
+    const headers = Array.from(tableMarkup.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi))
       .map((match) => plainTextFromHtml(match[1]).slice(0, 48))
       .filter(Boolean)
       .slice(0, 3);
