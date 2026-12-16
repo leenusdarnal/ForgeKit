@@ -12,7 +12,7 @@ test('all public route types expose the shared large social preview image', asyn
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', imageUrl);
   }
 
-  const response = await request.get('/og-default.png');
+  const response = await request.get('og-default.png');
   expect(response.ok()).toBe(true);
   expect(response.headers()['content-type']).toContain('image/png');
   const bytes = await response.body();

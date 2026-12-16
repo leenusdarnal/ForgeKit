@@ -129,7 +129,6 @@
   <meta property="og:title" content={data.article.title + ' · ForgeKit'} />
   <meta property="og:description" content={data.article.summary} />
   <meta property="og:url" content={canonicalUrl} />
-  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content={data.article.title + ' · ForgeKit'} />
   <meta name="twitter:description" content={data.article.summary} />
 </svelte:head>
