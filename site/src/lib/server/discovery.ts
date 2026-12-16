@@ -15,7 +15,12 @@ export function getPublicUrl(path: string, basePath = process.env.BASE_PATH ?? '
 export function buildSitemapXml(records: readonly ContentRecord[] = contentCatalog, basePath = process.env.BASE_PATH ?? ''): string {
   const sections = [...new Set(records.map((record) => record.section))].sort();
   const paths = ['', 'get-started/', ...sections.map((section) => section + '/'), ...records.map((record) => record.section + '/' + record.slug + '/')];
-  const urls = [...new Set(paths)].map((path) => '  <url><loc>' + escapeXml(getPublicUrl(path, basePath)) + '</loc></url>').join('\n');
+  const recordsByPath = new Map(records.map((record) => [record.section + '/' + record.slug + '/', record]));
+  const urls = [...new Set(paths)].map((path) => {
+    const record = recordsByPath.get(path);
+    const lastmod = record?.updatedAt ? '<lastmod>' + escapeXml(record.updatedAt) + '</lastmod>' : '';
+    return '  <url><loc>' + escapeXml(getPublicUrl(path, basePath)) + '</loc>' + lastmod + '</url>';
+  }).join('\n');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n';
 }
 

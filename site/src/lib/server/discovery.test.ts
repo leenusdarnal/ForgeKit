@@ -16,6 +16,20 @@ describe('site discovery documents', () => {
     }
   });
 
+  it('emits lastmod only for records with an explicit verified update date', () => {
+    const sitemap = buildSitemapXml([
+      { section: 'guides', slug: 'updated-guide', sourcePath: 'docs/updated.md', summary: 'Updated.', related: [], updatedAt: '2026-12-16' },
+      { section: 'guides', slug: 'unchanged-guide', sourcePath: 'docs/unchanged.md', summary: 'Unchanged.', related: [] }
+    ], '/ForgeKit');
+    expect(sitemap).toContain('<lastmod>2026-12-16</lastmod>');
+    expect(sitemap).toContain('https://leenusdarnal.github.io/ForgeKit/guides/updated-guide/');
+    const unchangedUrl = sitemap.split('\\n').find((line) => line.includes('/guides/unchanged-guide/'));
+    expect(unchangedUrl).toBeDefined();
+    expect(unchangedUrl).not.toContain('<lastmod>');
+    const homepageUrl = sitemap.split('\\n').find((line) => line.includes('https://leenusdarnal.github.io/ForgeKit/</loc>'));
+    expect(homepageUrl).not.toContain('<lastmod>');
+  });
+
   it('publishes the sitemap URL in robots.txt', () => {
     expect(buildRobotsTxt('/ForgeKit')).toContain('Sitemap: https://leenusdarnal.github.io/ForgeKit/sitemap.xml');
   });
