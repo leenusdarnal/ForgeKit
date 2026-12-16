@@ -242,7 +242,8 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 #### Phase C — Adoption and release maturity
 
 - [x] Add a human-readable changelog and document a pre-1.0 version/tagging policy in [CHANGELOG.md](../CHANGELOG.md) and [RELEASE-POLICY.md](RELEASE-POLICY.md). The first formal release remains pending final PR review, merge, release-readiness checks and an explicit release decision. Consider `CITATION.cff` only if citation becomes a real project use case.
-- [ ] Run a small external reader/developer pilot and record actual feedback through the existing triage process. No adoption or reader-feedback evidence is claimed yet.
+- [x] Publish and link the privacy-safe developer adoption pilot protocol, including a standardized bounded task, consent safeguards, observation criteria and exit criteria; see [DEVELOPER-ADOPTION-PILOT.md](DEVELOPER-ADOPTION-PILOT.md) and [PR #97](https://github.com/leenusdarnal/ForgeKit/pull/97). This completes pilot preparation only; no participant sessions are claimed.
+- [ ] Run the developer adoption pilot with 3–5 independent developers and record actual feedback through the existing triage process; tracked in [issue #21](https://github.com/leenusdarnal/ForgeKit/issues/21). No adoption or reader-feedback evidence is claimed until sessions occur.
 - [ ] Revisit Claude skill revalidation when a controlled environment and independent review capacity are available; it remains deferred and outside the current two-agent denominator.
 - [ ] Improve repository naming/discoverability with a distinctive description and topics. Any non-affiliation statement must be factual and narrowly scoped.
 
