@@ -207,8 +207,8 @@ These are owner-assisted manual checks on the tested mobile Android browser, not
 
 ### BuildLadder and Ratchet review — 16 December 2026
 
-- [x] Review the BuildLadder skills directory as a discovery-only source; record its categories, publisher links, metadata limitations and safe-import policy in [the reference catalogue](REFERENCE-SOURCES.md#9-owner-requested-resource-review--16-december-2026).
-- [x] Review Ratchet's documented linting, fixture, CI and hook capabilities against ForgeKit's existing validator and five-skill quality contract; record its security limits and non-adoption decision pending a controlled trial in [the reference catalogue](REFERENCE-SOURCES.md#ratchet--candidate-optional-rule-linter-and-hook-utility).
+- [x] Review the BuildLadder skills directory as a discovery-only source; record its categories, publisher links, metadata limitations and safe-import policy in [the reference catalogue](REFERENCE-SOURCES.md#9-owner-requested-resource-review-16-december-2026).
+- [x] Review Ratchet's documented linting, fixture, CI and hook capabilities against ForgeKit's existing validator and five-skill quality contract; record its security limits and non-adoption decision pending a controlled trial in [the reference catalogue](REFERENCE-SOURCES.md#ratchet-candidate-optional-rule-linter-and-hook-utility).
 - [ ] Run Ratchet's read-only lint/fixture evaluation in a clean disposable checkout pinned to a verified release. Compare findings with ForgeKit's validator, record false positives/missed cases, capture runtime and verify binary provenance. Do not install hooks or change the working repository.
 - [ ] Consider an optional, non-blocking CI report only if the disposable pilot demonstrates useful additional coverage with acceptable false-positive and maintenance cost. Required CI and enforcement hooks remain unchanged until a separately reviewed decision.
 
