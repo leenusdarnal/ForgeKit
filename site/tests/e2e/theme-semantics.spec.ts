@@ -35,15 +35,14 @@ test('light and dark themes expose distinct semantic surface and text tokens', a
 
 test('theme refinements preserve visible keyboard focus and forced-colors affordances', async ({ page }) => {
   await page.goto('/');
-  // Route navigation intentionally focuses the page heading; clear that
-  // programmatic focus before starting a fresh keyboard-only focus sequence.
-  await page.evaluate(() => {
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-  });
-  await page.keyboard.press('Tab');
-  const focused = page.locator(':focus-visible').first();
-  await expect(focused).toBeVisible();
-  await expect(focused).toHaveCSS('outline-style', 'solid');
+  // Move backward from the first site-header link to the skip link. This
+  // tests the actual sequential keyboard order without depending on route focus.
+  const skipLink = page.getByRole('link', { name: 'Skip to content' });
+  await page.locator('.site-header a').first().focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeVisible();
+  await expect(skipLink).toHaveCSS('outline-style', 'solid');
 
   await page.emulateMedia({ forcedColors: 'active' });
   await page.keyboard.press('Tab');
