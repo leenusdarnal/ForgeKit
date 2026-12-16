@@ -238,7 +238,7 @@ These are owner-assisted manual checks on the tested mobile Android browser, not
 
 #### Phase C — Adoption and release maturity
 
-- [ ] Add a changelog and establish a version/tagging policy before publishing a first formal release. Consider `CITATION.cff) only if citation is a real project use case.
+- [ ] Add a changelog and establish a version/tagging policy before publishing a first formal release. Consider `CITATION.cff` only if citation is a real project use case.
 - [ ] Run a small external reader/developer pilot and record actual feedback through the existing triage process. No adoption or reader-feedback evidence is claimed yet.
 - [ ] Revisit Claude skill revalidation when a controlled environment and independent review capacity are available; it remains deferred and outside the current two-agent denominator.
 - [ ] Improve repository naming/discoverability with a distinctive description and topics. Any non-affiliation statement must be factual and narrowly scoped.
