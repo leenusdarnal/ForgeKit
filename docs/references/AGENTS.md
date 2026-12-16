@@ -2,7 +2,7 @@
 
 Agent instruction formats, skill ecosystems, coding-agent workflows, discovery sources and execution tools.
 
-**Source review:** resource descriptions, license evidence, maintenance signals, compatibility claims and adoption caveats are reproduced verbatim from the owner-provided ecosystem review dated 14 December 2026. They are not new endorsements. The complete historical source catalogue, including earlier owner-shared lists and dated review notes, is preserved in the [reference catalogue archive](../evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#resource-by-resource-verification).
+**Source review:** resource descriptions, license evidence, maintenance signals, compatibility claims and adoption caveats are reproduced verbatim from the owner-provided ecosystem review dated 14 December 2026. They are not new endorsements. The complete historical source catalogue, including earlier owner-shared lists and dated review notes, is preserved in the [reference catalogue archive](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#resource-by-resource-verification).
 
 ## Resource-by-resource verification
 

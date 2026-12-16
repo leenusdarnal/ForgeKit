@@ -6,15 +6,15 @@ This is the concise entry point to ForgeKit's external reference catalogue. Topi
 
 | Catalogue | Scope |
 |---|---|
-| [Standards and engineering quality](references/STANDARDS.md) | API contracts, specifications, documentation quality, release discipline and engineering standards. |
-| [Security and supply chain](references/SECURITY.md) | Threat modeling, secure development, dependency integrity, scanners, signing and agent safety. |
-| [AI agents and skills](references/AGENTS.md) | Agent instruction formats, reusable skills, coding-agent workflows and discovery sources. |
-| [MCP and tool integrations](references/MCP.md) | MCP servers, context retrieval, browser automation and tool endpoints. |
-| [Design, accessibility and visualization](references/DESIGN.md) | Interface design, accessibility, diagrams, charts and performance tooling. |
+| [Standards and engineering quality](https://leenusdarnal.github.io/ForgeKit/guides/reference-standards/) | API contracts, specifications, documentation quality, release discipline and engineering standards. |
+| [Security and supply chain](https://leenusdarnal.github.io/ForgeKit/guides/reference-security/) | Threat modeling, secure development, dependency integrity, scanners, signing and agent safety. |
+| [AI agents and skills](https://leenusdarnal.github.io/ForgeKit/guides/reference-agents/) | Agent instruction formats, reusable skills, coding-agent workflows and discovery sources. |
+| [MCP and tool integrations](https://leenusdarnal.github.io/ForgeKit/guides/reference-mcp/) | MCP servers, context retrieval, browser automation and tool endpoints. |
+| [Design, accessibility and visualization](https://leenusdarnal.github.io/ForgeKit/guides/reference-design/) | Interface design, accessibility, diagrams, charts and performance tooling. |
 
 ## Complete historical catalogue
 
-The original owner-shared lists, official references, resource-by-resource reviews, BuildLadder/Ratchet assessment, and dated audit notes are preserved in the [complete reference catalogue archive](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The five topic pages reproduce the 75 resource-level assessments from the 14 December 2026 review without changing their status or adoption caveats.
+The original owner-shared lists, official references, resource-by-resource reviews, BuildLadder/Ratchet assessment, and dated audit notes are preserved in the [complete reference catalogue archive](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The five topic pages reproduce the 75 resource-level assessments from the 14 December 2026 review without changing their status or adoption caveats.
 
 ## How to use this catalogue
 
@@ -29,164 +29,164 @@ The headings below preserve the former section anchors so existing links continu
 
 ## 1. Links shared by the project owner
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#1-links-shared-by-the-project-owner)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#1-links-shared-by-the-project-owner)
 
 ### General software and open-source discovery
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#general-software-and-open-source-discovery)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#general-software-and-open-source-discovery)
 
 ### AI agents and software engineering workflows
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#ai-agents-and-software-engineering-workflows)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#ai-agents-and-software-engineering-workflows)
 
 ### Browser, web research and API resources
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#browser-web-research-and-api-resources)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#browser-web-research-and-api-resources)
 
 ### Framework-specific discovery (optional only)
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#framework-specific-discovery-optional-only)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#framework-specific-discovery-optional-only)
 
 ### ForgeKit project repository
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#forgekit-project-repository)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#forgekit-project-repository)
 
 ## 2. MCP service endpoints referenced in the ForgeKit setup
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#2-mcp-service-endpoints-referenced-in-the-forgekit-setup)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#2-mcp-service-endpoints-referenced-in-the-forgekit-setup)
 
 ## 3. Official documentation for verifying integrations and services
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#3-official-documentation-for-verifying-integrations-and-services)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#3-official-documentation-for-verifying-integrations-and-services)
 
 ## 4. How ForgeKit should evaluate these resources
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#4-how-forgekit-should-evaluate-these-resources)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#4-how-forgekit-should-evaluate-these-resources)
 
 ## 5. ForgeKit neutrality rule
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#5-forgekit-neutrality-rule)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#5-forgekit-neutrality-rule)
 
 ## 6. Additional official references used for the ForgeKit CI audit
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#6-additional-official-references-used-for-the-forgekit-ci-audit)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#6-additional-official-references-used-for-the-forgekit-ci-audit)
 
 ## 7. Dated reference-catalogue review — 12 December 2026
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#7-dated-reference-catalogue-review-12-december-2026)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#7-dated-reference-catalogue-review-12-december-2026)
 
 ### Owner-shared GitHub repositories
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#owner-shared-github-repositories)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#owner-shared-github-repositories)
 
 ### Owner-shared websites and articles
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#owner-shared-websites-and-articles)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#owner-shared-websites-and-articles)
 
 ### MCP endpoints and official documentation
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#mcp-endpoints-and-official-documentation)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#mcp-endpoints-and-official-documentation)
 
 ### Review limitations and next review
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#review-limitations-and-next-review)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#review-limitations-and-next-review)
 
 ## 8. Owner-provided reference ecosystem — verification review (14 December 2026)
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#8-owner-provided-reference-ecosystem-verification-review-14-december-2026)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#8-owner-provided-reference-ecosystem-verification-review-14-december-2026)
 
 ### Important cross-cutting findings
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#important-cross-cutting-findings)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#important-cross-cutting-findings)
 
 ### Corrections and classification notes
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#corrections-and-classification-notes)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#corrections-and-classification-notes)
 
 ### Resource-by-resource verification
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#resource-by-resource-verification)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#resource-by-resource-verification)
 
 #### Cross-agent formats, skills and portability
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#cross-agent-formats-skills-and-portability)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#cross-agent-formats-skills-and-portability)
 
 #### Research, documentation and context packing
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#research-documentation-and-context-packing)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#research-documentation-and-context-packing)
 
 #### Spec-driven development, architecture and API contracts
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#spec-driven-development-architecture-and-api-contracts)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#spec-driven-development-architecture-and-api-contracts)
 
 #### Debugging, structural search and verification
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#debugging-structural-search-and-verification)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#debugging-structural-search-and-verification)
 
 #### Production code review and quality gates
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#production-code-review-and-quality-gates)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#production-code-review-and-quality-gates)
 
 #### Threat modeling, security and software supply chain
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#threat-modeling-security-and-software-supply-chain)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#threat-modeling-security-and-software-supply-chain)
 
 #### Interface design, accessibility and data visualization
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#interface-design-accessibility-and-data-visualization)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#interface-design-accessibility-and-data-visualization)
 
 #### Release, handover, maintenance and retirement
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#release-handover-maintenance-and-retirement)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#release-handover-maintenance-and-retirement)
 
 #### Cross-agent evaluation and execution isolation
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#cross-agent-evaluation-and-execution-isolation)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#cross-agent-evaluation-and-execution-isolation)
 
 #### MCP integrations and coding-agent runtimes
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#mcp-integrations-and-coding-agent-runtimes)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#mcp-integrations-and-coding-agent-runtimes)
 
 ### Map the ecosystem to ForgeKit's five core skills
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#map-the-ecosystem-to-forgekits-five-core-skills)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#map-the-ecosystem-to-forgekits-five-core-skills)
 
 ### Adoption and governance policy
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#adoption-and-governance-policy)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#adoption-and-governance-policy)
 
 ### Review limitations
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#review-limitations)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#review-limitations)
 
 ## 9. Owner-requested resource review — 16 December 2026
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#9-owner-requested-resource-review-16-december-2026)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#9-owner-requested-resource-review-16-december-2026)
 
 ### BuildLadder — discovery catalogue only
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#buildladder-discovery-catalogue-only)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#buildladder-discovery-catalogue-only)
 
 ### Ratchet — candidate optional rule linter and hook utility
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#ratchet-candidate-optional-rule-linter-and-hook-utility)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#ratchet-candidate-optional-rule-linter-and-hook-utility)
 
 ### Review limitations
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#review-limitations-1)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#review-limitations-1)
 
 ### Ratchet read-only pilot result — 16 December 2026
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#ratchet-read-only-pilot-result-16-december-2026)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#ratchet-read-only-pilot-result-16-december-2026)
 
 ## 10. Standards and official references added from the 16 December 2026 audit
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#10-standards-and-official-references-added-from-the-16-december-2026-audit)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#10-standards-and-official-references-added-from-the-16-december-2026-audit)
 
 ### Audit scope and evidence limits
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#audit-scope-and-evidence-limits)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#audit-scope-and-evidence-limits)
 
 ## 11. Agent instruction and skill discovery references — 16 December 2026
 
-[Open the preserved source section](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#11-agent-instruction-and-skill-discovery-references-16-december-2026)
+[Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#11-agent-instruction-and-skill-discovery-references-16-december-2026)
