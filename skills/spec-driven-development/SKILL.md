@@ -1,6 +1,10 @@
 ---
 name: spec-driven-development
 description: Turn project ideas and feature requests into clear requirements, architecture decisions, acceptance criteria, delivery plans and reviewable implementation slices. Use for new projects, substantial features, refactors or migrations.
+license: MIT
+metadata:
+  author: ForgeKit
+  version: "1.0.0"
 ---
 
 # Spec-Driven Development
