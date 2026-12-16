@@ -190,7 +190,7 @@ test('documentation articles use a clean, readable print layout', async ({ page 
   await expect(table).toBeVisible();
   expect(await table.evaluate((element) => getComputedStyle(element).minWidth)).toBe('0px');
 
-  await page.goto('skills/debug-and-verify/');
+  await page.goto('guides/interface-design-and-data-visualization/');
   const codeBlock = page.locator('.article-content pre').first();
   await expect(codeBlock).toBeVisible();
   const codeStyles = await codeBlock.evaluate((element) => ({
