@@ -1,0 +1,26 @@
+# Changelog
+
+All notable, user-visible changes to ForgeKit are recorded here. This project follows the conventions in [the release policy](docs/RELEASE-POLICY.md).
+
+## Unreleased
+
+### Added
+- Add an optional OMGSkills discovery guide with read-only catalogue/MCP details, privacy boundaries and a review-before-import process.
+- Add focused reference pages for standards, security, agents, MCP and design, preserving the dated source assessments in the evidence archive.
+- Add agent instruction/skill compatibility guidance and byte-identical skill mirrors for supported Codex and GitHub Copilot paths.
+- Add a 1200×630 social-preview image and route-level metadata/browser checks.
+- Add sitemap `lastmod` values only for explicitly dated content.
+- Add repeat-run Lighthouse evidence and document why current measurements do not justify score-based budgets.
+
+### Changed
+- Reorganize historical audit and cross-agent reports under `docs/evidence/`, retaining compatibility stubs for older paths.
+- Improve skill metadata validation, repository dependency maintenance and documentation-site build configuration.
+- Update the documentation catalogue and discovery pages for the expanded reference material.
+
+### Security
+- Keep third-party skill discovery optional; no external skill is automatically installed, executed or trusted.
+- Preserve the distinction between public catalogue data and private user-owned skill collections.
+
+### Notes
+- This section describes changes proposed in the current development pull request. It becomes part of the published release history only when those changes are merged.
+- No formal ForgeKit version or release tag has been created by this entry.

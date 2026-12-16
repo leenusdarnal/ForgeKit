@@ -54,6 +54,8 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [Reference sources and owner-shared links](docs/REFERENCE-SOURCES.md)
 - [Repository audit](docs/REPOSITORY-AUDIT.md)
 - [ForgeKit roadmap](docs/REPOSITORY-ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Release policy](docs/RELEASE-POLICY.md)
 - [Owner-project pilot validation](docs/PILOT-VALIDATION.md)
 - [GitHub Copilot cross-agent validation](docs/evidence/cross-agent/2026-12-11/CROSS-AGENT-COPILOT-REPORT.md)
 - [ChatGPT cross-agent validation](docs/evidence/cross-agent/2026-12-11/CROSS-AGENT-CHATGPT-REPORT.md)

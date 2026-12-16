@@ -241,7 +241,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 
 #### Phase C — Adoption and release maturity
 
-- [ ] Add a changelog and establish a version/tagging policy before publishing a first formal release. Consider `CITATION.cff` only if citation is a real project use case.
+- [x] Add a human-readable changelog and document a pre-1.0 version/tagging policy in [CHANGELOG.md](../CHANGELOG.md) and [RELEASE-POLICY.md](RELEASE-POLICY.md). The first formal release remains pending final PR review, merge, release-readiness checks and an explicit release decision. Consider `CITATION.cff` only if citation becomes a real project use case.
 - [ ] Run a small external reader/developer pilot and record actual feedback through the existing triage process. No adoption or reader-feedback evidence is claimed yet.
 - [ ] Revisit Claude skill revalidation when a controlled environment and independent review capacity are available; it remains deferred and outside the current two-agent denominator.
 - [ ] Improve repository naming/discoverability with a distinctive description and topics. Any non-affiliation statement must be factual and narrowly scoped.
