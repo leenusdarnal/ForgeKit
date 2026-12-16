@@ -23,8 +23,13 @@ export function buildRobotsTxt(basePath = process.env.BASE_PATH ?? ''): string {
   return 'User-agent: *\nAllow: /\nSitemap: ' + getPublicUrl('sitemap.xml', basePath) + '\n';
 }
 
-export function buildLlmsTxt(articles: readonly Pick<ContentRecord, 'section' | 'slug' | 'summary'>[], basePath = process.env.BASE_PATH ?? ''): string {
-  const entries = articles.map((article) => '- [' + article.section + ': ' + article.slug + '](' + getPublicUrl(article.section + '/' + article.slug + '/', basePath) + '): ' + article.summary).join('\n');
+export function buildLlmsTxt(
+  articles: readonly (Pick<ContentRecord, 'section' | 'slug' | 'summary'> & { title: string })[],
+  basePath = process.env.BASE_PATH ?? ''
+): string {
+  const entries = articles
+    .map((article) => '- [' + article.title + '](' + getPublicUrl(article.section + '/' + article.slug + '/', basePath) + '): ' + article.summary)
+    .join('\n');
   return [
     '# ForgeKit', '',
     '> A practical, technology-neutral engineering guide for planning, building, verifying and maintaining software with AI coding agents.', '',

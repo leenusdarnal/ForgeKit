@@ -225,14 +225,15 @@ These are owner-assisted manual checks on the tested mobile Android browser, not
 - [x] Remove the redundant top-level Vite `base` override and retain SvelteKit `paths.base` as the single base-path configuration.
 - [x] Add `license: MIT` and string-valued `metadata.author` / `metadata.version` fields to all five canonical skills.
 - [x] Extend the repository's dependency-free frontmatter validator and unit tests to enforce the skill metadata contract without weakening existing validation.
-- [ ] Add a designed 1200×630 social-preview image and verify `og:image`, `og:image:alt`, and `twitter:card=summary_large_image` on all public routes. Do not use a placeholder or unverified remote asset.
+- [x] Add a designed 1200×630 social-preview PNG, shared Open Graph/Twitter image metadata and a route-matrix browser regression that verifies image dimensions, response type, alt text and large-image cards across the homepage, Get started, collection and article routes.
 
 #### Phase B — Documentation structure, portability and discovery
 
 - [ ] Move dated audit, implementation-status and cross-agent evidence into a dedicated evidence directory; update the repository validator, published content catalogue and all links atomically. Preserve historical paths only where a compatibility reason is documented.
 - [ ] Split the large reference catalogue into a short index and focused standards, security, agent, MCP and design reference pages. Preserve every source's verification status and dated review notes.
 - [ ] Add a dated per-agent instruction/skill-path table only after checking each path and precedence rule against that agent's current official documentation. Do not infer native skill loading from file visibility.
-- [ ] Improve sitemap entries with truthful `lastmod` data and change `llms.txt` labels from slugs to human-readable titles. Evaluate Markdown alternates and structured data separately; do not claim discovery benefits without evidence.
+- [x] Change `llms.txt` catalogue labels to the actual human-readable article titles.
+- [ ] Add sitemap `lastmod` only when reliable source modification dates are available. Evaluate Markdown alternates and structured data separately; do not claim discovery benefits without evidence.
 - [ ] Add explicit Lighthouse budgets only after reviewing repeat-run variance and the current baseline. Keep accessibility/performance gates stable and evidence-based rather than choosing arbitrary thresholds.
 - [x] Confirm the Node policy against the actual CI runtime: site CI uses Node 26 and `site/package.json` declares `>=26.0.0`. The audit's successful Node 22 local checks do not establish support for Node 22 across the full browser suite; retain Node 26 unless a complete compatibility matrix justifies a change.
 
