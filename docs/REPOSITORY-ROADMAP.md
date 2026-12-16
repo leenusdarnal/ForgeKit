@@ -231,7 +231,7 @@ These are owner-assisted manual checks on the tested mobile Android browser, not
 
 - [ ] Move dated audit, implementation-status and cross-agent evidence into a dedicated evidence directory; update the repository validator, published content catalogue and all links atomically. Preserve historical paths only where a compatibility reason is documented.
 - [ ] Split the large reference catalogue into a short index and focused standards, security, agent, MCP and design reference pages. Preserve every source's verification status and dated review notes.
-- [ ] Add a dated per-agent instruction/skill-path table only after checking each path and precedence rule against that agent's current official documentation. Do not infer native skill loading from file visibility.
+- [x] Add a dated per-agent instruction/skill-path table after checking current official documentation for Codex, GitHub Copilot, Claude Code and OpenAI API skill mounting. Add byte-identical `.agents/skills/` and `.github/skills/` mirrors for Codex/Copilot, enforced by the repository validator. Claude trials remain deferred; no runtime compatibility is claimed.
 - [x] Change `llms.txt` catalogue labels to the actual human-readable article titles.
 - [ ] Add sitemap `lastmod` only when reliable source modification dates are available. Evaluate Markdown alternates and structured data separately; do not claim discovery benefits without evidence.
 - [ ] Add explicit Lighthouse budgets only after reviewing repeat-run variance and the current baseline. Keep accessibility/performance gates stable and evidence-based rather than choosing arbitrary thresholds.

@@ -443,3 +443,21 @@ These references were checked against primary documentation during the audit-dri
 ### Audit scope and evidence limits
 
 The owner-supplied audit dated 16 December 2026 examined a repository archive and local site build. It reported 46 repository tests, 40 site unit tests, a successful Svelte/TypeScript check and production build; it did not run Playwright or Lighthouse in its sandbox and only fetched the live homepage. Those limitations are preserved. Separately recorded GitHub Actions and live-route evidence must not be attributed to that audit.
+
+
+## 11. Agent instruction and skill discovery references — 16 December 2026
+
+These official product references were checked for the dated compatibility matrix in [AI Agent Compatibility and Instruction Portability](AI-AGENT-COMPATIBILITY.md#verified-agent-instruction-and-skill-paths--16-december-2026).
+
+| Source | Verified scope | Use in ForgeKit | Limitation |
+|---|---|---|---|
+| [Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide) | Codex CLI `AGENTS.md` discovery and root-to-leaf instruction loading. | Ground the Codex instruction-path and precedence notes. | The cookbook is product guidance; confirm the installed Codex host/version in an actual trial. |
+| [OpenAI CLI reference](https://developers.openai.com/api/reference/cli) | OpenAI CLI skill install paths for Codex and other agent hosts. | Verify `.agents/skills/` as the Codex project skill path and `~/.agents/skills/` as the user path. | CLI installation documentation does not prove a skill was loaded in a particular session. |
+| [OpenAI API Skills](https://developers.openai.com/api/docs/guides/tools-skills) | Explicit skill references and capability directories for API sessions. | Distinguish API skill mounting from repository-local discovery in ChatGPT. | API contract only; do not generalize to the consumer ChatGPT app. |
+| [GitHub Copilot custom instructions](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions) | Repository-wide, path-specific and agent instruction files; surface-specific precedence. | Ground Copilot instruction paths and caveats. | Feature support varies by client and task surface. |
+| [GitHub Copilot agent skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | Project and personal skill locations across Copilot surfaces. | Ground the `.github/skills/` and `.agents/skills/` mirrors. | Supported locations vary by surface; code review has specific guidance. |
+| [GitHub Copilot CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) | Skill directory search order, duplicate-name priority and metadata. | Verify Copilot CLI native skill paths and priority. | CLI behavior must not be generalized to every IDE or GitHub.com feature. |
+| [Claude Code memory and instructions](https://code.claude.com/docs/en/memory) | CLAUDE.md hierarchy, AGENTS.md support and project-instruction settings. | Document Claude Code's exact instruction-file fallback and version caveats. | Claude revalidation remains deferred. |
+| [Claude Code skills](https://code.claude.com/docs/en/skills) | Project, personal, nested and plugin skill locations. | Record the native `.claude/skills/` path for future evaluation. | A documented path is not evidence of a completed ForgeKit skill trial. |
+
+**Review note:** all references above were accessed on 16 December 2026. Recheck before adopting new paths or changing the compatibility matrix because agent loaders and supported surfaces evolve independently.

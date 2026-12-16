@@ -23,6 +23,16 @@ REQUIRED_FILES = [
     "CONTRIBUTING.md",
     "SECURITY.md",
     "AGENTS.md",
+    ".agents/skills/research-and-documentation/SKILL.md",
+    ".github/skills/research-and-documentation/SKILL.md",
+    ".agents/skills/spec-driven-development/SKILL.md",
+    ".github/skills/spec-driven-development/SKILL.md",
+    ".agents/skills/debug-and-verify/SKILL.md",
+    ".github/skills/debug-and-verify/SKILL.md",
+    ".agents/skills/production-code-review/SKILL.md",
+    ".github/skills/production-code-review/SKILL.md",
+    ".agents/skills/threat-modeling/SKILL.md",
+    ".github/skills/threat-modeling/SKILL.md",
     "docs/PRODUCT-CHARTER.md",
     "docs/FIRST-PROJECT-WORKFLOW.md",
     "docs/SKILL-USAGE-AND-QUALITY.md",
@@ -319,6 +329,23 @@ def _markdown_destinations(content: str) -> list[str]:
         destinations.append(next(group for group in match.groups() if group is not None))
 
     return destinations
+
+
+def validate_agent_skill_mirrors(root: Path = ROOT) -> int:
+    """Keep native Codex/Copilot skill locations byte-identical to canonical skills/."""
+    mirror_roots = (root / ".agents" / "skills", root / ".github" / "skills")
+    for skill_name in sorted(REQUIRED_SKILLS):
+        canonical = root / "skills" / skill_name / "SKILL.md"
+        if not canonical.is_file():
+            raise ValidationError(f"canonical skill is missing: skills/{skill_name}/SKILL.md")
+        canonical_content = canonical.read_bytes()
+        for mirror_root in mirror_roots:
+            mirror = mirror_root / skill_name / "SKILL.md"
+            if not mirror.is_file():
+                raise ValidationError(f"missing agent skill mirror: {mirror.relative_to(root)}")
+            if mirror.read_bytes() != canonical_content:
+                raise ValidationError(f"agent skill mirror is out of sync: {mirror.relative_to(root)}")
+    return len(REQUIRED_SKILLS) * len(mirror_roots)
 
 
 def validate_internal_markdown_links(root: Path = ROOT) -> int:
@@ -658,6 +685,7 @@ def main() -> int:
     try:
         validate_required_files()
         skill_count = validate_skills()
+        skill_mirror_count = validate_agent_skill_mirrors()
         skill_reference_count = validate_agent_skill_references()
         action_pin_count = validate_workflow_action_pins()
         validate_workflow_security()
@@ -668,7 +696,8 @@ def main() -> int:
 
     print(f"Validated {link_count} local Markdown and HTML links.")
     print(
-        f"Validated {skill_count} skills, {skill_reference_count} AGENTS.md skill references, "
+        f"Validated {skill_count} canonical skills, {skill_mirror_count} native skill mirrors, "
+        f"{skill_reference_count} AGENTS.md skill references, "
         f"{action_pin_count} pinned workflow actions and {len(REQUIRED_FILES)} required files."
     )
     print("ForgeKit repository validation passed.")

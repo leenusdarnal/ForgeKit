@@ -58,3 +58,39 @@ Before describing a workflow as agent-compatible:
 - record agent names, dates, versions, environment and observed limitations.
 
 A portable text format improves reuse, but it does not guarantee identical behavior across agents.
+
+
+## Verified agent instruction and skill paths — 16 December 2026
+
+The following table records paths and behavior checked against current official product documentation on 16 December 2026. Support varies by agent surface and version; the table is not a claim that every client has been exercised in a live compatibility trial.
+
+| Agent / surface | Project instruction files | Project skill path | Discovery and precedence caveats |
+|---|---|---|---|
+| OpenAI Codex CLI | `AGENTS.md` at the repository root and nested directories; user-level instructions can also be loaded from `~/.codex`. | `.agents/skills/<skill-name>/SKILL.md`; personal skills use `~/.agents/skills/`. | Codex discovers instruction files from the repository root through the current working directory. More specific, deeper instructions are added later in root-to-leaf order. Codex CLI is distinct from the ChatGPT consumer app. |
+| GitHub Copilot | `.github/copilot-instructions.md` for repository-wide guidance; `.github/instructions/**/*.instructions.md` for path-specific guidance; `AGENTS.md` for supported agent surfaces. | `.github/skills/`, `.agents/skills/` or `.claude/skills/`; personal locations include `~/.copilot/skills/` and `~/.agents/skills/`. | Feature support differs across GitHub.com, Copilot CLI, the Copilot app and IDEs. GitHub.com Copilot Chat has a documented precedence order; most other clients combine applicable files without one universal order. GitHub.com path-specific instructions are currently limited to cloud agent and code review. For code review, keep review-focused skills in `.github/skills/`. |
+| Claude Code | `CLAUDE.md` or `.claude/CLAUDE.md`; nested files load when Claude works in those directories. `AGENTS.md` is supported in current versions. | `.claude/skills/<skill-name>/SKILL.md`; personal skills use `~/.claude/skills/`. | By default, Claude reads `AGENTS.md` only when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or an ancestor. Direct AGENTS.md support requires v2.1.277 or later. Configure `claude-md-and-agents-md` or import `@AGENTS.md` when both are needed. `AGENTS.override.md` is not read. Claude compatibility trials remain deferred. |
+| ChatGPT consumer app | No general repository-local instruction filename or automatic `AGENTS.md` discovery contract is documented for ordinary ChatGPT conversations. | Do not assume local `skills/` or `.agents/skills/` files are automatically discovered by the consumer app. | Supply project material through the available Project context, uploaded files or an authorized connected repository source, and verify what is actually available in the conversation. Do not conflate ChatGPT with Codex CLI. |
+| OpenAI API / Agents API | Instructions are supplied through the API/session configuration; repository `AGENTS.md` discovery is not implied by the Skills API. | Skills must be attached explicitly through the supported skill reference or registered capability directories in the session environment. | The API documentation describes explicit skill mounting and sandbox paths. This is an API integration contract, not a promise that a ChatGPT UI session reads repository files automatically. |
+
+### ForgeKit's canonical and native skill locations
+
+- `skills/<skill-name>/SKILL.md` remains the single authoring source used by ForgeKit's published documentation and validator.
+- `.agents/skills/` mirrors the canonical skills for Codex and supported Copilot surfaces.
+- `.github/skills/` mirrors the canonical skills for Copilot surfaces, including code review.
+- The repository validator checks all ten mirror files byte-for-byte against their canonical source. Update all mirrors in the same change as a canonical skill.
+- No `.claude/skills/` mirror is added in this phase. Claude remains deferred from ForgeKit's active validation denominator; the documented native path is included for future controlled evaluation only.
+
+### Verification and limits
+
+The paths and precedence above were checked against official documentation, not inferred from file visibility. A native path being present does not prove that a specific agent version, account, client or session loaded or followed the skill. Confirm loaded instructions/skills in the agent's own diagnostics and record host/version details before making a compatibility claim.
+
+Official references:
+
+- [Codex prompting guide — AGENTS.md discovery](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
+- [OpenAI CLI reference — Codex and agent skill installation paths](https://developers.openai.com/api/reference/cli)
+- [OpenAI API — Skills](https://developers.openai.com/api/docs/guides/tools-skills)
+- [GitHub Copilot — custom instructions and precedence](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions)
+- [GitHub Copilot — agent skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
+- [GitHub Copilot CLI — skill locations and priority](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
+- [Claude Code — project instructions and AGENTS.md behavior](https://code.claude.com/docs/en/memory)
+- [Claude Code — skill locations](https://code.claude.com/docs/en/skills)
