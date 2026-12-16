@@ -23,11 +23,8 @@ describe('site discovery documents', () => {
     ], '/ForgeKit');
     expect(sitemap).toContain('<lastmod>2026-12-16</lastmod>');
     expect(sitemap).toContain('https://leenusdarnal.github.io/ForgeKit/guides/updated-guide/');
-    const unchangedUrl = sitemap.split('\\n').find((line) => line.includes('/guides/unchanged-guide/'));
-    expect(unchangedUrl).toBeDefined();
-    expect(unchangedUrl).not.toContain('<lastmod>');
-    const homepageUrl = sitemap.split('\\n').find((line) => line.includes('https://leenusdarnal.github.io/ForgeKit/</loc>'));
-    expect(homepageUrl).not.toContain('<lastmod>');
+    expect(sitemap).toContain('<url><loc>https://leenusdarnal.github.io/ForgeKit/guides/unchanged-guide/</loc></url>');
+    expect(sitemap).toContain('<url><loc>https://leenusdarnal.github.io/ForgeKit/</loc></url>');
   });
 
   it('publishes the sitemap URL in robots.txt', () => {
