@@ -213,7 +213,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
     if expected_name in REQUIRED_SKILLS:
         if not {"author", "version"}.issubset(metadata):
             raise ValidationError(f"{path}: metadata must include author and version")
-        if not re.fullmatch(r"\d+\.\d+\.\d+", metadata["version"]):
+        if not re.fullmatch(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", metadata["version"]):
             raise ValidationError(f"{path}: metadata version must use MAJOR.MINOR.PATCH")
 
 def validate_skill_sections(path: Path) -> None:
