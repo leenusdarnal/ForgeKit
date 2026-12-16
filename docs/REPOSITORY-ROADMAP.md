@@ -270,3 +270,16 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [ ] Collect additional weekly observations before defining explicit performance budgets or adding score-based CI gates. Two samples are not a statistically reliable threshold-setting basis.
 
 **Decision:** no Lighthouse score gate or arbitrary budget is added. Keep the scheduled workflow informational and review a larger sample before setting thresholds.
+
+### Documentation reconciliation and manual publishing control — 16 December 2026
+
+- [x] Reconcile the current repository documentation against the merged workflow configuration, README, contribution guidance, release policy, canonical skills, mirrors, templates and retained evidence.
+- [x] Correct the GitHub Pages guide so it describes the actual manual-only `workflow_dispatch` trigger; remove obsolete automatic-push publishing instructions.
+- [x] Verify that all five canonical skills match their `.agents/skills/` and `.github/skills/` mirrors byte-for-byte by identical Git blob SHA.
+- [x] Preserve dated audits, UI captures, source reviews and cross-agent reports as historical evidence; do not rewrite them as current observations.
+- [x] Record the reconciliation scope, findings, deployment history and verification limits in [the dated reconciliation record](evidence/2026-12-16/DOCUMENTATION-RECONCILIATION.md).
+
+**Deployment-control evidence:** PR [#99](https://github.com/leenusdarnal/ForgeKit/pull/99) merged at `6958eadcb1b194a07e09dd4419a53b12b5e5c207559449c12a2490a1976d1c33` and unexpectedly triggered Pages run [#33](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835823890), which completed successfully. PR [#100](https://github.com/leenusdarnal/ForgeKit/pull/100) removed the push trigger and merged at `0293d64f765746940c92fa97408dea3612c4a5802b281274c11c66a57bcadc3d`. Both required PR checks passed; the merge commit passed ForgeKit CI [run #49837844703](https://github.com/leenusdarnal/ForgeKit/actions/runs/49837844703). No Pages push-triggered run was present for the PR #100 merge commit.
+
+**Remaining open work is unchanged:** the five-skill scored trials and independent review, independent developer adoption sessions, reader-feedback collection, additional Lighthouse observations, and the first formal release remain deferred or pending. This documentation reconciliation does not close those workstreams or authorize a release/publication.
+
