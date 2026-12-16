@@ -3,13 +3,7 @@ import { contentCatalog, type ContentRecord } from '../content/catalog';
 export const SITE_ORIGIN = 'https://leenusdarnal.github.io';
 
 function isValidIsoDate(value: string): boolean {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
-  const parsed = new Date(value + 'T00:00:00.000Z');
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-}
-
-function isValidIsoDate(value: string): boolean {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(value + 'T00:00:00.000Z');
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
@@ -30,6 +24,9 @@ export function buildSitemapXml(records: readonly ContentRecord[] = contentCatal
   const recordsByPath = new Map(records.map((record) => [record.section + '/' + record.slug + '/', record]));
   const urls = [...new Set(paths)].map((path) => {
     const record = recordsByPath.get(path);
+    if (record?.updatedAt && !isValidIsoDate(record.updatedAt)) {
+      throw new Error('Invalid content updatedAt date for ' + record.section + '/' + record.slug + ': ' + record.updatedAt);
+    }
     const lastmod = record?.updatedAt ? '<lastmod>' + escapeXml(record.updatedAt) + '</lastmod>' : '';
     return '  <url><loc>' + escapeXml(getPublicUrl(path, basePath)) + '</loc>' + lastmod + '</url>';
   }).join('\n');
