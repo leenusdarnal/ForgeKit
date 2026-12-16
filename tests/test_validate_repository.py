@@ -208,11 +208,11 @@ class SkillValidationTests(unittest.TestCase):
             with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
                 path = Path(temp) / "SKILL.md"
                 path.write_text(
-                    "---\\nname: research-and-documentation\\n"
-                    "description: A sufficiently detailed description for this reusable skill.\\n"
-                    "license: MIT\\nmetadata:\\n  author: ForgeKit\\n"
-                    f"  version: \\"{version}\\"\\n"
-                    "---\\n",
+                    "---\nname: research-and-documentation\n"
+                    "description: A sufficiently detailed description for this reusable skill.\n"
+                    "license: MIT\nmetadata:\n  author: ForgeKit\n"
+                    f'  version: "{version}"\n'
+                    "---\n",
                     encoding="utf-8",
                 )
                 with self.assertRaisesRegex(ValidationError, "MAJOR.MINOR.PATCH"):
@@ -223,11 +223,11 @@ class SkillValidationTests(unittest.TestCase):
             with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
                 path = Path(temp) / "SKILL.md"
                 path.write_text(
-                    "---\\nname: research-and-documentation\\n"
-                    "description: A sufficiently detailed description for this reusable skill.\\n"
-                    "license: MIT\\nmetadata:\\n  author: ForgeKit\\n"
-                    f"  version: \\"{version}\\"\\n"
-                    "---\\n",
+                    "---\nname: research-and-documentation\n"
+                    "description: A sufficiently detailed description for this reusable skill.\n"
+                    "license: MIT\nmetadata:\n  author: ForgeKit\n"
+                    f'  version: "{version}"\n'
+                    "---\n",
                     encoding="utf-8",
                 )
                 validate_skill_frontmatter(path, "research-and-documentation")
