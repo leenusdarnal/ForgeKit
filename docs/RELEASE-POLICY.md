@@ -59,7 +59,7 @@ Do not create a release merely because CI is green. CI is necessary, not suffici
 
 ## First formal release
 
-The current `Unreleased` changelog is a development record, not a release. No version is assigned in advance. The first formal release should be chosen only after PR #94 is reviewed and merged, the release checklist is completed, and the owner explicitly decides that the current guide and skill set is ready to publish.
+The current `Unreleased` changelog is a development record, not a release. No version is assigned in advance. PR #94 has been merged; the first formal release remains pending a fresh review of the current `main` baseline, completion of the release checklist, passing required CI on the exact release commit, and the owner's explicit decision that the guide and skill set are ready to publish.
 
 ## Deferred and conditional items
 
