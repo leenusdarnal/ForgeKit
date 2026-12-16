@@ -190,3 +190,8 @@ The headings below preserve the former section anchors so existing links continu
 ## 11. Agent instruction and skill discovery references — 16 December 2026
 
 [Open the preserved source section](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#11-agent-instruction-and-skill-discovery-references-16-december-2026)
+
+
+## 12. Optional external skill discovery — OMGSkills (16 December 2026)
+
+[OMGSkills integration and safe skill discovery](OMGSKILLS-INTEGRATION.md) records the public catalogue, read-only MCP, CLI, private My Skills boundary, candidate examples and ForgeKit's review-before-import safeguards. OMGSkills is a discovery source only; no external skill or runtime dependency is adopted.

@@ -251,3 +251,12 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - The search index size measured in the supplied audit (487 KB raw / about 148 KB gzipped) is acceptable for current usage; monitor growth rather than trimming useful content prematurely.
 - The reported lazy search-index loading is expected behavior, not an indexing failure.
 - The supplied audit did not run Playwright or Lighthouse in its sandbox and inspected only the homepage live. Existing CI/browser and deployment evidence must remain separately attributed; do not merge the audit's unrun checks into completed QA claims.
+
+
+### Optional OMGSkills discovery integration — 16 December 2026
+
+- [x] Review OMGSkills' public catalogue, documented read-only MCP, CLI and private My Skills boundary; record its capabilities, limitations and safe-import policy in [the integration guide](OMGSKILLS-INTEGRATION.md) and [agent references](references/AGENTS.md#omgskills-optional-skill-discovery).
+- [ ] If a concrete use case emerges, prototype a read-only discovery/report adapter with fixture-based tests. Do not install or execute skills, add a required dependency, or import third-party content as part of the discovery prototype.
+- [ ] Evaluate candidate skills individually through provenance, license, security, quality and duplication review before any separately approved import.
+
+**Decision:** OMGSkills is an optional external discovery source only. ForgeKit's canonical skills remain authoritative. No third-party skill or MCP/CLI dependency is adopted by this documentation change.

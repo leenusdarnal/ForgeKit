@@ -66,6 +66,7 @@ export const contentCatalog: ContentRecord[] = [
   { section: 'guides', slug: 'reference-agents', sourcePath: 'docs/references/AGENTS.md', summary: 'Explore agent instruction formats, skill ecosystems, coding-agent workflows and discovery resources.', updatedAt: '2026-12-16', related: ['guides/ai-agent-compatibility', 'guides/reference-sources'] },
   { section: 'guides', slug: 'reference-mcp', sourcePath: 'docs/references/MCP.md', summary: 'Review MCP servers, context retrieval, browser automation and tool-integration references.', updatedAt: '2026-12-16', related: ['guides/mcp-connections', 'guides/reference-sources'] },
   { section: 'guides', slug: 'reference-design', sourcePath: 'docs/references/DESIGN.md', summary: 'Explore interface design, accessibility, diagrams, charts and browser-performance references.', updatedAt: '2026-12-16', related: ['guides/design-system-guide', 'guides/reference-sources'] },
+  { section: 'guides', slug: 'omgskills-integration', sourcePath: 'docs/OMGSKILLS-INTEGRATION.md', summary: 'Discover external agent skills through OMGSkills while preserving provenance, licensing, security and explicit import approval.', updatedAt: '2026-12-16', related: ['guides/reference-agents', 'guides/mcp-connections', 'guides/security-and-supply-chain'] },
 ];
 
 export function assertUniqueContentRoutes(records: readonly ContentRecord[]): void {
