@@ -175,6 +175,31 @@ class SkillValidationTests(unittest.TestCase):
                 validate_skill_frontmatter(path, "sample-skill")
 
 
+    def test_accepts_agent_skills_license_and_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\nname: research-and-documentation\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "license: MIT\nmetadata:\n  author: ForgeKit\n  version: \"1.0.0\"\n"
+                "---\n",
+                encoding="utf-8",
+            )
+            validate_skill_frontmatter(path, "research-and-documentation")
+
+    def test_rejects_agent_skill_without_version_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\nname: research-and-documentation\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "license: MIT\nmetadata:\n  author: ForgeKit\n"
+                "---\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "metadata must include author and version"):
+                validate_skill_frontmatter(path, "research-and-documentation")
+
     def test_accepts_skill_quality_contract_sections(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
