@@ -217,7 +217,7 @@ These are owner-assisted manual checks on the tested mobile Android browser, not
 
 ### Independent repository and documentation audit — 16 December 2026
 
-**Source:** owner-supplied [repository audit and improvement plan](REPOSITORY-AUDIT-2026-12-16.md) and [extended source list](REFERENCE-SOURCES-EXTENDED-2026-12-16.md). These are static/local-build findings, not a penetration test or live-site certification. Each source retains its verification limitations.
+**Source:** owner-supplied *ForgeKit Audit and Improvement Plan* and *ForgeKit Extended Source List* (16 December 2026). These are static/local-build findings, not a penetration test or live-site certification. Their verification limitations remain in force; the uploaded source documents are retained with this conversation.
 
 #### Phase A — Immediate maintenance and standards alignment
 
