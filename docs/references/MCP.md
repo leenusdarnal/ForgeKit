@@ -21,3 +21,26 @@ MCP servers, context retrieval, browser automation, tool endpoints and integrati
 - Pin reviewed revisions for repeatable use; re-check licenses and transitive dependencies.
 - Apply least privilege, sandboxing, data minimization and explicit approval for actions that can modify files, repositories or external systems.
 - A source's inclusion in this catalogue is not a security audit, certification, endorsement or guarantee of current maintenance.
+
+
+## Official service endpoints and setup references
+
+### 2. MCP service endpoints referenced in the ForgeKit setup
+
+These are service connection addresses recorded in the toolkit's MCP setup guide. They are not mandatory ForgeKit dependencies. Confirm the current endpoint and OAuth/client requirements in the provider's official documentation before connecting.
+
+| Endpoint | Service and purpose | Appropriate use | Permission guidance |
+|---|---|---|---|
+| https://mcp.context7.com/mcp/oauth | Context7 remote MCP OAuth endpoint for library/framework documentation retrieval. | Check current official library docs and examples for the exact version a project uses. | Authenticate via the MCP client's supported OAuth flow; do not put credentials in repository files. |
+| https://api.githubcopilot.com/mcp/readonly | GitHub's documented read-only remote MCP endpoint example for Copilot cloud agent repository configuration. | Read-only repository context and supported GitHub MCP tools. | GitHub's current documentation shows this `/readonly` endpoint and recommends allowlisting only required tools. Write access and other client surfaces have separate configuration and permission requirements; verify the current official guide before use. |
+| https://mcp.cloudflare.com/mcp | Cloudflare remote API MCP endpoint. | Access Cloudflare documentation and authorized account/resource operations where needed. | Grant only the permissions needed; start read-only and require approval for production/destructive operations. |
+
+
+#### MCP endpoints and official documentation
+
+| Resource | Review finding | Required caution |
+|---|---|---|
+| Context7 OAuth endpoint and setup guide | Official documentation was reachable and describes OAuth for remote HTTP MCP connections; local stdio connections use API-key authentication instead. | Use the authentication method supported by the actual client. Reconfirm OAuth support and scopes in the selected client. |
+| GitHub Copilot MCP documentation | Official documentation was reachable. The repository configuration guide currently shows `https://api.githubcopilot.com/mcp/readonly` as the read-only endpoint example and supports tool allowlisting. | The previous generic `https://api.githubcopilot.com/mcp/` entry has been replaced above. Do not assume the read-only endpoint supports write operations. Copilot cloud agent can use configured tools autonomously, so allowlist only what is needed. |
+| Cloudflare MCP endpoint and documentation | Official documentation was reachable and currently identifies `https://mcp.cloudflare.com/mcp` as the Cloudflare API MCP endpoint, with OAuth-based authorization and broad API coverage. | Broad account API access is powerful. Grant only required permissions, prefer read-only investigation first, and require explicit approval for production changes. |
+
