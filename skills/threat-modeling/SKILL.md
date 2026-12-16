@@ -1,6 +1,10 @@
 ---
 name: threat-modeling
 description: Identify assets, trust boundaries, threat scenarios and practical security controls for projects, features, integrations and architecture changes. Use before implementing sensitive or internet-exposed functionality and when material trust boundaries change.
+license: MIT
+metadata:
+  author: ForgeKit
+  version: "1.0.0"
 ---
 
 # Threat Modeling
