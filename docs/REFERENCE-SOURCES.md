@@ -384,3 +384,41 @@ The upstream manifest/changelog reviewed during this pass reported version `0.3.
 ### Review limitations
 
 This was a public-source and repository-fit review. Ratchet was not installed or executed against ForgeKit; no hook, workflow or dependency was added. No vulnerability scan, penetration test, independent code audit or agent compatibility trial was performed. BuildLadder-listed skills were not individually imported or audited. The Semgrep connection could identify its connected organization but did not expose project listing or scanning operations under the current account entitlement. Treat both resources as evaluated for fit, not certified or adopted.
+
+
+### Ratchet read-only pilot result — 16 December 2026
+
+A disposable GitHub-hosted Ubuntu runner evaluated the pinned Ratchet `v0.3.0` release against the ForgeKit pull-request checkout. The archive's published SHA-256 digest was verified and the GitHub build-provenance attestation verification completed successfully before the binary was executed. The only Ratchet command run against the repository was:
+
+```sh
+ratchet lint --all --format json .
+```
+
+No setup, hook installation, rule execution, baseline creation, autofix or repository write was performed by Ratchet. The report was retained as a 14-day workflow artifact: [Ratchet read-only evaluation run](https://github.com/leenusdarnal/ForgeKit/actions/runs/49733095039) (artifact `ratchet-readonly-evaluation`, ID `16968413004`).
+
+**Observed result:**
+
+| Ratchet summary field | Result |
+|---|---:|
+| Guidance/skill files scanned | 6 (root `AGENTS.md` and five `SKILL.md` files) |
+| Rules / examples | 0 / 0 |
+| Unchecked normative claims | 31 |
+| Claims Ratchet classified as enforceable | 1 |
+| Claims Ratchet classified as prose/judgment | 30 |
+| Stale references | 0 |
+| Errors | 0 |
+| Warnings | 31 |
+| Always-loaded token estimate | 772 |
+
+All 31 diagnostics were `W102`; the report contained no other diagnostic code. The single enforceable claim was the debug skill's instruction not to disable tests, workflows, policies or security gates merely to turn a failure green. Ratchet suggested its `no-skipped-tests` rule template for that sentence. The remaining 30 claims were classified by Ratchet itself as prose/judgment claims; they include safety boundaries, evidence requirements, threat-modeling cautions and other normative instructions. Ratchet's own guidance says these should remain prose rather than be converted into deterministic rules.
+
+**Comparison with ForgeKit's validator:**
+
+- ForgeKit's existing validator remains authoritative for the five required skill directories, exact `name` and `description` frontmatter subset, five mandatory non-empty contract sections, required repository documents and local Markdown links/anchors; its unit tests and CI remain green.
+- Ratchet's scan did not report stale references, malformed frontmatter or skill/directory naming problems in the six files it scanned. That is useful corroboration, but it did not validate ForgeKit's five required contract sections and does not prove agent skill discovery, loading or execution.
+- The 31 `W102` findings are not 31 confirmed defects. Thirty are explicitly non-enforceable prose/judgment under Ratchet's own classification. Turning them into rules or marking whole sections as advice would either misrepresent their purpose or hide important safety instructions.
+- The one suggested rule is a possible future focused experiment, not an automatic adoption: its exact command patterns, false positives and bypass surface would need dedicated fixture tests before enforcement.
+
+**Decision:** Ratchet's read-only lint is technically usable and its release verification succeeded, but the measured incremental value is too small to justify a persistent CI workflow or required dependency today. Do not retain the pilot workflow, add a Ratchet dependency, create a baseline, or install hooks. Reconsider only if ForgeKit introduces a concrete deterministic guardrail that its current validator cannot test and a targeted fixture suite demonstrates additional coverage. Keep the current validator and agent-specific skill trials as separate quality controls.
+
+The pilot is a single-repository, single-release, read-only lint observation—not an independent security audit, comprehensive false-negative study, performance benchmark, or proof of hook safety.
