@@ -33,3 +33,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 - Distinguish source files, generated captures, independent reviews and maintainer conclusions.
 - Do not treat a read-only inspection, a successful build or a single agent response as a security certification or universal compatibility proof.
 - Keep normative, maintained guidance in the main `docs/` directory; keep dated observations and run records here.
+
+## Documentation reconciliation
+
+- [Documentation reconciliation — 16 December 2026](2026-12-16/DOCUMENTATION-RECONCILIATION.md). Records the current documentation inventory, cross-document consistency checks, manual-only Pages correction, skill mirror parity and outstanding limitations.
+
