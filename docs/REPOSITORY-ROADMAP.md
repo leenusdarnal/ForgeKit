@@ -213,3 +213,38 @@ These are owner-assisted manual checks on the tested mobile Android browser, not
 - [x] Decide against retaining a persistent optional CI workflow: 31 W102 warnings comprised 30 Ratchet-classified prose/judgment claims and one possible enforceable claim; zero stale references and zero errors. Record the measured result and limitations in the [reference catalogue](REFERENCE-SOURCES.md#ratchet-read-only-pilot-result-16-december-2026).
 
 **Decision:** BuildLadder is a discovery aid, not a trusted skill source. Ratchet is a candidate complementary linter, not a replacement validator, sandbox, or current ForgeKit dependency. No third-party skills were imported.
+
+
+### Independent repository and documentation audit — 16 December 2026
+
+**Source:** owner-supplied [repository audit and improvement plan](REPOSITORY-AUDIT-2026-12-16.md) and [extended source list](REFERENCE-SOURCES-EXTENDED-2026-12-16.md). These are static/local-build findings, not a penetration test or live-site certification. Each source retains its verification limitations.
+
+#### Phase A — Immediate maintenance and standards alignment
+
+- [x] Add npm Dependabot version updates for `/site`, retaining the existing GitHub Actions updates; use a seven-day version-update cooldown and grouped development dependencies. Security updates are not delayed by the cooldown.
+- [x] Remove the redundant top-level Vite `base` override and retain SvelteKit `paths.base` as the single base-path configuration.
+- [x] Add `license: MIT` and string-valued `metadata.author` / `metadata.version` fields to all five canonical skills.
+- [x] Extend the repository's dependency-free frontmatter validator and unit tests to enforce the skill metadata contract without weakening existing validation.
+- [ ] Add a designed 1200×630 social-preview image and verify `og:image`, `og:image:alt`, and `twitter:card=summary_large_image` on all public routes. Do not use a placeholder or unverified remote asset.
+
+#### Phase B — Documentation structure, portability and discovery
+
+- [ ] Move dated audit, implementation-status and cross-agent evidence into a dedicated evidence directory; update the repository validator, published content catalogue and all links atomically. Preserve historical paths only where a compatibility reason is documented.
+- [ ] Split the large reference catalogue into a short index and focused standards, security, agent, MCP and design reference pages. Preserve every source's verification status and dated review notes.
+- [ ] Add a dated per-agent instruction/skill-path table only after checking each path and precedence rule against that agent's current official documentation. Do not infer native skill loading from file visibility.
+- [ ] Improve sitemap entries with truthful `lastmod` data and change `llms.txt` labels from slugs to human-readable titles. Evaluate Markdown alternates and structured data separately; do not claim discovery benefits without evidence.
+- [ ] Add explicit Lighthouse budgets only after reviewing repeat-run variance and the current baseline. Keep accessibility/performance gates stable and evidence-based rather than choosing arbitrary thresholds.
+- [x] Confirm the Node policy against the actual CI runtime: site CI uses Node 26 and `site/package.json` declares `>=26.0.0`. The audit's successful Node 22 local checks do not establish support for Node 22 across the full browser suite; retain Node 26 unless a complete compatibility matrix justifies a change.
+
+#### Phase C — Adoption and release maturity
+
+- [ ] Add a changelog and establish a version/tagging policy before publishing a first formal release. Consider `CITATION.cff) only if citation is a real project use case.
+- [ ] Run a small external reader/developer pilot and record actual feedback through the existing triage process. No adoption or reader-feedback evidence is claimed yet.
+- [ ] Revisit Claude skill revalidation when a controlled environment and independent review capacity are available; it remains deferred and outside the current two-agent denominator.
+- [ ] Improve repository naming/discoverability with a distinctive description and topics. Any non-affiliation statement must be factual and narrowly scoped.
+
+#### Findings intentionally not treated as defects
+
+- The search index size measured in the supplied audit (487 KB raw / about 148 KB gzipped) is acceptable for current usage; monitor growth rather than trimming useful content prematurely.
+- The reported lazy search-index loading is expected behavior, not an indexing failure.
+- The supplied audit did not run Playwright or Lighthouse in its sandbox and inspected only the homepage live. Existing CI/browser and deployment evidence must remain separately attributed; do not merge the audit's unrun checks into completed QA claims.
