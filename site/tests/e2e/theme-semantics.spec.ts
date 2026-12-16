@@ -35,10 +35,11 @@ test('light and dark themes expose distinct semantic surface and text tokens', a
 
 test('theme refinements preserve visible keyboard focus and forced-colors affordances', async ({ page }) => {
   await page.goto('/');
-  // Route navigation focuses the heading. The first Tab should move to the
-  // skip link, proving that a real keyboard interaction receives visible focus.
-  await page.keyboard.press('Tab');
+  // Move backward from the first site-header link to the skip link. This
+  // tests the actual sequential keyboard order without depending on route focus.
   const skipLink = page.getByRole('link', { name: 'Skip to content' });
+  await page.locator('.site-header a').first().focus();
+  await page.keyboard.press('Shift+Tab');
   await expect(skipLink).toBeFocused();
   await expect(skipLink).toBeVisible();
   await expect(skipLink).toHaveCSS('outline-style', 'solid');
