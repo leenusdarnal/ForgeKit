@@ -192,3 +192,14 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 - [x] Fix the missing root favicon request with a base-path-aware SVG asset. PR [#84](https://github.com/leenusdarnal/ForgeKit/pull/84) merged as part of the main-branch baseline. A live check on 16 December confirmed the representative Quality gates article exposes one page H1 and resolves the favicon under /ForgeKit/favicon.svg.
 - [x] Re-run and inspect the scheduled Lighthouse baseline after the favicon change. [Run #49419594500](https://github.com/leenusdarnal/ForgeKit/actions/runs/49419594500) scored 100 in all five reported categories on both mobile and desktop; no browser-console errors were recorded. Mobile TBT was 0ms, CLS 0 and FCP/LCP 1.0s; desktop TBT was 0ms, CLS 0 and FCP/LCP 0.3s. Detailed evidence is recorded in [the visual UI audit](UI-AUDIT-2026-12-14.md).
 - [x] Complete a full deployed-route recheck of all 49 published detail routes after PR [#88](https://github.com/leenusdarnal/ForgeKit/pull/88). The sitemap crawl completed 56/56 pages; all 49 detail routes returned HTTP 200 and exposed exactly one H1 (49/49 pass, zero exceptions). Both corrected reports were independently checked live: [Copilot revalidation](https://leenusdarnal.github.io/ForgeKit/about/copilot-skill-revalidation/) and [ChatGPT revalidation](https://leenusdarnal.github.io/ForgeKit/about/chatgpt-skill-revalidation/) each returned HTTP 200 with one H1. Crawl ID: `01a27d2b-62ca-75be-b273-67881e945230` (16 December 2026).
+
+
+### Owner-assisted mobile reader verification — 16 December 2026
+
+- [x] Manually verify article TOC navigation to a selected section and the floating Back to top control; both behaved as expected.
+- [x] Confirm the larger reader text preference applies to article content.
+- [x] Confirm light/dark appearance follows the Android system theme and remains correct after refresh.
+- [x] Confirm Android Back dismisses the keyboard first, then the modal, without closing the underlying article.
+- [x] Record the test scope and limitations in [the visual UI audit](UI-AUDIT-2026-12-14.md#owner-assisted-mobile-reader-verification--16-december-2026).
+
+These are owner-assisted manual checks on the tested mobile Android browser, not a cross-device compatibility claim or a substitute for screen-reader and independent reader testing.
