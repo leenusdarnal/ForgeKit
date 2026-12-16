@@ -85,11 +85,10 @@ def validate_required_files(root: Path = ROOT) -> None:
 
 
 def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
-    """Validate ForgeKit's deliberately small, dependency-free YAML frontmatter subset.
+    """Validate the supported Agent Skills frontmatter subset without a YAML dependency.
 
-    Supported fields are one unquoted, lowercase-hyphenated name and one description.
-    Descriptions may be plain scalars or indented folded/literal block scalars. This is
-    intentionally not a general-purpose YAML parser.
+    ForgeKit skill metadata supports name, description, license and a string-valued
+    metadata map. The parser intentionally rejects unsupported YAML constructs.
     """
     content = path.read_text(encoding="utf-8")
     if not content.startswith("---\n"):
@@ -101,6 +100,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
 
     lines = match.group(1).splitlines()
     fields: dict[str, str] = {}
+    metadata: dict[str, str] = {}
     index = 0
     while index < len(lines):
         line = lines[index]
@@ -116,13 +116,35 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
             raise ValidationError(f"{path}: malformed frontmatter field: {line!r}")
 
         key, raw_value = field_match.group(1), field_match.group(2) or ""
-        if key not in {"name", "description"}:
+        if key not in {"name", "description", "license", "metadata"}:
             raise ValidationError(f"{path}: unsupported frontmatter key: {key}")
         if key in fields:
             raise ValidationError(f"{path}: duplicate frontmatter key: {key}")
 
         value = raw_value.strip()
-        if key == "description" and re.fullmatch(r"[>|](?:[+-])?", value):
+        if key == "metadata":
+            if value:
+                raise ValidationError(f"{path}: metadata must be a YAML mapping")
+            while index < len(lines) and (not lines[index].strip() or lines[index].startswith("  ")):
+                nested = lines[index]
+                index += 1
+                if not nested.strip():
+                    continue
+                if "\t" in nested or not nested.startswith("  ") or nested.startswith("   "):
+                    raise ValidationError(f"{path}: metadata entries must use exactly two spaces")
+                entry = re.fullmatch(r"  ([a-z][a-z0-9_-]*):[ ]+(.+)", nested)
+                if not entry:
+                    raise ValidationError(f"{path}: malformed metadata entry: {nested!r}")
+                metadata_key, metadata_value = entry.group(1), entry.group(2).strip()
+                if metadata_key in metadata:
+                    raise ValidationError(f"{path}: duplicate metadata key: {metadata_key}")
+                if metadata_value.startswith('"') and metadata_value.endswith('"'):
+                    metadata_value = metadata_value[1:-1]
+                if not metadata_value:
+                    raise ValidationError(f"{path}: metadata values must not be empty")
+                metadata[metadata_key] = metadata_value
+            fields[key] = "mapping"
+        elif key == "description" and re.fullmatch(r"[>|](?:[+-])?", value):
             block_lines: list[str] = []
             while index < len(lines):
                 block_line = lines[index]
@@ -132,7 +154,6 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
                     raise ValidationError(f"{path}: tabs are not allowed in YAML frontmatter")
                 block_lines.append(block_line)
                 index += 1
-
             nonblank = [item for item in block_lines if item.strip()]
             if nonblank and any(not item.startswith("  ") for item in nonblank):
                 raise ValidationError(
@@ -144,25 +165,31 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
                 if value.startswith(">")
                 else "\n".join(content_lines).strip()
             )
+            fields[key] = value
         elif key == "description" and not value:
             raise ValidationError(f"{path}: description must not be empty")
         elif key == "name" and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value):
             raise ValidationError(f"{path}: name must be an unquoted lowercase hyphenated identifier")
+        else:
+            if key == "license" and not value:
+                raise ValidationError(f"{path}: license must not be empty")
+            fields[key] = value
 
-        fields[key] = value
-
-    if set(fields) != {"name", "description"}:
-        missing = sorted({"name", "description"} - set(fields))
+    required = {"name", "description"}
+    if expected_name in REQUIRED_SKILLS:
+        required |= {"license", "metadata"}
+    if not required.issubset(fields):
+        missing = sorted(required - set(fields))
         raise ValidationError(f"{path}: missing required frontmatter key(s): {', '.join(missing)}")
     if fields["name"] != expected_name:
-        raise ValidationError(
-            f"{path}: frontmatter name must be exactly {expected_name!r}"
-        )
+        raise ValidationError(f"{path}: frontmatter name must be exactly {expected_name!r}")
     if len(fields["description"].strip()) < 40:
-        raise ValidationError(
-            f"{path}: needs one useful description (at least 40 characters)"
-        )
-
+        raise ValidationError(f"{path}: needs one useful description (at least 40 characters)")
+    if expected_name in REQUIRED_SKILLS:
+        if not {"author", "version"}.issubset(metadata):
+            raise ValidationError(f"{path}: metadata must include author and version")
+        if not re.fullmatch(r"\d+\.\d+\.\d+", metadata["version"]):
+            raise ValidationError(f"{path}: metadata version must use MAJOR.MINOR.PATCH")
 
 def validate_skill_sections(path: Path) -> None:
     """Require each contract section to exist outside code fences and contain content."""
