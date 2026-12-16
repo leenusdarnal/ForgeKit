@@ -68,6 +68,7 @@ export const contentCatalog: ContentRecord[] = [
   { section: 'guides', slug: 'reference-design', sourcePath: 'docs/references/DESIGN.md', summary: 'Explore interface design, accessibility, diagrams, charts and browser-performance references.', updatedAt: '2026-12-16', related: ['guides/design-system-guide', 'guides/reference-sources'] },
   { section: 'guides', slug: 'omgskills-integration', sourcePath: 'docs/OMGSKILLS-INTEGRATION.md', summary: 'Discover external agent skills through OMGSkills while preserving provenance, licensing, security and explicit import approval.', updatedAt: '2026-12-16', related: ['guides/reference-agents', 'guides/mcp-connections', 'guides/security-and-supply-chain'] },
   { section: 'guides', slug: 'release-policy', sourcePath: 'docs/RELEASE-POLICY.md', summary: 'Understand ForgeKit versioning, release readiness, changelog and tag conventions.', updatedAt: '2026-12-16', related: ['guides/quality-gates', 'guides/maintenance-and-retirement'] },
+  { section: 'about', slug: 'lighthouse-repeat-run-review', sourcePath: 'docs/evidence/2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md', summary: 'Compare two retained mobile and desktop Lighthouse runs and understand why more observations are needed before setting performance budgets.', updatedAt: '2026-12-16', related: ['guides/quality-observability', 'about/repository-roadmap'] },
 ];
 
 export function assertUniqueContentRoutes(records: readonly ContentRecord[]): void {
