@@ -13,6 +13,8 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 - Add repeat-run Lighthouse evidence and document why current measurements do not justify score-based budgets.
 
 ### Changed
+
+- Correct the GitHub Pages deployment guide to match the manual-only `workflow_dispatch` workflow; remove obsolete automatic-push deployment instructions and record the deployment-control correction.
 - Reorganize historical audit and cross-agent reports under `docs/evidence/`, retaining compatibility stubs for older paths.
 - Improve skill metadata validation, repository dependency maintenance and documentation-site build configuration.
 - Update the documentation catalogue and discovery pages for the expanded reference material.
