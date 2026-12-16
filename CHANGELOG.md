@@ -22,5 +22,5 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 - Preserve the distinction between public catalogue data and private user-owned skill collections.
 
 ### Notes
-- This section describes changes proposed in the current development pull request. It becomes part of the published release history only when those changes are merged.
+- This section records user-visible changes merged or under development since the most recent release. Entries become part of the published release history only when included in a dated version heading and corresponding release.
 - No formal ForgeKit version or release tag has been created by this entry.

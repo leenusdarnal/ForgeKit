@@ -245,7 +245,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Publish and link the privacy-safe developer adoption pilot protocol, including a standardized bounded task, consent safeguards, observation criteria and exit criteria; see [DEVELOPER-ADOPTION-PILOT.md](DEVELOPER-ADOPTION-PILOT.md) and [PR #97](https://github.com/leenusdarnal/ForgeKit/pull/97). This completes pilot preparation only; no participant sessions are claimed.
 - [ ] Run the developer adoption pilot with 3–5 independent developers and record actual feedback through the existing triage process; tracked in [issue #21](https://github.com/leenusdarnal/ForgeKit/issues/21). No adoption or reader-feedback evidence is claimed until sessions occur.
 - [ ] Revisit Claude skill revalidation when a controlled environment and independent review capacity are available; it remains deferred and outside the current two-agent denominator.
-- [ ] Improve repository naming/discoverability with a distinctive description and topics. Any non-affiliation statement must be factual and narrowly scoped.
+- [x] Review and improve repository discoverability metadata: the GitHub description identifies ForgeKit as a language-agnostic, guide-first engineering toolkit for AI coding agents, and the repository topics cover agent skills, AI coding, developer tools, documentation, security and software engineering. No vendor affiliation is implied; revisit the description and topics as the product scope evolves.
 
 #### Findings intentionally not treated as defects
 
