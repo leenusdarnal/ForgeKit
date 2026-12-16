@@ -10,7 +10,16 @@ const repositoryRoot = resolve(process.cwd(), '..');
 const intentionallyUnpublishedSources = new Set([
   // Internal implementation artifacts; public guides, skills, templates and examples must be catalogued.
   'docs/superpowers/plans/2026-12-12-sveltekit-docs-site.md',
-  'docs/superpowers/specs/2026-12-12-sveltekit-docs-site-design.md'
+  'docs/superpowers/specs/2026-12-12-sveltekit-docs-site-design.md',
+  // Historical compatibility stubs and the internal archive index are intentionally unpublished.
+  'docs/CROSS-AGENT-CHATGPT-REPORT.md',
+  'docs/CROSS-AGENT-CLAUDE-REPORT.md',
+  'docs/CROSS-AGENT-COPILOT-REPORT.md',
+  'docs/UI-AUDIT-2026-12-14.md',
+  'docs/reports/skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md',
+  'docs/reports/skill-revalidation/chatgpt/REPORT.md',
+  'docs/reports/skill-revalidation/copilot/REPORT.md',
+  'docs/evidence/README.md'
 ]);
 
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {
