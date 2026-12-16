@@ -232,7 +232,7 @@ These are owner-assisted manual checks on the tested mobile Android browser, not
 See the [evidence archive index](evidence/README.md) for dated audit and cross-agent records.
 
 - [x] Move dated UI audit, implementation-status and cross-agent/revalidation records into `docs/evidence/`; update the repository validator, published content catalogue and primary links. Retain old paths as short compatibility stubs for existing permalinks; the original evidence is preserved unchanged in the archive.
-- [ ] Split the large reference catalogue into a short index and focused standards, security, agent, MCP and design reference pages. Preserve every source's verification status and dated review notes.
+- [x] Split the large reference catalogue into a short index and focused standards, security, agent, MCP and design reference pages. All 75 resource-level assessments are reproduced verbatim in their topic category; the complete original catalogue and dated review notes are preserved in the evidence archive.
 - [x] Add a dated per-agent instruction/skill-path table after checking current official documentation for Codex, GitHub Copilot, Claude Code and OpenAI API skill mounting. Add byte-identical `.agents/skills/` and `.github/skills/` mirrors for Codex/Copilot, enforced by the repository validator. Claude trials remain deferred; no runtime compatibility is claimed.
 - [x] Change `llms.txt` catalogue labels to the actual human-readable article titles.
 - [ ] Add sitemap `lastmod` only when reliable source modification dates are available. Evaluate Markdown alternates and structured data separately; do not claim discovery benefits without evidence.

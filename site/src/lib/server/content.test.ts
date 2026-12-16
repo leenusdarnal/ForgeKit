@@ -19,7 +19,8 @@ const intentionallyUnpublishedSources = new Set([
   'docs/reports/skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md',
   'docs/reports/skill-revalidation/chatgpt/REPORT.md',
   'docs/reports/skill-revalidation/copilot/REPORT.md',
-  'docs/evidence/README.md'
+  'docs/evidence/README.md',
+  'docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md'
 ]);
 
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {

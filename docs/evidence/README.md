@@ -15,6 +15,10 @@ These are historical repository-inspection reports, not proof of native skill lo
 - [Claude inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-CLAUDE-REPORT.md)
 - [GitHub Copilot inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-COPILOT-REPORT.md)
 
+## Reference catalogue history
+
+- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The maintained entry point is [REFERENCE-SOURCES.md](../REFERENCE-SOURCES.md), which links to the five focused topic catalogues.
+
 ## Five-skill revalidation evidence
 
 - [Independent review worksheet](skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md)
