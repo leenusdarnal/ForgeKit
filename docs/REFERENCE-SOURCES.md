@@ -422,3 +422,24 @@ All 31 diagnostics were `W102`; the report contained no other diagnostic code. T
 **Decision:** Ratchet's read-only lint is technically usable and its release verification succeeded, but the measured incremental value is too small to justify a persistent CI workflow or required dependency today. Do not retain the pilot workflow, add a Ratchet dependency, create a baseline, or install hooks. Reconsider only if ForgeKit introduces a concrete deterministic guardrail that its current validator cannot test and a targeted fixture suite demonstrates additional coverage. Keep the current validator and agent-specific skill trials as separate quality controls.
 
 The pilot is a single-repository, single-release, read-only lint observation—not an independent security audit, comprehensive false-negative study, performance benchmark, or proof of hook safety.
+
+
+## 10. Standards and official references added from the 16 December 2026 audit
+
+These references were checked against primary documentation during the audit-driven update. They support implementation choices; they do not certify ForgeKit or any adopting project.
+
+| Source | Type | Relevant guidance | Adoption note |
+|---|---|---|---|
+| [Agent Skills specification](https://agentskills.io/specification) | Primary specification | Defines required `name` and `description`, optional `license` and string-valued `metadata`, and the `skills-ref validate` command. | ForgeKit's five skills now include MIT license and version/author metadata. Its own validator enforces the subset ForgeKit uses; the external validator remains a separate compatibility check. |
+| [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) | Official GitHub documentation | Documents npm version updates, grouping and cooldown. Cooldown applies to version updates, not security updates; the default cooldown is three days when not configured. | ForgeKit adds weekly npm updates for `/site`, a seven-day version-update cooldown and a development-dependency group. |
+| [Optimizing Dependabot version-update PRs](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/optimizing-pr-creation-version-updates) | Official GitHub documentation | Explains cooldown behavior and supported configuration. | Security updates are not delayed by the configured version-update cooldown. |
+| [Vite configuration](https://vite.dev/config/) and [SvelteKit Vite integration](https://svelte.dev/docs/kit/%40sveltejs-kit-vite) | Official framework documentation | Vite has a public base option; SvelteKit exposes its own `paths.base` setting. | The audit found SvelteKit overriding the separately configured Vite base. ForgeKit now keeps the deployment base in SvelteKit `paths.base` only. |
+| [Diátaxis](https://canonical.com/blog/diataxis-a-new-foundation-for-canonical-documentation) | Documentation framework explanation | Separates tutorials, how-to guides, reference and explanation. | Candidate framework for the planned reference-catalogue and guide restructuring; no wholesale rewrite is implied. |
+| [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/) | Security framework | Provides a risk taxonomy for agentic systems. | Use as threat-model prompts, not as a complete checklist or security certification. |
+| [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) | Official protocol guidance | Covers authorization, confused-deputy risks and token handling for MCP integrations. | Recheck protocol-version details before changing the MCP connection guide. |
+| [WCAG 2.2: what's new](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) | W3C standard overview | Includes focus-not-obscured and minimum target-size criteria. | Candidate additions to the existing browser accessibility suite; automated checks do not replace assistive-technology testing. |
+| [llms.txt specification](https://llmstxt.org/) | Community specification | Proposes a Markdown-oriented discovery file for language-model clients. | Optional discovery enhancement only. Benefits remain uncertain; do not treat adoption as a ranking or search guarantee. |
+
+### Audit scope and evidence limits
+
+The owner-supplied audit dated 16 December 2026 examined a repository archive and local site build. It reported 46 repository tests, 40 site unit tests, a successful Svelte/TypeScript check and production build; it did not run Playwright or Lighthouse in its sandbox and only fetched the live homepage. Those limitations are preserved. Separately recorded GitHub Actions and live-route evidence must not be attributed to that audit.
