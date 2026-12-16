@@ -1,7 +1,20 @@
 import { expect, test } from '@playwright/test';
 
-test('all public route types expose the shared large social preview image', async ({ page, request }) => {
-  const routes = ['/', 'get-started/', 'guides/', 'guides/product-charter/'];
+test('all public section and detail route types expose the shared large social preview image', async ({ page, request }) => {
+  const routes = [
+    '/',
+    'get-started/',
+    'guides/',
+    'guides/product-charter/',
+    'skills/',
+    'skills/research-and-documentation/',
+    'templates/',
+    'templates/project-brief/',
+    'examples/',
+    'examples/end-to-end-project-lifecycle/',
+    'about/',
+    'about/repository-roadmap/'
+  ];
 
   for (const route of routes) {
     await page.goto(route);
