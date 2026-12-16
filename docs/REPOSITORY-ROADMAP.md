@@ -236,7 +236,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Add a dated per-agent instruction/skill-path table after checking current official documentation for Codex, GitHub Copilot, Claude Code and OpenAI API skill mounting. Add byte-identical `.agents/skills/` and `.github/skills/` mirrors for Codex/Copilot, enforced by the repository validator. Claude trials remain deferred; no runtime compatibility is claimed.
 - [x] Change `llms.txt` catalogue labels to the actual human-readable article titles.
 - [x] Add sitemap `lastmod` only for content records with explicit, source-controlled `updatedAt` dates; omit it for unchanged or undated pages. Evaluate Markdown alternates and structured data separately; do not claim discovery benefits without evidence.
-- [ ] Add explicit Lighthouse budgets only after reviewing repeat-run variance and the current baseline. Keep accessibility/performance gates stable and evidence-based rather than choosing arbitrary thresholds.
+- [ ] Add explicit Lighthouse budgets only after reviewing repeat-run variance and the current baseline. The two-run comparison in [the 16 December evidence note](evidence/2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md) shows mobile performance scores of 92 and 100 and TBT of 340 ms and 0 ms; two observations are insufficient to set thresholds. Keep Lighthouse informational, collect further weekly samples and define budgets only from a larger stable distribution.
 - [x] Confirm the Node policy against the actual CI runtime: site CI uses Node 26 and `site/package.json` declares `>=26.0.0`. The audit's successful Node 22 local checks do not establish support for Node 22 across the full browser suite; retain Node 26 unless a complete compatibility matrix justifies a change.
 
 #### Phase C — Adoption and release maturity
@@ -260,3 +260,12 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [ ] Evaluate candidate skills individually through provenance, license, security, quality and duplication review before any separately approved import.
 
 **Decision:** OMGSkills is an optional external discovery source only. ForgeKit's canonical skills remain authoritative. No third-party skill or MCP/CLI dependency is adopted by this documentation change.
+
+
+### Lighthouse repeat-run review — 16 December 2026
+
+- [x] Retrieve and compare both retained Lighthouse workflow artifacts from 14 December 2026, including the mobile and desktop JSON reports; preserve run IDs, exact scores and key performance metrics in [the repeat-run evidence note](evidence/2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md).
+- [x] Confirm that the two samples show material mobile performance variance (92 versus 100) and mobile TBT variance (340 ms versus 0 ms), while accessibility and SEO remained 100 in both runs.
+- [ ] Collect additional weekly observations before defining explicit performance budgets or adding score-based CI gates. Two samples are not a statistically reliable threshold-setting basis.
+
+**Decision:** no Lighthouse score gate or arbitrary budget is added. Keep the scheduled workflow informational and review a larger sample before setting thresholds.
