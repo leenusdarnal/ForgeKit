@@ -169,7 +169,7 @@ test('documentation articles use a clean, readable print layout', async ({ page 
   const article = page.locator('.article-content');
   await expect(article).toBeVisible();
   await expect(page.locator('.site-header')).toBeHidden();
-  await expect(article.locator('header')).toBeVisible();
+  await expect(page.locator('article > header')).toBeVisible();
   await expect(page.locator('footer')).toBeHidden();
   await expect(page.locator('.article-sidebar')).toBeHidden();
   await expect(page.locator('.article-reading-progress')).toBeHidden();
