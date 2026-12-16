@@ -324,7 +324,7 @@
 
 <a href="#main-content" class="skip-link">Skip to content</a>
 
-<header inert={mobileNavOpen} class="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xl">
+<header inert={mobileNavOpen} class="site-header sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xl">
   <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
     <a href={resolve('')} class="group inline-flex shrink-0 items-center gap-2.5 rounded-lg" >
       <span class="flex size-8 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white shadow-sm shadow-brand/20 transition duration-200 group-hover:rotate-[-4deg]" aria-hidden="true">F</span>
