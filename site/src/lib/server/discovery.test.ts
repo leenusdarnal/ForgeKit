@@ -27,6 +27,21 @@ describe('site discovery documents', () => {
     expect(sitemap).toContain('<url><loc>https://leenusdarnal.github.io/ForgeKit/</loc></url>');
   });
 
+  it.each(['2026-2-16', '2026-02-30', '2025-02-29', 'not-a-date'])(
+    'rejects invalid sitemap lastmod date %s',
+    (updatedAt) => {
+      expect(() => buildSitemapXml([
+        { section: 'guides', slug: 'bad-date', sourcePath: 'docs/bad.md', summary: 'Bad date.', related: [], updatedAt }
+      ])).toThrow('Invalid content updatedAt date');
+    }
+  );
+
+  it('accepts a valid leap-day sitemap lastmod date', () => {
+    expect(buildSitemapXml([
+      { section: 'guides', slug: 'leap-day', sourcePath: 'docs/leap.md', summary: 'Leap day.', related: [], updatedAt: '2024-02-29' }
+    ])).toContain('<lastmod>2024-02-29</lastmod>');
+  });
+
   it('publishes the sitemap URL in robots.txt', () => {
     expect(buildRobotsTxt('/ForgeKit')).toContain('Sitemap: https://leenusdarnal.github.io/ForgeKit/sitemap.xml');
   });

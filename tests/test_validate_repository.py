@@ -202,6 +202,36 @@ class SkillValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValidationError, "metadata must include author and version"):
                 validate_skill_frontmatter(path, "research-and-documentation")
 
+    def test_rejects_non_semver_skill_versions(self) -> None:
+        invalid_versions = ("01.0.0", "1.00.0", "1.0.00", "1.0", "v1.0.0", "1.0.0-beta")
+        for version in invalid_versions:
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / "SKILL.md"
+                path.write_text(
+                    "---\\nname: research-and-documentation\\n"
+                    "description: A sufficiently detailed description for this reusable skill.\\n"
+                    "license: MIT\\nmetadata:\\n  author: ForgeKit\\n"
+                    f"  version: \\"{version}\\"\\n"
+                    "---\\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(ValidationError, "MAJOR.MINOR.PATCH"):
+                    validate_skill_frontmatter(path, "research-and-documentation")
+
+    def test_accepts_zero_components_in_semver_skill_version(self) -> None:
+        for version in ("0.0.0", "1.0.0", "10.2.3"):
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / "SKILL.md"
+                path.write_text(
+                    "---\\nname: research-and-documentation\\n"
+                    "description: A sufficiently detailed description for this reusable skill.\\n"
+                    "license: MIT\\nmetadata:\\n  author: ForgeKit\\n"
+                    f"  version: \\"{version}\\"\\n"
+                    "---\\n",
+                    encoding="utf-8",
+                )
+                validate_skill_frontmatter(path, "research-and-documentation")
+
     def test_accepts_skill_quality_contract_sections(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"
