@@ -1,0 +1,35 @@
+# ForgeKit evidence archive
+
+This directory stores dated audit outputs, implementation records and cross-agent evaluation evidence separately from normative guides and current operating instructions.
+
+## Visual and implementation evidence
+
+- [Visual UI audit — 14 December 2026](2026-12-14/UI-AUDIT-2026-12-14.md)
+- [UI implementation and verification status — 14 December 2026](2026-12-14/UI-IMPLEMENTATION-STATUS-2026-12-14.txt)
+
+## Cross-agent inspection records
+
+These are historical repository-inspection reports, not proof of native skill loading or completion of the later five-skill task suite.
+
+- [ChatGPT inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-CHATGPT-REPORT.md)
+- [Claude inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-CLAUDE-REPORT.md)
+- [GitHub Copilot inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-COPILOT-REPORT.md)
+
+## Reference catalogue history
+
+- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The maintained entry point is [REFERENCE-SOURCES.md](../REFERENCE-SOURCES.md), which links to the five focused topic catalogues.
+
+## Five-skill revalidation evidence
+
+- [Independent review worksheet](skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md)
+- [ChatGPT task report](skill-revalidation/chatgpt/REPORT.md)
+- [GitHub Copilot task report](skill-revalidation/copilot/REPORT.md)
+
+The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the controls and evidence states. The worksheet remains pending independent review. Claude's five-skill run remains deferred and is not included in the current denominator.
+
+## Evidence handling
+
+- Preserve original reports and their stated limitations; do not silently edit historical observations.
+- Distinguish source files, generated captures, independent reviews and maintainer conclusions.
+- Do not treat a read-only inspection, a successful build or a single agent response as a security certification or universal compatibility proof.
+- Keep normative, maintained guidance in the main `docs/` directory; keep dated observations and run records here.

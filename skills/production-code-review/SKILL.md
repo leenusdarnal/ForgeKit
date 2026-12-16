@@ -1,6 +1,10 @@
 ---
 name: production-code-review
 description: Review software changes and system designs for security, correctness, reliability, usability, accessibility, performance, maintainability and release readiness. Use before merging, releasing or when asked for a production-readiness review.
+license: MIT
+metadata:
+  author: ForgeKit
+  version: "1.0.0"
 ---
 
 # Production Code Review

@@ -19,7 +19,6 @@
   <meta property="og:title" content="Get started · ForgeKit" />
   <meta property="og:description" content="A practical five-step path for starting a project with ForgeKit." />
   <meta property="og:url" content={'https://leenusdarnal.github.io/ForgeKit/get-started/'} />
-  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Get started · ForgeKit" />
   <meta name="twitter:description" content="A practical five-step path for starting a project with ForgeKit." />
 </svelte:head>

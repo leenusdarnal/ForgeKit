@@ -1,6 +1,10 @@
 ---
 name: debug-and-verify
 description: Diagnose failing tests, CI, runtime errors, regressions and unexpected behavior through evidence-based root-cause analysis, minimal fixes and explicit verification. Use whenever something fails or behaves unexpectedly.
+license: MIT
+metadata:
+  author: ForgeKit
+  version: "1.0.0"
 ---
 
 # Debug and Verify

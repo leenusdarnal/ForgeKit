@@ -56,7 +56,6 @@
   <meta property="og:title" content="ForgeKit — Build software properly" />
   <meta property="og:description" content="A practical, technology-neutral guide to starting, building, verifying and maintaining software with AI agents." />
   <meta property="og:url" content={'https://leenusdarnal.github.io/ForgeKit/'} />
-  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ForgeKit — Build software properly" />
   <meta name="twitter:description" content="A practical, technology-neutral guide to starting, building, verifying and maintaining software with AI agents." />
 </svelte:head>

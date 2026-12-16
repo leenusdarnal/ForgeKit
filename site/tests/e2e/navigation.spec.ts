@@ -291,7 +291,7 @@ test('primary landing pages expose canonical and social-sharing metadata', async
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', route.canonical);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', route.title);
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /.+/);
-    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', route.title);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
   }
@@ -307,7 +307,7 @@ test('article pages expose route-specific canonical and social-sharing metadata'
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonicalUrl);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Quality gates · ForgeKit');
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /.+/);
-  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Quality gates · ForgeKit');
   await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', /.+/);
 });

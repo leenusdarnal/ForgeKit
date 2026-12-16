@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 
 from scripts.validate_repository import (
+    REQUIRED_SKILLS,
     ValidationError,
+    validate_agent_skill_mirrors,
     validate_agent_skill_references,
     validate_internal_markdown_links,
     validate_skill_frontmatter,
@@ -174,6 +176,61 @@ class SkillValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValidationError, "frontmatter name"):
                 validate_skill_frontmatter(path, "sample-skill")
 
+
+    def test_accepts_agent_skills_license_and_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\nname: research-and-documentation\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "license: MIT\nmetadata:\n  author: ForgeKit\n  version: \"1.0.0\"\n"
+                "---\n",
+                encoding="utf-8",
+            )
+            validate_skill_frontmatter(path, "research-and-documentation")
+
+    def test_rejects_agent_skill_without_version_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\nname: research-and-documentation\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "license: MIT\nmetadata:\n  author: ForgeKit\n"
+                "---\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "metadata must include author and version"):
+                validate_skill_frontmatter(path, "research-and-documentation")
+
+    def test_rejects_non_semver_skill_versions(self) -> None:
+        invalid_versions = ("01.0.0", "1.00.0", "1.0.00", "1.0", "v1.0.0", "1.0.0-beta")
+        for version in invalid_versions:
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / "SKILL.md"
+                path.write_text(
+                    "---\nname: research-and-documentation\n"
+                    "description: A sufficiently detailed description for this reusable skill.\n"
+                    "license: MIT\nmetadata:\n  author: ForgeKit\n"
+                    f'  version: "{version}"\n'
+                    "---\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(ValidationError, "MAJOR.MINOR.PATCH"):
+                    validate_skill_frontmatter(path, "research-and-documentation")
+
+    def test_accepts_zero_components_in_semver_skill_version(self) -> None:
+        for version in ("0.0.0", "1.0.0", "10.2.3"):
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / "SKILL.md"
+                path.write_text(
+                    "---\nname: research-and-documentation\n"
+                    "description: A sufficiently detailed description for this reusable skill.\n"
+                    "license: MIT\nmetadata:\n  author: ForgeKit\n"
+                    f'  version: "{version}"\n'
+                    "---\n",
+                    encoding="utf-8",
+                )
+                validate_skill_frontmatter(path, "research-and-documentation")
 
     def test_accepts_skill_quality_contract_sections(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -416,6 +473,41 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
             ))
             with self.assertRaisesRegex(ValidationError, "persist-credentials: false"):
                 validate_workflow_security(root)
+
+
+class AgentSkillMirrorTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp_dir.name)
+        for skill_name in sorted(REQUIRED_SKILLS):
+            canonical = self.root / "skills" / skill_name / "SKILL.md"
+            canonical.parent.mkdir(parents=True, exist_ok=True)
+            canonical.write_text(
+                f"---\\nname: {skill_name}\\ndescription: Canonical skill.\\n---\\n",
+                encoding="utf-8",
+            )
+            for location in (".agents/skills", ".github/skills"):
+                mirror = self.root / location / skill_name / "SKILL.md"
+                mirror.parent.mkdir(parents=True, exist_ok=True)
+                mirror.write_bytes(canonical.read_bytes())
+
+    def tearDown(self) -> None:
+        self.temp_dir.cleanup()
+
+    def test_accepts_byte_identical_native_skill_mirrors(self) -> None:
+        self.assertEqual(validate_agent_skill_mirrors(self.root), 10)
+
+    def test_rejects_stale_native_skill_mirror(self) -> None:
+        mirror = self.root / ".agents/skills" / sorted(REQUIRED_SKILLS)[0] / "SKILL.md"
+        mirror.write_text(mirror.read_text(encoding="utf-8") + "# stale\\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValidationError, "out of sync"):
+            validate_agent_skill_mirrors(self.root)
+
+    def test_rejects_missing_native_skill_mirror(self) -> None:
+        mirror = self.root / ".github/skills" / sorted(REQUIRED_SKILLS)[0] / "SKILL.md"
+        mirror.unlink()
+        with self.assertRaisesRegex(ValidationError, "missing agent skill mirror"):
+            validate_agent_skill_mirrors(self.root)
 
 
 class RepositoryConfigurationValidationTests(unittest.TestCase):

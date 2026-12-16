@@ -22,7 +22,7 @@ ForgeKit is a language-agnostic guide and agent-workflow resource, not an execut
 
 - [x] Document safe, user-approved tool and repository operations.
 - [x] Document how to adapt canonical instructions and portable skills across agents.
-- [x] Record cross-agent repository inspection and skill-reading behavior with at least two coding agents; see the [Copilot report](CROSS-AGENT-COPILOT-REPORT.md), [ChatGPT report](CROSS-AGENT-CHATGPT-REPORT.md), [Claude report](CROSS-AGENT-CLAUDE-REPORT.md) and completed [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2). These reports distinguish reading from native skill loading; they are not executions of the later skill quality contracts.
+- [x] Record cross-agent repository inspection and skill-reading behavior with at least two coding agents; see the [Copilot report](evidence/cross-agent/2026-12-11/CROSS-AGENT-COPILOT-REPORT.md), [ChatGPT report](evidence/cross-agent/2026-12-11/CROSS-AGENT-CHATGPT-REPORT.md), [Claude report](evidence/cross-agent/2026-12-11/CROSS-AGENT-CLAUDE-REPORT.md) and completed [issue #2](https://github.com/leenusdarnal/ForgeKit/issues/2). These reports distinguish reading from native skill loading; they are not executions of the later skill quality contracts.
 - [x] Define a reproducible five-skill cross-agent revalidation protocol with standardized tasks, evidence states, safeguards and independent scoring; see [CROSS-AGENT-SKILL-REVALIDATION.md](CROSS-AGENT-SKILL-REVALIDATION.md). This completes protocol design only; actual agent runs remain open.
 - [x] Add a technology-neutral worked example flowing from brief to specification, plan, implementation evidence and verification report. The example explicitly marks implementation/tests as not performed.
 
@@ -166,7 +166,7 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 
 ### Visual UI audit and mobile code readability — 14 December 2026
 
-- [x] Complete a read-only visual audit of the published site across 47 routes at 1440×900, 390×844 and 320×844. The audit produced 141 route/viewport captures and additional captures for footer, search, dark mode, reduced motion and code blocks. No document-level horizontal overflow was found in those 141 combinations; navigation, focus, search, title wrapping and theme/motion behavior were also checked. Evidence and findings are recorded in [the visual UI audit](UI-AUDIT-2026-12-14.md).
+- [x] Complete a read-only visual audit of the published site across 47 routes at 1440×900, 390×844 and 320×844. The audit produced 141 route/viewport captures and additional captures for footer, search, dark mode, reduced motion and code blocks. No document-level horizontal overflow was found in those 141 combinations; navigation, focus, search, title wrapping and theme/motion behavior were also checked. Evidence and findings are recorded in [the visual UI audit](evidence/2026-12-14/UI-AUDIT-2026-12-14.md).
 - [x] Reconcile the duplicate-H1 finding on 40 published detail routes against source. The live Pages artifact still showed duplicate visible headings, while current source already omits the first Markdown H1 in `site/src/lib/server/markdown.ts` and covers it in `site/src/lib/server/markdown.test.ts`. This is recorded as a published-artifact/source mismatch pending owner-authorized manual publication, not as an unimplemented source fix.
 - [x] Clarify the homepage “Read the UI guide” link to “Read the interface design guide” and add an accessible-name/destination browser regression. [PR #57](https://github.com/leenusdarnal/ForgeKit/pull/57) merged as `e418c4385de4166007a8e104aa9d9e7ffdb3119ee83dff25f5e9519c6fb0c690`; both PR checks passed before merge.
 - [x] Add an accessible Wrap/Scroll control for long code samples while preserving horizontal scrolling as the default and keeping copied source unchanged. Add a 320px Playwright regression covering toggle state, no horizontal code overflow while wrapped, control bounds/hit area and unchanged source text. [PR #58](https://github.com/leenusdarnal/ForgeKit/pull/58) merged as `ffbb8c846f1a3de1299f8baca96d4766f6b568f7613b85539bb82e55487423a8`; both PR checks passed before merge.
@@ -190,7 +190,7 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 
 - [x] Add a print-specific documentation stylesheet: remove site chrome and interactive controls, retain article headings, use high-contrast paper styling, wrap code, and allow wide tables to use printable width. Add browser regressions for print media, article headings, code and tables. PR [#85](https://github.com/leenusdarnal/ForgeKit/pull/85) merged as `8345cd881b579254790b5ba24598aa9f231ead3b369d028b66b0741967ab9b18`. Final Site CI [run #49690682659](https://github.com/leenusdarnal/ForgeKit/actions/runs/49690682659) and ForgeKit CI [run #49690682684](https://github.com/leenusdarnal/ForgeKit/actions/runs/49690682684) both passed on the final PR head; post-merge Site deployment [run #49691146216](https://github.com/leenusdarnal/ForgeKit/actions/runs/49691146216) succeeded.
 - [x] Fix the missing root favicon request with a base-path-aware SVG asset. PR [#84](https://github.com/leenusdarnal/ForgeKit/pull/84) merged as part of the main-branch baseline. A live check on 16 December confirmed the representative Quality gates article exposes one page H1 and resolves the favicon under /ForgeKit/favicon.svg.
-- [x] Re-run and inspect the scheduled Lighthouse baseline after the favicon change. [Run #49419594500](https://github.com/leenusdarnal/ForgeKit/actions/runs/49419594500) scored 100 in all five reported categories on both mobile and desktop; no browser-console errors were recorded. Mobile TBT was 0ms, CLS 0 and FCP/LCP 1.0s; desktop TBT was 0ms, CLS 0 and FCP/LCP 0.3s. Detailed evidence is recorded in [the visual UI audit](UI-AUDIT-2026-12-14.md).
+- [x] Re-run and inspect the scheduled Lighthouse baseline after the favicon change. [Run #49419594500](https://github.com/leenusdarnal/ForgeKit/actions/runs/49419594500) scored 100 in all five reported categories on both mobile and desktop; no browser-console errors were recorded. Mobile TBT was 0ms, CLS 0 and FCP/LCP 1.0s; desktop TBT was 0ms, CLS 0 and FCP/LCP 0.3s. Detailed evidence is recorded in [the visual UI audit](evidence/2026-12-14/UI-AUDIT-2026-12-14.md).
 - [x] Complete a full deployed-route recheck of all 49 published detail routes after PR [#88](https://github.com/leenusdarnal/ForgeKit/pull/88). The sitemap crawl completed 56/56 pages; all 49 detail routes returned HTTP 200 and exposed exactly one H1 (49/49 pass, zero exceptions). Both corrected reports were independently checked live: [Copilot revalidation](https://leenusdarnal.github.io/ForgeKit/about/copilot-skill-revalidation/) and [ChatGPT revalidation](https://leenusdarnal.github.io/ForgeKit/about/chatgpt-skill-revalidation/) each returned HTTP 200 with one H1. Crawl ID: `01a27d2b-62ca-75be-b273-67881e945230` (16 December 2026).
 
 
@@ -200,7 +200,7 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 - [x] Confirm the larger reader text preference applies to article content.
 - [x] Confirm light/dark appearance follows the Android system theme and remains correct after refresh.
 - [x] Confirm Android Back dismisses the keyboard first, then the modal, without closing the underlying article.
-- [x] Record the test scope and limitations in [the visual UI audit](UI-AUDIT-2026-12-14.md#owner-assisted-mobile-reader-verification-16-december-2026).
+- [x] Record the test scope and limitations in [the visual UI audit](evidence/2026-12-14/UI-AUDIT-2026-12-14.md#owner-assisted-mobile-reader-verification-16-december-2026).
 
 These are owner-assisted manual checks on the tested mobile Android browser, not a cross-device compatibility claim or a substitute for screen-reader and independent reader testing.
 
@@ -213,3 +213,59 @@ These are owner-assisted manual checks on the tested mobile Android browser, not
 - [x] Decide against retaining a persistent optional CI workflow: 31 W102 warnings comprised 30 Ratchet-classified prose/judgment claims and one possible enforceable claim; zero stale references and zero errors. Record the measured result and limitations in the [reference catalogue](REFERENCE-SOURCES.md#ratchet-read-only-pilot-result-16-december-2026).
 
 **Decision:** BuildLadder is a discovery aid, not a trusted skill source. Ratchet is a candidate complementary linter, not a replacement validator, sandbox, or current ForgeKit dependency. No third-party skills were imported.
+
+
+### Independent repository and documentation audit — 16 December 2026
+
+**Source:** owner-supplied *ForgeKit Audit and Improvement Plan* and *ForgeKit Extended Source List* (16 December 2026). These are static/local-build findings, not a penetration test or live-site certification. Their verification limitations remain in force; the uploaded source documents are retained with this conversation.
+
+#### Phase A — Immediate maintenance and standards alignment
+
+- [x] Add npm Dependabot version updates for `/site`, retaining the existing GitHub Actions updates; use a seven-day version-update cooldown and grouped development dependencies. Security updates are not delayed by the cooldown.
+- [x] Remove the redundant top-level Vite `base` override and retain SvelteKit `paths.base` as the single base-path configuration.
+- [x] Add `license: MIT` and string-valued `metadata.author` / `metadata.version` fields to all five canonical skills.
+- [x] Extend the repository's dependency-free frontmatter validator and unit tests to enforce the skill metadata contract without weakening existing validation.
+- [x] Add a designed 1200×630 social-preview PNG, shared Open Graph/Twitter image metadata and a route-matrix browser regression that verifies image dimensions, response type, alt text and large-image cards across the homepage, Get started, collection and article routes.
+
+#### Phase B — Documentation structure, portability and discovery
+
+See the [evidence archive index](evidence/README.md) for dated audit and cross-agent records.
+
+- [x] Move dated UI audit, implementation-status and cross-agent/revalidation records into `docs/evidence/`; update the repository validator, published content catalogue and primary links. Retain old paths as short compatibility stubs for existing permalinks; the original evidence is preserved unchanged in the archive.
+- [x] Split the large reference catalogue into a short index and focused standards, security, agent, MCP and design reference pages. All 75 resource-level assessments are reproduced verbatim in their topic category; the complete original catalogue and dated review notes are preserved in the evidence archive.
+- [x] Add a dated per-agent instruction/skill-path table after checking current official documentation for Codex, GitHub Copilot, Claude Code and OpenAI API skill mounting. Add byte-identical `.agents/skills/` and `.github/skills/` mirrors for Codex/Copilot, enforced by the repository validator. Claude trials remain deferred; no runtime compatibility is claimed.
+- [x] Change `llms.txt` catalogue labels to the actual human-readable article titles.
+- [x] Add sitemap `lastmod` only for content records with explicit, source-controlled `updatedAt` dates; omit it for unchanged or undated pages. Evaluate Markdown alternates and structured data separately; do not claim discovery benefits without evidence.
+- [ ] Add explicit Lighthouse budgets only after reviewing repeat-run variance and the current baseline. The two-run comparison in [the 16 December evidence note](evidence/2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md) shows mobile performance scores of 92 and 100 and TBT of 340 ms and 0 ms; two observations are insufficient to set thresholds. Keep Lighthouse informational, collect further weekly samples and define budgets only from a larger stable distribution.
+- [x] Confirm the Node policy against the actual CI runtime: site CI uses Node 26 and `site/package.json` declares `>=26.0.0`. The audit's successful Node 22 local checks do not establish support for Node 22 across the full browser suite; retain Node 26 unless a complete compatibility matrix justifies a change.
+
+#### Phase C — Adoption and release maturity
+
+- [x] Add a human-readable changelog and document a pre-1.0 version/tagging policy in [CHANGELOG.md](../CHANGELOG.md) and [RELEASE-POLICY.md](RELEASE-POLICY.md). The first formal release remains pending final PR review, merge, release-readiness checks and an explicit release decision. Consider `CITATION.cff` only if citation becomes a real project use case.
+- [ ] Run a small external reader/developer pilot and record actual feedback through the existing triage process. No adoption or reader-feedback evidence is claimed yet.
+- [ ] Revisit Claude skill revalidation when a controlled environment and independent review capacity are available; it remains deferred and outside the current two-agent denominator.
+- [ ] Improve repository naming/discoverability with a distinctive description and topics. Any non-affiliation statement must be factual and narrowly scoped.
+
+#### Findings intentionally not treated as defects
+
+- The search index size measured in the supplied audit (487 KB raw / about 148 KB gzipped) is acceptable for current usage; monitor growth rather than trimming useful content prematurely.
+- The reported lazy search-index loading is expected behavior, not an indexing failure.
+- The supplied audit did not run Playwright or Lighthouse in its sandbox and inspected only the homepage live. Existing CI/browser and deployment evidence must remain separately attributed; do not merge the audit's unrun checks into completed QA claims.
+
+
+### Optional OMGSkills discovery integration — 16 December 2026
+
+- [x] Review OMGSkills' public catalogue, documented read-only MCP, CLI and private My Skills boundary; record its capabilities, limitations and safe-import policy in [the integration guide](OMGSKILLS-INTEGRATION.md) and [agent references](references/AGENTS.md#omgskills-optional-skill-discovery).
+- [ ] If a concrete use case emerges, prototype a read-only discovery/report adapter with fixture-based tests. Do not install or execute skills, add a required dependency, or import third-party content as part of the discovery prototype.
+- [ ] Evaluate candidate skills individually through provenance, license, security, quality and duplication review before any separately approved import.
+
+**Decision:** OMGSkills is an optional external discovery source only. ForgeKit's canonical skills remain authoritative. No third-party skill or MCP/CLI dependency is adopted by this documentation change.
+
+
+### Lighthouse repeat-run review — 16 December 2026
+
+- [x] Retrieve and compare both retained Lighthouse workflow artifacts from 14 December 2026, including the mobile and desktop JSON reports; preserve run IDs, exact scores and key performance metrics in [the repeat-run evidence note](evidence/2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md).
+- [x] Confirm that the two samples show material mobile performance variance (92 versus 100) and mobile TBT variance (340 ms versus 0 ms), while accessibility and SEO remained 100 in both runs.
+- [ ] Collect additional weekly observations before defining explicit performance budgets or adding score-based CI gates. Two samples are not a statistically reliable threshold-setting basis.
+
+**Decision:** no Lighthouse score gate or arbitrary budget is added. Keep the scheduled workflow informational and review a larger sample before setting thresholds.

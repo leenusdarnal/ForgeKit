@@ -1,6 +1,10 @@
 ---
 name: research-and-documentation
 description: Research current official documentation, technologies, APIs, standards, compatibility, security advisories and implementation approaches before making decisions. Use when correctness depends on external or version-sensitive facts.
+license: MIT
+metadata:
+  author: ForgeKit
+  version: "1.0.0"
 ---
 
 # Research and Documentation

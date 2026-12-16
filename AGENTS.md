@@ -50,6 +50,8 @@ Follow docs/MAKE-NO-MISTAKES.md for every task. Treat it as a mandatory engineer
 - skills/production-code-review/SKILL.md
 - skills/threat-modeling/SKILL.md
 
+The canonical skill source is `skills/`. Keep the byte-identical native mirrors in `.agents/skills/` (Codex and Copilot) and `.github/skills/` (Copilot, including review surfaces) synchronized whenever a canonical skill changes. The repository validator enforces this contract; do not edit a mirror independently.
+
 ## Contribution and security references
 
 - CONTRIBUTING.md

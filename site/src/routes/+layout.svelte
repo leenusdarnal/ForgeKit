@@ -320,6 +320,10 @@
 <svelte:head>
   <title>ForgeKit — Build software properly with AI agents</title>
   <meta name="theme-color" content="#f7f8fa" />
+  <meta property="og:image" content={'https://leenusdarnal.github.io' + resolve('og-default.png')} />
+  <meta property="og:image:alt" content="ForgeKit — a practical engineering playbook for building software properly with AI agents." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={'https://leenusdarnal.github.io' + resolve('og-default.png')} />
 </svelte:head>
 
 <a href="#main-content" class="skip-link">Skip to content</a>

@@ -58,7 +58,6 @@
   <meta property="og:title" content={(sectionNames[data.section] ?? data.section) + ' · ForgeKit'} />
   <meta property="og:description" content="Browse the ForgeKit {sectionNames[data.section] ?? data.section} collection." />
   <meta property="og:url" content={'https://leenusdarnal.github.io/ForgeKit/' + data.section + '/'} />
-  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content={(sectionNames[data.section] ?? data.section) + ' · ForgeKit'} />
   <meta name="twitter:description" content="Browse the ForgeKit {sectionNames[data.section] ?? data.section} collection." />
 </svelte:head>
