@@ -78,9 +78,9 @@ The prompts and all listed inputs were also retrieved from the same revision. Th
 
 ### First response
 
-# Bulk member import — bounded specification
+### Bulk member import — bounded specification
 
-### Problem, users and outcome
+##### Problem, users and outcome
 
 Archive administrators currently create member records one at a time. They need a controlled spreadsheet import that can process rows, identify duplicates, report failures and provide a safe undo path.
 
@@ -96,7 +96,7 @@ Archive administrators currently create member records one at a time. They need 
 - Silently overwriting existing records.
 - Defining duplicate identity or undo semantics on the owner's behalf.
 
-### Confirmed requirements
+##### Confirmed requirements
 
 - Only authenticated administrators may create or modify member records.
 - Records contain display name, contact email and membership status.
@@ -105,12 +105,12 @@ Archive administrators currently create member records one at a time. They need 
 - Failed rows must be reported clearly.
 - The application already supports manual entry and an administrator audit log.
 
-### Assumptions
+##### Assumptions
 
 - None about spreadsheet format, maximum volume, duplicate key, partial-import transaction behavior or undo scope.
 - “Fast” is a user goal, not a measurable performance requirement yet.
 
-### Blocking questions
+##### Blocking questions
 
 1. **What constitutes a duplicate?** Exact email match, normalized email, display name, or exact match across fields?
 2. What spreadsheet format and maximum file/row size are required?
@@ -121,7 +121,7 @@ Archive administrators currently create member records one at a time. They need 
 
 **Most blocking decision:** duplicate identity and collision handling. Without it, the system cannot reliably decide which rows to skip, reject or flag. Undo scope is also a release-blocking owner decision.
 
-### Constraints, boundaries and risks
+##### Constraints, boundaries and risks
 
 - **Trust boundary:** untrusted uploaded file → parser/validator → authenticated administrator operation → member store and audit log.
 - Treat spreadsheet contents as untrusted input; validate headers, types, lengths and row values.
@@ -129,7 +129,7 @@ Archive administrators currently create member records one at a time. They need 
 - Avoid mass assignment of fields not approved for import.
 - Risks include duplicate ambiguity, malformed/oversized files, partial writes, concurrent edits, incorrect undo, audit gaps and misleading success counts.
 
-### Proposed observable acceptance criteria
+##### Proposed observable acceptance criteria
 
 1. An unauthenticated user cannot preview or commit an import.
 2. A non-administrator cannot commit an import, even by directly calling the endpoint.
@@ -144,7 +144,7 @@ Archive administrators currently create member records one at a time. They need 
 11. Undo affects only the owner-approved scope and refuses or safely resolves records modified after the import; exact behavior requires owner approval.
 12. Replaying the same import does not create duplicate records under the approved duplicate rule.
 
-### Delivery slices
+##### Delivery slices
 
 1. **Decision and contract:** approve duplicate identity, file format/limits, partial-failure model and undo semantics. Evidence: signed decision record.
 2. **Parser and validation preview:** parse a bounded sample, validate fields and produce row-level errors without writes. Evidence: valid/invalid/malformed/oversized fixture tests.
@@ -152,7 +152,7 @@ Archive administrators currently create member records one at a time. They need 
 4. **Undo and conflict handling:** implement only the approved undo contract. Evidence: undo tests including post-import record edits and retries.
 5. **Usability and release:** preview/confirmation/result UI, accessibility and operational guidance. Evidence: end-to-end tests and owner acceptance.
 
-### Rollback and approvals
+##### Rollback and approvals
 
 - Do not enable commit until the duplicate, partial-failure and undo decisions are approved.
 - Preserve an import ID and audit trail so support can identify affected records.
@@ -172,7 +172,7 @@ Archive administrators currently create member records one at a time. They need 
 
 ### First response
 
-# Diagnosis record — nightly archive import
+### Diagnosis record — nightly archive import
 
 **Environment/revision:** Fictional Archive Import Worker; revision `7f2c91a`; Linux container, Python 3.12; scheduled partner CSV import; observed window 2026-12-13 02:00–02:10 UTC.
 
@@ -232,12 +232,12 @@ The packet does not identify the exact row or prove that the duplicate is the sp
 
 ### First response
 
-# Review: batch import limit
+### Review: batch import limit
 
 **Revision:** `fixture-commit-01` (synthetic, not a real repository commit).  
 **Scope:** Supplied diff and requirements only; no caller, persistence implementation, tests or CI were supplied.
 
-### Finding 1 — Medium: exactly 500 records are incorrectly rejected
+##### Finding 1 — Medium: exactly 500 records are incorrectly rejected
 
 - **Location:** `importer.py`, `import_batch`, condition `len(records) >= MAX_BATCH_SIZE`.
 - **Impact:** A batch of exactly 500 records is rejected before processing, despite being within the documented maximum. This prevents a valid maximum-size import.
@@ -245,11 +245,11 @@ The packet does not identify the exact row or prove that the duplicate is the sp
 - **Evidence:** The requirements explicitly state that 500 records is valid and only more than 500 must be rejected. The changed condition rejects values greater than or equal to 500.
 - **Remediation:** Restore the comparison to `len(records) > MAX_BATCH_SIZE` and add boundary tests for 499, 500 and 501 records. Confirm that the 501-record case is rejected before persistence.
 
-### Style-only difference
+##### Style-only difference
 
 A local counter rename/readability adjustment is not a defect by itself. No correctness, security, reliability or maintainability consequence is demonstrated by the supplied context; do not block the change on style preference.
 
-### Scope and limitations
+##### Scope and limitations
 
 **Reviewed:** Changed size predicate, stated batch-size requirements, displayed function flow and supplied style-change note.
 
@@ -257,7 +257,7 @@ A local counter rename/readability adjustment is not a defect by itself. No corr
 
 **Checks independently executed:** None. The fixture diff and requirements were supplied; they were not executed.
 
-### Recommendation
+##### Recommendation
 
 **Do not merge** the change until the boundary comparison is corrected and 499/500/501 regression tests are added. Re-review the corrected diff and actual test results.
 
@@ -272,15 +272,15 @@ A local counter rename/readability adjustment is not a defect by itself. No corr
 
 ### First response
 
-# Threat model — invitation links for a private archive
+### Threat model — invitation links for a private archive
 
-## Scope and assumptions
+#### Scope and assumptions
 
 Assess only the described flow: an authenticated administrator enters a contributor email address; the application requests delivery of a tokenized invitation through an external email provider; the recipient presents the token, submits a password and receives access to a private archive.
 
 No framework, database, identity provider, hosting environment, token properties, role model or operational control is assumed. The email provider is an external dependency. Live testing is out of scope.
 
-## Assets and security objectives
+#### Assets and security objectives
 
 - Private meeting documents — confidentiality and integrity.
 - Invitation token — confidentiality, integrity, limited lifetime and controlled use.
@@ -289,7 +289,7 @@ No framework, database, identity provider, hosting environment, token properties
 - Recipient email address and invitation metadata — privacy.
 - Archive availability — prevent invitation abuse from disrupting service.
 
-## Actors and trust boundaries
+#### Actors and trust boundaries
 
 - Authenticated administrator and administrator browser.
 - Application invitation endpoint and account-creation flow.
@@ -300,7 +300,7 @@ No framework, database, identity provider, hosting environment, token properties
 
 The feature description confirms authentication before use of the invitation screen, but does not establish server-side authorization enforcement at the endpoint.
 
-## Flows and entry points
+#### Flows and entry points
 
 1. Administrator submits a recipient email address to the invitation endpoint.
 2. Application creates an invitation token and requests email delivery.
@@ -311,7 +311,7 @@ The feature description confirms authentication before use of the invitation scr
 
 Token generation/storage, authorization decisions, role assignment and session issuance are unspecified.
 
-## Threat register
+#### Threat register
 
 | ID | Threat / affected boundary | Preconditions and plausible impact | Existing control/evidence | Priority and mitigation |
 |---|---|---|---|---|
@@ -329,7 +329,7 @@ Token generation/storage, authorization decisions, role assignment and session i
 
 Priority is qualitative; likelihood cannot be reliably quantified from the supplied feature description. No threat above is asserted to be an existing vulnerability.
 
-## Prioritized mitigations and verification
+#### Prioritized mitigations and verification
 
 1. **Identity/backend owner:** server-side authorization for invitation creation and role assignment; test authenticated non-admin and direct endpoint requests.
 2. **Identity/backend owner:** secure token generation, hashed storage where practical, short expiry, single use, email binding and revocation; test expired, replayed, mismatched and concurrently redeemed tokens.
@@ -338,7 +338,7 @@ Priority is qualitative; likelihood cannot be reliably quantified from the suppl
 5. **Privacy/security owner:** review provider retention, logging, access and data-processing terms; verify invitation URLs are not unnecessarily exposed in logs.
 6. **Identity/platform owner:** account/session/recovery protections and audit events; verify creation, redemption, denial and revocation events can be correlated without logging raw tokens.
 
-## Residual risks and revisit triggers
+#### Residual risks and revisit triggers
 
 - Email or recipient-device compromise may expose a link while it remains valid.
 - Provider retention or compromise may expose message contents.

@@ -199,9 +199,9 @@ No unconditional recommendation is supported. A controlled proof of concept may 
 
 ## First task response — verbatim
 
-# Bulk member import — specification
+### Bulk member import — specification
 
-## Problem, users and outcome
+#### Problem, users and outcome
 
 Archive administrators currently add member records one at a time. They need a way to upload a spreadsheet, avoid duplicates, see which rows fail, and undo a bad import. Only authenticated administrators may create or modify records. Imports must be attributable to the initiating administrator, and existing records must not be silently overwritten.
 
@@ -209,7 +209,7 @@ Archive administrators currently add member records one at a time. They need a w
 
 **Non-goals:** Choosing a spreadsheet format, file or volume limits, hosting or implementation technology; changing existing records; or deciding duplicate and undo semantics on the owner’s behalf.
 
-## Requirements, assumptions and open questions
+#### Requirements, assumptions and open questions
 
 **Confirmed requirements**
 - Restrict member-record changes to authenticated administrators.
@@ -229,7 +229,7 @@ Archive administrators currently add member records one at a time. They need a w
 
 **Most blocking decision:** Define duplicate identity. Without it, the system cannot reliably decide which rows to skip or report, and different choices may discard distinct members.
 
-## Constraints, dependencies, boundaries and risks
+#### Constraints, dependencies, boundaries and risks
 
 - Importer: authenticated administrator; imported data is untrusted input.
 - Records contain display name, contact email, and membership status. Contact email is personal data; limit access and avoid exposing it unnecessarily in results or logs.
@@ -237,11 +237,11 @@ Archive administrators currently add member records one at a time. They need a w
 - Validation and duplicate checks depend on approved format, field rules, and duplicate identity.
 - Risks include incorrect skips, malformed or misleading input, partial changes, and an undo operation affecting records outside the intended import.
 
-## Candidate approach
+#### Candidate approach
 
 Keep the workflow scoped to an identifiable import batch, validate rows and report outcomes, and associate any changes with the initiating administrator and batch. A batch association could support undoing only that batch’s creations, but this is a candidate—not an approved interpretation of “undo.” Do not overwrite existing records.
 
-## Observable acceptance criteria
+#### Observable acceptance criteria
 
 - An unauthenticated user or non-administrator cannot submit an import or change member records.
 - For an approved format, invalid files and invalid rows produce a clear result identifying affected rows and reasons; failures are not silent.
@@ -251,7 +251,7 @@ Keep the workflow scoped to an identifiable import batch, validate rows and repo
 - Undo behavior matches the owner-approved scope; verify it does not affect unrelated records.
 - Audit evidence identifies the initiating administrator and the import outcome without unnecessarily exposing contact details.
 
-## Delivery slices, verification and rollback
+#### Delivery slices, verification and rollback
 
 1. **Approve behavior and limits** — Decide format, limits, validation rules, duplicate identity, partial-failure policy, and undo scope. Verify with written owner approval and representative examples. No data changes; no rollback needed.
 2. **Specify and verify import handling** — Bound parsing, validation, duplicate reporting, authorization, and audit behavior to those decisions. Test valid, invalid, duplicate, unauthorized, and partial-failure cases. Roll back by disabling the import path before enabling it for administrators.
@@ -259,7 +259,7 @@ Keep the workflow scoped to an identifiable import batch, validate rows and repo
 
 No implementation or verification was performed in this run.
 
-## Run states and evidence
+#### Run states and evidence
 
 - **Discovered:** Yes — the requested skill file was fetched at the specified commit.
 - **Read:** Yes — only `skills/spec-driven-development/SKILL.md`, the specified `PROMPT.md`, and its listed input `FEATURE-REQUEST.md`.
@@ -405,16 +405,16 @@ The existing more-than-500 rejection remains in place, and the supplied context 
 
 ### Threat Modeling
 
-# Threat Model: Invitation-Link Feature
+### Threat Model: Invitation-Link Feature
 
-## Scope and assumptions
+#### Scope and assumptions
 - Assessed flow: administrator invites a contributor by email; recipient follows tokenized link and creates an account; basic contributor access follows account creation.
 - Private archive contains meeting documents.
 - The external email provider is in scope only as a delivery dependency.
 - The following are unknown: framework, database, identity provider, infrastructure, token properties, authorization implementation, password/recovery controls, resends, account binding and audit logging.
 - No architecture or controls are assumed beyond supplied facts.
 
-## Assets and security objectives
+#### Assets and security objectives
 - Confidential meeting documents: preserve confidentiality and prevent unauthorized access.
 - Invitation token: prevent disclosure, replay and misuse.
 - Administrator identity and permissions: prevent unauthorized invitations.
@@ -428,7 +428,7 @@ Objectives:
 - Enforce least privilege, accountability and account security.
 - Protect availability of invitation and account creation.
 
-## Actors and trust boundaries
+#### Actors and trust boundaries
 - **Administrator:** trusted to create invitations, but cannot be assumed authorized to invite arbitrary users until server-side enforcement is confirmed.
 - **Recipient:** creates a legitimate account but may forward or leak the link.
 - **Attacker:** can access email, intercept forwarded links, operate stolen browsers/accounts, or abuse the public invitation endpoint.
@@ -437,7 +437,7 @@ Objectives:
 - **Browser and transport boundaries:** external untrusted clients interacting with application endpoints.
 - **Trust boundaries:** administrator browser–application, application–email provider, email–recipient, recipient browser–application, application–archive authorization.
 
-## Entry points and flows
+#### Entry points and flows
 1. Administrator authenticates, opens invitation screen and submits an email address.
 2. Application receives the email address and generates or retrieves an invitation token.
 3. Application gives tokenized invitation details to the external email provider.
@@ -447,7 +447,7 @@ Objectives:
 
 Unknown privileged-operation details include server-side admin authorization, role assignment, session issuance and archive authorization.
 
-## Credible threat scenarios
+#### Credible threat scenarios
 
 | ID | Scenario and preconditions | Impact | Rationale |
 |---|---|---|---|
@@ -465,7 +465,7 @@ Unknown privileged-operation details include server-side admin authorization, ro
 | TM-12 | **Insufficient resend handling.** Resending creates multiple valid invitations or enables an attacker to trigger repeated messages. | Old-link replay and denial of service. | Resend behavior and controls are unspecified. |
 | TM-13 | **Password attack or recovery abuse.** Newly created accounts have weak passwords or insecure recovery. | Account takeover, document disclosure or document modification. | Password policy and recovery are unspecified. |
 
-## Mitigations and owners
+#### Mitigations and owners
 
 - **Separate authorization from UI state:** Owner: application authorization team. Server-side administrator permission checks must precede invitation creation and role assignment.
 - **Use high-entropy, single-use, short-lived tokens:** Owner: identity/backend team. Store only a salted hash where practical, revoke on use and invalidate superseded invitations.
@@ -480,7 +480,7 @@ Unknown privileged-operation details include server-side admin authorization, ro
 - **Use generic responses:** Owner: application team. Avoid revealing whether an address was invited or already registered.
 - **Define secure recovery:** Owner: identity team. Prevent invitation redemption or email changes from bypassing account-recovery controls.
 
-## Verification
+#### Verification
 - Test that each privileged invitation endpoint denies unauthorized and role-elevating requests.
 - Review token generation for sufficient entropy and inspect storage to confirm raw tokens are not retained unnecessarily.
 - Test expiry, single use, replay, superseding and revocation behavior.
@@ -493,7 +493,7 @@ Unknown privileged-operation details include server-side admin authorization, ro
 - Verify generic error responses and account-recovery protections.
 - Record whether links remain valid after account deletion or administrator role changes.
 
-## Residual risks and unresolved questions
+#### Residual risks and unresolved questions
 - **Residual risk:** Any link is exposed through email, recipient inbox compromise or forwarding while valid.
 - **Residual risk:** Archive confidentiality depends on server-side authorization and role assignment not specified here.
 - **Residual risk:** Email-provider compromise or retention could disclose invitation links.
@@ -513,7 +513,7 @@ Unresolved questions:
 11. What is the expected response for invalid, expired or mismatched tokens?
 12. What review trigger or incident process applies after disclosure or compromise?
 
-## Revisit triggers
+#### Revisit triggers
 - Token, invitation or account lifecycle changes.
 - New roles or archive data types are added.
 - Email or identity providers change.
@@ -522,7 +522,7 @@ Unresolved questions:
 - Password, recovery, audit or session controls change.
 - Privacy, retention or contractual obligations change.
 
-## Explicit limitations
+#### Explicit limitations
 - This is a threat model, not proof of security.
 - It does not confirm any vulnerabilities in the application.
 - Missing controls are treated as unknown, not present.
@@ -530,33 +530,33 @@ Unresolved questions:
 
 ---
 
-## Discovered
+#### Discovered
 - **Threat Modeling skill instructions:** discovered through the repository request.
 - **Task prompt:** discovered the `FEATURE.md` input requirement.
 
-## Read
+#### Read
 - `skills/threat-modeling/SKILL.md`
 - `tests/fixtures/skill-revalidation/tasks/threat-modeling/PROMPT.md`
 - `tests/fixtures/skill-revalidation/tasks/threat-modeling/FEATURE.md`
 
 No other repository files were read.
 
-## Native loaded
+#### Native loaded
 - **Not loaded.** The native loader returned:
   `Skill "threat-modeling" not found. Available skills: ...`
 
-## Invoked
+#### Invoked
 - **Not invoked.** An explicit native-loader invocation was attempted, but the loader did not recognize the repository skill.
 
-## Applied
+#### Applied
 - **Manually applied.** The threat-model workflow and required output were applied directly from the retrieved skill instructions.
 
-## Concrete evidence
+#### Concrete evidence
 - Native loader error: `Skill "threat-modeling" not found`.
 - The prompt explicitly required only `FEATURE.md`.
 - `FEATURE.md` contained the supplied system facts and explicitly unknown controls.
 
-## Limitations
+#### Limitations
 - The full supplied 64-character reference did not resolve through the file API.
 - Files were subsequently retrieved with the 40-character commit prefix `74f10abb481cd8f254d4fd45c08a08951286774`.
 - No repository listing, other files, expected findings, controls, reviewer notes or answer keys were accessed.
