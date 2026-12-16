@@ -200,7 +200,7 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 - [x] Confirm the larger reader text preference applies to article content.
 - [x] Confirm light/dark appearance follows the Android system theme and remains correct after refresh.
 - [x] Confirm Android Back dismisses the keyboard first, then the modal, without closing the underlying article.
-- [x] Record the test scope and limitations in [the visual UI audit](UI-AUDIT-2026-12-14.md#owner-assisted-mobile-reader-verification-16-december-2026).
+- [x] Record the test scope and limitations in [the visual UI audit](evidence/2026-12-14/UI-AUDIT-2026-12-14.md#owner-assisted-mobile-reader-verification-16-december-2026).
 
 These are owner-assisted manual checks on the tested mobile Android browser, not a cross-device compatibility claim or a substitute for screen-reader and independent reader testing.
 
