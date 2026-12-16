@@ -338,3 +338,49 @@ This section records the 75 candidate repositories supplied for review. The orig
 - Some license statements are mixed, file-specific, repository-metadata-only or unresolved. The table preserves these qualifications; it is not legal advice.
 - Current support matrices, pricing, model/provider access, telemetry, service terms and security advisories can change. Re-check before adoption.
 - The review agent's structured output provided upstream evidence URLs and confidence per entry; the entries are research notes, not a certification.
+
+
+## 9. Owner-requested resource review — 16 December 2026
+
+This dated review evaluates the [BuildLadder agent skills directory](https://buildladder.com/resources/skills) as a discovery source and [Ratchet](https://github.com/itsthecsguy/ratchet) as an optional deterministic guidance-linting and tool-hook utility. They solve different problems and should not be treated as interchangeable.
+
+### BuildLadder — discovery catalogue only
+
+The live skills directory displayed 166 skills on 16 December 2026, grouped by task (including planning, design, mobile, websites, databases, AI features, testing/security, code-saving and AI-tool workflows). Listings include a short description, example request, publisher attribution, install-count display and a link to the publisher's GitHub files. Examples include planning/specification skills, frontend design, testing and security skills, and reusable agent-workflow skills.
+
+**ForgeKit classification:** community discovery directory; useful for finding candidates, not an authority, endorsement, skill registry guarantee or security review. Displayed popularity/install counts and publisher labels are directory metadata, not evidence that a skill is safe, maintained, compatible or suitable for a particular project. The page does not replace review of the original source.
+
+**Use policy:** use BuildLadder to discover candidates only. Before recommending, importing or installing any skill, inspect the publisher's canonical repository and exact revision; read the complete skill and referenced files; verify the license at the relevant repository/file scope; inspect scripts, executable commands, network and filesystem access, tool permissions, external data flows and prompt-injection exposure; test in a constrained workspace. Do not bulk-import based on catalogue placement or install counts.
+
+Source: [BuildLadder — AI agent skills directory](https://buildladder.com/resources/skills) (accessed 16 December 2026).
+
+### Ratchet — candidate optional rule linter and hook utility
+
+The reviewed [Ratchet repository](https://github.com/itsthecsguy/ratchet) describes a Rust CLI that checks agent guidance files such as `AGENTS.md`, `CLAUDE.md` and `SKILL.md`. Its documented lint coverage includes frontmatter and skill-directory naming, dead path globs, unchecked normative claims, stale paths/scripts/symbols/environment variables, broken Markdown links, rule conflicts, skill/tool permission conflicts and duplicate skill versions. It also documents structured output (including GitHub annotations and SARIF), fixture testing, baseline support, CI checks against rule weakening, and native tool-call hooks for nine coding-agent harnesses. Its root manifest reports version `0.3.0`, Rust `1.85+` and MIT licensing.
+
+**Potential ForgeKit value:** add a second, independently implemented signal for some guidance defects, with machine-readable or pull-request annotations. It may also help test whether selected explicit, deterministic safety instructions can be represented as executable rules. This is complementary to, not a replacement for, ForgeKit's own validator, five-skill quality contract, reviewer criteria or agent-specific trials.
+
+**Known limitations and risks from Ratchet's own security policy:**
+
+- Ratchet explicitly describes itself as a guardrail, not a sandbox. The agent retains the user's permissions and may be able to edit guidance or rule files that affect local enforcement.
+- The shell parser does not understand every interpreter, script, launcher or command form. Some opaque calls and hook failures are allowed by default unless stricter per-rule settings are chosen.
+- A `check: { command: ... }` rule executes a command when `ratchet check` runs, at end-of-turn and in CI; guidance and rule configuration therefore need build-script-level review. Ratchet advises against running such checks against untrusted repositories.
+- Its enforcement hooks and `ratchet setup` can change local agent configuration and enable blocking rules. They must not be silently installed or enabled in a project.
+- The upstream security policy states that only the latest release on `main` is actively supported with security fixes. Re-check release status and provenance immediately before any adoption.
+
+**ForgeKit compatibility notes:** ForgeKit already has a standard-library validator and unit tests, validates its five required skill contract sections, checks local Markdown links/heading anchors and required repository files, and runs these checks in GitHub Actions. Ratchet's advertised lint coverage overlaps some metadata/link checks but does not establish that ForgeKit's five required contract sections are complete or that a skill has been correctly discovered, loaded, invoked or applied by a particular agent. Keep both results distinct if trialled; do not remove or weaken existing checks.
+
+**Decision as of 16 December 2026:** evaluate Ratchet in a clean, disposable checkout using read-only lint and fixture commands first. Capture all findings, false positives, missed cases, runtime and exact binary/version provenance; compare the results with ForgeKit's current validator. Do not run `ratchet setup`, `ratchet sync`, `ratchet lint --fix`, baseline-writing commands, or hook installation against the working repository during the initial evaluation. Do not add Ratchet to required CI or turn on enforcement until the read-only pilot has been reviewed and an optional, non-blocking rollout has demonstrated acceptable signal quality. Pin any later trial to a reviewed release and verify its checksum and available build-provenance attestation.
+
+Sources:
+- [Ratchet repository and README](https://github.com/itsthecsguy/ratchet)
+- [Ratchet skill-format specification](https://github.com/itsthecsguy/ratchet/blob/main/docs/SKILL-FORMAT.md)
+- [Ratchet security policy](https://github.com/itsthecsguy/ratchet/blob/main/SECURITY.md)
+- [Ratchet releases](https://github.com/itsthecsguy/ratchet/releases)
+- [Ratchet changelog](https://github.com/itsthecsguy/ratchet/blob/main/CHANGELOG.md)
+
+The upstream manifest/changelog reviewed during this pass reported version `0.3.0`; this is a dated research observation, not a promise that the version remains latest.
+
+### Review limitations
+
+This was a public-source and repository-fit review. Ratchet was not installed or executed against ForgeKit; no hook, workflow or dependency was added. No vulnerability scan, penetration test, independent code audit or agent compatibility trial was performed. BuildLadder-listed skills were not individually imported or audited. The Semgrep connection could identify its connected organization but did not expose project listing or scanning operations under the current account entitlement. Treat both resources as evaluated for fit, not certified or adopted.

@@ -203,3 +203,13 @@ The current target is 10 combinations (five skills × ChatGPT and GitHub Copilot
 - [x] Record the test scope and limitations in [the visual UI audit](UI-AUDIT-2026-12-14.md#owner-assisted-mobile-reader-verification-16-december-2026).
 
 These are owner-assisted manual checks on the tested mobile Android browser, not a cross-device compatibility claim or a substitute for screen-reader and independent reader testing.
+
+
+### BuildLadder and Ratchet review — 16 December 2026
+
+- [x] Review the BuildLadder skills directory as a discovery-only source; record its categories, publisher links, metadata limitations and safe-import policy in [the reference catalogue](REFERENCE-SOURCES.md#9-owner-requested-resource-review-16-december-2026).
+- [x] Review Ratchet's documented linting, fixture, CI and hook capabilities against ForgeKit's existing validator and five-skill quality contract; record its security limits and non-adoption decision pending a controlled trial in [the reference catalogue](REFERENCE-SOURCES.md#ratchet-candidate-optional-rule-linter-and-hook-utility).
+- [ ] Run Ratchet's read-only lint/fixture evaluation in a clean disposable checkout pinned to a verified release. Compare findings with ForgeKit's validator, record false positives/missed cases, capture runtime and verify binary provenance. Do not install hooks or change the working repository.
+- [ ] Consider an optional, non-blocking CI report only if the disposable pilot demonstrates useful additional coverage with acceptable false-positive and maintenance cost. Required CI and enforcement hooks remain unchanged until a separately reviewed decision.
+
+**Decision:** BuildLadder is a discovery aid, not a trusted skill source. Ratchet is a candidate complementary linter, not a replacement validator, sandbox, or current ForgeKit dependency. No third-party skills were imported.
