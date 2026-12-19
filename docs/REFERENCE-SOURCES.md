@@ -42,8 +42,8 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable) — Design critique and audit vocabulary so agents catch generic "AI slop" before shipping interfaces.
 - [uxuiprinciples/agent-skills](https://github.com/uxuiprinciples/agent-skills) — Evaluates interfaces against 195 research-backed UX principles, UX smells, and critical user flows.
-- [google-labs-code/design-md](https://github.com/google-labs-code/design.md) — Standardizes how agents create and maintain `DESIGN.md` visual specification files across projects.
-- [vercel-labs/web-design-guidelines](https://github.com/vercel-labs/web-interface-guidelines) — Reviews frontend code against Vercel's Web Interface Guidelines for layout, accessibility, and interaction quality.
+- [google-labs-code/design.md](https://github.com/google-labs-code/design.md) — Standardizes how agents create and maintain `DESIGN.md` visual specification files across projects.
+- [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) — Reviews frontend code against Vercel's Web Interface Guidelines for layout, accessibility, and interaction quality.
 - [CSS-Tricks Almanac](https://css-tricks.com/almanac/) — Reference guide for CSS selectors and properties.
 - [Modern CSS Solutions](https://moderncss.dev) — Guides for solving common layout issues with modern CSS.
 - [Defensive CSS](https://defensivecss.dev) — Practical CSS habits for resilient, future-proof UIs.
