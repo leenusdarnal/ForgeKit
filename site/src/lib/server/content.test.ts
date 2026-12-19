@@ -59,16 +59,7 @@ describe('loadArticles', () => {
     const root = await createRepository();
     await writeFile(
       join(root, record.sourcePath),
-      '---
-name: sample-guide
-description: A sample guide with enough detail for loader regression coverage.
----
-
-# Sample Guide
-
-## First section
-
-A short article with useful content.',
+      '---\nname: sample-guide\ndescription: A sample guide with enough detail for loader regression coverage.\n---\n\n# Sample Guide\n\n## First section\n\nA short article with useful content.',
       'utf8'
     );
 
@@ -98,8 +89,7 @@ A short article with useful content.',
   it('rejects a symlink that resolves outside the repository', async () => {
     const root = await createRepository();
     const outside = join(root, '..', 'outside-forgekit.md');
-    await writeFile(outside, '# Outside
-', 'utf8');
+    await writeFile(outside, '# Outside\n', 'utf8');
     await symlink(outside, join(root, record.sourcePath));
 
     await expect(loadArticles(root, [record])).rejects.toThrow(/outside|escape|repository/i);
