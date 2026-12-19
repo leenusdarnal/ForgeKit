@@ -23,6 +23,8 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 ## Complete AI and product engineering resource audit — 19 December 2026
 
+- [Resource source assessment and decision register](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) and [594-source decision CSV](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) — canonical URL/alias consolidation, relevance ratings, workflow mappings, Adopt/Adapt/Monitor/Reject dispositions and explicit pre-adoption gates.
+
 - [Legacy reference URL revalidation — 19 December 2026](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv) — 190 unique archive-only URLs checked in batches of 10; includes resolved destination, page title, evidence excerpt and non-page-result handling.
 - [Resource catalogue pruning report](2026-12-19/RESOURCE-CATALOGUE-PRUNING.md) — 155 URLs retained and 441 removed from the active catalogue, with category totals and selection criteria.
 - [Current-source pruning manifest](2026-12-19/RESOURCE-CATALOGUE-PRUNING.csv) — retention/removal reason for all 407 original current-source rows.

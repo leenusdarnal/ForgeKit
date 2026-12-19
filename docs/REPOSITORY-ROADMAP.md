@@ -344,3 +344,19 @@ Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-
 - [x] Record the boundary that deep research is not legal clearance, security certification, or runtime verification; recheck changing terms before adoption.
 
 Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md` and `docs/evidence/2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv`.
+
+
+### Canonical resource assessment and adoption boundaries — 19 December 2026
+
+- [x] Consolidate 597 current and historical source rows into 594 canonical URL/alias records; preserve all row IDs and original URL variants.
+- [x] Assign every unique source a relevance rating and Adopt / Adapt / Monitor / Reject decision.
+- [x] Map all 155 active sources to a ForgeKit workflow, contribution and engineering improvement.
+- [x] Keep 155 canonical sources active and 439 rejected sources evidence-only with rationale.
+- [x] Consolidate Excalidraw, Repomix and Promptfoo duplicate/alias entries.
+- [x] Correct the retained Google Labs DESIGN.md and Vercel Web Interface Guidelines GitHub repository paths.
+- [x] Update the evaluation template with licence, security/privacy, maintenance and compatibility gates.
+- [x] Add regression tests for coverage, canonical uniqueness, active-catalogue parity and adoption boundaries.
+
+**Boundary:** relevance classification and curation are complete; blanket technical approval is not. No third-party package, skill, Action, MCP server, account, runtime or hosted service is approved for executable integration. Such adoption remains blocked until all applicable gates are verified and an isolated pilot is independently reviewed.
+
+Evidence: [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md), [decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv), [active catalogue](REFERENCE-SOURCES.md).

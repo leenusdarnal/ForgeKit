@@ -107,3 +107,12 @@ The active catalogue does not prescribe a stack, agent, cloud, IDE, UI library, 
 - [Original page-extraction inventory](RESOURCE-LINK-AUDIT.csv), [deep-research results](RESOURCE-LINK-DEEP-RESEARCH.csv), [legacy URL revalidation](LEGACY-REFERENCE-LINK-REVALIDATION.csv) and the [complete audit report](COMPLETE-RESOURCE-LINK-AUDIT.md) remain unchanged.
 
 Removed sources no longer appear in the active `REFERENCE-SOURCES.md` catalogue, but their original URLs and decisions remain in dated evidence. This preserves traceability without presenting every collected source as a recommended or currently relevant resource.
+
+
+## Canonical source-level assessment — 19 December 2026
+
+The [resource source assessment](RESOURCE-SOURCE-ASSESSMENT.md) and [per-source decision register](RESOURCE-SOURCE-ASSESSMENT.csv) consolidate 597 source rows into 594 canonical URL/alias records. This normalises three duplicate groups (Excalidraw, Repomix, Promptfoo), preserving all original row identifiers and URL spellings. The active catalogue contains 155 canonical sources; 439 unique sources remain evidence-only and rejected from the active list.
+
+Every register row has a relevance rating and Adopt / Adapt / Monitor / Reject decision. All active sources have a workflow mapping, source-specific contribution and engineering-improvement statement. Licence, security/privacy, maintenance and compatibility are explicitly assessed or marked pending before executable adoption.
+
+Google Labs DESIGN.md and Vercel Web Interface Guidelines links were corrected to canonical destinations after primary repository/README/licence checks. No third-party code, dependency, skill, Action, MCP server, account, runtime or hosted service is approved for executable integration.
