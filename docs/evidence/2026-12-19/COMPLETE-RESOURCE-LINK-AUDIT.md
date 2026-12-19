@@ -304,3 +304,18 @@ The seven exact source paths that remain unresolved are `google-labs-code/design
 The later SkillClash source inspection also corrected the candidate assessment: the collision implementation uses TF-IDF/cosine rather than the advertised TF-IDF/BM25 path; token counts are character-based estimates, and `includeBody: false` does not currently remove body text from the aggregate; the host matrix is static; and the composite Action requires a separate shell-input review. See the expanded [scanner and linter candidate review](SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md). npm registry publication/provenance for SkillClash was not independently verified.
 
 **Scope boundary:** these are path-identity and source-level findings, not a completed 50-repository audit. Licensing, maintenance, security, dependency, privacy and runtime-compatibility verification remain a separate per-candidate task. No third-party code was installed, cloned, executed or benchmarked.
+
+## Manual revalidation of unclear and not-found page fetches — 19 December 2026
+
+A manual follow-up has now reviewed all nine rows previously marked `unclear` and the single `not_found` row. The full evidence and classification is in [UNCLEAR-URL-MANUAL-REVALIDATION.md](UNCLEAR-URL-MANUAL-REVALIDATION.md), and the ten original rows in [RESOURCE-LINK-AUDIT.csv](RESOURCE-LINK-AUDIT.csv) now contain a manual finding, primary evidence and confidence value where available.
+
+The review separates the cases rather than converting all crawler failures into broken links:
+
+- **Sunset/retired:** Dora's official notice stated a 1 May 2026 shutdown date; Specify's official closure announcement set a 15 November 2024 sunset date. Old route and marketing pages are not evidence of functioning services.
+- **Live/current or moved:** Cosmos is live at `www.cosmos.so`; APCA's canonical tool moved to `apcacontrast.com`; WebPageTest remains live with a new Catchpoint commercial home and the original .org serving as an open-source/community hub; Park UI remains represented by current official docs under the Chakra UI organization; Patterns.dev remains an active learning resource with a separate Agent Skills catalogue.
+- **Identity/source evidence survives, homepage or maintenance uncertain:** Automator for Figma remains listed in Figma Community but its public listing snapshot records version 122 from 15 August 2023 and a last-updated indicator of about three years; Mono Icons has a public MIT repository and npm package whose latest listed version was published about five years ago.
+- **Still unresolved:** Forge Icons returned a “This page doesn’t exist” page in the first extraction, but the deployment could not be independently rechecked in this pass. The observation does not prove the project or its upstream source was permanently deleted.
+
+The original extraction status columns remain unchanged to preserve the historical capture. Manual observations are stored separately. A resolved/canonical destination in the CSV does not claim an HTTP redirect unless one was directly observed.
+
+No account was created, no login performed, and no product, package, plugin, extension or source repository was installed or executed.
