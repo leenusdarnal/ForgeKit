@@ -1,0 +1,43 @@
+name: Resource link audit
+
+on:
+  pull_request:
+    paths:
+      - "docs/evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv"
+      - "scripts/audit-resource-links.mjs"
+      - ".github/workflows/resource-link-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resource-link-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Check retained source URLs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out PR
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Run live URL audit
+        run: node scripts/audit-resource-links.mjs
+      - name: Add audit summary
+        if: always()
+        run: |
+          if [ -f artifacts/resource-link-audit/RESOURCE-LINK-AUDIT.md ]; then
+            cat artifacts/resource-link-audit/RESOURCE-LINK-AUDIT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload detailed audit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forgekit-resource-link-audit
+          path: artifacts/resource-link-audit/
+          if-no-files-found: warn
+          retention-days: 30
