@@ -298,7 +298,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 ### AI learning and agent-skill resource review — 19 December 2026
 
 - [x] Classify the five supplied learning/discovery resources separately from executable Agent Skills and record their appropriate ForgeKit use in the [dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md).
-- [x] Preserve and classify the complete owner-supplied 50-entry repository list, including its canonical owner/repository URLs, original descriptions and category groupings; document vendor specificity, upstream count claims, security/linting candidates, portability dimensions and non-adoption safeguards.
+- [x] Preserve and classify the complete owner-supplied 50-entry repository list, including its canonical owner/repository URLs, original descriptions and category groupings, in the dated source/audit evidence. Keep only the subset that contributes to ForgeKit's guide-first engineering purpose in the active catalogue; document vendor specificity, upstream count claims, security/linting candidates, portability dimensions and non-adoption safeguards.
 - [x] Revalidate exact owner/repository paths in the original 50-entry shortlist using owner-scoped GitHub search and primary repository files. The follow-up confirms 43 exact public repository pages and 7 unresolved exact source paths; related projects and nested paths remain separate from the owner's URLs. See [the revalidation report](evidence/2026-12-19/GITHUB-REPOSITORY-PATH-REVALIDATION.md).
 - [ ] Complete the remaining resource-by-resource technical verification of all 50 numbered repositories, including current/archived/fork status, maintenance, licence, dependencies/security, privacy/data flow and agent-host compatibility. Exact path identity alone is not technical approval.
 - [x] Complete a read-only source-level assessment of Razin, NVIDIA SkillSpector, SkillClash, agents-md-kit and the security-skill collection; record versions, licences, dependency/runtime footprints, data-egress behavior, implementation limitations and adoption boundaries in [the candidate review](evidence/2026-12-19/SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md).
@@ -309,13 +309,14 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 
 ### Complete AI & Product Engineering resource collection — 19 December 2026
 
-- [x] Consolidate the uploaded 494-line, 400+-link owner collection into the canonical `docs/REFERENCE-SOURCES.md` catalogue, including the learning hubs, GitHub repository URLs, bonus references and wider tool/resource collections. The duplicate uploaded copy was removed after approval; audit evidence remains under `docs/evidence/2026-12-19/`.
+- [x] Preserve the uploaded 494-line, 400+-link owner collection in dated audit evidence and curate its active references against the Product Charter. The active `docs/REFERENCE-SOURCES.md` now retains 155 of the original 596 unique URLs; 441 were removed from the active list with row-level reasons in the two pruning manifests. The duplicate uploaded source copy was removed after approval; original link audits and evidence remain under `docs/evidence/2026-12-19/`.
 - [x] Correct the companion audit to use the actual numbered repositories and distinguish vendor-specific resources, discovery indexes, learning portals and executable skills.
-- [ ] Normalize the complete collection, resolve redirects and duplicates, and verify canonical ownership, current maintenance, licences and material claims for selected candidates.
+- [x] Normalize the active catalogue and prune links that do not materially support ForgeKit. Preserve row-level reasons for all 407 current-source rows and 190 historical URLs; see the [pruning report](evidence/2026-12-19/RESOURCE-CATALOGUE-PRUNING.md).
+- [ ] Complete technical verification only for selected adoption candidates, including immutable versions, current maintenance, licences, dependencies/security, privacy/data flow and runtime/agent compatibility. Seven of the original 50 supplied repository paths remain unresolved; no replacements or adoption approvals are inferred.
 - [x] Complete the read-only source-level review of Razin 1.6.0, NVIDIA SkillSpector 2.14.0, SkillClash 0.1.0 (repository manifest), agents-md-kit 1.0.1 and the security-skill collection; record licensing, runtime, data-egress and adoption limitations in the dated evidence report.
 - [ ] Run the controlled synthetic-fixture benchmark and independent false-positive review before recommending any optional integration. No skills, packages or MCP servers are approved or installed by this documentation PR.
 
-**Scope:** source preservation and documentation only. The 400+ resource collection is not a blanket endorsement, compatibility certification or adoption list.
+**Scope:** source preservation, relevance curation and documentation only. The active catalogue is a 155-URL shortlist, not a blanket endorsement, compatibility certification or adoption list. The full 596-URL inventory and the 441 removal decisions remain in dated audit evidence.
 
 
 ### Complete resource link audit — 19 December 2026
@@ -324,7 +325,8 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Run source-constrained page extraction against all 406 unique URLs and preserve one evidence row per source entry, including source line and exact URL.
 - [x] Cross-review the exact 50-repository shortlist for path existence, vendor/runtime constraints, licence signals and unsupported count claims; keep unresolved paths unresolved rather than substituting similarly named projects.
 - [x] Document high-risk asset rights (Iconify collections, DiceBear styles, fonts, stock media, sound effects, textures and brand/logo sources) and distinguish site/API terms from individual asset licences.
-- [x] Classify the collection as a discovery inventory; retain the no-import/no-execution/no-deployment boundary.
+- [x] Classify the original collection as a discovery inventory; retain the no-import/no-execution/no-deployment boundary.
+- [x] Relevance-curate the active catalogue from 596 to 155 unique URLs, removing 441 URLs that do not materially contribute to ForgeKit while retaining reasoned row-level decisions and the original link audit evidence.
 - [x] Manually recheck all nine unclear page fetches and the Forge Icons not-found response. Record official sunsets (Dora, Specify), moved destinations (APCA), live/current evidence (Cosmos, WebPageTest, Park UI, Patterns.dev), surviving repository/package/listing evidence (Mono Icons, Automator) and the still-unconfirmed Forge Icons deployment in [the manual revalidation report](evidence/2026-12-19/UNCLEAR-URL-MANUAL-REVALIDATION.md) and source-aligned CSV. Preserve uncertainty where direct operational status could not be confirmed.
 - [ ] For selected adoption candidates only, perform separate immutable-version, licence, security, runtime-compatibility and task-quality review.
 - [x] Revisit the 10 paths that were unresolved in the first-pass review and verify the former owner-profile-only lead; the updated snapshot is 43 exact public repository pages confirmed and 7 exact supplied paths still unresolved. See `GITHUB-REPOSITORY-PATH-REVALIDATION.md`.
