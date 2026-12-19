@@ -6,24 +6,25 @@ The register consolidates every input row to one row per canonical URL/alias ide
 
 | Measure | Count |
 |---|---:|
-| Current source rows | 407 |
+| Current source rows (including two later starred-repository additions) | 409 |
 | Historical source rows | 190 |
-| Total original source rows | 597 |
-| **Unique canonical source records** | **594** |
-| Active catalogue sources | 146 |
-| Evidence-only / rejected sources | 448 |
+| Total register source rows | 599 |
+| **Unique canonical source records** | **596** |
+| Active catalogue sources | 149 |
+| Evidence-only / rejected sources | 447 |
 | Duplicate source occurrences consolidated | 3 |
 
-The earlier curation counted URL strings and reported 596. This register additionally normalises the Repomix trailing-slash variant and Promptfoo www/non-www alias, and combines the two Excalidraw occurrences. The resulting source identity count is **594 canonical records**. A retained disposition takes precedence when two alias rows conflict, while both original source-row decisions remain preserved in the manifests.
+The initial register contained 597 source rows and 594 canonical records. Subsequent additions from the starred-repository review added Onlook and MarkItDown as distinct rows; Repomix was re-assessed in its existing canonical row. The current register contains **599 source rows and 596 canonical records** after normalising the Repomix trailing-slash variant and Promptfoo www/non-www alias, and combining the two Excalidraw occurrences. A retained disposition takes precedence when two alias rows conflict, while both original source-row decisions remain preserved in the manifests.
 
 ## Relevance ratings
 
 | Rating | Count |
 |---|---:|
 | High (5/5) | 57 |
-| High (4/5) | 67 |
-| Medium (3/5) | 22 |
-| Low (1/5) | 448 |
+| High (4/5) | 69 |
+| Medium (3/5) | 23 |
+| Low–medium (2/5) | 2 |
+| Low (1/5) | 445 |
 
 - **High (5/5):** authoritative or directly relevant reference for an existing ForgeKit engineering, security, specification or quality baseline.
 - **High (4/5):** directly supports an identified ForgeKit lifecycle workflow without prescribing a technology.
@@ -37,9 +38,9 @@ Scores measure ForgeKit relevance, not source quality, security, popularity, mai
 | Decision | Count |
 |---|---:|
 | Adopt | 40 |
-| Adapt | 47 |
-| Monitor | 59 |
-| Reject | 448 |
+| Adapt | 50 |
+| Monitor | 61 |
+| Reject | 445 |
 
 - **Adopt:** linked/reference source only. Does not approve package, skill, asset, Action, API, MCP server or hosted-service integration.
 - **Adapt:** translate a transferable principle into ForgeKit-authored guidance/workflow; copying code or substantial text needs separate rights review.
@@ -68,7 +69,7 @@ Original supplied URLs remain in both pruning manifests and the register's `orig
 
 ## Licence, security, maintenance and compatibility gates
 
-Each row records licence, security/privacy, maintenance and compatibility status. Nine selected agent-workflow/skill-validation candidates have dated read-only technical reviews, but runtime benchmarks and integration tests remain pending. The remaining resources have not all undergone per-artifact technical audits; the register explicitly records what is pending rather than treating link verification as approval.
+Each row records licence, security/privacy, maintenance and compatibility status. Selected agent-workflow, security, design and starred-repository candidates have dated read-only technical reviews in batches 1–7. The full original 50-repository shortlist is not yet fully source-level verified; runtime benchmarks and integration tests remain pending. The remaining resources have not all undergone per-artifact technical audits; the register explicitly records what is pending rather than treating link verification as approval.
 
 **No third-party package, skill, Action, MCP server, account, runtime or hosted service is approved for executable integration by this assessment.** Before any actual adoption, complete the [resource evaluation record](../../../templates/resource-evaluation.md) and verify:
 
@@ -95,3 +96,10 @@ Unknown or pending gates block executable adoption. Keep candidates at **Monitor
 The live link audit initially checked 155 retained candidates. Nine URLs were subsequently removed from the active list because they did not pass direct unauthenticated access: GitHub Copilot MCP, its read-only endpoint, Cloudflare MCP, Context7 MCP, Bundlephobia, CSS-Tricks Almanac, Socket.dev, WebPageTest and Patterns.dev. The current catalogue therefore contains 146 publicly reachable URLs. See the [live link audit and access-gate reconciliation](RESOURCE-LINK-AUDIT.md) and [documentation reconciliation](RESOURCE-DOCUMENTATION-RECONCILIATION.md).
 
 This is a dated assessment snapshot, not continuous verification. Recheck quarterly and before each actual integration.
+
+
+## Current reconciliation addendum — 20 December 2026
+
+The current canonical register contains 599 source rows and 596 unique canonical records, with 149 active catalogue URLs and 447 evidence-only/rejected records. The original source snapshot and its historical row identities remain preserved; the two additional current-source rows are Onlook (active) and Microsoft MarkItDown (evidence-only). Repomix is an updated decision on an existing row.
+
+The seven dated technical review batches now cover 55 reviewed references across engineering, security, design and agent workflows. The 180-repository public GitHub Stars inventory has a separate row-level triage file. The original numbered 50-repository shortlist is still not fully source-level verified; see [the roadmap](../../REPOSITORY-ROADMAP.md) for remaining work. The most recent original-shortlist review is [batch 7](2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-07.md), which records eight accessible repositories and two exact unresolved 404 paths. No replacement was silently substituted and no third-party executable integration was approved.
