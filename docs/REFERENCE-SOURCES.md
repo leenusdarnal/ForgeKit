@@ -59,7 +59,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 ## Testing, verification and quality
 
-- [Can I Use](https://caniuse.com) — Browser support tables for web technologies.
+- [Can I Use](https://caniuse.com/) — Browser support tables for web technologies.
 - [Baseline Web Status](https://web.dev/baseline) — Cross-browser availability status for web features.
 - [Responsively App](https://responsively.app) — Open-source multi-screen browser for responsive testing.
 - [PageSpeed Insights](https://pagespeed.web.dev) — Google's Core Web Vitals and performance auditor.
