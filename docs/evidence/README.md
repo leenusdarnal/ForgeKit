@@ -24,7 +24,7 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 - [Legacy reference URL revalidation — 19 December 2026](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv) — 190 unique archive-only URLs checked in batches of 10; includes resolved destination, page title, evidence excerpt and non-page-result handling.
 
-- [Complete AI & Product Engineering resource collection](2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md) — owner-supplied source inventory.
+- [Original owner-supplied resource collection](2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md) — preserved as historical source evidence only; it is no longer published as a second resource-catalogue page. The maintained list is [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md).
 - [Complete resource link audit](2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) — 406 distinct URL extraction and cross-source research review.
 - [Resource link page-extraction CSV](2026-12-19/RESOURCE-LINK-AUDIT.csv) — 407 source rows, including duplicate occurrence traceability.
 - [Resource link deep-research CSV](2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv) — 340 source rows covering all 339 distinct non-GitHub URLs, classified by lifecycle, rights, hosted-service and description risks.
