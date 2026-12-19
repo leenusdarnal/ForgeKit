@@ -5,6 +5,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 ## Unreleased
 
 ### Added
+- Preserve the complete owner-supplied AI and product engineering resource collection (including all 50 numbered GitHub repositories and wider developer/design/engineering resources) with a companion evidence and portability audit; clearly distinguish source capture from verification and adoption approval.
 - Add a dated AI-learning and agent-skill resource audit, including identifiable repository candidates, portability criteria and security-review guidance; explicitly document that full 50-entry verification is blocked by generic placeholder URLs.
 - Add an optional OMGSkills discovery guide with read-only catalogue/MCP details, privacy boundaries and a review-before-import process.
 - Add focused reference pages for standards, security, agents, MCP and design, preserving the dated source assessments in the evidence archive.
