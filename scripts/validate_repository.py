@@ -75,6 +75,7 @@ REQUIRED_FILES = [
     "examples/end-to-end-project-lifecycle.md",
     "templates/project-brief.md",
     "templates/agent-instructions.md",
+    "templates/resource-evaluation.md",
     "templates/project-kickoff-prompt.md",
     "templates/project-plan.md",
     "templates/feature-spec.md",

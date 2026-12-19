@@ -6,10 +6,12 @@ import unittest
 from pathlib import Path
 
 from scripts.validate_repository import (
+    REQUIRED_FILES,
     REQUIRED_SKILLS,
     ValidationError,
     validate_agent_skill_mirrors,
     validate_agent_skill_references,
+    validate_required_files,
     validate_internal_markdown_links,
     validate_skill_frontmatter,
     validate_skill_sections,
@@ -612,6 +614,20 @@ class RepositoryConfigurationValidationTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValidationError, "full 40-character commit SHA"):
                 validate_workflow_action_pins(root)
+
+
+class RequiredFileValidationTests(unittest.TestCase):
+    def test_resource_evaluation_template_is_required(self) -> None:
+        self.assertIn("templates/resource-evaluation.md", REQUIRED_FILES)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for relative in REQUIRED_FILES:
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            (root / "templates" / "resource-evaluation.md").unlink()
+            with self.assertRaisesRegex(ValidationError, "templates/resource-evaluation.md"):
+                validate_required_files(root)
 
 
 if __name__ == "__main__":
