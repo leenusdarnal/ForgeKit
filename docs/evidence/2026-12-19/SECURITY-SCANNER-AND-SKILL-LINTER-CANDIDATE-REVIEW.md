@@ -110,7 +110,7 @@ For document linting, run the same ForgeKit-owned `SKILL.md` and `AGENTS.md` sam
 
 - [Razin repository](https://github.com/theinfosecguy/razin), [MIT licence](https://github.com/theinfosecguy/razin/blob/main/LICENSE), [PyPI 1.6.0](https://pypi.org/project/razin/1.6.0/), [detectors](https://theinfosecguy.github.io/razin/detectors), [CI gates](https://theinfosecguy.github.io/razin/ci-and-exit-codes), [sandbox verification](https://theinfosecguy.github.io/razin/sandbox-verification).
 - [NVIDIA SkillSpector repository](https://github.com/NVIDIA/SkillSpector), [Apache-2.0 licence](https://github.com/NVIDIA/SkillSpector/blob/main/LICENSE), [PyPI 2.14.0](https://pypi.org/project/skillspector/2.14.0/), [NVIDIA scanning guide](https://docs.nvidia.com/skills/scanning-agent-skills).
-- [agents-md-kit repository](https://github.com/reaatech/agents-md-kit), [MIT licence](https://github.com/reaatech/agents-md-kit/blob/main/LICENSE), [lint rules](https://github.com/reaatech/agents-md-kit/blob/main/docs/LINT_RULES.md), [npm linter package](https://www.npmjs.com/package/@reaateach/agents-markdown-linter).
+- [agents-md-kit repository](https://github.com/reaatech/agents-md-kit), [MIT licence](https://github.com/reaatech/agents-md-kit/blob/main/LICENSE), [lint rules](https://github.com/reaatech/agents-md-kit/blob/main/docs/LINT_RULES.md), [npm linter package](https://www.npmjs.com/package/@reaatech/agents-markdown-linter).
 - [Awesome Security Skills repository](https://github.com/Eyadkelleh/awesome-skills-security) and its [SecLists source](https://github.com/danielmiessler/SecLists).
 
 ---
