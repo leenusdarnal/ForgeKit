@@ -309,7 +309,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 
 ### Complete AI & Product Engineering resource collection — 19 December 2026
 
-- [x] Preserve the uploaded 494-line, 400+-link owner collection in `docs/evidence/2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`, including all five learning hubs, 50 canonical GitHub repository URLs, two bonus references, and wider tool/resource collections.
+- [x] Consolidate the uploaded 494-line, 400+-link owner collection into the canonical `docs/REFERENCE-SOURCES.md` catalogue, including the learning hubs, GitHub repository URLs, bonus references and wider tool/resource collections. The duplicate uploaded copy was removed after approval; audit evidence remains under `docs/evidence/2026-12-19/`.
 - [x] Correct the companion audit to use the actual numbered repositories and distinguish vendor-specific resources, discovery indexes, learning portals and executable skills.
 - [ ] Normalize the complete collection, resolve redirects and duplicates, and verify canonical ownership, current maintenance, licences and material claims for selected candidates.
 - [x] Complete the read-only source-level review of Razin 1.6.0, NVIDIA SkillSpector 2.14.0, SkillClash 0.1.0 (repository manifest), agents-md-kit 1.0.1 and the security-skill collection; record licensing, runtime, data-egress and adoption limitations in the dated evidence report.
@@ -329,7 +329,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [ ] For selected adoption candidates only, perform separate immutable-version, licence, security, runtime-compatibility and task-quality review.
 - [x] Revisit the 10 paths that were unresolved in the first-pass review and verify the former owner-profile-only lead; the updated snapshot is 43 exact public repository pages confirmed and 7 exact supplied paths still unresolved. See `GITHUB-REPOSITORY-PATH-REVALIDATION.md`.
 
-Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-LINK-AUDIT.csv`, `UNCLEAR-URL-MANUAL-REVALIDATION.md` and `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. No third-party skills or dependencies were installed or executed.
+Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-LINK-AUDIT.csv`, `UNCLEAR-URL-MANUAL-REVALIDATION.md` and `GITHUB-REPOSITORY-PATH-REVALIDATION.md`. No third-party skills or dependencies were installed or executed.
 
 
 ### Independent deep research of 339 non-GitHub links — 19 December 2026

@@ -14,7 +14,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - AI-agent operating instructions and cross-agent portability guidance.
 - A strict Make No Mistakes standard focused on evidence, careful changes, regression testing and honest reporting.
 - Five reusable agent skills: research, spec-driven development, debugging and verification, production review, and threat modelling.
-- Copy-ready templates for project briefs, agent instructions, specifications, decisions, verification, release and handover.
+- Copy-ready templates for project briefs, agent instructions, resource evaluations, specifications, decisions, verification, release and handover.
 - Guidance for technology selection, architecture, quality gates, security and software supply-chain practices.
 - Optional MCP integration guidance. No provider, account, runtime or paid service is required.
 
@@ -66,6 +66,7 @@ Read the [Product Charter](docs/PRODUCT-CHARTER.md) for the product purpose, bou
 - [Worked end-to-end example](examples/end-to-end-project-lifecycle.md)
 - [Project kickoff prompt](templates/project-kickoff-prompt.md)
 - [Project brief template](templates/project-brief.md)
+- [Resource evaluation record](templates/resource-evaluation.md)
 - [Release checklist](templates/release-checklist.md)
 - [Project handover template](templates/project-handover.md)
 - [Maintenance review template](templates/maintenance-review.md)

@@ -15,13 +15,16 @@ These are historical repository-inspection reports, not proof of native skill lo
 - [Claude inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-CLAUDE-REPORT.md)
 - [GitHub Copilot inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-COPILOT-REPORT.md)
 
-## Reference catalogue history
+## Canonical resource catalogue
 
-- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The maintained entry point is [REFERENCE-SOURCES.md](../REFERENCE-SOURCES.md), which links to the five original focused topic catalogues and the separately dated Animation and Motion review.
+- [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) is the single maintained resource list for current and legacy references, with each source classified, its audit status recorded and ForgeKit fit/caveats summarised.
+- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md) is preserved as historical source evidence. The current catalogue carries forward 190 archive-only canonical URLs. Their page rechecks were completed in 20 batches and are recorded in [the legacy reference link revalidation CSV](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv). Two formatting variants were normalised and deduplicated.
 
 ## Complete AI and product engineering resource audit — 19 December 2026
 
-- [Complete AI & Product Engineering resource collection](2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md) — owner-supplied source inventory.
+- [Legacy reference URL revalidation — 19 December 2026](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv) — 190 unique archive-only URLs checked in batches of 10; includes resolved destination, page title, evidence excerpt and non-page-result handling.
+
+- The original owner-supplied resource collection has been consolidated into the [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md). The duplicate source copy was removed after approval; dated audit reports and CSV evidence remain available in this directory.
 - [Complete resource link audit](2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) — 406 distinct URL extraction and cross-source research review.
 - [Resource link page-extraction CSV](2026-12-19/RESOURCE-LINK-AUDIT.csv) — 407 source rows, including duplicate occurrence traceability.
 - [Resource link deep-research CSV](2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv) — 340 source rows covering all 339 distinct non-GitHub URLs, classified by lifecycle, rights, hosted-service and description risks.

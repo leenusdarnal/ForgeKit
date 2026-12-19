@@ -29,7 +29,7 @@ The companion audit found 407 source entries, 406 distinct URLs, 329 hostnames a
 
 The uploaded source file now provides the canonical owner-supplied list with all 50 repository URLs, numbered entries, category groupings and original descriptions:
 
-[Complete AI & Product Engineering Resources — source collection](COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md#50-agent-agnostic-github-repos-for-building-better-products).
+[ForgeKit Resource Catalogue](../../REFERENCE-SOURCES.md), including the consolidated GitHub repository and engineering-resource entries.
 
 The 50 entries are grouped as follows:
 
@@ -107,7 +107,7 @@ Before adopting any external skill, record:
 
 ## 6. Source links and evidence boundaries
 
-The complete owner-supplied resource collection is preserved at [COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md](COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md). It retains the original resource descriptions and URLs; inclusion means collected for review, not verified, endorsed or approved for adoption.
+The owner-supplied resource collection was consolidated into the [ForgeKit Resource Catalogue](../../REFERENCE-SOURCES.md). Inclusion means collected for review, not verified, endorsed or approved for adoption. The dated link-audit CSV and reports preserve verification evidence and unresolved cases.
 
 Primary resource pages and repositories:
 
@@ -124,7 +124,7 @@ Repository counts, feature counts, compatibility matrices and marketing claims c
 
 The broader link audit now provides a row for every unique URL. It classifies page fetch outcomes as accessible, unclear or not-found, but explicitly does not certify licensing, pricing, security or runtime compatibility. See [the full report](COMPLETE-RESOURCE-LINK-AUDIT.md) and [the per-source CSV](RESOURCE-LINK-AUDIT.csv) for details.
 
-The complete owner-supplied collection is now preserved in `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. It includes the five learning hubs, all 50 numbered GitHub repositories with canonical URLs, two bonus references, and the wider collections of developer/design tools and engineering/SaaS resources. This is source preservation, not a certification of every URL or claim. Next steps are to normalize links, identify duplicates and redirects, and review selected candidates for canonical ownership, archived/fork status, licence, maintenance, security and agent-host compatibility.
+The owner-supplied collection has been consolidated into `docs/REFERENCE-SOURCES.md`, including the learning hubs, GitHub repositories, bonus references and wider developer/design and engineering/SaaS resources. This catalogue is not a certification of every URL or claim. The dated audit CSVs and reports record normalized links, duplicates, redirects, unresolved paths and evidence reviewed for ownership, maintenance and adoption suitability.
 
 No external skill was installed, executed, copied into ForgeKit, or added as a dependency during this review.
 

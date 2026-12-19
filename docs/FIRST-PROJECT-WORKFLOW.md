@@ -11,7 +11,7 @@ The time is a planning aid, not a service-level promise. Actual effort depends o
 - Create or inspect the repository.
 - Read its README, instructions, source tree, dependency manifests, tests, scripts, CI and recent changes.
 - Copy and complete [Project Brief](../templates/project-brief.md).
-- Record confirmed facts separately from assumptions and open questions.
+- Record confirmed facts separately from assumptions and open questions. For a third-party dependency, hosted service, agent skill, API or MCP integration that may actually be adopted, use the optional [Resource Evaluation Record](../templates/resource-evaluation.md) to check its exact source, licence, maintenance, permissions, data flow and cost.
 
 **Output:** an agreed problem, users, outcomes, scope, non-goals and constraints.
 
@@ -75,6 +75,7 @@ Before release, use the [Release Checklist](../templates/release-checklist.md). 
 | Artifact | Use it when | Minimum useful output |
 |---|---|---|
 | Project Brief | Starting a project or resetting unclear scope | Problem, users, outcomes, non-goals, constraints |
+| Resource Evaluation Record | Considering a third-party dependency, hosted tool, skill, API or MCP server | Exact source/version, project fit, licence, data handling, permissions, cost, pilot evidence and rollback |
 | Agent Instructions | Setting up an agent in a repository | Rules, tools, approvals, definition of done |
 | Project Kickoff Prompt | Starting work with the agent | Inspection, questions, proposal and plan |
 | Feature Specification | A feature has meaningful behavior or risk | Requirements, edge cases, acceptance criteria |
