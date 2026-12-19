@@ -327,3 +327,14 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [ ] Revisit the 10 exact repository paths that remain unresolved and the one owner-profile-only lead when canonical owner/repository evidence becomes available.
 
 Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-LINK-AUDIT.csv` and `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. No third-party skills or dependencies were installed or executed.
+
+
+### Independent deep research of 339 non-GitHub links — 19 December 2026
+
+- [x] Complete an independent 339-URL deep-research pass and join every result to its exact source URL and original source line.
+- [x] Preserve all 339 non-GitHub URL findings in `RESOURCE-LINK-DEEP-RESEARCH.csv`, retaining the repeated Excalidraw source row while maintaining 339 unique URL findings.
+- [x] Classify the research without overlap: 38 high-priority findings, 191 licence/asset-rights flags, 40 paid/hosted-service flags, 31 misclassification/misdescription findings and 39 status/redirect anomalies.
+- [x] Add lifecycle findings for acquired, renamed, retired, winding-down and redirected products; distinguish unrelated destinations from uncertain network failures.
+- [x] Record the boundary that deep research is not legal clearance, security certification, or runtime verification; recheck changing terms before adoption.
+
+Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md` and `docs/evidence/2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv`.
