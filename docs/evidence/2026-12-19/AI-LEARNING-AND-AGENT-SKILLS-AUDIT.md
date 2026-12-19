@@ -2,12 +2,12 @@
 
 **Review date:** 19 December 2026  
 **Scope:** Five learning/discovery resources and the owner-supplied list described as 50 agent-agnostic GitHub repositories.  
-**Status:** Partial verification. This document records identifiable candidates and evaluation guidance; it does not certify the full 50-entry list.
+**Status:** Complete source capture; partial technical verification. The full owner-supplied collection, including all 50 canonical repository URLs and wider resource lists, is preserved in the accompanying source inventory. Repository-by-repository licence, maintenance, security and compatibility verification remains incomplete.
 
 ## Executive findings
 
 1. The five non-repository resources are learning, discovery or inspiration destinations. They are not interchangeable with executable Agent Skills.
-2. The 50-entry list cannot be fully audited from the supplied material because every repository hyperlink resolved only to the generic `https://github.com` homepage. Names/descriptions alone do not reliably identify every repository.
+2. The uploaded source file supplies all 50 numbered repositories with canonical owner/repository URLs, plus bonus specifications/directories and wider collections of tools and learning resources. Capturing the source list is not the same as independently verifying every link, claim or repository.
 3. "Agent-agnostic" must be evaluated at the implementation level. A skill may use the portable Agent Skills directory/metadata convention while still depending on one host's hooks, slash commands, agent definitions, MCP configuration, scripts, tool names or environment.
 4. No resource in this review is approved for wholesale import. Repository discovery is not adoption approval; skill-level provenance, licence, security, maintenance and task-fit review remain mandatory.
 
@@ -21,34 +21,45 @@
 | [GitHub AI Skills topic](https://github.com/topics/ai-skills) | Community discovery index | Find candidate repositories for later evaluation | Topic assignment is not curation, security review, maintenance evidence or licence approval. Counts are dynamic and should not be treated as a stable metric. |
 | [Google Skills](https://www.skills.google/) | Google learning platform with courses, labs and badges | Structured learning and hands-on training | Not a general-purpose open agent-skill directory. |
 
-## 2. Identifiable repository candidates from the supplied descriptions
+## 2. Complete 50-repository list and candidate assessment
 
-The following are identifiable candidates with sufficiently strong name/description correspondence to justify a targeted review. This is **not** a claim that all 50 original entries have been identified or that these repositories are approved.
+The uploaded source file now provides the canonical owner-supplied list with all 50 repository URLs, numbered entries, category groupings and original descriptions:
 
-| Candidate | Likely role | ForgeKit assessment |
+[Complete AI & Product Engineering Resources — source collection](COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md#50-agent-agnostic-github-repos-for-building-better-products).
+
+The 50 entries are grouped as follows:
+
+| Category | Entries | Review interpretation |
+|---|---:|---|
+| Product Strategy, Discovery & Specs | 1–7 | Product-management methods, discovery, PRDs, market research and marketing workflows. |
+| UI/UX Design, Design Systems & Frontend Polish | 8–20 | Design references, UX heuristics, design tokens, interface craft and frontend review. |
+| Software Engineering Workflows & Architecture | 21–34 | Planning, engineering lifecycle, architecture, implementation and review skills. |
+| QA Testing, Security & Cloud Deployment | 35–43 | Test-framework guidance, security review and vendor/platform-specific deployment skills. |
+| Cross-Agent Directories, CLIs & Linters | 44–50 | Skill discovery/distribution, collection indexes, metadata validation and collision analysis. |
+
+### Selected candidates for deeper evaluation
+
+These are candidates for a separate evidence-based review, not adoption recommendations:
+
+| Candidate | Why it merits review | Important boundary |
 |---|---|---|
-| [product-on-purpose/pm-skills](https://github.com/product-on-purpose/pm-skills) | Product-management skills and workflows | Relevant to discovery/specification. Treat advertised skill, workflow and subagent counts as upstream claims; inspect individual skills and overlap before considering adoption. |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | UI/UX guidance and design-system reference | Relevant to frontend design. Correct the supplied count interpretation: the reported 194 refers to palettes/reasoning profiles, not 194 product archetypes. Validate output quality with representative projects. |
-| [plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills) | UI/UX agent skills and design-system material | Relevant candidate; advertised counts (including skills, systems and gates) are project claims, not independent quality evidence. Test gates against known defects and false positives/negatives. |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Design vocabulary, critique and UI polish | Already covered in ForgeKit's design reference catalogue. Avoid duplicate entries; use as an optional design-review reference, not an accessibility certification. |
-| [uxuiprinciples/agent-skills](https://github.com/uxuiprinciples/agent-skills) | UX principles packaged for agents | Candidate for design heuristics. Distinguish free basic skills from paid/enriched API or library access and verify current terms before use. |
-| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Vercel-authored web and framework guidance | Already represented in ForgeKit's agent reference catalogue. Vendor-specific; selectively relevant to Vercel/React/Next.js contexts. |
-| [obra/superpowers](https://github.com/obra/superpowers) | Opinionated software-development workflow and skills | Candidate for planning, TDD and review workflow comparison. Do not impose its methodology over ForgeKit's existing lifecycle; inspect hooks, plugins and host-specific behavior. |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Engineering workflow and quality skills | Candidate for selective workflow comparison. Inspect each skill and scripts; avoid wholesale overlap with canonical ForgeKit guidance. |
-| [anthropics/skills](https://github.com/anthropics/skills) | Anthropic's public skill examples and collection | Useful as a reference implementation, but attribute it to Anthropic and do not describe it as an OpenAI or universal vendor-neutral collection. Individual skills may have different licences and dependencies. |
-| [cisco-ai-defense/skill-scanner](https://github.com/cisco-ai-defense/skill-scanner) | Static/security scanning for agent skills | High-priority evaluation candidate. Treat as best-effort detection, not a security certificate; false negatives and false positives require human review and independent fixtures. |
-| [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) | Google Gemini API/SDK-oriented skills | Vendor-specific reference; useful only where Gemini workflows are in scope. |
-| [cloudflare/skills](https://github.com/cloudflare/skills) | Cloudflare Workers and developer-platform skills | Vendor-specific reference; selectively relevant to Cloudflare deployments and APIs. |
-| [microsoft/skills](https://github.com/microsoft/skills) | Microsoft/Azure-oriented skills, agents and instruction templates | Vendor-specific and described as work in progress; verify each skill's current state and supported environment. |
-| [vercel-labs/skills](https://github.com/vercel-labs/skills) | CLI for finding/installing/updating skills across coding-agent hosts | Cross-host distribution utility, not proof that every installed skill is portable or safe. Review lockfile behavior, source pinning and install scope. |
-| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Aggregated skill directory/collection | Discovery only. A large count is not evidence of uniqueness, quality, safety or uniform licensing; upstream skill licences remain applicable. |
-| [Swival/skillscheck](https://github.com/Swival/skillscheck) | Agent-skill metadata/specification linter | High-priority evaluation candidate for format and repository hygiene. A clean lint result cannot establish semantic correctness or runtime safety. |
-| [luisalima/skills-lock](https://github.com/luisalima/skills-lock) | Commit/content-hash pinning for installed skills | Candidate reproducibility control. Distinct from the Vercel skills CLI's own lockfile functionality; compare both rather than conflating them. |
+| [product-on-purpose/pm-skills](https://github.com/product-on-purpose/pm-skills), [phuryn/pm-skills](https://github.com/phuryn/pm-skills), [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | Product discovery, strategy, PRD and requirements workflows. | Compare overlap, output quality and methodology; do not adopt duplicate skill sets wholesale. |
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) and [anthropics/skills](https://github.com/anthropics/skills) | Official Anthropic examples for knowledge work and skill authoring. | Vendor-authored reference material, not a neutral standard or OpenAI collection. Inspect licence and host-specific assumptions per item. |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | UI/UX guidance, design systems, critique and interface-quality checks. | Treat counts and gate claims as upstream claims; test against known-good and deliberately flawed interfaces. |
+| [google-labs-code/design-md](https://github.com/google-labs-code/design-md) and [vercel-labs/web-design-guidelines](https://github.com/vercel-labs/web-design-guidelines) | Design specification conventions and frontend review guidance. | Check framework, host and vendor assumptions before calling the workflows portable. |
+| [obra/superpowers](https://github.com/obra/superpowers), [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [garrytan/gstack](https://github.com/garrytan/gstack), [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) | Planning, engineering lifecycle, review and developer workflow candidates. | Compare against ForgeKit's existing lifecycle; inspect scripts, permissions, commands and overlap. |
+| [testmu-ai/vitest-skill](https://github.com/testmu-ai/vitest-skill), [testmu-ai/cypress-skill](https://github.com/testmu-ai/cypress-skill), [testmu-ai/flutter-testing-skill](https://github.com/testmu-ai/flutter-testing-skill) | Framework-specific testing assistance. | These are framework-specific, not universal testing skills; validate generated tests and failure detection. |
+| [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector), [theinfosecguy/razin](https://github.com/theinfosecguy/razin), [Eyadkelleh/awesome-skills-security](https://github.com/Eyadkelleh/awesome-skills-security) | Security-oriented skill scanning, static analysis and defensive testing references. | Treat scanners as best-effort; benchmark false positives/negatives and review code manually. |
+| [google/skills](https://github.com/google/skills), [cloudflare/agents-sdk](https://github.com/cloudflare/agents-sdk), [microsoft/skills](https://github.com/microsoft/skills), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Official platform-specific development guidance. | Vendor-specific by design; useful selectively, but not agent-neutral merely because a skill file is portable. |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills), [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills), [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills), [appssemble/awesome-skill-md](https://github.com/appssemble/awesome-skill-md) | Discovery and distribution indexes/CLIs. | Aggregation does not verify safety, licence, uniqueness, quality or ongoing maintenance. |
+| [reaatech/agents-md-kit](https://github.com/reaatech/agents-md-kit), [iamtatenda/skillclash](https://github.com/iamtatenda/skillclash) | Metadata linting, scaffolding and skill-collision analysis. | Validate against fixtures; a clean lint result does not establish semantic correctness or runtime safety. |
 
-### Candidate identification caveat
+The source collection also includes two bonus resources outside the 50-repository count: the [Agent Skills specification](https://agentskills.io) and [AgenticSkills directory](https://agenticskills.io). They are separately labelled in the source file and are not counted as entries 1–50.
 
-Several other entries in the original list remain unresolved because the source links were generic placeholders. Do not infer repository identity from approximate descriptions, star counts or search-result similarity. The original numbered list and its category boundaries should be retained when the owner supplies canonical URLs, so each of the 50 entries can be mapped without silently substituting a different project.
+**Correction to the earlier draft:** the source file contains canonical repository URLs. Earlier tentative substitutions such as `cisco-ai-defense/skill-scanner`, `Swival/skillscheck` and `luisalima/skills-lock` are not entries in the supplied 50-repository list. They must not be represented as replacements for the owner's numbered entries. Any separately researched supplemental candidate must be labelled as such.
 
+**Claim validation:** the source describes UI UX Pro Max as having 194 product archetypes. The prior research found that the 194 figure refers to palettes/reasoning profiles, not product archetypes. Counts and feature claims throughout the source collection remain upstream claims until checked against the relevant repository revision and independently tested.
+ 
 ## 3. Portability: format compatibility is not agent neutrality
 
 Evaluate these separately:
@@ -84,13 +95,15 @@ Before adopting any external skill, record:
 | Workstream | Disposition | Reason |
 |---|---|---|
 | Add a dated, documentation-only audit | Proceed | Preserves verified findings and limitations without importing external code. |
-| Canonicalize all 50 URLs and deduplicate | Blocked on source data | Generic homepage links prevent reliable mapping. |
+| Preserve all 50 canonical repository URLs and deduplicate | Source capture complete; normalization/duplicate audit pending | All numbered entries and URLs are now available in the source inventory. |
 | Evaluate Cisco Skill Scanner and skillscheck | Candidate for a separate isolated, read-only assessment | Potentially useful controls; first establish version, threat coverage, false-positive/negative behavior and reproducibility. |
 | Compare skills-lock and Vercel skills CLI pinning | Candidate research | Reproducibility matters, but lockfiles do not audit content. |
 | Import third-party skills or add runtime dependencies | Not approved | Requires separate per-skill provenance, licence, security, quality and owner review. |
 | Start five-skill scored trials, developer pilot or Claude trial | Deferred | Existing owner decision remains in force; this resource review does not authorize those activities. |
 
 ## 6. Source links and evidence boundaries
+
+The complete owner-supplied resource collection is preserved at [COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md](COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md). It retains the original resource descriptions and URLs; inclusion means collected for review, not verified, endorsed or approved for adoption.
 
 Primary resource pages and repositories:
 
@@ -105,6 +118,6 @@ Repository counts, feature counts, compatibility matrices and marketing claims c
 
 ## 7. Review limitations and next action
 
-This review does not claim a complete 50-repository audit. The supplied list contained 50 generic `https://github.com` hyperlinks rather than 50 canonical repository URLs. The next review step is to obtain the exact owner/repository URL for each numbered entry, then resolve redirects, canonical ownership, duplicates, archived/fork status, licence, maintenance and agent-host compatibility.
+The complete owner-supplied collection is now preserved in `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. It includes the five learning hubs, all 50 numbered GitHub repositories with canonical URLs, two bonus references, and the wider collections of developer/design tools and engineering/SaaS resources. This is source preservation, not a certification of every URL or claim. Next steps are to normalize links, identify duplicates and redirects, and review selected candidates for canonical ownership, archived/fork status, licence, maintenance, security and agent-host compatibility.
 
 No external skill was installed, executed, copied into ForgeKit, or added as a dependency during this review.
