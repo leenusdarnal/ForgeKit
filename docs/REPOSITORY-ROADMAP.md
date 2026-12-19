@@ -293,3 +293,13 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Merge [PR #102](https://github.com/leenusdarnal/ForgeKit/pull/102) after exact-head verification. ForgeKit CI and Site CI both passed on PR head `55d3651108ad84fb3f05d08ca269ed7d0cc18199693c5129ad37881c93ed1c78`; Site CI included unit tests, Svelte/TypeScript, production build and all Playwright browser, keyboard and accessibility checks. Squash merge: `8403cebf8ec9ca714b40b9f6088efdbc84466b06bc2f10b719bdb5c00388f345`.
 
 **Decision:** these additions are discovery and evaluation guidance only. They do not change ForgeKit's guide-first scope, approve third-party dependencies or skills, authorize a release, or trigger GitHub Pages publication.
+
+
+### AI learning and agent-skill resource review — 19 December 2026
+
+- [x] Classify the five supplied learning/discovery resources separately from executable Agent Skills and record their appropriate ForgeKit use in the [dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md).
+- [x] Identify the repository candidates that could be mapped reliably from the supplied descriptions; document vendor specificity, upstream count claims, security/linting candidates, portability dimensions and non-adoption safeguards.
+- [ ] Complete the resource-by-resource audit of all 50 numbered repositories after receiving canonical owner/repository URLs. The supplied hyperlinks were generic `https://github.com` placeholders; do not infer missing repository identities.
+- [ ] Separately evaluate security scanner and skill-lint candidates with version-pinned, synthetic fixtures before recommending any integration. No skill import, execution, dependency or CI gate is approved by this review.
+
+**Decision:** documentation-only discovery review. Existing deferrals for scored agent trials, developer adoption sessions and Claude remain unchanged.
