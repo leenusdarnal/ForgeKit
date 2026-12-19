@@ -8,6 +8,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 - Add an optional OMGSkills discovery guide with read-only catalogue/MCP details, privacy boundaries and a review-before-import process.
 - Add focused reference pages for standards, security, agents, MCP and design, preserving the dated source assessments in the evidence archive.
 - Add an animation and motion tooling catalogue with a dated review of 14 repositories, separating agent skills, component sources, libraries and specialist media tools.
+- Add a focused review of eight AI design resources, distinguishing Agent Skills from React components and hosted MCP services; document licence, release, privacy, hook and asset-use caveats.
 - Add agent instruction/skill compatibility guidance and byte-identical skill mirrors for supported Codex and GitHub Copilot paths.
 - Add a 1200×630 social-preview image and route-level metadata/browser checks.
 - Add sitemap `lastmod` values only for explicitly dated content.
@@ -25,5 +26,5 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 - Preserve the distinction between public catalogue data and private user-owned skill collections.
 
 ### Notes
-- This section records user-visible changes merged or under development since the most recent release. Entries become part of the published release history only when included in a dated version heading and corresponding release.
+- This section records user-visible changes to be included in a future release. Entries become part of the published release history only when included in a dated version heading and corresponding release.
 - No formal ForgeKit version or release tag has been created by this entry.
