@@ -4,9 +4,6 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 
 ## Unreleased
 
-### Changed
-- Prune nine inaccessible resource URLs from the active ForgeKit catalogue; retain their source and audit records as evidence-only. Reconcile the active catalogue to 146 public HTTP 2xx references and update the source register, pruning manifests, documentation index, roadmap and repeatable link-audit gate.
-
 ### Added
 - Add independent deep research for all 339 distinct non-GitHub URLs, with a 340-row source-aligned research CSV covering lifecycle changes, hosted-service terms, licensing, misclassification and status/redirect anomalies.
 - Add a full source-constrained audit of 406 unique links from the owner-supplied 407-entry AI/product/engineering collection, with a per-row evidence CSV, GitHub shortlist cross-review, asset-licensing cautions and explicit non-adoption boundaries.
@@ -28,6 +25,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 
 ### Changed
 
+- Prune nine inaccessible resource URLs from the active ForgeKit catalogue; retain their source and audit records as evidence-only. Reconcile the active catalogue to 146 public HTTP 2xx references and update the source register, pruning manifests, documentation index, roadmap and repeatable link-audit gate.
 - Correct the GitHub Pages deployment guide to match the manual-only `workflow_dispatch` workflow; remove obsolete automatic-push deployment instructions and record the deployment-control correction.
 - Reorganize historical audit and cross-agent reports under `docs/evidence/`, retaining compatibility stubs for older paths.
 - Improve skill metadata validation, repository dependency maintenance and documentation-site build configuration.
