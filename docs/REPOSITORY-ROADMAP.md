@@ -293,3 +293,48 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Merge [PR #102](https://github.com/leenusdarnal/ForgeKit/pull/102) after exact-head verification. ForgeKit CI and Site CI both passed on PR head `55d3651108ad84fb3f05d08ca269ed7d0cc18199693c5129ad37881c93ed1c78`; Site CI included unit tests, Svelte/TypeScript, production build and all Playwright browser, keyboard and accessibility checks. Squash merge: `8403cebf8ec9ca714b40b9f6088efdbc84466b06bc2f10b719bdb5c00388f345`.
 
 **Decision:** these additions are discovery and evaluation guidance only. They do not change ForgeKit's guide-first scope, approve third-party dependencies or skills, authorize a release, or trigger GitHub Pages publication.
+
+
+### AI learning and agent-skill resource review — 19 December 2026
+
+- [x] Classify the five supplied learning/discovery resources separately from executable Agent Skills and record their appropriate ForgeKit use in the [dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md).
+- [x] Preserve and classify the complete owner-supplied 50-entry repository list, including its canonical owner/repository URLs, original descriptions and category groupings; document vendor specificity, upstream count claims, security/linting candidates, portability dimensions and non-adoption safeguards.
+- [ ] Complete resource-by-resource technical verification of all 50 numbered repositories. Canonical owner/repository URLs and original descriptions are now captured in the source inventory; reconcile each exact destination, current/archived/fork status, maintenance, licence, dependencies/security and agent-host compatibility. The research record identifies 39 exact public repository pages, one owner-profile-only lead and 10 unresolved exact paths; resolve these against the supplied source URLs and do not guess substitute identities.
+- [ ] Separately evaluate security scanner and skill-lint candidates with version-pinned, synthetic fixtures before recommending any integration. No skill import, execution, dependency or CI gate is approved by this review.
+
+**Decision:** documentation-only discovery review. Existing deferrals for scored agent trials, developer adoption sessions and Claude remain unchanged.
+
+
+### Complete AI & Product Engineering resource collection — 19 December 2026
+
+- [x] Preserve the uploaded 494-line, 400+-link owner collection in `docs/evidence/2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`, including all five learning hubs, 50 canonical GitHub repository URLs, two bonus references, and wider tool/resource collections.
+- [x] Correct the companion audit to use the actual numbered repositories and distinguish vendor-specific resources, discovery indexes, learning portals and executable skills.
+- [ ] Normalize the complete collection, resolve redirects and duplicates, and verify canonical ownership, current maintenance, licences and material claims for selected candidates.
+- [ ] Run isolated, fixture-based assessment of selected skill scanners/linters before considering any optional integration. No skills, packages or MCP servers are approved or installed by this documentation PR.
+
+**Scope:** source preservation and documentation only. The 400+ resource collection is not a blanket endorsement, compatibility certification or adoption list.
+
+
+### Complete resource link audit — 19 December 2026
+
+- [x] Inventory all 407 owner-supplied resource rows and deduplicate to 406 unique URLs; retain the duplicated Excalidraw row in the source inventory.
+- [x] Run source-constrained page extraction against all 406 unique URLs and preserve one evidence row per source entry, including source line and exact URL.
+- [x] Cross-review the exact 50-repository shortlist for path existence, vendor/runtime constraints, licence signals and unsupported count claims; keep unresolved paths unresolved rather than substituting similarly named projects.
+- [x] Document high-risk asset rights (Iconify collections, DiceBear styles, fonts, stock media, sound effects, textures and brand/logo sources) and distinguish site/API terms from individual asset licences.
+- [x] Classify the collection as a discovery inventory; retain the no-import/no-execution/no-deployment boundary.
+- [ ] Recheck the nine unclear page fetches and the Forge Icons not-found response with manual/browser verification before marking any entry broken or retired.
+- [ ] For selected adoption candidates only, perform separate immutable-version, licence, security, runtime-compatibility and task-quality review.
+- [ ] Revisit the 10 exact repository paths that remain unresolved and the one owner-profile-only lead when canonical owner/repository evidence becomes available.
+
+Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-LINK-AUDIT.csv` and `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. No third-party skills or dependencies were installed or executed.
+
+
+### Independent deep research of 339 non-GitHub links — 19 December 2026
+
+- [x] Complete an independent 339-URL deep-research pass and join every result to its exact source URL and original source line.
+- [x] Preserve all 339 non-GitHub URL findings in `RESOURCE-LINK-DEEP-RESEARCH.csv`, retaining the repeated Excalidraw source row while maintaining 339 unique URL findings.
+- [x] Classify the research without overlap: 38 high-priority findings, 191 licence/asset-rights flags, 40 paid/hosted-service flags, 31 misclassification/misdescription findings and 39 status/redirect anomalies.
+- [x] Add lifecycle findings for acquired, renamed, retired, winding-down and redirected products; distinguish unrelated destinations from uncertain network failures.
+- [x] Record the boundary that deep research is not legal clearance, security certification, or runtime verification; recheck changing terms before adoption.
+
+Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md` and `docs/evidence/2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv`.

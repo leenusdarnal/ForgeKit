@@ -13,6 +13,12 @@ This is the concise entry point to ForgeKit's external reference catalogue. Topi
 | [Design, accessibility and visualization](https://leenusdarnal.github.io/ForgeKit/guides/reference-design/) | Interface design, accessibility, diagrams, charts and performance tooling. |
 | [Animation and motion](https://leenusdarnal.github.io/ForgeKit/guides/reference-animation/) | Web UI motion, agent-facing components, programmatic video, 2D/3D graphics and animation-output tools. |
 
+## Latest owner-supplied collection — 19 December 2026
+
+The [Complete Resource Link Audit](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) analyses the complete 407-entry collection and links to two evidence registers: a [407-row page-extraction CSV](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-19/RESOURCE-LINK-AUDIT.csv) and a [340-row independent deep-research CSV](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv) covering 339 distinct non-GitHub URLs. It records page extraction, repository-path caveats, agent compatibility, lifecycle changes, SaaS terms and per-asset licensing risks. The audit is a discovery review, not a blanket licence, security or compatibility certification.
+
+The [Complete AI & Product Engineering Resources collection](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md) preserves five learning hubs, 50 numbered GitHub repositories, two bonus agent-skill references, and wider collections of developer/design tools and engineering/SaaS resources. Its companion [AI learning and agent-skills audit](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md) classifies the sources and records adoption boundaries. The inventory is owner-supplied source material; inclusion is not verification or approval.
+
 ## Complete historical catalogue
 
 The original owner-shared lists, official references, resource-by-resource reviews, BuildLadder/Ratchet assessment, and dated audit notes are preserved in the [complete reference catalogue archive](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The five original topic pages reproduce the 75 resource-level assessments from the 14 December 2026 review without changing their status or adoption caveats. The [Animation and Motion](https://leenusdarnal.github.io/ForgeKit/guides/reference-animation/) page is a separate 19 December 2026 review of 14 repositories from an owner-shared X post; it does not amend those historical assessments or approve dependencies.
@@ -200,3 +206,8 @@ The headings below preserve the former section anchors so existing links continu
 ## 13. Owner-shared animation tooling — review 19 December 2026
 
 The X post is treated as a discovery input only. The linked upstream repositories were checked for documented purpose, agent-related capabilities, licence signals and last-push metadata. See the [dated animation repository review](evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md) and the maintained [Animation and Motion Tooling catalogue](references/ANIMATION.md). No package, skill or MCP server was installed or approved.
+
+
+## 10. AI learning and agent-skill resource review — 19 December 2026
+
+[Open the dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md). This review classifies five AI-learning/discovery resources and analyses the complete owner-supplied 50-entry repository list, whose canonical owner/repository URLs are preserved in the source collection. Source capture and category mapping are complete; repository-by-repository verification of current status, licensing, maintenance, security and agent compatibility remains incomplete. No third-party skills or dependencies were adopted.
