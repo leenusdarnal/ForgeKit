@@ -16,12 +16,12 @@ class ResourceSourceAssessmentTests(unittest.TestCase):
   self.assertEqual(sum(int(r["duplicate_occurrences"]) for r in self.rows),597)
   self.assertEqual(sum(int(r["duplicate_occurrences"])>1 for r in self.rows),3)
  def test_all_sources_have_rating_and_decision(self):
-  self.assertTrue(all(r["relevance_rating"] in {"High (5/5)","High (4/5)","Medium (3/5)","Low (1/5)"} for r in self.rows))
+  self.assertTrue(all(r["relevance_rating"] in {"High (5/5)","High (4/5)","Medium (3/5)","Low–medium (2/5)","Low (1/5)"} for r in self.rows))
   self.assertTrue(all(r["decision"] in {"Adopt","Adapt","Monitor","Reject"} for r in self.rows))
   self.assertTrue(all(r["relevance_rationale"] and r["decision_rationale"] for r in self.rows))
  def test_active_sources_have_mappings(self):
   active=[r for r in self.rows if r["catalogue_status"]=="active"]
-  self.assertEqual(len(active),146)
+  self.assertEqual(len(active),147)
   self.assertTrue(all(r["feature_workflow_mapping"] and r["source_specific_contribution"] and r["engineering_improvement"] for r in active))
   self.assertTrue(all("NOT APPROVED" in r["integration_status"] for r in active))
  def test_active_sources_pass_public_access_gate(self):
@@ -30,17 +30,20 @@ class ResourceSourceAssessmentTests(unittest.TestCase):
   self.assertTrue(all(200 <= int(r["live_http_status"]) < 300 for r in active))
  def test_evidence_only_sources_are_rejected(self):
   removed=[r for r in self.rows if r["catalogue_status"]=="evidence-only"]
-  self.assertEqual(len(removed),448)
-  self.assertTrue(all(r["decision"]=="Reject" for r in removed))
+  self.assertEqual(len(removed),447)
+  self.assertTrue(all(r["decision"] in {"Reject","Monitor"} for r in removed))
+  self.assertTrue(all(r["decision"]!="Monitor" or "evidence-only" in r["decision_scope"].lower() for r in removed))
  def test_active_catalogue_exactly_matches_register(self):
   active={r["source_url"] for r in self.rows if r["catalogue_status"]=="active"}
-  self.assertEqual(len(self.urls),146)
+  self.assertEqual(len(self.urls),147)
   self.assertEqual(self.urls,active)
  def test_canonical_paths(self):
   self.assertIn("https://github.com/google-labs-code/design.md",self.urls)
   self.assertIn("https://github.com/vercel-labs/web-interface-guidelines",self.urls)
   self.assertNotIn("https://github.com/google-labs-code/design-md",self.urls)
   self.assertNotIn("https://github.com/vercel-labs/web-design-guidelines",self.urls)
+  self.assertIn("https://github.com/emilkowalski/skills",self.urls)
+  self.assertNotIn("https://github.com/punkpeye/awesome-mcp-servers",self.urls)
  def test_monitor_never_implies_approved_integration(self):
   for r in self.rows:
    if r["catalogue_status"]=="active" and r["decision"]=="Monitor":
