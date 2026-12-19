@@ -31,7 +31,7 @@ Both projects demonstrate mature, repeatable ways to turn a change into requirem
 
 **ForgeKit fit:** Existing `skills/spec-driven-development/SKILL.md`, feature templates and first-project workflow already cover the core lifecycle. Importing either CLI would add a competing process and toolchain without a demonstrated gap. Keep both as comparison references. If ForgeKit later adds workflow variants, make them optional, composable and compatible with existing templates rather than requiring a wholesale migration.
 
-**Important source caveats:** OpenSpec's README documents host-specific invocation forms and an installer that pipes remote shell content to an interpreter. Spec Kit requires Python 3.11+ and uv, bundles scripts/extensions/workflows/presets, and supports community catalogs. Its README explicitly tells users to review community source code before installing or running it. Neither should be represented as a no-dependency or risk-free format.
+**Important source caveats:** OpenSpec's README documents host-specific invocation forms and an installer that pipes remote shell content to an interpreter. Spec Kit requires Python 3.11+ and uv, bundles scripts/extensions/workflows/presets, and supports community catalogs. Its latest GitHub release is v1.5.1, while the inspected default-branch `pyproject.toml` reports `1.5.2.dev0` and includes the MCP SDK among its dependencies; do not confuse the development branch with the released artifact. Its README explicitly tells users to review community source code before installing or running it. Neither should be represented as a no-dependency or risk-free format.
 
 ### 2. Agent instruction and skill formats
 
