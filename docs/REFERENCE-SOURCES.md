@@ -3,8 +3,8 @@
 **Curated reference list.** This catalogue contains only upstream sources that materially support ForgeKit's purpose: guide-first, technology-neutral, agent-neutral software engineering; project discovery and specification; reliable implementation and verification; accessible interfaces; security and supply-chain practices; release and maintenance; or optional evaluation and integration guidance.
 
 **Snapshot date:** 20 December 2026  
-**Active catalogue:** 147 canonical source URLs retained. The source manifests contain 597 input rows; canonical URL/alias consolidation yields 594 unique source records. 447 unique sources are excluded from the active list. 
-**Per-source assessment:** [594-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
+**Active catalogue:** 149 canonical source URLs retained. The source manifests contain 599 input rows; canonical URL/alias consolidation yields 596 unique source records. 447 unique sources are excluded from the active list. 
+**Per-source assessment:** [596-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
 
 ## Selection rules
 
@@ -43,6 +43,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable) — Design critique and audit vocabulary so agents catch generic "AI slop" before shipping interfaces.
 - [uxuiprinciples/agent-skills](https://github.com/uxuiprinciples/agent-skills) — Evaluates interfaces against 195 research-backed UX principles, UX smells, and critical user flows.
 - [emilkowalski/skills](https://github.com/emilkowalski/skills) — Focused design-engineering skills for animation craft and review, UI research, mobile polish and interface stress testing; reference-only, not an auto-install recommendation.
+- [onlook-dev/onlook](https://github.com/onlook-dev/onlook) — Optional visual-first desktop workbench for live app canvases, viewport/variation comparison and agent-assisted edits against a real codebase; review its agent privilege and telemetry boundaries before use.
 - [google-labs-code/design.md](https://github.com/google-labs-code/design.md) — Standardizes how agents create and maintain `DESIGN.md` visual specification files across projects.
 - [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) — Reviews frontend code against Vercel's Web Interface Guidelines for layout, accessibility, and interaction quality.
 - [Modern CSS Solutions](https://moderncss.dev) — Guides for solving common layout issues with modern CSS.
