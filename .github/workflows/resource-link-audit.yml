@@ -25,6 +25,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.head_ref || github.ref_name }}
+          persist-credentials: false
       - name: Run live URL audit
         run: node scripts/audit-resource-links.mjs
       - name: Add audit summary
