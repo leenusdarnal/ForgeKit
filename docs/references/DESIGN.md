@@ -32,3 +32,8 @@ Interface design, accessibility, visual systems, diagrams, charts and browser pe
 - Pin reviewed revisions for repeatable use; re-check licenses and transitive dependencies.
 - Apply least privilege, sandboxing, data minimization and explicit approval for actions that can modify files, repositories or external systems.
 - A source's inclusion in this catalogue is not a security audit, certification, endorsement or guarantee of current maintenance.
+
+
+## Animation and motion
+
+Animation frameworks, interaction libraries, vector tools, 2D/3D graphics projects and programmatic video tools solve different problems. Use the separate [Animation and Motion Tooling](ANIMATION.md) catalogue to compare their roles, agent-related capabilities, licence signals and maintenance evidence. Inclusion is discovery guidance, not approval to install a dependency.
