@@ -17,7 +17,11 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 ## Reference catalogue history
 
-- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The maintained entry point is [REFERENCE-SOURCES.md](../REFERENCE-SOURCES.md), which links to the five focused topic catalogues.
+- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The maintained entry point is [REFERENCE-SOURCES.md](../REFERENCE-SOURCES.md), which links to the five original focused topic catalogues and the separately dated Animation and Motion review.
+
+## Additional reference review
+
+- [Animation repository review — 19 December 2026](2026-12-19/ANIMATION-REPOSITORY-REVIEW.md). This read-only assessment covers 14 owner-shared animation repositories; it does not approve dependencies or third-party skill imports.
 
 ## Five-skill revalidation evidence
 
