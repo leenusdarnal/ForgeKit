@@ -5,6 +5,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 ## Unreleased
 
 ### Added
+- Add a dated AI-learning and agent-skill resource audit, including identifiable repository candidates, portability criteria and security-review guidance; explicitly document that full 50-entry verification is blocked by generic placeholder URLs.
 - Add an optional OMGSkills discovery guide with read-only catalogue/MCP details, privacy boundaries and a review-before-import process.
 - Add focused reference pages for standards, security, agents, MCP and design, preserving the dated source assessments in the evidence archive.
 - Add an animation and motion tooling catalogue with a dated review of 14 repositories, separating agent skills, component sources, libraries and specialist media tools.
