@@ -14,6 +14,7 @@ const intentionallyUnpublishedSources = new Set([
   // Internal archive indexes and implementation artifacts are intentionally unpublished.
   'docs/evidence/README.md',
   'docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md',
+  'docs/evidence/2026-12-19/RESOURCE-CATALOGUE-PRUNING.md',
 ]);
 
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {
