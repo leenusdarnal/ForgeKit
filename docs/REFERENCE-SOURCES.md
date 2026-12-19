@@ -14,7 +14,7 @@ This is the concise entry point to ForgeKit's external reference catalogue. Topi
 
 ## Complete historical catalogue
 
-The original owner-shared lists, official references, resource-by-resource reviews, BuildLadder/Ratchet assessment, and dated audit notes are preserved in the [complete reference catalogue archive](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The five topic pages reproduce the 75 resource-level assessments from the 14 December 2026 review without changing their status or adoption caveats.
+The original owner-shared lists, official references, resource-by-resource reviews, BuildLadder/Ratchet assessment, and dated audit notes are preserved in the [complete reference catalogue archive](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The five original topic pages reproduce the 75 resource-level assessments from the 14 December 2026 review without changing their status or adoption caveats. The [Animation and Motion](https://leenusdarnal.github.io/ForgeKit/guides/reference-animation/) page is a separate 19 December 2026 review of 14 repositories from an owner-shared X post; it does not amend those historical assessments or approve dependencies.
 
 ## How to use this catalogue
 
@@ -195,3 +195,8 @@ The headings below preserve the former section anchors so existing links continu
 ## 12. Optional external skill discovery — OMGSkills (16 December 2026)
 
 [OMGSkills integration and safe skill discovery](OMGSKILLS-INTEGRATION.md) records the public catalogue, read-only MCP, CLI, private My Skills boundary, candidate examples and ForgeKit's review-before-import safeguards. OMGSkills is a discovery source only; no external skill or runtime dependency is adopted.
+
+
+## 10. Owner-shared animation tooling — review 19 December 2026
+
+The X post is treated as a discovery input only. The linked upstream repositories were checked for documented purpose, agent-related capabilities, licence signals and last-push metadata. See the [dated animation repository review](evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md) and the maintained [Animation and Motion Tooling catalogue](references/ANIMATION.md). No package, skill or MCP server was installed or approved.
