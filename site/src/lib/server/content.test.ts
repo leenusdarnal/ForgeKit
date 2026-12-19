@@ -19,6 +19,8 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-19/RESOURCE-LINK-AUDIT.md',
   'docs/evidence/2026-12-19/RESOURCE-DOCUMENTATION-RECONCILIATION.md',
   'docs/evidence/2026-12-19/SELECTED-RESOURCE-TECHNICAL-REVIEW.md',
+  // Dated source-verification evidence is retained for audit traceability, not published as a reader guide.
+  'docs/evidence/2026-12-19/RESOURCE-TECHNICAL-VERIFICATION-BATCH-01.md',
 ]);
 
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {
