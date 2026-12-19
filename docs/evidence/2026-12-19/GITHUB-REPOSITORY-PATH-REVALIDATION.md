@@ -70,3 +70,27 @@ The exact repository exists and is MIT-licensed. Its source review adds several 
 ---
 
 **Conclusion:** Exact-path evidence is materially better than the first review, but it still does not support wholesale adoption. Preserve the seven unresolved original URLs, keep related projects separate, and advance only selected candidates to pinned, isolated, synthetic-fixture evaluation after their source-level limitations are addressed.
+
+
+## Supplemental batch execution log — 19 December 2026
+
+The exact-path check was executed in five sequential batches of ten URLs. A successful repository metadata response confirms public path identity only; it is not a runtime, code-quality or security review.
+
+| Batch | Exact supplied paths checked | Outcome |
+|---|---:|---|
+| 1 | 10 | 10 reachable |
+| 2 | 10 | 7 reachable; 3 unresolved |
+| 3 | 10 | 10 reachable |
+| 4 | 10 | 7 reachable; 3 unresolved |
+| 5 | 10 | 9 reachable; 1 unresolved |
+| **Total** | **50** | **43 reachable; 7 unresolved** |
+
+Unresolved paths by batch:
+
+- Batch 2: `google-labs-code/design-md`, `google-labs-code/stitch-loop`, `vercel-labs/web-design-guidelines`.
+- Batch 4: `testmu-ai/vitest-skill`, `testmu-ai/cypress-skill`, `testmu-ai/flutter-testing-skill`.
+- Batch 5: `cloudflare/agents-sdk`.
+
+A separate supplementary GitHub/CLI destination review was also performed in two batches (10 and 7): the first batch covered the GitHub AI Skills topic, Bolt.diy, OpenHands, GitHub Copilot, Vitesse, Canvas Confetti, React Grid Layout, Fluent UI System Icons, llama.cpp and wllama; the second covered pgvector, Stagehand, lazygit, GitHub CLI, ripgrep, fd and fzf. All 17 destination pages returned a result. GitHub CLI was the one non-`github.com` URL outside the 339-row deep-research CSV and was included in this separate batch review.
+
+This batch log supplements, but does not replace, the earlier detailed per-path findings and the legacy URL batch register.
