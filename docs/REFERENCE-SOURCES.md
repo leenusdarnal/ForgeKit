@@ -4937,6 +4937,10 @@ No third-party package, skill, Action, MCP server, account, paid service, model 
 
 ## Historical references carried forward from the 16 December 2026 archive
 
+### 7. Dated reference-catalogue review — 12 December 2026
+
+This heading is retained as a stable compatibility anchor for existing internal links. The underlying dated notes remain in the [16 December reference archive](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md); the current resource assessment is maintained in this catalogue.
+
 The entries below are 190 unique external URLs found only in the earlier reference archive. These have now been rechecked in 20 sequential batches (10 URLs per batch, with the final batch containing the remaining entries). Two formatting variants in the archived Markdown normalise to existing canonical URLs and are counted once. The page-fetch result is a reachability observation, not a guarantee of current product health, licence scope or suitability.
 
 ### General software and open-source discovery (4)
