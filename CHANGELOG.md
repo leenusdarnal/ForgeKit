@@ -18,7 +18,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 - Add a 1200×630 social-preview image and route-level metadata/browser checks.
 - Add sitemap `lastmod` values only for explicitly dated content.
 - Add repeat-run Lighthouse evidence and document why current measurements do not justify score-based budgets.
-- Add a read-only security-scanner and skill-linter candidate review covering Razin, NVIDIA SkillSpector, agents-md-kit and a security-skill collection; document data-egress, licensing, runtime and adoption boundaries without importing or executing third-party code.
+- Add a read-only security-scanner and skill-linter candidate review covering Razin, SkillClash, NVIDIA SkillSpector, agents-md-kit and a security-skill collection; document data-egress, licensing, runtime and adoption boundaries without importing or executing third-party code.
 - Add an exact-path revalidation of the original 50-entry GitHub shortlist: confirm four previously unresolved/profile-only repository pages, document seven still-unresolved exact URLs, and keep related nested/vendor repositories distinct from the supplied URLs.
 - Extend the static scanner candidate review with SkillClash source findings, including heuristic coverage, TF-IDF/cosine versus BM25 discrepancy, token-estimation behavior, static-only compatibility checks and composite Action input-review requirements.
 
