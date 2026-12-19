@@ -283,3 +283,13 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 
 **Remaining open work is unchanged:** the five-skill scored trials and independent review, independent developer adoption sessions, reader-feedback collection, additional Lighthouse observations, and the first formal release remain deferred or pending. This documentation reconciliation does not close those workstreams or authorize a release/publication.
 
+
+
+### Reference catalogue expansion — 19 December 2026
+
+- [x] Review the 14 animation and motion repositories from the owner-shared discovery post; distinguish animation libraries, specialist graphics/video tools, React components and Agent Skills. Preserve release, maintenance, licence and compatibility caveats in [the animation reference](references/ANIMATION.md) and [dated evidence](evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md).
+- [x] Review the owner-shared AI design skill and resource links. Separate installable Agent Skills from React component libraries and hosted MCP services; record licensing, pricing, privacy, benchmark and refund-policy limitations in [the design references](references/DESIGN.md), [AI design skill evidence](evidence/2026-12-19/UI-DESIGN-SKILLS-REVIEW.md) and [design-resource evidence](evidence/2026-12-19/DESIGN-RESOURCES-REVIEW.md).
+- [x] Add the dated reviews to the documentation-site content catalogue, reference index and changelog. No external package, skill, hook, MCP service or paid asset was installed, purchased or approved.
+- [x] Merge [PR #102](https://github.com/leenusdarnal/ForgeKit/pull/102) after exact-head verification. ForgeKit CI and Site CI both passed on PR head `55d3651108ad84fb3f05d08ca269ed7d0cc18199693c5129ad37881c93ed1c78`; Site CI included unit tests, Svelte/TypeScript, production build and all Playwright browser, keyboard and accessibility checks. Squash merge: `8403cebf8ec9ca714b40b9f6088efdbc84466b06bc2f10b719bdb5c00388f345`.
+
+**Decision:** these additions are discovery and evaluation guidance only. They do not change ForgeKit's guide-first scope, approve third-party dependencies or skills, authorize a release, or trigger GitHub Pages publication.
