@@ -200,3 +200,8 @@ The headings below preserve the former section anchors so existing links continu
 ## 13. Owner-shared animation tooling — review 19 December 2026
 
 The X post is treated as a discovery input only. The linked upstream repositories were checked for documented purpose, agent-related capabilities, licence signals and last-push metadata. See the [dated animation repository review](evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md) and the maintained [Animation and Motion Tooling catalogue](references/ANIMATION.md). No package, skill or MCP server was installed or approved.
+
+
+## 10. AI learning and agent-skill resource review — 19 December 2026
+
+[Open the dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md). This review classifies five AI-learning/discovery resources and records identifiable repository candidates from the owner-described 50-entry list. The original links used generic `https://github.com` placeholders, so the complete 50-entry mapping remains blocked pending canonical URLs. No third-party skills or dependencies were adopted.
