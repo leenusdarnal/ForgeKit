@@ -3,7 +3,7 @@
 **Curated reference list.** This catalogue contains only upstream sources that materially support ForgeKit's purpose: guide-first, technology-neutral, agent-neutral software engineering; project discovery and specification; reliable implementation and verification; accessible interfaces; security and supply-chain practices; release and maintenance; or optional evaluation and integration guidance.
 
 **Snapshot date:** 19 December 2026  
-**Active catalogue:** 147 canonical source URLs retained. The source manifests contain 597 input rows; canonical URL/alias consolidation yields 594 unique source records. 447 unique sources are excluded from the active list. 
+**Active catalogue:** 146 canonical source URLs retained. The source manifests contain 597 input rows; canonical URL/alias consolidation yields 594 unique source records. 448 unique sources are excluded from the active list. 
 **Per-source assessment:** [594-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
 
 ## Selection rules
@@ -212,7 +212,6 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [Repomix](https://repomix.com/) — Pack an entire repository into a single AI-friendly Markdown or XML file for LLM context.
 - [MDN Web Docs](https://developer.mozilla.org/en-US/) — Authoritative documentation for HTML, CSS, JavaScript, and Web APIs.
 - [web.dev](https://web.dev/) — Google's engineering guides on modern web performance, accessibility, and PWAs.
-- [Patterns.dev](https://www.patterns.dev/) — Free online book on modern design, rendering, and performance patterns for web apps.
 
 ## Developer tooling and observability
 
