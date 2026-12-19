@@ -135,3 +135,12 @@ A follow-up exact-owner GitHub search confirmed four additional public repositor
 The updated source-path review confirms 43 exact public repository pages and retains seven exact supplied URLs as unresolved. Related repositories and nested skill paths are recorded separately rather than treated as redirects or automatic replacements. See the detailed [GitHub repository path revalidation](GITHUB-REPOSITORY-PATH-REVALIDATION.md).
 
 SkillClash is now included as a source-level candidate in the [security scanner and skill-linter review](SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md). Its static-analysis heuristics, inaccurate BM25 description, character-based token estimate, `includeBody: false` behavior, static-only compatibility matrix and composite Action input handling all require benchmark or code review. npm registry publication was not independently verified. No code has been installed or run.
+
+
+## Active catalogue curation addendum — 19 December 2026
+
+The findings above record the original discovery and source-review state. A later relevance pass narrowed the active [ForgeKit Resource Catalogue](../../REFERENCE-SOURCES.md) to **155 unique URLs**, selected from the earlier inventory of 596. A total of **441 URLs were removed from the active catalogue** because they were generic learning/inspiration pages, uncurated directories, standalone vendor products, narrow framework/asset catalogues, redundant subpages or specialist alternatives without a distinct contribution to ForgeKit's guide-first engineering purpose.
+
+This did not delete or overwrite the underlying audit evidence. The original 407 current-source rows and 190 historical URLs remain in the source/revalidation CSVs; the new [current-source pruning manifest](RESOURCE-CATALOGUE-PRUNING.csv) and [historical-source pruning manifest](LEGACY-RESOURCE-CATALOGUE-PRUNING.csv) record each retained/removed decision and its reason. The [pruning report](RESOURCE-CATALOGUE-PRUNING.md) describes the criteria and totals. The complete 50-repository source list remains available in the dated evidence and revalidation records, while only relevant references remain in the active catalogue.
+
+The pruning decision is about ForgeKit relevance, not a finding that removed services are unsafe, poor quality or unusable in other projects. It does not approve installation, third-party skill import, dependency adoption or data sharing. Seven exact supplied repository URLs remain unresolved in the existing path review; related projects were not silently substituted.
