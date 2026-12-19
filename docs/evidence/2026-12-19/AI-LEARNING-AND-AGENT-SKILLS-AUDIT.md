@@ -1,5 +1,7 @@
 # AI learning and agent-skill resource review
 
+**Companion deep audit:** [Complete resource link audit](COMPLETE-RESOURCE-LINK-AUDIT.md) and [407-row resource evidence CSV](RESOURCE-LINK-AUDIT.csv). The companion audit covers all 406 distinct URLs in the wider source collection, not only the 50-repository shortlist.
+
 **Review date:** 19 December 2026  
 **Scope:** Five learning/discovery resources and the owner-supplied list described as 50 agent-agnostic GitHub repositories.  
 **Status:** Complete source capture; partial technical verification. The full owner-supplied collection, including all 50 canonical repository URLs and wider resource lists, is preserved in the accompanying source inventory. Repository-by-repository licence, maintenance, security and compatibility verification remains incomplete.
@@ -12,6 +14,8 @@
 4. No resource in this review is approved for wholesale import. Repository discovery is not adoption approval; skill-level provenance, licence, security, maintenance and task-fit review remain mandatory.
 
 ## 1. Learning, discovery and inspiration resources
+
+The companion audit found 407 source entries, 406 distinct URLs, 329 hostnames and one duplicated Excalidraw URL. The complete per-URL table preserves source line, source description, destination, page extraction, page title, visible licence/pricing/compatibility text, ForgeKit relevance and confidence.
 
 | Resource | Correct classification | ForgeKit relevance | Limitation |
 |---|---|---|---|
@@ -117,6 +121,8 @@ Primary resource pages and repositories:
 Repository counts, feature counts, compatibility matrices and marketing claims can change. Where this review records a count or feature claim, it is an upstream claim observed during the review, not an independent benchmark. Recheck primary documentation, immutable revisions, licence files and release history before any adoption decision.
 
 ## 7. Review limitations and next action
+
+The broader link audit now provides a row for every unique URL. It classifies page fetch outcomes as accessible, unclear or not-found, but explicitly does not certify licensing, pricing, security or runtime compatibility. See [the full report](COMPLETE-RESOURCE-LINK-AUDIT.md) and [the per-source CSV](RESOURCE-LINK-AUDIT.csv) for details.
 
 The complete owner-supplied collection is now preserved in `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. It includes the five learning hubs, all 50 numbered GitHub repositories with canonical URLs, two bonus references, and the wider collections of developer/design tools and engineering/SaaS resources. This is source preservation, not a certification of every URL or claim. Next steps are to normalize links, identify duplicates and redirects, and review selected candidates for canonical ownership, archived/fork status, licence, maintenance, security and agent-host compatibility.
 
