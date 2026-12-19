@@ -15,6 +15,8 @@ This is the concise entry point to ForgeKit's external reference catalogue. Topi
 
 ## Latest owner-supplied collection — 19 December 2026
 
+The [Complete Resource Link Audit](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) analyses the complete 407-entry collection and links to a 407-row evidence CSV. It records 406 distinct URLs, page extraction outcomes, repository-path caveats, agent-compatibility classifications and asset licensing risks. The audit is a discovery review, not a blanket licence, security or compatibility certification.
+
 The [Complete AI & Product Engineering Resources collection](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md) preserves five learning hubs, 50 numbered GitHub repositories, two bonus agent-skill references, and wider collections of developer/design tools and engineering/SaaS resources. Its companion [AI learning and agent-skills audit](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md) classifies the sources and records adoption boundaries. The inventory is owner-supplied source material; inclusion is not verification or approval.
 
 ## Complete historical catalogue
