@@ -19,6 +19,13 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 - [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The maintained entry point is [REFERENCE-SOURCES.md](../REFERENCE-SOURCES.md), which links to the five original focused topic catalogues and the separately dated Animation and Motion review.
 
+## Complete AI and product engineering resource audit — 19 December 2026
+
+- [Complete AI & Product Engineering resource collection](2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md) — owner-supplied source inventory.
+- [Complete resource link audit](2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) — 406 distinct URL extraction and cross-source research review.
+- [Resource link page-extraction CSV](2026-12-19/RESOURCE-LINK-AUDIT.csv) — 407 source rows, including duplicate occurrence traceability.
+- [Resource link deep-research CSV](2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv) — 340 source rows covering all 339 distinct non-GitHub URLs, classified by lifecycle, rights, hosted-service and description risks.
+
 ## Additional reference review
 
 - [AI learning and agent-skill resource review — 19 December 2026](2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md). Classifies five learning/discovery resources and records identifiable repository candidates; the full 50-entry mapping remains pending canonical URLs. No skills or dependencies were adopted.
