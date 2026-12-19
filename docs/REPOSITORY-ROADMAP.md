@@ -325,11 +325,11 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Cross-review the exact 50-repository shortlist for path existence, vendor/runtime constraints, licence signals and unsupported count claims; keep unresolved paths unresolved rather than substituting similarly named projects.
 - [x] Document high-risk asset rights (Iconify collections, DiceBear styles, fonts, stock media, sound effects, textures and brand/logo sources) and distinguish site/API terms from individual asset licences.
 - [x] Classify the collection as a discovery inventory; retain the no-import/no-execution/no-deployment boundary.
-- [ ] Recheck the nine unclear page fetches and the Forge Icons not-found response with manual/browser verification before marking any entry broken or retired.
+- [x] Manually recheck all nine unclear page fetches and the Forge Icons not-found response. Record official sunsets (Dora, Specify), moved destinations (APCA), live/current evidence (Cosmos, WebPageTest, Park UI, Patterns.dev), surviving repository/package/listing evidence (Mono Icons, Automator) and the still-unconfirmed Forge Icons deployment in [the manual revalidation report](evidence/2026-12-19/UNCLEAR-URL-MANUAL-REVALIDATION.md) and source-aligned CSV. Preserve uncertainty where direct operational status could not be confirmed.
 - [ ] For selected adoption candidates only, perform separate immutable-version, licence, security, runtime-compatibility and task-quality review.
 - [x] Revisit the 10 paths that were unresolved in the first-pass review and verify the former owner-profile-only lead; the updated snapshot is 43 exact public repository pages confirmed and 7 exact supplied paths still unresolved. See `GITHUB-REPOSITORY-PATH-REVALIDATION.md`.
 
-Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-LINK-AUDIT.csv` and `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. No third-party skills or dependencies were installed or executed.
+Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-LINK-AUDIT.csv`, `UNCLEAR-URL-MANUAL-REVALIDATION.md` and `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. No third-party skills or dependencies were installed or executed.
 
 
 ### Independent deep research of 339 non-GitHub links — 19 December 2026
