@@ -28,7 +28,7 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 ## Additional reference review
 
-- [AI learning and agent-skill resource review — 19 December 2026](2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md). Classifies five learning/discovery resources and records identifiable repository candidates; the full 50-entry mapping remains pending canonical URLs. No skills or dependencies were adopted.
+- [AI learning and agent-skill resource review — 19 December 2026](2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md). Classifies five learning/discovery resources and preserves the complete 50-entry owner-supplied repository list with canonical URLs; repository-by-repository technical verification remains incomplete. No skills or dependencies were adopted.
 
 - [Animation repository review — 19 December 2026](2026-12-19/ANIMATION-REPOSITORY-REVIEW.md). This read-only assessment covers 14 owner-shared animation repositories; it does not approve dependencies or third-party skill imports.
 
