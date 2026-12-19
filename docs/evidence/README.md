@@ -72,3 +72,6 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 
 - [Documentation reconciliation — 16 December 2026](2026-12-16/DOCUMENTATION-RECONCILIATION.md). Records the current documentation inventory, cross-document consistency checks, manual-only Pages correction, skill mirror parity and outstanding limitations.
 
+
+- [Onlook and GitHub starred-repository review — 20 December 2026](2026-12-20/ONLOOK-AND-STARRED-REPOSITORY-REVIEW.md). Technical review of Onlook, Repomix and MarkItDown, plus ForgeKit relevance decisions for all 180 repositories in the public starred list.
+- [GitHub starred-repository triage CSV — 20 December 2026](2026-12-20/GITHUB-STARRED-REPOSITORY-TRIAGE.csv). Row-level relevance ratings, workflow mappings and dispositions for the complete 180-repository public Stars inventory.
