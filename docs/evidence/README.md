@@ -75,3 +75,5 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 
 - [Onlook and GitHub starred-repository review — 20 December 2026](2026-12-20/ONLOOK-AND-STARRED-REPOSITORY-REVIEW.md). Technical review of Onlook, Repomix and MarkItDown, plus ForgeKit relevance decisions for all 180 repositories in the public starred list.
 - [GitHub starred-repository triage CSV — 20 December 2026](2026-12-20/GITHUB-STARRED-REPOSITORY-TRIAGE.csv). Row-level relevance ratings, workflow mappings and dispositions for the complete 180-repository public Stars inventory.
+
+- [Original 50-repository technical verification — batch 7](2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-07.md). Ten further exact shortlist entries reviewed; eight public repositories inspected and two exact paths retained as unresolved 404s.
