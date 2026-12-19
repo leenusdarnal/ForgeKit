@@ -135,6 +135,20 @@ Examples include:
 
 For each hosted provider, the project should capture pricing tier and quota, data retention/training policy, source-code access, API terms, export and deletion capability, data residency, rate limits, SLA, account requirements and exit path before selecting it. The current per-URL CSV only records what appeared on the page extraction; it is not a full pricing or DPA review. Recheck provider terms immediately before procurement or integration.
 
+### Lifecycle changes and stale product descriptions
+
+These findings come from current official vendor pages and affect how several supplied entries should be catalogued:
+
+| Source entry | Verified change | Catalogue action |
+|---|---|---|
+| [Continue.dev](https://continue.dev) | The official page says Continue joined Cursor and that the open-source codebase remains freely available as a foundation. | Keep the codebase as a historical/reference lead; distinguish the open-source repository from the changed product/organisation and independently recheck repository maintenance. |
+| [Windsurf](https://windsurf.com) | Official Devin material says Devin Desktop is the new name for Windsurf; the rebrand was announced on 2 June 2026. | Rename the catalogue label to **Devin Desktop (formerly Windsurf)**; do not list Windsurf as a separate current product without a reason. |
+| [Amazon Q Developer](https://aws.amazon.com/q/developer/) | AWS states that support for Amazon Q Developer IDE plugins ends on **30 April 2027**. | Mark as scheduled end-of-support on the audit date, 19 December 2026; do not present it as a long-term IDE choice without the migration caveat to Kiro. |
+| [Clearbit Logo API](https://clearbit.com/logo) | The public Clearbit Logo API was sunset in December 2025. The official changelog says the public `logo.clearbit.com` URL is no longer available after 8 December 2025. | Mark the public API as retired; do not integrate against the legacy URL. |
+| [Burst by Shopify](https://www.shopify.com/stock-photos) | Shopify labels Burst as being in maintenance mode and says it is no longer accepting new photo submissions; existing collections remain available. | Mark as maintenance-mode, not fully discontinued; avoid expecting new submissions or active catalogue growth. |
+
+Sources: [Continue announcement](https://continue.dev), [Devin Desktop download/FAQ](https://devin.ai/download), [AWS end-of-support notice](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html), [Clearbit changelog](https://clearbit.com/changelog), [Shopify Burst status](https://www.shopify.com/stock-photos/become-a-contributor).
+
 ## 6. Technical fit for ForgeKit
 
 ForgeKit is a guide-first, language-agnostic engineering toolkit—not an implementation framework or vendor marketplace. The collection is therefore most useful when split into optional, stack-labelled references:
