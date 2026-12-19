@@ -299,9 +299,10 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 
 - [x] Classify the five supplied learning/discovery resources separately from executable Agent Skills and record their appropriate ForgeKit use in the [dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md).
 - [x] Preserve and classify the complete owner-supplied 50-entry repository list, including its canonical owner/repository URLs, original descriptions and category groupings; document vendor specificity, upstream count claims, security/linting candidates, portability dimensions and non-adoption safeguards.
-- [ ] Complete resource-by-resource technical verification of all 50 numbered repositories. Canonical owner/repository URLs and original descriptions are now captured in the source inventory; reconcile each exact destination, current/archived/fork status, maintenance, licence, dependencies/security and agent-host compatibility. The research record identifies 39 exact public repository pages, one owner-profile-only lead and 10 unresolved exact paths; resolve these against the supplied source URLs and do not guess substitute identities.
-- [x] Complete a read-only source-level assessment of Razin, NVIDIA SkillSpector, agents-md-kit and the security-skill collection; record exact versions, licences, dependency/runtime footprints, data-egress behavior and adoption limits in [the candidate review](evidence/2026-12-19/SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md).
-- [ ] Run the version-pinned synthetic-fixture benchmark for Razin and SkillSpector and a ForgeKit-specific false-positive review for agents-md-kit. Record artifact hashes, coverage, false positives/negatives, egress and resource usage. Do not add a CI gate until results are independently reviewed.
+- [x] Revalidate exact owner/repository paths in the original 50-entry shortlist using owner-scoped GitHub search and primary repository files. The follow-up confirms 43 exact public repository pages and 7 unresolved exact source paths; related projects and nested paths remain separate from the owner's URLs. See [the revalidation report](evidence/2026-12-19/GITHUB-REPOSITORY-PATH-REVALIDATION.md).
+- [ ] Complete the remaining resource-by-resource technical verification of all 50 numbered repositories, including current/archived/fork status, maintenance, licence, dependencies/security, privacy/data flow and agent-host compatibility. Exact path identity alone is not technical approval.
+- [x] Complete a read-only source-level assessment of Razin, NVIDIA SkillSpector, SkillClash, agents-md-kit and the security-skill collection; record versions, licences, dependency/runtime footprints, data-egress behavior, implementation limitations and adoption boundaries in [the candidate review](evidence/2026-12-19/SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md).
+- [ ] Run the version-pinned synthetic-fixture benchmark for Razin and SkillClash, with SkillSpector as the broader static-analysis comparator only under no-egress settings; separately assess agents-md-kit false positives against ForgeKit documents. Record verified artifact hashes, coverage, false positives/negatives, egress and resource usage. Do not add a CI gate until results are independently reviewed.
 
 **Decision:** documentation-only discovery review. Existing deferrals for scored agent trials, developer adoption sessions and Claude remain unchanged.
 
@@ -311,7 +312,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Preserve the uploaded 494-line, 400+-link owner collection in `docs/evidence/2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`, including all five learning hubs, 50 canonical GitHub repository URLs, two bonus references, and wider tool/resource collections.
 - [x] Correct the companion audit to use the actual numbered repositories and distinguish vendor-specific resources, discovery indexes, learning portals and executable skills.
 - [ ] Normalize the complete collection, resolve redirects and duplicates, and verify canonical ownership, current maintenance, licences and material claims for selected candidates.
-- [x] Complete the read-only source-level review of Razin 1.6.0, NVIDIA SkillSpector 2.14.0, agents-md-kit 1.0.1 and the security-skill collection; record licensing, runtime, data-egress and adoption limitations in the dated evidence report.
+- [x] Complete the read-only source-level review of Razin 1.6.0, NVIDIA SkillSpector 2.14.0, SkillClash 0.1.0 (repository manifest), agents-md-kit 1.0.1 and the security-skill collection; record licensing, runtime, data-egress and adoption limitations in the dated evidence report.
 - [ ] Run the controlled synthetic-fixture benchmark and independent false-positive review before recommending any optional integration. No skills, packages or MCP servers are approved or installed by this documentation PR.
 
 **Scope:** source preservation and documentation only. The 400+ resource collection is not a blanket endorsement, compatibility certification or adoption list.
@@ -326,7 +327,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Classify the collection as a discovery inventory; retain the no-import/no-execution/no-deployment boundary.
 - [ ] Recheck the nine unclear page fetches and the Forge Icons not-found response with manual/browser verification before marking any entry broken or retired.
 - [ ] For selected adoption candidates only, perform separate immutable-version, licence, security, runtime-compatibility and task-quality review.
-- [ ] Revisit the 10 exact repository paths that remain unresolved and the one owner-profile-only lead when canonical owner/repository evidence becomes available.
+- [x] Revisit the 10 paths that were unresolved in the first-pass review and verify the former owner-profile-only lead; the updated snapshot is 43 exact public repository pages confirmed and 7 exact supplied paths still unresolved. See `GITHUB-REPOSITORY-PATH-REVALIDATION.md`.
 
 Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-LINK-AUDIT.csv` and `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. No third-party skills or dependencies were installed or executed.
 
