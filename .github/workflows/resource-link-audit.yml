@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "docs/evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv"
+      - "docs/REFERENCE-SOURCES.md"
       - "scripts/audit-resource-links.mjs"
       - ".github/workflows/resource-link-audit.yml"
   workflow_dispatch:
