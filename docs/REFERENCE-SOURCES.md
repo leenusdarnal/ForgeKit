@@ -70,7 +70,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [Vitest](https://vitest.dev/) — Fast Vite-native unit and integration testing framework for JS/TS.
 - [Biome](https://biomejs.dev/) — High-speed Rust-based linter and formatter replacing ESLint and Prettier.
 - [OWASP Top 10](https://owasp.org/projects/top-ten) — Standard awareness reference for the most critical web application security risks.
-- [Mozilla Observatory](https://developer.mozilla.org/en-US/en-US/observatory) — Audit HTTP security headers, CSP policies, and TLS configurations.
+- [Mozilla Observatory](https://developer.mozilla.org/en-US/observatory) — Audit HTTP security headers, CSP policies, and TLS configurations.
 - [Socket.dev](https://socket.dev/) — Supply-chain security scanner that detects suspicious behavior in npm/PyPI packages.
 - [Lighthouse](https://developer.chrome.com/docs/lighthouse) — Open-source automated auditing tool for performance, SEO, and accessibility.
 
@@ -206,7 +206,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [@sveltejs/kit/vite • SvelteKit Docs](https://svelte.dev/docs/kit/%40sveltejs-kit-vite)
 - [Diátaxis, a new foundation for Canonical documentation | Canonical](https://canonical.com/blog/diataxis-a-new-foundation-for-canonical-documentation)
 - [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
-- [Security Best Practices - Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/introdocs/tutorials/security/security_best_practices)
+- [Security Best Practices - Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 - [What’s New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
 
 ## Architecture, documentation and implementation references
