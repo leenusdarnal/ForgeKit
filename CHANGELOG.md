@@ -9,6 +9,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 - Add focused reference pages for standards, security, agents, MCP and design, preserving the dated source assessments in the evidence archive.
 - Add an animation and motion tooling catalogue with a dated review of 14 repositories, separating agent skills, component sources, libraries and specialist media tools.
 - Add a focused review of eight AI design resources, distinguishing Agent Skills from React components and hosted MCP services; document licence, release, privacy, hook and asset-use caveats.
+- Add a review of four design-resource destinations covering paid prompts/skills, inspiration galleries, brand-font references and React UI components; record policy discrepancies and asset-licensing limits.
 - Add agent instruction/skill compatibility guidance and byte-identical skill mirrors for supported Codex and GitHub Copilot paths.
 - Add a 1200×630 social-preview image and route-level metadata/browser checks.
 - Add sitemap `lastmod` values only for explicitly dated content.
