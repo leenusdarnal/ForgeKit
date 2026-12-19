@@ -5,8 +5,9 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 ## Unreleased
 
 ### Added
-- Add four source-level technical verification batches covering forty retained engineering, security and agent-workflow references, recording exact source snapshots, licence scope, runtime/toolchain footprint, data-flow constraints and concrete ForgeKit improvements. No third-party code or skills were installed or executed.
+- Add five source-level technical verification batches covering forty-two retained engineering, security and agent-workflow references, recording exact source snapshots, licence scope, runtime/toolchain footprint, data-flow constraints and concrete ForgeKit improvements. No third-party code or skills were installed or executed.
 - Add a source-level security and supply-chain verification batch covering ten further references, with distinct treatment of secret detection, SAST, vulnerability scanning, SBOMs, signing and provenance; record licence conflicts and non-adoption boundaries.
+- Reassess two previously evidence-only GitHub sources: promote Emil Kowalski's design-engineering skills to the active reference catalogue and retain Awesome MCP Servers as a monitored discovery lead only; update the source decision register and record licensing/security boundaries.
 - Add independent deep research for all 339 distinct non-GitHub URLs, with a 340-row source-aligned research CSV covering lifecycle changes, hosted-service terms, licensing, misclassification and status/redirect anomalies.
 - Add a full source-constrained audit of 406 unique links from the owner-supplied 407-entry AI/product/engineering collection, with a per-row evidence CSV, GitHub shortlist cross-review, asset-licensing cautions and explicit non-adoption boundaries.
 - Preserve the complete owner-supplied AI and product engineering resource collection (including all 50 numbered GitHub repositories and wider developer/design/engineering resources) with a companion evidence and portability audit; clearly distinguish source capture from verification and adoption approval.
