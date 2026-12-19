@@ -17,14 +17,18 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 ## Canonical resource catalogue
 
-- [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) is the single maintained resource list for current and legacy references, with each source classified, its audit status recorded and ForgeKit fit/caveats summarised.
-- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md) is preserved as historical source evidence. The current catalogue carries forward 190 archive-only canonical URLs. Their page rechecks were completed in 20 batches and are recorded in [the legacy reference link revalidation CSV](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv). Two formatting variants were normalised and deduplicated.
+- [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) is the active relevance-filtered list: 155 unique URLs retained from the earlier 596-URL inventory. The catalogue is a shortlist of directly useful references, not a full mirror of every collected URL.
+- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md) remains preserved as historical source evidence. Its original 190 archive-only URLs were rechecked in 20 batches; 101 were retained in the active catalogue and 89 were removed from it. The complete recheck remains in [the legacy reference link revalidation CSV](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv). Two formatting variants were normalised and deduplicated.
+- [Resource catalogue pruning report — 19 December 2026](2026-12-19/RESOURCE-CATALOGUE-PRUNING.md) explains the relevance criteria and retention/removal totals. The two decision manifests preserve a reason for each of the 407 current-source rows and 190 historical URLs.
 
 ## Complete AI and product engineering resource audit — 19 December 2026
 
 - [Legacy reference URL revalidation — 19 December 2026](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv) — 190 unique archive-only URLs checked in batches of 10; includes resolved destination, page title, evidence excerpt and non-page-result handling.
+- [Resource catalogue pruning report](2026-12-19/RESOURCE-CATALOGUE-PRUNING.md) — 155 URLs retained and 441 removed from the active catalogue, with category totals and selection criteria.
+- [Current-source pruning manifest](2026-12-19/RESOURCE-CATALOGUE-PRUNING.csv) — retention/removal reason for all 407 original current-source rows.
+- [Historical-source pruning manifest](2026-12-19/LEGACY-RESOURCE-CATALOGUE-PRUNING.csv) — retention/removal reason for all 190 archive-only URLs.
 
-- The original owner-supplied resource collection has been consolidated into the [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md). The duplicate source copy was removed after approval; dated audit reports and CSV evidence remain available in this directory.
+- The original owner-supplied resource collection was consolidated for review, then relevance-curated. The active [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) now contains 155 unique URLs; 441 URLs from the 596-URL inventory were removed from the active list. The full original source records and pruning reasons remain in dated audit CSVs. The duplicate uploaded source copy was removed after approval; no original audit evidence was deleted.
 - [Complete resource link audit](2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) — 406 distinct URL extraction and cross-source research review.
 - [Resource link page-extraction CSV](2026-12-19/RESOURCE-LINK-AUDIT.csv) — 407 source rows, including duplicate occurrence traceability.
 - [Resource link deep-research CSV](2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv) — 340 source rows covering all 339 distinct non-GitHub URLs, classified by lifecycle, rights, hosted-service and description risks.
