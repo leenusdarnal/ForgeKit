@@ -27,7 +27,7 @@ const intentionallyUnpublishedSources = new Set([
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {
   const entries = await readdir(join(root, directory), { withFileTypes: true });
   const nested = await Promise.all(entries.map(async (entry) => {
-    const sourcePath = join(directory, entry.name).split('\\\\').join('/');
+    const sourcePath = join(directory, entry.name).split('\\').join('/');
     if (entry.isDirectory()) return listMarkdownFiles(root, sourcePath);
     return entry.isFile() && entry.name.toLowerCase().endsWith('.md') ? [sourcePath] : [];
   }));
@@ -58,7 +58,7 @@ describe('loadArticles', () => {
     const root = await createRepository();
     await writeFile(
       join(root, record.sourcePath),
-      '---\\nname: sample-guide\\ndescription: A sample guide with enough detail for loader regression coverage.\\n---\\n\\n# Sample Guide\\n\\n## First section\\n\\nA short article with useful content.',
+      '---\nname: sample-guide\ndescription: A sample guide with enough detail for loader regression coverage.\n---\n\n# Sample Guide\n\n## First section\n\nA short article with useful content.',
       'utf8'
     );
 
@@ -88,7 +88,7 @@ describe('loadArticles', () => {
   it('rejects a symlink that resolves outside the repository', async () => {
     const root = await createRepository();
     const outside = join(root, '..', 'outside-forgekit.md');
-    await writeFile(outside, '# Outside\\n', 'utf8');
+    await writeFile(outside, '# Outside\n', 'utf8');
     await symlink(outside, join(root, record.sourcePath));
 
     await expect(loadArticles(root, [record])).rejects.toThrow(/outside|escape|repository/i);
