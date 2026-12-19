@@ -219,3 +219,7 @@ The [read-only candidate review](evidence/2026-12-19/SECURITY-SCANNER-AND-SKILL-
 ## 15. Owner-supplied GitHub repository path revalidation — 19 December 2026
 
 The [exact repository path revalidation](evidence/2026-12-19/GITHUB-REPOSITORY-PATH-REVALIDATION.md) updates the original 50-entry shortlist from the first-pass 39 confirmed pages, one profile-only lead and 10 unresolved paths to **43 exact public repository pages confirmed and 7 exact supplied paths unresolved**. It distinguishes applications, single-file skills, design systems, SDKs and nested vendor skills, and records related URLs without inferring redirects or silently substituting them. The report also updates the SkillClash candidate assessment. Source-path verification is not licence, security, maintenance or runtime certification; no external code was installed or executed.
+
+## 16. Manual revalidation of unclear resource URLs — 19 December 2026
+
+The [manual revalidation report](evidence/2026-12-19/UNCLEAR-URL-MANUAL-REVALIDATION.md) reviews the nine rows previously marked unclear and the Forge Icons not-found row. It separates official product sunsets (Dora, Specify), moved canonical destinations (APCA), active resources (Cosmos, WebPageTest, Park UI, Patterns.dev), surviving repository/package or plugin evidence (Mono Icons, Automator) and the Forge Icons deployment that remains unresolved. The manual findings are also recorded in the source-aligned [407-row CSV](evidence/2026-12-19/RESOURCE-LINK-AUDIT.csv). A failed page extraction is not treated as proof of a broken product.
