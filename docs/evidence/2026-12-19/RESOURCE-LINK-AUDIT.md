@@ -3,7 +3,7 @@
 **Audit date:** 19 December 2026  
 **Scope at time of audit:** 155 candidate sources in the then-active ForgeKit reference catalogue  
 **Pull request:** [#111 — Complete canonical resource source assessment](https://github.com/leenusdarnal/ForgeKit/pull/111)  
-**Final automated run:** [Resource link audit — run](https://github.com/leenusdarnal/ForgeKit/actions/runs/50513809019)  
+**Final strict-gate rerun:** [Resource link audit — 146/146 reachable](https://github.com/leenusdarnal/ForgeKit/actions/runs/50515538359)  
 **Detailed results:** Download the `forgekit-resource-link-audit` artifact from the workflow run. It contains a row-per-URL CSV and JSON result set.
 
 ## Method
@@ -80,7 +80,7 @@ The final audit observed 20 final-URL changes. Many were routine trailing-slash 
 
 ## Decision
 
-**Post-audit access-gate decision:** Nine of the 155 candidates were removed from the active catalogue because they did not pass direct unauthenticated access: four HTTP 401 authentication challenges, four HTTP 403 access blocks and one repeatable network error. The independent search confirmation for blocked/network-error pages was not accepted as a substitute for direct accessibility. The current catalogue contains **146 publicly reachable 2xx URLs**; the nine excluded URLs remain only in the evidence register. No confirmed HTTP 404/410 dead URL was observed in this pass.
+**Post-audit access-gate decision:** Nine of the 155 candidates were removed from the active catalogue because they did not pass direct unauthenticated access: four HTTP 401 authentication challenges, four HTTP 403 access blocks and one repeatable network error. The independent search confirmation for blocked/network-error pages was not accepted as a substitute for direct accessibility. The final strict-gate rerun checked **146/146 active URLs and received HTTP 2xx for every one, with zero exceptions**; the nine excluded URLs remain only in the evidence register. No confirmed HTTP 404/410 dead URL was observed in this pass.
 
 The automated audit is reproducible, but the remaining due-diligence gates are unchanged: individual licence terms, maintainer/maintenance status, security/privacy implications, and target-host/runtime compatibility must still be checked before adopting or integrating third-party artifacts.
 
