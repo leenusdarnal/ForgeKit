@@ -64,13 +64,13 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [Baseline Web Status](https://web.dev/baseline) — Cross-browser availability status for web features.
 - [Responsively App](https://responsively.app) — Open-source multi-screen browser for responsive testing.
 - [PageSpeed Insights](https://pagespeed.web.dev) — Google's Core Web Vitals and performance auditor.
-- [WebPageTest](https://webpagetest.org) — Deep web performance waterfall and speed testing.
+- [WebPageTest](https://www.webpagetest.org/) — Deep web performance waterfall and speed testing.
 - [Bundlephobia](https://bundlephobia.com) — Check the bundle size cost of adding an npm package.
 - [Playwright](https://playwright.dev/) — Cross-browser end-to-end testing, visual snapshots, and automation framework.
 - [Vitest](https://vitest.dev/) — Fast Vite-native unit and integration testing framework for JS/TS.
 - [Biome](https://biomejs.dev/) — High-speed Rust-based linter and formatter replacing ESLint and Prettier.
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/) — Standard awareness reference for the most critical web application security risks.
-- [Mozilla Observatory](https://observatory.mozilla.org/) — Audit HTTP security headers, CSP policies, and TLS configurations.
+- [OWASP Top 10](https://owasp.org/projects/top-ten) — Standard awareness reference for the most critical web application security risks.
+- [Mozilla Observatory](https://developer.mozilla.org/en-US/en-US/observatory) — Audit HTTP security headers, CSP policies, and TLS configurations.
 - [Socket.dev](https://socket.dev/) — Supply-chain security scanner that detects suspicious behavior in npm/PyPI packages.
 - [Lighthouse](https://developer.chrome.com/docs/lighthouse) — Open-source automated auditing tool for performance, SEO, and accessibility.
 
@@ -88,7 +88,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [semgrep/semgrep: Lightweight static analysis for many languages. Find bug variants with patterns …](https://github.com/semgrep/semgrep)
 - [gitleaks/gitleaks: Find secrets with Gitleaks 🔑](https://github.com/gitleaks/gitleaks)
 - [aquasecurity/trivy: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kuberne…](https://github.com/aquasecurity/trivy)
-- [Trivy - Overview](https://trivy.dev/docs/latest/)
+- [Trivy - Overview](https://trivy.dev/docs/latest/guide/)
 - [anchore/syft: CLI tool and library for generating a Software Bill of Materials from container ima…](https://github.com/anchore/syft)
 - [anchore/grype: A vulnerability scanner for container images and filesystems](https://github.com/anchore/grype)
 - [sigstore/cosign: Code signing and transparency for containers and binaries](https://github.com/sigstore/cosign)
@@ -97,7 +97,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 - [Fission-AI/OpenSpec: Spec-driven development (SDD) for AI coding assistants.](https://github.com/Fission-AI/OpenSpec)
 - [github/spec-kit: 💫 Toolkit to help you get started with SDD or any other process!](https://github.com/github/spec-kit)
-- [architecture-decision-record/architecture-decision-record: Architecture decision record (ADR) exa…](https://github.com/joelparkerhenderson/architecture-decision-record)
+- [architecture-decision-record/architecture-decision-record: Architecture decision record (ADR) exa…](https://github.com/architecture-decision-record/architecture-decision-record)
 - [Architecture Decision Record (ADR)](https://architecture-decision-record.github.io)
 - [mermaid-js/mermaid: Generation of diagrams like flowcharts or sequence diagrams from text in a si…](https://github.com/mermaid-js/mermaid)
 - [Mermaid](https://mermaid.ai/open-source/)
@@ -106,7 +106,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [OAI/OpenAPI-Specification: The OpenAPI Specification Repository](https://github.com/OAI/OpenAPI-Specification)
 - [OpenAPI Initiative](https://openapis.org)
 - [stoplightio/spectral: A flexible JSON/YAML linter for creating automated style guides, with baked…](https://github.com/stoplightio/spectral)
-- [Spectral: Open Source API Description Linter | Stoplight](https://stoplight.io/spectral)
+- [Spectral: Open Source API Description Linter | Stoplight](https://stoplight.io/open-source/spectral)
 
 ## Research, documentation and repository context
 
@@ -130,7 +130,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [pre-commit](https://pre-commit.com)
 - [Introduction to Lighthouse  |  Chrome for Developers](https://developer.chrome.com/docs/lighthouse/overview/)
 - [GoogleChrome/modern-web-guidance: Keep your coding agent up to date with the latest web best prac…](https://github.com/GoogleChrome/modern-web-guidance)
-- [Modern Web Guidance  |  Chrome for Developers](https://goo.gle/modern-web-guidance)
+- [Modern Web Guidance  |  Chrome for Developers](https://developer.chrome.com/docs/modern-web-guidance)
 
 ## Release, maintenance and dependency updates
 
@@ -149,7 +149,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 ## Agent evaluation and execution isolation
 
 - [promptfoo/promptfoo: Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability sc…](https://github.com/promptfoo/promptfoo)
-- [Build Secure AI Applications | Promptfoo](https://promptfoo.dev)
+- [Build Secure AI Applications | Promptfoo](https://www.promptfoo.dev/)
 - [e2b-dev/E2B: Open-source, secure environment with real-world tools for enterprise-grade agents.](https://github.com/e2b-dev/e2b)
 - [E2B Documentation - E2B Docs](https://docs.e2b.dev/?utm_source=github&utm_medium=referral&utm_campaign=repo_website&utm_content=e2b)
 
@@ -187,7 +187,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [aaif-goose/goose: an open source, extensible AI agent that goes beyond code suggestions - install…](https://github.com/aaif-goose/goose)
 - [goose | Your open source AI agent](https://goose-docs.ai/)
 - [OpenHands/OpenHands: 🙌 OpenHands: AI-Driven Development](https://github.com/OpenHands/OpenHands)
-- [OpenHands | Open Source AI Coding Agent Platform](https://openhands.dev)
+- [OpenHands | Open Source AI Coding Agent Platform](https://www.openhands.dev/)
 - [anthropics/claude-code: Claude Code is an agentic coding tool that lives in your terminal, unders…](https://github.com/anthropics/claude-code)
 - [Overview - Claude Code Docs](https://code.claude.com/docs/en/overview)
 - [openai/codex: Coding agent that runs in your terminal](https://github.com/openai/codex)
@@ -205,8 +205,8 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [Configuring Vite](https://vite.dev/config/)
 - [@sveltejs/kit/vite • SvelteKit Docs](https://svelte.dev/docs/kit/%40sveltejs-kit-vite)
 - [Diátaxis, a new foundation for Canonical documentation | Canonical](https://canonical.com/blog/diataxis-a-new-foundation-for-canonical-documentation)
-- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/)
-- [Security Best Practices - Model Context Protocol](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
+- [Security Best Practices - Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/introdocs/tutorials/security/security_best_practices)
 - [What’s New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
 
 ## Architecture, documentation and implementation references
@@ -218,7 +218,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [Vite](https://vite.dev/) — Next-generation frontend build tool with instant HMR and Rollup/Rolldown bundling.
 - [Bruno](https://www.usebruno.com/) — Fast, Git-friendly open-source API client storing collections as plain text.
 - [Repomix](https://repomix.com/) — Pack an entire repository into a single AI-friendly Markdown or XML file for LLM context.
-- [MDN Web Docs](https://developer.mozilla.org/) — Authoritative documentation for HTML, CSS, JavaScript, and Web APIs.
+- [MDN Web Docs](https://developer.mozilla.org/en-US/) — Authoritative documentation for HTML, CSS, JavaScript, and Web APIs.
 - [web.dev](https://web.dev/) — Google's engineering guides on modern web performance, accessibility, and PWAs.
 - [Patterns.dev](https://www.patterns.dev/) — Free online book on modern design, rendering, and performance patterns for web apps.
 
@@ -233,7 +233,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 ## Optional AI runtimes and integrations
 
 - [Ollama](https://ollama.com/) — Run and manage open-weight LLMs locally on macOS, Linux, and Windows.
-- [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) — Open standard for connecting AI agents to local tools, databases, and repositories.
+- [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) — Open standard for connecting AI agents to local tools, databases, and repositories.
 
 ## Historical audit anchors
 
