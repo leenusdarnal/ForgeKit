@@ -113,6 +113,8 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [DavidAnson/markdownlint: A Node.js style checker and lint tool for Markdown/CommonMark files.](https://github.com/DavidAnson/markdownlint)
 - [lycheeverse/lychee: ⚡ Fast, async, stream-based link checker written in Rust. Finds broken URLs a…](https://github.com/lycheeverse/lychee)
 
+- [yamadashy/repomix](https://github.com/yamadashy/repomix) — Optional repository-context packer with ignore/include controls, secret-pattern detection, token compression and workspace-scoped MCP mode; review the generated bundle before external sharing.
+
 ## Debugging and verification
 
 - [ast-grep/ast-grep: ⚡A CLI tool for code structural search, lint and rewriting. Written in Rust](https://github.com/ast-grep/ast-grep)
