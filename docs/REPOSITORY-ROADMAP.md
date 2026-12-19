@@ -298,8 +298,8 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 ### AI learning and agent-skill resource review — 19 December 2026
 
 - [x] Classify the five supplied learning/discovery resources separately from executable Agent Skills and record their appropriate ForgeKit use in the [dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md).
-- [x] Identify the repository candidates that could be mapped reliably from the supplied descriptions; document vendor specificity, upstream count claims, security/linting candidates, portability dimensions and non-adoption safeguards.
-- [ ] Complete the resource-by-resource audit of all 50 numbered repositories after receiving canonical owner/repository URLs. The supplied hyperlinks were generic `https://github.com` placeholders; do not infer missing repository identities.
+- [x] Preserve and classify the complete owner-supplied 50-entry repository list, including its canonical owner/repository URLs, original descriptions and category groupings; document vendor specificity, upstream count claims, security/linting candidates, portability dimensions and non-adoption safeguards.
+- [ ] Complete resource-by-resource technical verification of all 50 numbered repositories. Canonical owner/repository URLs and original descriptions are now captured in the source inventory; reconcile each exact destination, current/archived/fork status, maintenance, licence, dependencies/security and agent-host compatibility. The research record identifies 39 exact public repository pages, one owner-profile-only lead and 10 unresolved exact paths; resolve these against the supplied source URLs and do not guess substitute identities.
 - [ ] Separately evaluate security scanner and skill-lint candidates with version-pinned, synthetic fixtures before recommending any integration. No skill import, execution, dependency or CI gate is approved by this review.
 
 **Decision:** documentation-only discovery review. Existing deferrals for scored agent trials, developer adoption sessions and Claude remain unchanged.
