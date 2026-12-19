@@ -259,7 +259,7 @@ Relevant connected tools used for this review:
 - **GitHub:** repository existence/metadata checks for the owner-supplied GitHub shortlist and PR work.
 - **Firecrawl:** source-constrained page-level extraction for all 406 distinct URLs; the attached CSV retains the per-URL fields and evidence URL.
 - **Parallel:** cross-source review of the 50 repository shortlist, host compatibility, exact-path anomalies, licence and count corrections.
-- **Exa:** a separate multi-source research run for the non-GitHub list was started but was still running at the cutoff of this report; no result from that unfinished run is treated as evidence.
+- **Exa:** completed a separate multi-source deep-research pass for all 339 distinct non-GitHub URLs; structured results are preserved in `RESOURCE-LINK-DEEP-RESEARCH.csv` and summarized in section 8.
 - **Tavily:** targeted official licence and asset-terms searches.
 - **Context.dev and Browserless:** supplemental discovery/browser verification. Browserless search was not sufficiently relevant to support material conclusions.
 - **Plugin Management:** searched for a generic bulk-link, licence-compliance and repository security auditor.
