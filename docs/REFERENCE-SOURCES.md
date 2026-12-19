@@ -214,7 +214,7 @@ The X post is treated as a discovery input only. The linked upstream repositorie
 
 ## 14. Security scanner and skill-linter candidate review — 19 December 2026
 
-The [read-only candidate review](evidence/2026-12-19/SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md) compares Razin, NVIDIA SkillSpector, agents-md-kit and the Awesome Security Skills collection. Razin is the first candidate for a controlled static-analysis benchmark; SkillSpector is a broader comparator with data-egress controls; agents-md-kit is a document linter with template-specific rules. No tool, skill, dependency or CI gate was adopted. Fixture testing and independent false-positive/false-negative review remain pending.
+The [read-only candidate review](evidence/2026-12-19/SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md) compares Razin, SkillClash, NVIDIA SkillSpector, agents-md-kit and the Awesome Security Skills collection. Razin and SkillClash are candidates for a controlled synthetic-fixture comparison; SkillSpector is a broader comparator with strict data-egress controls; agents-md-kit is a document linter with template-specific rules. No tool, skill, dependency or CI gate was adopted. Fixture testing and independent false-positive/false-negative review remain pending.
 
 ## 15. Owner-supplied GitHub repository path revalidation — 19 December 2026
 
