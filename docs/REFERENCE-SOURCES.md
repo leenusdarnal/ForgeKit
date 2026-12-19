@@ -3,7 +3,8 @@
 **Curated reference list.** This catalogue contains only upstream sources that materially support ForgeKit's purpose: guide-first, technology-neutral, agent-neutral software engineering; project discovery and specification; reliable implementation and verification; accessible interfaces; security and supply-chain practices; release and maintenance; or optional evaluation and integration guidance.
 
 **Snapshot date:** 19 December 2026  
-**Active catalogue:** 155 unique URLs retained from the earlier 596-URL inventory (54 from the 19 December owner-supplied collection and 101 from the 16 December archive). The remaining 441 unique URLs were removed from this active catalogue after relevance review. Source-level decisions and original records are preserved in dated audit evidence.
+**Active catalogue:** 155 canonical source URLs retained. The source manifests contain 597 input rows; canonical URL/alias consolidation yields 594 unique source records. 439 unique sources are excluded from the active list. 
+**Per-source assessment:** [594-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
 
 ## Selection rules
 
@@ -41,8 +42,8 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable) — Design critique and audit vocabulary so agents catch generic "AI slop" before shipping interfaces.
 - [uxuiprinciples/agent-skills](https://github.com/uxuiprinciples/agent-skills) — Evaluates interfaces against 195 research-backed UX principles, UX smells, and critical user flows.
-- [google-labs-code/design-md](https://github.com/google-labs-code/design-md) — Standardizes how agents create and maintain `DESIGN.md` visual specification files across projects.
-- [vercel-labs/web-design-guidelines](https://github.com/vercel-labs/web-design-guidelines) — Reviews frontend code against Vercel's Web Interface Guidelines for layout, accessibility, and interaction quality.
+- [google-labs-code/design-md](https://github.com/google-labs-code/design.md) — Standardizes how agents create and maintain `DESIGN.md` visual specification files across projects.
+- [vercel-labs/web-design-guidelines](https://github.com/vercel-labs/web-interface-guidelines) — Reviews frontend code against Vercel's Web Interface Guidelines for layout, accessibility, and interaction quality.
 - [CSS-Tricks Almanac](https://css-tricks.com/almanac/) — Reference guide for CSS selectors and properties.
 - [Modern CSS Solutions](https://moderncss.dev) — Guides for solving common layout issues with modern CSS.
 - [Defensive CSS](https://defensivecss.dev) — Practical CSS habits for resilient, future-proof UIs.
