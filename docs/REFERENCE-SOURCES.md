@@ -11,6 +11,7 @@ This is the concise entry point to ForgeKit's external reference catalogue. Topi
 | [AI agents and skills](https://leenusdarnal.github.io/ForgeKit/guides/reference-agents/) | Agent instruction formats, reusable skills, coding-agent workflows and discovery sources. |
 | [MCP and tool integrations](https://leenusdarnal.github.io/ForgeKit/guides/reference-mcp/) | MCP servers, context retrieval, browser automation and tool endpoints. |
 | [Design, accessibility and visualization](https://leenusdarnal.github.io/ForgeKit/guides/reference-design/) | Interface design, accessibility, diagrams, charts and performance tooling. |
+| [Animation and motion](https://leenusdarnal.github.io/ForgeKit/guides/reference-animation/) | Web UI motion, agent-facing components, programmatic video, 2D/3D graphics and animation-output tools. |
 
 ## Complete historical catalogue
 
@@ -196,7 +197,6 @@ The headings below preserve the former section anchors so existing links continu
 
 [OMGSkills integration and safe skill discovery](OMGSKILLS-INTEGRATION.md) records the public catalogue, read-only MCP, CLI, private My Skills boundary, candidate examples and ForgeKit's review-before-import safeguards. OMGSkills is a discovery source only; no external skill or runtime dependency is adopted.
 
-
-## 10. Owner-shared animation tooling — review 19 December 2026
+## 13. Owner-shared animation tooling — review 19 December 2026
 
 The X post is treated as a discovery input only. The linked upstream repositories were checked for documented purpose, agent-related capabilities, licence signals and last-push metadata. See the [dated animation repository review](evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md) and the maintained [Animation and Motion Tooling catalogue](references/ANIMATION.md). No package, skill or MCP server was installed or approved.
