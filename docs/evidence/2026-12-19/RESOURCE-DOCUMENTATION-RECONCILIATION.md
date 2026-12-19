@@ -22,7 +22,7 @@ An active resource URL must be directly accessible to an unauthenticated HTTP GE
 | URLs excluded from active catalogue against original 596-URL inventory | 450 |
 | Duplicate/alias groups consolidated | 3 |
 
-The active catalogue now has 146 URLs. All 146 rows in the source register have `live_link_status=reachable` and a recorded 2xx HTTP status. The source register and pruning manifests retain all original URL spellings and source IDs for auditability.
+The active catalogue now has 146 URLs. All 146 rows in the source register have `live_link_status=reachable` and a recorded 2xx HTTP status. The final automated rerun confirmed 146/146 successful responses with zero exceptions: [Resource link audit run](https://github.com/leenusdarnal/ForgeKit/actions/runs/50515538359). The source register and pruning manifests retain all original URL spellings and source IDs for auditability.
 
 ## Nine URLs removed from the active catalogue
 
