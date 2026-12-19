@@ -28,7 +28,8 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 ## Additional reference review
 
-- [Security scanner and skill-linter candidate review — 19 December 2026](2026-12-19/SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md). Read-only assessment of Razin, NVIDIA SkillSpector, agents-md-kit and a security-skill collection; candidate fixture testing remains pending, with no adoption or execution.
+- [Security scanner and skill-linter candidate review — 19 December 2026](2026-12-19/SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md). Read-only assessment of Razin, SkillClash, NVIDIA SkillSpector, agents-md-kit and a security-skill collection; synthetic-fixture testing remains pending, with no adoption or execution.
+- [GitHub repository path revalidation — 19 December 2026](2026-12-19/GITHUB-REPOSITORY-PATH-REVALIDATION.md). Rechecks the original 50 GitHub paths: 43 exact public repository pages confirmed, seven exact paths unresolved; records related nested/vendor paths separately and updates the SkillClash implementation review.
 - [AI learning and agent-skill resource review — 19 December 2026](2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md). Classifies five learning/discovery resources and preserves the complete 50-entry owner-supplied repository list with canonical URLs; repository-by-repository technical verification remains incomplete. No skills or dependencies were adopted.
 
 - [Animation repository review — 19 December 2026](2026-12-19/ANIMATION-REPOSITORY-REVIEW.md). This read-only assessment covers 14 owner-shared animation repositories; it does not approve dependencies or third-party skill imports.

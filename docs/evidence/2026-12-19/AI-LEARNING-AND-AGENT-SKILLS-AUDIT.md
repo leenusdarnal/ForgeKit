@@ -127,3 +127,11 @@ The broader link audit now provides a row for every unique URL. It classifies pa
 The complete owner-supplied collection is now preserved in `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. It includes the five learning hubs, all 50 numbered GitHub repositories with canonical URLs, two bonus references, and the wider collections of developer/design tools and engineering/SaaS resources. This is source preservation, not a certification of every URL or claim. Next steps are to normalize links, identify duplicates and redirects, and review selected candidates for canonical ownership, archived/fork status, licence, maintenance, security and agent-host compatibility.
 
 No external skill was installed, executed, copied into ForgeKit, or added as a dependency during this review.
+
+## Follow-up source-path revalidation — 19 December 2026
+
+A follow-up exact-owner GitHub search confirmed four additional public repository pages within the original 50-entry list: `gathanega/planmd.id`, `cciuffatelli/pushback`, `tammo1007/ui-design-minimal` and `iamtatenda/skillclash`. Their classifications differ: project-planning web application, single-file Markdown skill, React/Tailwind design system with included skill/installer, and static skill-analysis CLI. Their inclusion in the 50-entry source list is not evidence that they are all Agent Skills or safe to import.
+
+The updated source-path review confirms 43 exact public repository pages and retains seven exact supplied URLs as unresolved. Related repositories and nested skill paths are recorded separately rather than treated as redirects or automatic replacements. See the detailed [GitHub repository path revalidation](GITHUB-REPOSITORY-PATH-REVALIDATION.md).
+
+SkillClash is now included as a source-level candidate in the [security scanner and skill-linter review](SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md). Its static-analysis heuristics, inaccurate BM25 description, character-based token estimate, `includeBody: false` behavior, static-only compatibility matrix and composite Action input handling all require benchmark or code review. npm registry publication was not independently verified. No code has been installed or run.

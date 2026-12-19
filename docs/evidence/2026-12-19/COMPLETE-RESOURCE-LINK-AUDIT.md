@@ -292,3 +292,15 @@ The installed tools above are adequate for this one-off research. Plugin-directo
 
 ---
 **Conclusion:** This collection is valuable as a broad discovery map, but the evidence does not support treating it as an endorsed, fully agent-agnostic, free/open-source, production-ready toolchain. ForgeKit should retain it as a dated resource inventory with explicit status, stack, licence and risk metadata, and only promote individual resources after a separate adoption review.
+
+## Follow-up exact GitHub repository path verification — 19 December 2026
+
+The preceding cross-source section is the first-pass snapshot: 39 exact public repository pages confirmed, one additional name visible on its owner's profile only, and 10 exact paths unresolved. A later owner-scoped GitHub search plus primary-file inspection confirmed three more exact repositories and promoted the profile-only lead to an inspected public repository page. The updated count for the original 50-entry shortlist is therefore **43 exact public repository pages confirmed and 7 exact source paths still unresolved**.
+
+The newly confirmed paths are `gathanega/planmd.id` (MIT project-planning web application, not an Agent Skill), `cciuffatelli/pushback` (MIT single-file Markdown skill), `tammo1007/ui-design-minimal` (MIT React/Tailwind design system with skill and installer), and `iamtatenda/skillclash` (MIT source repository for a zero-dependency static-analysis CLI). Their distinctions, source files and adoption limitations are documented in the [GitHub repository path revalidation](GITHUB-REPOSITORY-PATH-REVALIDATION.md).
+
+The seven exact source paths that remain unresolved are `google-labs-code/design-md`, `google-labs-code/stitch-loop`, `vercel-labs/web-design-guidelines`, `testmu-ai/vitest-skill`, `testmu-ai/cypress-skill`, `testmu-ai/flutter-testing-skill` and `cloudflare/agents-sdk`. The revalidation records related projects separately (including `google-labs-code/design.md`, `google-labs-code/stitch-skills`, Vercel's nested web-design-guidelines skill, three subdirectories in `LambdaTest/agent-skills`, and `cloudflare/agents`) without claiming a redirect, rename or owner-approved URL correction.
+
+The later SkillClash source inspection also corrected the candidate assessment: the collision implementation uses TF-IDF/cosine rather than the advertised TF-IDF/BM25 path; token counts are character-based estimates, and `includeBody: false` does not currently remove body text from the aggregate; the host matrix is static; and the composite Action requires a separate shell-input review. See the expanded [scanner and linter candidate review](SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md). npm registry publication/provenance for SkillClash was not independently verified.
+
+**Scope boundary:** these are path-identity and source-level findings, not a completed 50-repository audit. Licensing, maintenance, security, dependency, privacy and runtime-compatibility verification remain a separate per-candidate task. No third-party code was installed, cloned, executed or benchmarked.
