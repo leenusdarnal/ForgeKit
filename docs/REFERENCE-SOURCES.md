@@ -51,6 +51,11 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [The A11Y Project](https://www.a11yproject.com/) — Community-driven web accessibility checklist, patterns, and guides.
 - [axe DevTools](https://www.deque.com/axe/devtools/) — Automated browser accessibility testing extension and rules engine.
 - [Tailwind CSS](https://tailwindcss.com/) — Utility-first CSS framework for rapidly building custom user interfaces.
+- [dequelabs/axe-core](https://github.com/dequelabs/axe-core) — Accessibility engine for automated web UI testing.
+- [W3C WCAG source](https://github.com/w3c/wcag) — Source repository for the Web Content Accessibility Guidelines.
+- [WCAG 2.2](https://w3c.github.io/wcag/guidelines/22/) — Normative accessibility guidance for web content.
+- [Observable Plot](https://github.com/observablehq/plot) — Open-source library for exploratory data visualization.
+- [Vega-Lite](https://github.com/vega/vega-lite) — Declarative grammar for interactive data visualization.
 
 ## Testing, verification and quality
 
