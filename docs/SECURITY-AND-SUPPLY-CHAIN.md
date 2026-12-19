@@ -37,6 +37,18 @@ Where the ecosystem supports it:
 
 Do not blindly pin every library forever. Use an intentional update process and security review.
 
+### External agent skills and plugins
+
+Treat third-party skills, plugins and instruction bundles as software supply-chain inputs, even when their primary content is Markdown. Before accepting one:
+
+- record the canonical source, owner, immutable commit SHA (prefer this over a movable branch or tag), retrieval date and applicable per-skill/per-asset licence;
+- record required tools, scripts, permissions, external services, network calls, secrets and telemetry;
+- where practical, compute and store a deterministic SHA-256 digest of the complete installed file tree, not only the top-level instruction file;
+- on update, fetch the new pinned revision, compare the complete file tree and review the diff before accepting it;
+- keep the original source and accepted revision identifiable so the artifact can be reproduced or rolled back.
+
+A commit pin and content digest establish which bytes were reviewed and whether they changed. They do **not** establish that the instructions are safe, correctly licensed, useful, non-malicious or compatible with a particular agent host. Keep licence, security, task-quality and host-compatibility reviews separate. Do not execute bundled scripts or connect hosted services merely because an artifact is pinned.
+
 ## 4. Secure CI and automation
 
 - Give workflows the minimum permissions required.
