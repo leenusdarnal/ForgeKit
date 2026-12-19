@@ -15,9 +15,10 @@ These are historical repository-inspection reports, not proof of native skill lo
 - [Claude inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-CLAUDE-REPORT.md)
 - [GitHub Copilot inspection report — 11 December 2026](cross-agent/2026-12-11/CROSS-AGENT-COPILOT-REPORT.md)
 
-## Reference catalogue history
+## Canonical resource catalogue
 
-- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md). The maintained entry point is [REFERENCE-SOURCES.md](../REFERENCE-SOURCES.md), which links to the five original focused topic catalogues and the separately dated Animation and Motion review.
+- [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) is the single maintained resource list for current and legacy references, with each source classified, its audit status recorded and ForgeKit fit/caveats summarised.
+- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md) is preserved as historical source evidence. The current catalogue carries forward 192 archive-only external links and marks them as not freshly re-fetched in the 19 December consolidation.
 
 ## Complete AI and product engineering resource audit — 19 December 2026
 
