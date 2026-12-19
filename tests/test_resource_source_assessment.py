@@ -28,11 +28,12 @@ class ResourceSourceAssessmentTests(unittest.TestCase):
   active=[r for r in self.rows if r["catalogue_status"]=="active"]
   self.assertTrue(all(r["live_link_status"]=="reachable" for r in active))
   self.assertTrue(all(200 <= int(r["live_http_status"]) < 300 for r in active))
- def test_evidence_only_sources_are_rejected(self):
+ def test_evidence_only_sources_are_not_approved(self):
   removed=[r for r in self.rows if r["catalogue_status"]=="evidence-only"]
   self.assertEqual(len(removed),447)
   self.assertTrue(all(r["decision"] in {"Reject","Monitor"} for r in removed))
   self.assertTrue(all(r["decision"]!="Monitor" or "evidence-only" in r["decision_scope"].lower() for r in removed))
+  self.assertTrue(all(r["decision"]!="Monitor" or "NOT APPROVED" in r["integration_status"] for r in removed))
  def test_active_catalogue_exactly_matches_register(self):
   active={r["source_url"] for r in self.rows if r["catalogue_status"]=="active"}
   self.assertEqual(len(self.urls),147)
@@ -46,7 +47,7 @@ class ResourceSourceAssessmentTests(unittest.TestCase):
   self.assertNotIn("https://github.com/punkpeye/awesome-mcp-servers",self.urls)
  def test_monitor_never_implies_approved_integration(self):
   for r in self.rows:
-   if r["catalogue_status"]=="active" and r["decision"]=="Monitor":
+   if r["decision"]=="Monitor":
     self.assertIn("NOT APPROVED",r["integration_status"])
     self.assertIn("before adoption",r["next_action"].lower())
 if __name__=="__main__": unittest.main()
