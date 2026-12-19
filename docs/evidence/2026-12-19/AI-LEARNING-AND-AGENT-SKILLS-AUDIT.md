@@ -1,6 +1,6 @@
 # AI learning and agent-skill resource review
 
-**Companion deep audit:** [Complete resource link audit](COMPLETE-RESOURCE-LINK-AUDIT.md) and [407-row resource evidence CSV](RESOURCE-LINK-AUDIT.csv). The companion audit covers all 406 distinct URLs in the wider source collection, not only the 50-repository shortlist.
+**Companion deep audit:** [Complete resource link audit](COMPLETE-RESOURCE-LINK-AUDIT.md) the [407-row page-extraction CSV](RESOURCE-LINK-AUDIT.csv), and the [340-row independent deep-research CSV](RESOURCE-LINK-DEEP-RESEARCH.csv). The companion audit covers all 406 distinct URLs in the wider source collection, not only the 50-repository shortlist.
 
 **Review date:** 19 December 2026  
 **Scope:** Five learning/discovery resources and the owner-supplied list described as 50 agent-agnostic GitHub repositories.  
