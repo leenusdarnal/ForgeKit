@@ -18,6 +18,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 - Add a 1200×630 social-preview image and route-level metadata/browser checks.
 - Add sitemap `lastmod` values only for explicitly dated content.
 - Add repeat-run Lighthouse evidence and document why current measurements do not justify score-based budgets.
+- Add a read-only security-scanner and skill-linter candidate review covering Razin, NVIDIA SkillSpector, agents-md-kit and a security-skill collection; document data-egress, licensing, runtime and adoption boundaries without importing or executing third-party code.
 
 ### Changed
 
