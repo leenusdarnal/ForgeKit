@@ -21,16 +21,20 @@ class ResourceSourceAssessmentTests(unittest.TestCase):
   self.assertTrue(all(r["relevance_rationale"] and r["decision_rationale"] for r in self.rows))
  def test_active_sources_have_mappings(self):
   active=[r for r in self.rows if r["catalogue_status"]=="active"]
-  self.assertEqual(len(active),155)
+  self.assertEqual(len(active),146)
   self.assertTrue(all(r["feature_workflow_mapping"] and r["source_specific_contribution"] and r["engineering_improvement"] for r in active))
   self.assertTrue(all("NOT APPROVED" in r["integration_status"] for r in active))
+ def test_active_sources_pass_public_access_gate(self):
+  active=[r for r in self.rows if r["catalogue_status"]=="active"]
+  self.assertTrue(all(r["live_link_status"]=="reachable" for r in active))
+  self.assertTrue(all(200 <= int(r["live_http_status"]) < 300 for r in active))
  def test_evidence_only_sources_are_rejected(self):
   removed=[r for r in self.rows if r["catalogue_status"]=="evidence-only"]
-  self.assertEqual(len(removed),439)
+  self.assertEqual(len(removed),448)
   self.assertTrue(all(r["decision"]=="Reject" for r in removed))
  def test_active_catalogue_exactly_matches_register(self):
   active={r["source_url"] for r in self.rows if r["catalogue_status"]=="active"}
-  self.assertEqual(len(self.urls),155)
+  self.assertEqual(len(self.urls),146)
   self.assertEqual(self.urls,active)
  def test_canonical_paths(self):
   self.assertIn("https://github.com/google-labs-code/design.md",self.urls)
