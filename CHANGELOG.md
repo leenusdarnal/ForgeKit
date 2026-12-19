@@ -5,7 +5,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 ## Unreleased
 
 ### Added
-- Add six source-level technical verification batches covering forty-five engineering, security, design and agent-workflow references, recording exact source snapshots, licence scope, runtime/toolchain footprint, data-flow constraints and concrete ForgeKit improvements. No third-party code or skills were installed or executed.
+- Add six source-level technical verification batches covering forty-five reviewed engineering, security, design and agent-workflow references, recording exact source snapshots, licence scope, runtime/toolchain footprint, data-flow constraints and concrete ForgeKit improvements. No third-party code or skills were installed or executed.
 - Add a source-level security and supply-chain verification batch covering ten further references, with distinct treatment of secret detection, SAST, vulnerability scanning, SBOMs, signing and provenance; record licence conflicts and non-adoption boundaries.
 - Reassess two previously evidence-only GitHub sources: promote Emil Kowalski's design-engineering skills to the active reference catalogue and retain Awesome MCP Servers as a monitored discovery lead only; update the source decision register and record licensing/security boundaries.
 - Review the 180 public repositories starred by the owner, record a relevance rating and disposition for every entry, and deeply verify Onlook, Repomix and MarkItDown. Add Onlook and Repomix as optional active references; keep MarkItDown evidence-only with input-privilege and hosted-service caveats.
