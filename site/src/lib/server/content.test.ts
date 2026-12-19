@@ -17,6 +17,7 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-19/RESOURCE-CATALOGUE-PRUNING.md',
   'docs/evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md',
   'docs/evidence/2026-12-19/RESOURCE-LINK-AUDIT.md',
+  'docs/evidence/2026-12-19/RESOURCE-DOCUMENTATION-RECONCILIATION.md',
   'docs/evidence/2026-12-19/SELECTED-RESOURCE-TECHNICAL-REVIEW.md',
 ]);
 
