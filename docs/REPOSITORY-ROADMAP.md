@@ -303,3 +303,13 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [ ] Separately evaluate security scanner and skill-lint candidates with version-pinned, synthetic fixtures before recommending any integration. No skill import, execution, dependency or CI gate is approved by this review.
 
 **Decision:** documentation-only discovery review. Existing deferrals for scored agent trials, developer adoption sessions and Claude remain unchanged.
+
+
+### Complete AI & Product Engineering resource collection — 19 December 2026
+
+- [x] Preserve the uploaded 494-line, 400+-link owner collection in `docs/evidence/2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`, including all five learning hubs, 50 canonical GitHub repository URLs, two bonus references, and wider tool/resource collections.
+- [x] Correct the companion audit to use the actual numbered repositories and distinguish vendor-specific resources, discovery indexes, learning portals and executable skills.
+- [ ] Normalize the complete collection, resolve redirects and duplicates, and verify canonical ownership, current maintenance, licences and material claims for selected candidates.
+- [ ] Run isolated, fixture-based assessment of selected skill scanners/linters before considering any optional integration. No skills, packages or MCP servers are approved or installed by this documentation PR.
+
+**Scope:** source preservation and documentation only. The 400+ resource collection is not a blanket endorsement, compatibility certification or adoption list.
