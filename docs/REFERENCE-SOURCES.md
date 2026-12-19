@@ -210,4 +210,4 @@ The X post is treated as a discovery input only. The linked upstream repositorie
 
 ## 10. AI learning and agent-skill resource review — 19 December 2026
 
-[Open the dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md). This review classifies five AI-learning/discovery resources and records identifiable repository candidates from the owner-described 50-entry list. The original links used generic `https://github.com` placeholders, so the complete 50-entry mapping remains blocked pending canonical URLs. No third-party skills or dependencies were adopted.
+[Open the dated audit](evidence/2026-12-19/AI-LEARNING-AND-AGENT-SKILLS-AUDIT.md). This review classifies five AI-learning/discovery resources and analyses the complete owner-supplied 50-entry repository list, whose canonical owner/repository URLs are preserved in the source collection. Source capture and category mapping are complete; repository-by-repository verification of current status, licensing, maintenance, security and agent compatibility remains incomplete. No third-party skills or dependencies were adopted.
