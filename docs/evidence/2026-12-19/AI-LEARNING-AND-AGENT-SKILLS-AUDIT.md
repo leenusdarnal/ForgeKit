@@ -144,3 +144,13 @@ The findings above record the original discovery and source-review state. A late
 This did not delete or overwrite the underlying audit evidence. The original 407 current-source rows and 190 historical URLs remain in the source/revalidation CSVs; the new [current-source pruning manifest](RESOURCE-CATALOGUE-PRUNING.csv) and [historical-source pruning manifest](LEGACY-RESOURCE-CATALOGUE-PRUNING.csv) record each retained/removed decision and its reason. The [pruning report](RESOURCE-CATALOGUE-PRUNING.md) describes the criteria and totals. The complete 50-repository source list remains available in the dated evidence and revalidation records, while only relevant references remain in the active catalogue.
 
 The pruning decision is about ForgeKit relevance, not a finding that removed services are unsafe, poor quality or unusable in other projects. It does not approve installation, third-party skill import, dependency adoption or data sharing. Seven exact supplied repository URLs remain unresolved in the existing path review; related projects were not silently substituted.
+
+
+## Canonical source-path follow-up — 19 December 2026
+
+Two originally supplied GitHub paths unresolved in the earlier exact-path batch were rechecked against owner-scoped repository metadata and primary repository files:
+
+- Original `google-labs-code/design-md` resolves to [google-labs-code/design.md](https://github.com/google-labs-code/design.md). The repository is public and not archived; its README describes an alpha DESIGN.md format and its root LICENSE is Apache-2.0. The active catalogue now uses the canonical path. Decision: **Monitor** as an optional format; no CLI or runtime dependency.
+- Original `vercel-labs/web-design-guidelines` resolves to [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines). The repository is public and not archived; its README describes living, non-exhaustive guidance and its root LICENSE is MIT. The active catalogue now uses the canonical path. Decision: **Adapt** general interaction/accessibility principles only and filter framework-specific rules.
+
+The earlier seven-path unresolved result remains preserved as a historical snapshot. The two paths retained in the active catalogue are now resolved; other unresolved exact source paths were not silently substituted. The [canonical source register](RESOURCE-SOURCE-ASSESSMENT.csv) records the original and corrected URLs, relevance rating, workflow mapping and adoption gates.

@@ -309,14 +309,14 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 
 ### Complete AI & Product Engineering resource collection — 19 December 2026
 
-- [x] Preserve the uploaded 494-line, 400+-link owner collection in dated audit evidence and curate its active references against the Product Charter. The active `docs/REFERENCE-SOURCES.md` now retains 155 of the original 596 unique URLs; 441 were removed from the active list with row-level reasons in the two pruning manifests. The duplicate uploaded source copy was removed after approval; original link audits and evidence remain under `docs/evidence/2026-12-19/`.
+- [x] Preserve the uploaded 494-line, 400+-link owner collection in dated audit evidence and curate its active references against the Product Charter. The active `docs/REFERENCE-SOURCES.md` now retains 146 of the original 596 unique URLs; 450 were removed from the active list with row-level reasons in the two pruning manifests. The duplicate uploaded source copy was removed after approval; original link audits and evidence remain under `docs/evidence/2026-12-19/`.
 - [x] Correct the companion audit to use the actual numbered repositories and distinguish vendor-specific resources, discovery indexes, learning portals and executable skills.
 - [x] Normalize the active catalogue and prune links that do not materially support ForgeKit. Preserve row-level reasons for all 407 current-source rows and 190 historical URLs; see the [pruning report](evidence/2026-12-19/RESOURCE-CATALOGUE-PRUNING.md).
 - [ ] Complete technical verification only for selected adoption candidates, including immutable versions, current maintenance, licences, dependencies/security, privacy/data flow and runtime/agent compatibility. Seven of the original 50 supplied repository paths remain unresolved; no replacements or adoption approvals are inferred.
 - [x] Complete the read-only source-level review of Razin 1.6.0, NVIDIA SkillSpector 2.14.0, SkillClash 0.1.0 (repository manifest), agents-md-kit 1.0.1 and the security-skill collection; record licensing, runtime, data-egress and adoption limitations in the dated evidence report.
 - [ ] Run the controlled synthetic-fixture benchmark and independent false-positive review before recommending any optional integration. No skills, packages or MCP servers are approved or installed by this documentation PR.
 
-**Scope:** source preservation, relevance curation and documentation only. The active catalogue is a 155-URL shortlist, not a blanket endorsement, compatibility certification or adoption list. The full 596-URL inventory and the 441 removal decisions remain in dated audit evidence.
+**Scope:** source preservation, relevance curation and documentation only. The active catalogue is a 146-URL shortlist, not a blanket endorsement, compatibility certification or adoption list. The full 596-URL inventory and all 450 active-catalogue exclusion decisions remain in dated audit evidence.
 
 
 ### Complete resource link audit — 19 December 2026
@@ -326,7 +326,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Cross-review the exact 50-repository shortlist for path existence, vendor/runtime constraints, licence signals and unsupported count claims; keep unresolved paths unresolved rather than substituting similarly named projects.
 - [x] Document high-risk asset rights (Iconify collections, DiceBear styles, fonts, stock media, sound effects, textures and brand/logo sources) and distinguish site/API terms from individual asset licences.
 - [x] Classify the original collection as a discovery inventory; retain the no-import/no-execution/no-deployment boundary.
-- [x] Relevance-curate the active catalogue from 596 to 155 unique URLs, removing 441 URLs that do not materially contribute to ForgeKit while retaining reasoned row-level decisions and the original link audit evidence.
+- [x] Relevance-curate the active catalogue from 596 to 146 unique URLs, removing 441 low-relevance URLs and nine inaccessible URLs while retaining reasoned row-level decisions and the original link audit evidence.
 - [x] Manually recheck all nine unclear page fetches and the Forge Icons not-found response. Record official sunsets (Dora, Specify), moved destinations (APCA), live/current evidence (Cosmos, WebPageTest, Park UI, Patterns.dev), surviving repository/package/listing evidence (Mono Icons, Automator) and the still-unconfirmed Forge Icons deployment in [the manual revalidation report](evidence/2026-12-19/UNCLEAR-URL-MANUAL-REVALIDATION.md) and source-aligned CSV. Preserve uncertainty where direct operational status could not be confirmed.
 - [x] Complete a source-level technical due-diligence pass for nine selected agent-workflow and skill-validation references, covering repository identity, release/version signals, licence metadata, maintenance, tests/workflows, and security-policy presence. See [selected resource technical review](evidence/2026-12-19/SELECTED-RESOURCE-TECHNICAL-REVIEW.md) and the [deeper scanner/linter review](evidence/2026-12-19/SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md). This is not a code audit, local execution, accuracy benchmark or adoption approval.
 - [ ] Run the isolated, no-network synthetic-fixture comparison of Razin and SkillSpector after the SkillSpector test failures and data-egress controls are resolved; separately pilot Ratchet in report-only mode. Record pinned artifacts, false positives/negatives, coverage, bypasses and independent review before any gate or adoption.
@@ -344,3 +344,29 @@ Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-
 - [x] Record the boundary that deep research is not legal clearance, security certification, or runtime verification; recheck changing terms before adoption.
 
 Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md` and `docs/evidence/2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv`.
+
+
+### Canonical resource assessment and adoption boundaries — 19 December 2026
+
+- [x] Consolidate 597 current and historical source rows into 594 canonical URL/alias records; preserve all row IDs and original URL variants.
+- [x] Assign every unique source a relevance rating and Adopt / Adapt / Monitor / Reject decision.
+- [x] Map all 146 active sources to a ForgeKit workflow, contribution and engineering improvement.
+- [x] Keep 146 publicly accessible canonical sources active and 448 rejected sources evidence-only with rationale.
+- [x] Consolidate Excalidraw, Repomix and Promptfoo duplicate/alias entries.
+- [x] Correct the retained Google Labs DESIGN.md and Vercel Web Interface Guidelines GitHub repository paths.
+- [x] Update the evaluation template with licence, security/privacy, maintenance and compatibility gates.
+- [x] Add regression tests for coverage, canonical uniqueness, active-catalogue parity and adoption boundaries.
+
+**Boundary:** relevance classification and curation are complete; blanket technical approval is not. No third-party package, skill, Action, MCP server, account, runtime or hosted service is approved for executable integration. Such adoption remains blocked until all applicable gates are verified and an isolated pilot is independently reviewed.
+
+Evidence: [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md), [decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv), [active catalogue](REFERENCE-SOURCES.md).
+
+
+### Strict resource accessibility and documentation reconciliation — 19 December 2026
+
+- [x] Recheck all 155 candidate catalogue URLs with unauthenticated HTTP GET and redirect following.
+- [x] Remove all nine URLs that returned HTTP 401, HTTP 403 or repeatable network errors from the active catalogue; preserve their source identity and audit history as evidence-only.
+- [x] Reconcile the active catalogue, 594-record source register, current and legacy pruning manifests, evidence index, roadmap, changelog and tests to **146 active 2xx URLs** and **448 evidence-only/rejected records**.
+- [x] Tighten the repeatable link-audit script to audit exactly the active 146 URLs; add regression coverage that active entries must be publicly reachable 2xx links.
+
+Evidence: [resource documentation reconciliation](evidence/2026-12-19/RESOURCE-DOCUMENTATION-RECONCILIATION.md), [live link audit](evidence/2026-12-19/RESOURCE-LINK-AUDIT.md), [active catalogue](REFERENCE-SOURCES.md).
