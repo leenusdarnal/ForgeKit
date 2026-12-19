@@ -12,22 +12,21 @@ This audit is deliberately conservative: **no file deletion is recommended from 
 
 ## Inventory
 
-| Area | Tracked files |
+| Top-level area | Tracked files |
 |---|---:|
-| Repository root | 8 |
-| `.github/` (templates, workflows, configuration) | 11 |
-| `docs/` (top-level guides) | 27 |
-| `docs/evidence/` (all dated and cross-agent evidence) | 26 |
-| `docs/references/` | 6 |
-| `skills/` (canonical skill sources) | 5 |
-| `.agents/skills/` (agent distribution mirrors) | 5 |
-| `.github/skills/` (Copilot distribution mirrors) | 5 |
-| `templates/` | 13 |
+| Root-level files | 15 |
+| `.agents/` skill mirrors | 5 |
+| `.github/` configuration, workflows and skill mirrors | 16 |
+| `docs/` (including evidence and references) | 66 |
+| `examples/` | 1 |
 | `scripts/` | 3 |
-| `tests/` and fixtures | 14 |
-| `site/` and site tests/assets | 61 |
-| Other nested support files | 0 |
+| `site/` | 52 |
+| `skills/` canonical sources | 5 |
+| `templates/` | 13 |
+| `tests/` and fixtures | 17 |
 | **Total** | **186** |
+
+Subsets of `docs/`: 31 files under `docs/evidence/`, 6 under `docs/references/`, and 29 other files directly or in other documentation subdirectories.
 
 Counts above are grouped by purpose; nested paths are assigned to one group only. The recursive tree also contains 67 directory entries.
 
