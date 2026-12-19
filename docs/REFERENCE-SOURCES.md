@@ -12,7 +12,7 @@
 - **Deeper non-GitHub review:** 339 unique URLs received lifecycle, licence/asset-rights, hosted-service, description and risk research. The separate GitHub CLI destination was checked in the additional GitHub/CLI page batches.
 - **Original 50-repository shortlist:** rechecked using exact GitHub API paths in five batches of 10. Result: **43 exact public repository paths reachable; 7 exact supplied paths unresolved (404)**. A related project is documented separately and is never treated as an automatic replacement.
 - **Additional GitHub/CLI sources:** 17 entries rechecked in two batches (10 and 7). All 17 destination pages were returned; 14 repository pages also had repository metadata checked.
-- **Historical carry-forward:** 190 canonical external URLs appear only in the 16 December archive and not in the current 19 December inventory. They are preserved in a clearly marked legacy section. They retain the earlier archive context; fetch evidence is recorded in the legacy revalidation CSV.
+- **Historical carry-forward:** 190 canonical external URLs appear only in the 16 December archive and not in the current 19 December inventory. They are preserved in a clearly marked legacy section and have been checked in 20 batches; 187 returned a page record and 3 MCP/OAuth endpoints returned no ordinary page record. The catalogue covers **596 unique external URLs in total** (406 current plus 190 legacy-only).
 
 The exact per-row extraction and research evidence remains available in the dated audit files under docs/evidence/2026-12-19/. The list below summarises those records rather than treating extraction, popularity or a green status as proof of safety or suitability.
 
@@ -4965,8 +4965,8 @@ The entries below are 190 unique external URLs found only in the earlier referen
 
 ### 2. MCP service endpoints referenced in the ForgeKit setup (3)
 
-- **Context7 remote MCP OAuth endpoint for library/framework documentation retrieval.** — <https://mcp.context7.com/mcp/oauth>. **Recheck:** no usable page record returned. Evidence: No usable page record returned by fetch.. No result is not evidence of a dead endpoint; this includes remote MCP/API URLs that are not ordinary webpages.
-- **GitHub's documented read-only remote MCP endpoint example for Copilot cloud agent repository configuration.** — <https://api.githubcopilot.com/mcp/readonly>. **Recheck:** no usable page record returned. Evidence: No usable page record returned by fetch.. No result is not evidence of a dead endpoint; this includes remote MCP/API URLs that are not ordinary webpages.
+- **Context7 remote MCP OAuth endpoint for library/framework documentation retrieval.** — <https://mcp.context7.com/mcp/oauth>. **Recheck:** no usable page record returned. Evidence: No usable page record returned by fetch.. No result is not evidence of a dead endpoint; this includes remote MCP/API URLs that are not ordinary webpages. Direct fetch returned no ordinary page record; verify the endpoint through the provider's official client documentation, not a browser-page test.
+- **GitHub's documented read-only remote MCP endpoint example for Copilot cloud agent repository configuration.** — <https://api.githubcopilot.com/mcp/readonly>. **Recheck:** no usable page record returned. Evidence: No usable page record returned by fetch.. No result is not evidence of a dead endpoint; this includes remote MCP/API URLs that are not ordinary webpages. Direct fetch returned no ordinary page record; verify the endpoint through the provider's official client documentation, not a browser-page test.
 - **Cloudflare's own MCP servers** — <https://mcp.cloudflare.com/mcp>. **Recheck:** page record returned. Resolved destination: <https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/>. Evidence: # Cloudflare's own MCP servers Cloudflare runs a catalog of managed remote MCP servers which you can connect to using OAuth on clients like Claude ↗︎, Windsurf ↗︎, our ow.
 
 ### 3. Official documentation for verifying integrations and services (6)
@@ -4987,7 +4987,7 @@ The entries below are 190 unique external URLs found only in the earlier referen
 
 ### MCP endpoints and official documentation (1)
 
-- **GitHub Copilot MCP documentation** — <https://api.githubcopilot.com/mcp/>. **Recheck:** no usable page record returned. Evidence: No usable page record returned by fetch.. No result is not evidence of a dead endpoint; this includes remote MCP/API URLs that are not ordinary webpages.
+- **GitHub Copilot MCP documentation** — <https://api.githubcopilot.com/mcp/>. **Recheck:** no usable page record returned. Evidence: No usable page record returned by fetch.. No result is not evidence of a dead endpoint; this includes remote MCP/API URLs that are not ordinary webpages. Direct fetch returned no ordinary page record; verify the endpoint through the provider's official client documentation, not a browser-page test.
 
 ### Cross-agent formats, skills and portability (9)
 
@@ -5197,6 +5197,7 @@ The entries below are 190 unique external URLs found only in the earlier referen
 
 ## Detailed evidence and historical reports
 
+- [Legacy URL revalidation CSV](evidence/2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv) — 190 canonical legacy URLs checked in 20 batches, with page title, resolution and excerpt; three MCP/OAuth endpoints had no ordinary page record.
 - [Complete 19 December link audit](evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) — 406 unique URL extraction and cross-source research review.
 - [Page-extraction CSV](evidence/2026-12-19/RESOURCE-LINK-AUDIT.csv) — all 407 original source rows, duplicate traceability, page evidence and ForgeKit relevance.
 - [Deep-research CSV](evidence/2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv) — 339 distinct URLs with lifecycle, hosted-service, rights and misdescription findings.
