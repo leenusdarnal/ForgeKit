@@ -14,7 +14,7 @@ This audit is deliberately conservative: **no file deletion is recommended from 
 
 | Top-level area | Tracked files |
 |---|---:|
-| Root-level files | 15 |
+| Root-level files | 8 |
 | `.agents/` skill mirrors | 5 |
 | `.github/` configuration, workflows and skill mirrors | 16 |
 | `docs/` (including evidence and references) | 66 |
