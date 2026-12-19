@@ -18,9 +18,11 @@ These are historical repository-inspection reports, not proof of native skill lo
 ## Canonical resource catalogue
 
 - [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) is the single maintained resource list for current and legacy references, with each source classified, its audit status recorded and ForgeKit fit/caveats summarised.
-- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md) is preserved as historical source evidence. The current catalogue carries forward 192 archive-only external links and marks them as not freshly re-fetched in the 19 December consolidation.
+- [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md) is preserved as historical source evidence. The current catalogue carries forward 190 archive-only canonical URLs. Their page rechecks were completed in 20 batches and are recorded in [the legacy reference link revalidation CSV](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv). Two formatting variants were normalised and deduplicated.
 
 ## Complete AI and product engineering resource audit — 19 December 2026
+
+- [Legacy reference URL revalidation — 19 December 2026](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv) — 190 unique archive-only URLs checked in batches of 10; includes resolved destination, page title, evidence excerpt and non-page-result handling.
 
 - [Complete AI & Product Engineering resource collection](2026-12-19/COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md) — owner-supplied source inventory.
 - [Complete resource link audit](2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) — 406 distinct URL extraction and cross-source research review.
