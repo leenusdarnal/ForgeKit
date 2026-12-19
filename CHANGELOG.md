@@ -5,6 +5,7 @@ All notable, user-visible changes to ForgeKit are recorded here. This project fo
 ## Unreleased
 
 ### Added
+- Add independent deep research for all 339 distinct non-GitHub URLs, with a 340-row source-aligned research CSV covering lifecycle changes, hosted-service terms, licensing, misclassification and status/redirect anomalies.
 - Add a full source-constrained audit of 406 unique links from the owner-supplied 407-entry AI/product/engineering collection, with a per-row evidence CSV, GitHub shortlist cross-review, asset-licensing cautions and explicit non-adoption boundaries.
 - Preserve the complete owner-supplied AI and product engineering resource collection (including all 50 numbered GitHub repositories and wider developer/design/engineering resources) with a companion evidence and portability audit; clearly distinguish source capture from verification and adoption approval.
 - Add a dated AI-learning and agent-skill resource audit, including identifiable repository candidates, portability criteria and security-review guidance; explicitly document that full 50-entry verification is blocked by generic placeholder URLs.
