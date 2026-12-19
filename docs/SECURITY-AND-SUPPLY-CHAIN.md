@@ -73,7 +73,7 @@ Use controls appropriate to the system:
 - security regression tests;
 - monitoring and incident detection after release.
 
-Triage findings based on exploitability, reachable code, affected version, exposure and impact. Document accepted risks and a remediation deadline. Do not suppress alerts merely to obtain a green status.
+Triage findings based on exploitability, reachable code, affected version, exposure and impact. Document accepted risks and a remediation deadline. Do not suppress alerts merely to obtain a green status. When using repository-health or security-scoring tools, inspect the individual checks, evidence and applicability; aggregate scores are heuristic summaries, not security verdicts or automatic adoption/release gates.
 
 ## 7. Protect release artifacts
 
