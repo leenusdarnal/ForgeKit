@@ -22,6 +22,7 @@ const intentionallyUnpublishedSources = new Set([
   // Dated source-verification evidence is retained for audit traceability, not published as a reader guide.
   'docs/evidence/2026-12-19/RESOURCE-TECHNICAL-VERIFICATION-BATCH-01.md',
   'docs/evidence/2026-12-19/RESOURCE-TECHNICAL-VERIFICATION-BATCH-02.md',
+  'docs/evidence/2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-03.md',
 ]);
 
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {
@@ -58,7 +59,16 @@ describe('loadArticles', () => {
     const root = await createRepository();
     await writeFile(
       join(root, record.sourcePath),
-      '---\nname: sample-guide\ndescription: A sample guide with enough detail for loader regression coverage.\n---\n\n# Sample Guide\n\n## First section\n\nA short article with useful content.',
+      '---
+name: sample-guide
+description: A sample guide with enough detail for loader regression coverage.
+---
+
+# Sample Guide
+
+## First section
+
+A short article with useful content.',
       'utf8'
     );
 
@@ -88,7 +98,8 @@ describe('loadArticles', () => {
   it('rejects a symlink that resolves outside the repository', async () => {
     const root = await createRepository();
     const outside = join(root, '..', 'outside-forgekit.md');
-    await writeFile(outside, '# Outside\n', 'utf8');
+    await writeFile(outside, '# Outside
+', 'utf8');
     await symlink(outside, join(root, record.sourcePath));
 
     await expect(loadArticles(root, [record])).rejects.toThrow(/outside|escape|repository/i);
