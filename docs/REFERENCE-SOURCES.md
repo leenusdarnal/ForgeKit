@@ -4941,6 +4941,18 @@ No third-party package, skill, Action, MCP server, account, paid service, model 
 
 This heading is retained as a stable compatibility anchor for existing internal links. The underlying dated notes remain in the [16 December reference archive](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md); the current resource assessment is maintained in this catalogue.
 
+### 9. Owner-requested resource review — 16 December 2026
+
+Stable compatibility anchor for the former BuildLadder and owner-shared resource review. The dated evidence remains in the [16 December reference archive](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md).
+
+### Ratchet — candidate optional rule linter and hook utility
+
+Stable compatibility anchor for the original Ratchet evaluation. See the dated [reference archive](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md) and the current non-adoption decision in the [repository roadmap](REPOSITORY-ROADMAP.md).
+
+### Ratchet read-only pilot result — 16 December 2026
+
+Stable compatibility anchor for the historical read-only pilot result. The source notes and limits remain in the [16 December reference archive](evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md).
+
 The entries below are 190 unique external URLs found only in the earlier reference archive. These have now been rechecked in 20 sequential batches (10 URLs per batch, with the final batch containing the remaining entries). Two formatting variants in the archived Markdown normalise to existing canonical URLs and are counted once. The page-fetch result is a reachability observation, not a guarantee of current product health, licence scope or suitability.
 
 ### General software and open-source discovery (4)
