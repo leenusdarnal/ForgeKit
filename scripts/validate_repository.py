@@ -65,6 +65,8 @@ REQUIRED_FILES = [
     "docs/references/AGENTS.md",
     "docs/references/MCP.md",
     "docs/references/DESIGN.md",
+    "docs/references/ANIMATION.md",
+    "docs/evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md",
     "docs/REPOSITORY-ROADMAP.md",
     "docs/REPOSITORY-AUDIT.md",
     "docs/MAINTENANCE-AND-RETIREMENT.md",
