@@ -115,3 +115,4 @@ const md = [
 ].join("\n");
 await fs.writeFile(path.join(outputDir, "RESOURCE-LINK-AUDIT.md"), md);
 console.log("\\n" + md);
+if (exceptions.length > 0) process.exitCode = 1;
