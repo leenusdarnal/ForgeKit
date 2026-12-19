@@ -10,8 +10,8 @@ The register consolidates every input row to one row per canonical URL/alias ide
 | Historical source rows | 190 |
 | Total original source rows | 597 |
 | **Unique canonical source records** | **594** |
-| Active catalogue sources | 155 |
-| Evidence-only / rejected sources | 439 |
+| Active catalogue sources | 146 |
+| Evidence-only / rejected sources | 448 |
 | Duplicate source occurrences consolidated | 3 |
 
 The earlier curation counted URL strings and reported 596. This register additionally normalises the Repomix trailing-slash variant and Promptfoo www/non-www alias, and combines the two Excalidraw occurrences. The resulting source identity count is **594 canonical records**. A retained disposition takes precedence when two alias rows conflict, while both original source-row decisions remain preserved in the manifests.
@@ -20,10 +20,10 @@ The earlier curation counted URL strings and reported 596. This register additio
 
 | Rating | Count |
 |---|---:|
-| High (5/5) | 59 |
+| High (5/5) | 57 |
 | High (4/5) | 67 |
-| Medium (3/5) | 29 |
-| Low (1/5) | 439 |
+| Medium (3/5) | 22 |
+| Low (1/5) | 448 |
 
 - **High (5/5):** authoritative or directly relevant reference for an existing ForgeKit engineering, security, specification or quality baseline.
 - **High (4/5):** directly supports an identified ForgeKit lifecycle workflow without prescribing a technology.
@@ -37,9 +37,9 @@ Scores measure ForgeKit relevance, not source quality, security, popularity, mai
 | Decision | Count |
 |---|---:|
 | Adopt | 40 |
-| Adapt | 53 |
-| Monitor | 62 |
-| Reject | 439 |
+| Adapt | 47 |
+| Monitor | 59 |
+| Reject | 448 |
 
 - **Adopt:** linked/reference source only. Does not approve package, skill, asset, Action, API, MCP server or hosted-service integration.
 - **Adapt:** translate a transferable principle into ForgeKit-authored guidance/workflow; copying code or substantial text needs separate rights review.
@@ -50,7 +50,7 @@ Scores measure ForgeKit relevance, not source quality, security, popularity, mai
 
 Every active source has a workflow mapping, source-specific contribution and engineering-improvement statement. Mapped workflows include project discovery/requirements, agent-neutral planning and implementation, design/accessibility review, test and release gates, threat modelling and supply-chain controls, API/architecture contracts, documentation research and release/maintenance.
 
-Every rejected source has a Low relevance rating, no active workflow mapping and a preserved source-row rejection rationale.
+Every rejected source has a Low relevance rating, no active workflow mapping and a preserved source-row rejection rationale. This includes nine sources removed after the live access gate: four authentication-required endpoints, four HTTP 403 access blocks and one URL that repeatedly failed direct retrieval. Independent search evidence was not accepted as a substitute for direct public accessibility.
 
 ## Duplicate and alias consolidation
 
@@ -91,5 +91,7 @@ Unknown or pending gates block executable adoption. Keep candidates at **Monitor
 - [Selected resource technical review](SELECTED-RESOURCE-TECHNICAL-REVIEW.md)
 - [Security scanner and skill-linter review](SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md)
 - [GitHub repository-path revalidation](GITHUB-REPOSITORY-PATH-REVALIDATION.md)
+
+The live link audit initially checked 155 retained candidates. Nine URLs were subsequently removed from the active list because they did not pass direct unauthenticated access: GitHub Copilot MCP, its read-only endpoint, Cloudflare MCP, Context7 MCP, Bundlephobia, CSS-Tricks Almanac, Socket.dev, WebPageTest and Patterns.dev. The current catalogue therefore contains 146 publicly reachable URLs. See the [live link audit and access-gate reconciliation](RESOURCE-LINK-AUDIT.md) and [documentation reconciliation](RESOURCE-DOCUMENTATION-RECONCILIATION.md).
 
 This is a dated assessment snapshot, not continuous verification. Recheck quarterly and before each actual integration.
