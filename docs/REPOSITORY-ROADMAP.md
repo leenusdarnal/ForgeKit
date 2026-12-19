@@ -313,3 +313,17 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [ ] Run isolated, fixture-based assessment of selected skill scanners/linters before considering any optional integration. No skills, packages or MCP servers are approved or installed by this documentation PR.
 
 **Scope:** source preservation and documentation only. The 400+ resource collection is not a blanket endorsement, compatibility certification or adoption list.
+
+
+### Complete resource link audit — 19 December 2026
+
+- [x] Inventory all 407 owner-supplied resource rows and deduplicate to 406 unique URLs; retain the duplicated Excalidraw row in the source inventory.
+- [x] Run source-constrained page extraction against all 406 unique URLs and preserve one evidence row per source entry, including source line and exact URL.
+- [x] Cross-review the exact 50-repository shortlist for path existence, vendor/runtime constraints, licence signals and unsupported count claims; keep unresolved paths unresolved rather than substituting similarly named projects.
+- [x] Document high-risk asset rights (Iconify collections, DiceBear styles, fonts, stock media, sound effects, textures and brand/logo sources) and distinguish site/API terms from individual asset licences.
+- [x] Classify the collection as a discovery inventory; retain the no-import/no-execution/no-deployment boundary.
+- [ ] Recheck the nine unclear page fetches and the Forge Icons not-found response with manual/browser verification before marking any entry broken or retired.
+- [ ] For selected adoption candidates only, perform separate immutable-version, licence, security, runtime-compatibility and task-quality review.
+- [ ] Revisit the 10 exact repository paths that remain unresolved and the one owner-profile-only lead when canonical owner/repository evidence becomes available.
+
+Evidence: `docs/evidence/2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md`, `RESOURCE-LINK-AUDIT.csv` and `COMPLETE-AI-PRODUCT-ENGINEERING-RESOURCES.md`. No third-party skills or dependencies were installed or executed.
