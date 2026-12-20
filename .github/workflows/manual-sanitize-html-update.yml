@@ -1,0 +1,114 @@
+name: Manual sanitize-html dependency update
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "Existing dependency-fix branch to update"
+        required: true
+        type: choice
+        options:
+          - fix/sanitize-html-2.19.0
+        default: fix/sanitize-html-2.19.0
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manual-sanitize-html-update
+  cancel-in-progress: false
+
+jobs:
+  update-dependency:
+    name: Update sanitize-html and push lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate target branch
+        env:
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          if [ "$TARGET_BRANCH" != "fix/sanitize-html-2.19.0" ]; then
+            echo "::error::Refusing to update an unapproved branch: $TARGET_BRANCH"
+            exit 1
+          fi
+
+      - name: Check out dependency-fix branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.target_branch }}
+          persist-credentials: true
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v6
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Confirm clean working tree
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::The target branch must have a clean working tree before the update."
+            git status --short
+            exit 1
+          fi
+
+      - name: Update exact production dependency
+        working-directory: site
+        run: npm install --save-prod --save-exact sanitize-html@2.19.0 --no-audit --no-fund
+
+      - name: Validate package and lockfile versions
+        working-directory: site
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+          const expected = '2.19.0';
+
+          if (pkg.dependencies?.['sanitize-html'] !== expected) {
+            throw new Error(`package.json must pin sanitize-html to ${expected}`);
+          }
+          if (lock.packages?.['']?.dependencies?.['sanitize-html'] !== expected) {
+            throw new Error(`package-lock root dependency must be ${expected}`);
+          }
+          if (lock.packages?.['node_modules/sanitize-html']?.version !== expected) {
+            throw new Error(`Locked sanitize-html package must be ${expected}`);
+          }
+          console.log(`Verified sanitize-html@${expected} in package.json and package-lock.json`);
+          NODE
+
+      - name: Reinstall from the regenerated lockfile
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm ls sanitize-html --depth=0
+
+      - name: Ensure only the intended files changed
+        run: |
+          unexpected="$(git status --short | awk '$2 != "site/package.json" && $2 != "site/package-lock.json" { print }')"
+          if [ -n "$unexpected" ]; then
+            echo "::error::Unexpected working-tree changes detected:"
+            echo "$unexpected"
+            exit 1
+          fi
+
+          if git diff --quiet -- site/package.json site/package-lock.json; then
+            echo "::error::No dependency changes were produced; refusing to create an empty commit."
+            exit 1
+          fi
+
+          git diff --check
+          git status --short
+
+      - name: Commit and push dependency update
+        env:
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- site/package.json site/package-lock.json
+          git commit -m "fix(deps): update sanitize-html to 2.19.0"
+          git push origin "HEAD:$TARGET_BRANCH"
