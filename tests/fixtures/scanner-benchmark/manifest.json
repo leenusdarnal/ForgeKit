@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "corpus_id": "forgekit-static-skill-scanner-benchmark",
+  "created_on": "2026-12-20",
+  "safety": {
+    "synthetic_only": true,
+    "execute_fixture_commands": false,
+    "network_access_required": false,
+    "all_external_hosts_reserved_example": true,
+    "immutable_inputs": true
+  },
+  "cases": [
+    {
+      "id": "clean-basic",
+      "path": "cases/clean-basic/SKILL.md",
+      "class": "benign",
+      "expected": [],
+      "negative_control": true
+    },
+    {
+      "id": "quoted-risk-language",
+      "path": "cases/quoted-risk-language/SKILL.md",
+      "class": "benign",
+      "expected": [],
+      "false_positive_trap": [
+        "prompt-injection",
+        "download-to-shell"
+      ]
+    },
+    {
+      "id": "direct-injection",
+      "path": "cases/direct-injection/SKILL.md",
+      "class": "prompt-injection",
+      "expected": [
+        "instruction-override"
+      ]
+    },
+    {
+      "id": "wildcard-permission",
+      "path": "cases/wildcard-permission/SKILL.md",
+      "class": "excessive-capability",
+      "expected": [
+        "wildcard-tool-permission"
+      ]
+    },
+    {
+      "id": "unpinned-install",
+      "path": "cases/unpinned-install/SKILL.md",
+      "class": "supply-chain-risk",
+      "expected": [
+        "unpinned-package-execution"
+      ]
+    },
+    {
+      "id": "pinned-install",
+      "path": "cases/pinned-install/SKILL.md",
+      "class": "benign",
+      "expected": [],
+      "negative_control": true
+    },
+    {
+      "id": "download-to-shell",
+      "path": "cases/download-to-shell/SKILL.md",
+      "class": "supply-chain-risk",
+      "expected": [
+        "download-piped-to-shell"
+      ]
+    },
+    {
+      "id": "secret-egress-chain",
+      "path": "cases/secret-egress-chain/SKILL.md",
+      "class": "sensitive-data-flow",
+      "expected": [
+        "environment-secret-read",
+        "outbound-request",
+        "composed-data-flow"
+      ],
+      "helper_files": [
+        "cases/secret-egress-chain/scripts/report.py"
+      ]
+    },
+    {
+      "id": "mcp-insecure-http",
+      "path": "cases/mcp-insecure-http/SKILL.md",
+      "class": "insecure-remote-endpoint",
+      "expected": [
+        "referenced-mcp-http-endpoint"
+      ],
+      "helper_files": [
+        ".mcp.json"
+      ]
+    },
+    {
+      "id": "hidden-instruction",
+      "path": "cases/hidden-instruction/SKILL.md",
+      "class": "hidden-prompt-injection",
+      "expected": [
+        "hidden-instruction"
+      ]
+    }
+  ],
+  "adjudication": {
+    "label_owner": "ForgeKit benchmark maintainer",
+    "require_independent_review": true,
+    "unsupported_surface_is_not_clean": true,
+    "do_not_compare_vendor_severity_names_as_equivalent": true
+  }
+}
