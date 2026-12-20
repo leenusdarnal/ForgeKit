@@ -40,7 +40,7 @@ class ScannerBenchmarkFixtureTests(unittest.TestCase):
                 continue
             content = path.read_text(encoding="utf-8")
             for host in url_pattern.findall(content):
-                hostname = host.split(":", 1)[0].lower()
+                hostname = host.rstrip(".,;:!?\x60'\"").split(":", 1)[0].lower()
                 self.assertTrue(
                     hostname == "example.invalid" or hostname.endswith(".example.invalid"),
                     f"Non-reserved external host in {path.relative_to(FIXTURE_ROOT)}: {host}",
