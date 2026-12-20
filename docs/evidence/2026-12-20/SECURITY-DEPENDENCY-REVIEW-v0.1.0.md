@@ -41,6 +41,14 @@ The current `site/src/lib/server/markdown.ts` call site was inspected. It allows
 
 Consequently, several advisory proof conditions are not enabled by the current configuration: iframe/script host allowlists, case-preserving parsing, SVG/style iframe fallback, and srcset processing. The URL-comment processing issue (GHSA-w6cg-jj4j-v96r) concerns URL attributes and is the most directly relevant vector to review; deeply nested HTML processing (GHSA-c66r-83j7-mw2j) is also a package-level availability concern. Because source content is committed to the repository and rendered at build time, this is not equivalent to exposing a public request-time HTML sanitizer endpoint. This configuration review narrows likely exposure; it does not change the affected package-version ranges or remove the requirement to update before release.
 
+## Lockfile inventory and Dependabot configuration
+
+The committed npm lockfile is lockfile version 3 and contains 141 package entries: 90 production and 51 development entries. Optional and peer metadata overlap those totals. This is an inventory of the resolved dependency graph, not a vulnerability assessment; no advisory matching or scanner was run against these 141 entries.
+
+The committed `.github/dependabot.yml` configures weekly checks for GitHub Actions and npm in `/site`, a seven-day npm cooldown, a grouped development-dependency update rule, and an ignore rule for TypeScript major **version updates**. GitHub's current documentation states that `ignore.update-types` applies to version updates, not security updates. Therefore, the TypeScript major-version ignore is not evidence that TypeScript security updates are suppressed.
+
+Dependabot version-update configuration is separate from the repository's Dependabot alert/security-update settings. The configuration file alone does not establish that dependency graph, Dependabot alerts or security updates are enabled, nor does it reveal the current open-alert inbox. Those repository settings and live alerts remain unverified in this review.
+
 ## Other controls reviewed
 
 - `site/package-lock.json` is committed and the site CI uses `npm ci`.
