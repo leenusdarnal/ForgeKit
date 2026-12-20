@@ -131,7 +131,7 @@ A separate owner-supplied screenshot of the Dependabot alerts page shows the fil
 - https://github.com/advisories/GHSA-fc5q-39xc-vjpf
 - https://github.com/advisories/GHSA-vfj7-8cjw-p6xm
 - https://github.com/advisories/GHSA-xv2f-5jw4-v95m
-- https://github.com/advisories/GHSA-140097
+- https://github.com/advisories/GHSA-p4f5-76q4-ffq7
 - https://github.com/advisories/GHSA-9jrq-w75r-8gcw
 - https://github.com/advisories/GHSA-vfpm-58rq-9qcg
 - https://github.com/advisories/GHSA-rq7h-c2jc-7f22
