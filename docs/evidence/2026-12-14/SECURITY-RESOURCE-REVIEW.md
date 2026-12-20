@@ -1,3 +1,5 @@
+> **Archived reference snapshot.** Historical owner-supplied security and supply-chain resource review, captured 14 December 2026. This detailed candidate review is retained for provenance, not maintained as current guidance or an endorsement. Use the [active ForgeKit reference catalogue](../../REFERENCE-SOURCES.md) for current sources and the [resource assessment](../2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) for current decisions.
+
 # Security and Supply Chain
 
 Threat modeling, secure-development standards, supply-chain integrity, scanning, signing and agent-evaluation safety.

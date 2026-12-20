@@ -12,6 +12,8 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Changed
 
+- Consolidate resource discovery into one current reference catalogue, archive six dated resource-review pages and remove their duplicate public-site routes.
+- Reconcile the evidence index and current source totals with the 600-record register; label earlier 146-source counts as historical snapshots.
 - Simplify onboarding around one short [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) and one complete [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md).
 - Curate the active reference catalogue to project-relevant sources; detailed assessments, exclusions and historical snapshots remain in the evidence archive.
 - Keep third-party skills, tools, scanners and MCP services optional and subject to separate provenance, licensing, security and approval checks.

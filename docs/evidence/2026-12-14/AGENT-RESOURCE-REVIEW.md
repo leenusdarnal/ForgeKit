@@ -1,8 +1,10 @@
+> **Archived reference snapshot.** Historical owner-supplied agent and skill resource review, captured 14 December 2026. This detailed candidate review is retained for provenance, not maintained as current guidance or an endorsement. Use the [active ForgeKit reference catalogue](../../REFERENCE-SOURCES.md) for current sources and the [resource assessment](../2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) for current decisions.
+
 # AI Agents and Skills
 
 Agent instruction formats, skill ecosystems, coding-agent workflows, discovery sources and execution tools.
 
-For animation-specific agent workflows and component tooling, see the separately dated [Animation and Motion Tooling](ANIMATION.md) review. Its inclusion does not approve third-party skill imports.
+For animation-specific agent workflows and component tooling, see the separately dated [Animation and Motion Tooling](../2026-12-19/ANIMATION-TOOLING-REVIEW.md) review. Its inclusion does not approve third-party skill imports.
 
 **Source review:** resource descriptions, license evidence, maintenance signals, compatibility claims and adoption caveats are reproduced verbatim from the owner-provided ecosystem review dated 14 December 2026. They are not new endorsements. The complete historical source catalogue, including earlier owner-shared lists and dated review notes, is preserved in the [reference catalogue archive](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md#resource-by-resource-verification).
 
@@ -166,6 +168,6 @@ These official product references were checked for the dated compatibility matri
 
 [OMGSkills](https://omgskills.com/agents.md) provides a public skill catalogue and documents a read-only MCP endpoint at [https://omgskills.com/mcp](https://omgskills.com/mcp). It can be used to discover candidate skills; it is not a ForgeKit dependency or a trust authority. Its separate [My Skills MCP](https://my.omgskills.com) exposes private user-owned or shared content and must not be treated as public material.
 
-**ForgeKit decision:** discovery-only. Search and inspect candidates, but do not automatically install, execute, import or enable hooks from them. Review each skill's exact upstream commit, license, referenced files, commands, permissions, prompt-injection risks, overlap with canonical ForgeKit skills and required contract sections. Preserve attribution and provenance. A pinned hash or catalogue `verified` flag is not a security certification. The optional workflow and candidate examples are documented in [dated OMGSkills discovery review](../evidence/2026-12-16/OMGSKILLS-DISCOVERY-REVIEW.md).
+**ForgeKit decision:** discovery-only. Search and inspect candidates, but do not automatically install, execute, import or enable hooks from them. Review each skill's exact upstream commit, license, referenced files, commands, permissions, prompt-injection risks, overlap with canonical ForgeKit skills and required contract sections. Preserve attribution and provenance. A pinned hash or catalogue `verified` flag is not a security certification. The optional workflow and candidate examples are documented in [dated OMGSkills discovery review](../2026-12-16/OMGSKILLS-DISCOVERY-REVIEW.md).
 
 Sources: [developer documentation](https://omgskills.com/developers/index.md), [public catalogue](https://omgskills.com/.well-known/ai-catalog.json), [OpenAPI](https://omgskills.com/openapi.json), [source repository](https://github.com/omgskillshq/omgskills). Reviewed 16 December 2026; no skills were installed or executed.

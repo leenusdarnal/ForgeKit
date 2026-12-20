@@ -85,6 +85,8 @@ The final audit observed 20 final-URL changes. Many were routine trailing-slash 
 The automated audit is reproducible, but the remaining due-diligence gates are unchanged: individual licence terms, maintainer/maintenance status, security/privacy implications, and target-host/runtime compatibility must still be checked before adopting or integrating third-party artifacts.
 
 
-## Current active-catalogue gate
+## Current catalogue status — 20 December 2026
 
-The audit report above is a historical snapshot of the 155 candidate URLs. Following the strict accessibility rule, the current active catalogue contains only the 146 sources that returned HTTP 2xx to the unauthenticated GET checker. Authentication-required, bot-blocked and network-error URLs are evidence-only and must not be reintroduced until a stable public URL passes the audit.
+The 146/146 result above is the final strict-gate rerun for the 19 December snapshot; it is not the current catalogue size. Subsequent source reviews added four distinct active references. The current catalogue contains **153 unique URLs**, matching the 153 active rows in the source assessment register. All 153 currently record a successful HTTP 200 or 206 response. The register contains the source-level status and timestamp for each URL.
+
+This later status does not change the original 155-candidate audit or its nine exclusions. Recheck the current register and repeat the live audit before relying on a link or adopting a source.

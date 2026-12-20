@@ -1,5 +1,7 @@
 # Resource catalogue pruning — 19 December 2026
 
+> **Historical snapshot (19 December 2026).** The 146-source count below records the catalogue at that date. The current catalogue has 153 active sources; see the [current source assessment](RESOURCE-SOURCE-ASSESSMENT.md) and [reference catalogue](../../REFERENCE-SOURCES.md).
+
 ## Decision
 
 The active ForgeKit catalogue was narrowed to material sources for the product charter: reusable project engineering guidance, agent-neutral workflows, specifications, accessibility, verification, security, supply-chain, release and maintenance practices, plus a small number of optional implementation references.

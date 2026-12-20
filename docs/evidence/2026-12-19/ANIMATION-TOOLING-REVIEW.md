@@ -1,3 +1,5 @@
+> **Archived reference snapshot.** Historical animation and motion tooling review, captured 19 December 2026. This detailed candidate review is retained for provenance, not maintained as current guidance or an endorsement. Use the [active ForgeKit reference catalogue](../../REFERENCE-SOURCES.md) for current sources and the [resource assessment](../2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) for current decisions.
+
 # Animation and Motion Tooling
 
 This is an optional reference for projects that need interface motion, animated graphics, interactive 2D/3D scenes or programmatic video. It does not prescribe an animation stack. The candidate list came from the [owner-shared X post by Max](https://x.com/maxinspo/status/2133856551832093171), published 18 December 2026; assessments below are based on the upstream repositories, official documentation and package registries—not on the post's promotional wording.
@@ -65,4 +67,4 @@ No third-party skill, package or MCP server from this list is approved or instal
 
 ## Review record and limits
 
-The [dated repository review](../evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md) records the source post, repository metadata, release signals, licence checks and research limitations. GitHub's last-push date is only one maintenance signal. This review did not perform source-code security audits, package installation, browser benchmarks, runtime accessibility testing, dependency-licence auditing or independent maintainer interviews. Recheck upstream sources, current package registries and terms before any project adopts a tool.
+The [dated repository review](ANIMATION-REPOSITORY-REVIEW.md) records the source post, repository metadata, release signals, licence checks and research limitations. GitHub's last-push date is only one maintenance signal. This review did not perform source-code security audits, package installation, browser benchmarks, runtime accessibility testing, dependency-licence auditing or independent maintainer interviews. Recheck upstream sources, current package registries and terms before any project adopts a tool.

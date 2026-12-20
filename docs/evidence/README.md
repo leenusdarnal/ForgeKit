@@ -1,45 +1,48 @@
 # ForgeKit evidence archive
 
-This directory preserves dated observations, source snapshots, audits, experiments and verification records. Evidence explains what was inspected at a point in time; it does not override the current [Product Charter](../PRODUCT-CHARTER.md), guides or [roadmap](../REPOSITORY-ROADMAP.md).
+This folder contains dated research, audits and verification records. These files explain what was inspected and what was known at the time; they are not current operating instructions. Current guidance lives in docs/, and current priorities live in the [roadmap](../REPOSITORY-ROADMAP.md).
 
-## Current source of truth
+## Current sources of truth
 
-- [Reference Sources](../REFERENCE-SOURCES.md) is the active, relevance-filtered catalogue.
-- [Resource source assessment register](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) and its [row-level CSV](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) preserve source identities, relevance scores, decisions and adoption boundaries.
-- [Repository roadmap](../REPOSITORY-ROADMAP.md) records current commitments; completed research is not duplicated there.
+- [Reference catalogue](../REFERENCE-SOURCES.md) — 153 active, optional sources.
+- [Source assessment](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) and [decision register](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) — 600 assessed sources, including 447 evidence-only or rejected records.
+- [Roadmap](../REPOSITORY-ROADMAP.md) — current commitments and deferrals.
+- [Changelog](../../CHANGELOG.md) — user-visible product changes.
 
-## Resource research and link evidence
+## Resource research
 
-The 19–20 December research preserved the supplied source collection, normalized duplicates, assessed relevance, checked link accessibility and reviewed selected sources more deeply. The datasets below have distinct roles and are not interchangeable:
+- [Catalogue pruning report](2026-12-19/RESOURCE-CATALOGUE-PRUNING.md) and its [current-source decisions](2026-12-19/RESOURCE-CATALOGUE-PRUNING.csv) and [legacy decisions](2026-12-19/LEGACY-RESOURCE-CATALOGUE-PRUNING.csv).
+- [Complete link audit](2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md), [live link audit](2026-12-19/RESOURCE-LINK-AUDIT.md) and their supporting CSV records.
+- [Selected technical reviews](2026-12-19/SELECTED-RESOURCE-TECHNICAL-REVIEW.md); additional focused reviews are grouped under [19 December](2026-12-19/) and [20 December](2026-12-20/).
+- [Starred-repository review](2026-12-20/ONLOOK-AND-STARRED-REPOSITORY-REVIEW.md) and [180-repository triage register](2026-12-20/GITHUB-STARRED-REPOSITORY-TRIAGE.csv).
 
-- [Resource catalogue pruning report](2026-12-19/RESOURCE-CATALOGUE-PRUNING.md), with the [current-source manifest](2026-12-19/RESOURCE-CATALOGUE-PRUNING.csv) and [historical-source manifest](2026-12-19/LEGACY-RESOURCE-CATALOGUE-PRUNING.csv).
-- [Complete resource link audit](2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md), with the [page-extraction CSV](2026-12-19/RESOURCE-LINK-AUDIT.csv) and [deep-research CSV](2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv).
-- [Selected technical verification](2026-12-19/SELECTED-RESOURCE-TECHNICAL-REVIEW.md) and the dated technical-review batches under [19 December](2026-12-19/) and [20 December](2026-12-20/).
-- [GitHub starred-repository review](2026-12-20/ONLOOK-AND-STARRED-REPOSITORY-REVIEW.md) and its [180-repository triage register](2026-12-20/GITHUB-STARRED-REPOSITORY-TRIAGE.csv).
+The source register is the row-level record. The catalogue is the short, active reading list. The dated pruning and link-audit reports preserve earlier snapshots; their historical totals must not be read as today's catalogue count.
 
-CSV files are retained because they preserve distinct row-level evidence and decision history. Their size alone is not a reason to delete or replace them.
+## Archived reference snapshots
 
-## Product, repository and documentation reviews
+The former public resource pages are retained here as dated research records, not as a second live catalogue: [agent and skills](2026-12-14/AGENT-RESOURCE-REVIEW.md), [design](2026-12-14/DESIGN-RESOURCE-REVIEW.md), [MCP](2026-12-14/MCP-RESOURCE-REVIEW.md), [security](2026-12-14/SECURITY-RESOURCE-REVIEW.md), [standards](2026-12-14/STANDARDS-RESOURCE-REVIEW.md) and [animation tooling](2026-12-19/ANIMATION-TOOLING-REVIEW.md). Use the active [reference catalogue](../REFERENCE-SOURCES.md) instead of these snapshots when choosing current sources.
 
-- [Repository baseline audit and follow-up](2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md) — original 11 December baseline and subsequent remediation/deployment notes.
-- [Owner-project pilot validation](2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md) — a read-only review of five owner repositories; not an independent adoption study or full code audit.
-- [OMGSkills discovery review](2026-12-16/OMGSKILLS-DISCOVERY-REVIEW.md) — optional public skill discovery only; no skill was installed, imported or executed.
-- [Documentation reconciliation](2026-12-16/DOCUMENTATION-RECONCILIATION.md), [visual UI audit](2026-12-14/UI-AUDIT-2026-12-14.md) and [repository file inventory](2026-12-19/REPOSITORY-FILE-INVENTORY-AND-CLEANUP-AUDIT.md).
+## Product and repository reviews
 
-## Agent and skill evaluation evidence
+- [Repository baseline and follow-up](2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md).
+- [Owner-project pilot validation](2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md) — read-only repository review, not an independent adoption study or full code audit.
+- [Documentation reconciliation](2026-12-16/DOCUMENTATION-RECONCILIATION.md) — historical review of repository guidance and deployment policy.
+- [UI audit](2026-12-14/UI-AUDIT-2026-12-14.md) and [Lighthouse repeat-run review](2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md).
 
-- [Historical cross-agent inspection reports](cross-agent/2026-12-11/) distinguish reading from native loading and applied behavior.
-- [Five-skill revalidation task reports](skill-revalidation/) and the [independent review worksheet](skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md) are preliminary evidence, not a completed or independently scored trial. [Issue #22](https://github.com/leenusdarnal/ForgeKit/issues/22) remains deferred.
+## Skills and agent workflows
 
-## Scanner and third-party tooling research
+- [Cross-agent inspection reports](cross-agent/2026-12-11/) distinguish discovery, reading, loading and applied behavior.
+- [Skill revalidation records](skill-revalidation/) and the [independent review worksheet](skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md) are preliminary evidence, not a completed independent trial. [Issue #22](https://github.com/leenusdarnal/ForgeKit/issues/22) remains deferred.
+- [OMGSkills discovery review](2026-12-16/OMGSKILLS-DISCOVERY-REVIEW.md) records optional discovery only; no third-party skill was installed or executed.
 
-- [Scanner candidate reassessment](2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md) and [SkillSpector deep source review](2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md) record provenance, data-egress and adoption gates. The synthetic fixture set under [tests/fixtures/scanner-benchmark](../../tests/fixtures/scanner-benchmark/) is retained unchanged.
-- Other reviews of agent skills, runtimes, sandboxing, structural analysis and verification methods are dated source assessments, not approval to install or run those tools.
+## Scanner and tooling research
 
-## Evidence-handling rules
+- [Scanner candidate reassessment](2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md) and [SkillSpector review](2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md) record provenance, data-egress and adoption limits.
+- The synthetic scanner fixtures in [tests/fixtures/scanner-benchmark](../../tests/fixtures/scanner-benchmark/) are retained unchanged. No scanner benchmark or scanner execution is approved.
 
-- Preserve original reports, source snapshots and stated limitations; do not rewrite historical observations as current facts.
-- Distinguish source capture, metadata checks, static review, runtime testing and independent review.
-- A successful build, a catalogue listing, a pinned hash or a tool's own verification badge is not a security certification.
-- Keep canonical, maintained guidance in `docs/`; keep dated observations and run records here.
-- Remove or replace an evidence file only after checking its provenance, unique fields, inbound references, reproducibility and any applicable retention obligation.
+## Evidence handling
+
+- Keep original dates, scope and limitations; do not rewrite historical findings as current facts.
+- Prefer the current guide or register over an old audit summary.
+- Preserve source rows and test fixtures when they provide unique provenance or reproducibility value.
+- Remove an evidence file only after checking unique content, inbound links, reproducibility and retention needs.

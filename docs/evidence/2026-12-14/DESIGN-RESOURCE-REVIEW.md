@@ -1,3 +1,5 @@
+> **Archived reference snapshot.** Historical owner-supplied design, accessibility and visualization resource review, captured 14 December 2026. This detailed candidate review is retained for provenance, not maintained as current guidance or an endorsement. Use the [active ForgeKit reference catalogue](../../REFERENCE-SOURCES.md) for current sources and the [resource assessment](../2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) for current decisions.
+
 # Design, Accessibility and Visualization
 
 Interface design, accessibility, visual systems, diagrams, charts and browser performance tooling.
@@ -36,7 +38,7 @@ Interface design, accessibility, visual systems, diagrams, charts and browser pe
 
 ## Animation and motion
 
-Animation frameworks, interaction libraries, vector tools, 2D/3D graphics projects and programmatic video tools solve different problems. Use the separate [Animation and Motion Tooling](ANIMATION.md) catalogue to compare their roles, agent-related capabilities, licence signals and maintenance evidence. Inclusion is discovery guidance, not approval to install a dependency.
+Animation frameworks, interaction libraries, vector tools, 2D/3D graphics projects and programmatic video tools solve different problems. Use the separate [Animation and Motion Tooling](../2026-12-19/ANIMATION-TOOLING-REVIEW.md) catalogue to compare their roles, agent-related capabilities, licence signals and maintenance evidence. Inclusion is discovery guidance, not approval to install a dependency.
 
 
 ## AI design skills and reference services — focused review, 19 December 2026
