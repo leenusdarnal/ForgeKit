@@ -281,7 +281,7 @@ Add a source only when it supports a documented ForgeKit workflow, standard, eng
 
 ### Scanner candidate reassessment — 20 December 2026
 
-The current source reassessment is recorded in [the scanner candidate report](evidence/2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md). Razin 1.6.0 remains the first isolated benchmark candidate, subject to source-to-package provenance verification. SkillClash remains evidence-only; its composite GitHub Action must not be used until its input interpolation and gate-threshold defects are fixed. The ten-case synthetic fixture corpus is under `tests/fixtures/scanner-benchmark/`. No candidate is installed, executed, or approved as a CI gate.
+The current source reassessment is recorded in [the scanner candidate report](evidence/2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md). PyPI's canonical JSON records Razin 1.6.0 wheel and sdist files and per-file publish attestations; the attested publisher workflow and source commit were cross-checked against GitHub. Exact artifact bytes have not been independently downloaded and hashed, and Sigstore bundles have not been independently verified, so Razin is eligible for further artifact verification only—not installation or execution. SkillSpector remains a restricted secondary benchmark candidate because its 2.14.0 PyPI files have no provenance attestations; SkillClash remains evidence-only and its composite GitHub Action must not be used until its input interpolation and gate-threshold defects are fixed. The ten-case synthetic fixture corpus is under `tests/fixtures/scanner-benchmark/`. No candidate is installed, executed, or approved as a CI gate.
 
 
 ### Design and UI source review — 20 December 2026
