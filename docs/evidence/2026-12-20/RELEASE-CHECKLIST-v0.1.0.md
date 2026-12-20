@@ -32,8 +32,9 @@
 
 - [x] Direct dependency versions compared with the identified public advisories; see [security and dependency review](SECURITY-DEPENDENCY-REVIEW-v0.1.0.md).
 - [x] Dependency decision: retain SvelteKit 3.5.2 and Svelte 5.60.2 for this release; no matching affected-version advisory was identified in the reviewed sources. Routine updates can be evaluated separately.
-- [x] Dependency remediation prepared in [PR #154](https://github.com/leenusdarnal/ForgeKit/pull/154): `sanitize-html` 2.18.2 → 2.19.0, with matching lockfile update. The manual workflow passed exact-version checks, `npm ci --no-audit --no-fund` and `npm ls sanitize-html --depth=0`; repository CI and site CI passed on the exact PR head ([repository CI #673](https://github.com/leenusdarnal/ForgeKit/actions/runs/50654594313), [site CI #447](https://github.com/leenusdarnal/ForgeKit/actions/runs/50654594095)).
-- [ ] **Release blocker remains until integration:** PR #154 remains unmerged; `main` still contains 2.18.2. Review and merge the dependency fix, then rerun both required workflows on the exact final release candidate. Do not treat the candidate PR's passing checks as evidence for a later commit.
+- [x] Dependency remediation merged in [PR #154](https://github.com/leenusdarnal/ForgeKit/pull/154): `sanitize-html` 2.18.2 → 2.19.0, with matching lockfile update. The manual workflow and both PR workflows passed; merge commit [`b3f5546`](https://github.com/leenusdarnal/ForgeKit/commit/b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9) is on `main`, and `site/package.json` plus `site/package-lock.json` both confirm 2.19.0.
+- [x] Repository CI passed on the merge commit: [CI run #680](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657651585).
+- [ ] Post-merge site CI is still running on the merge commit: [site CI #452](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657651522). Confirm it passes before treating dependency integration as fully validated; then rerun both workflows on the final release candidate.
 - [ ] Review current transitive dependency and Dependabot findings. No complete transitive scan or Dependabot-alert inbox review is claimed.
 - [x] Scanner execution remains outside this release work; no scanner package, MCP scanner or scanner benchmark was run.
 - [x] Security policy and private vulnerability-reporting route are present.
@@ -68,7 +69,7 @@
 
 ## Decision
 
-- Go / No-go: **NO-GO — dependency fix is validated in an unmerged draft PR; current `main` remains affected, and release-owner approval is pending**
+- Go / No-go: **NO-GO — the sanitizer fix is merged, but post-merge site CI is pending; transitive dependency and Dependabot review remain incomplete, and release-owner approval is pending**
 - Decision owner: pending
 - Decision date: pending
 - Version/date: proposed `v0.1.0`, 21 December 2026
