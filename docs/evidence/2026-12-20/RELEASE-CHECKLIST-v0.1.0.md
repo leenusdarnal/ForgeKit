@@ -4,7 +4,7 @@
 - Version: `v0.1.0`
 - Release date: 20 December 2026
 - Reviewed preparation baseline: `cba7ff062c3b6aa267204474b5bc4287e9ebbf75ba3b7c2ffc76943f3a6b8159`
-- Release commit: the approved release-preparation PR merge commit; record the exact SHA with the tag and GitHub Release.
+- Release commit: `a16d570f7d5c2415c7e7c60bd63e3dc2a2798e9c726f7bf13a4f7c1714cc17eb` (PR #158 merge; exact commit selected for the tag)
 - Release owner / approval: repository owner approved release on 20 December 2026.
 
 ## Scope and product baseline
@@ -25,6 +25,8 @@
 - [x] Both required workflows passed on the PR #156 merge commit `3f471020123a8599ea239d26ffe3e360239097a6c86964f2b12e36d3697b1b9c`: [repository CI #704](https://github.com/leenusdarnal/ForgeKit/actions/runs/50662732620) and [site CI #476](https://github.com/leenusdarnal/ForgeKit/actions/runs/50662732615). Site CI included unit tests, Svelte/TypeScript checks, production build, Playwright browser tests, keyboard tests and accessibility tests.
 - [x] Final documentation diff reviewed for the approved release preparation; no application or dependency code changed in PRs #155 or #156.
 - [x] Release notes moved into the root `CHANGELOG.md`; a fresh Unreleased section is present.
+- [x] Both required workflows passed on the final release commit: [repository CI #711](https://github.com/leenusdarnal/ForgeKit/actions/runs/50664784797) and [site CI #483](https://github.com/leenusdarnal/ForgeKit/actions/runs/50664784774).
+- [x] Automatic Pages deployment succeeded in site CI #483 after all site validation passed.
 
 ## Security and dependencies
 
@@ -42,17 +44,19 @@
 - [x] Dated v0.1.0 release notes are in the root [CHANGELOG.md](../../../CHANGELOG.md).
 - [x] The dated draft remains in this evidence folder as preparation history; the root changelog is canonical.
 - [x] Database migration, customer-data backup and data-integrity items: **N/A** — ForgeKit is a guide/skills repository and does not operate a customer-data application or database.
-- [x] Application deployment, production monitoring and service rollback: **N/A** — no hosted ForgeKit application exists. Documentation-site publishing is a separate owner-controlled operation.
+- [x] Application deployment, production monitoring and service rollback: **N/A** — no hosted ForgeKit application exists. Documentation-site deployment is automated through the validated main-branch site CI workflow.
 
 ## Release and publication controls
 
-- [x] GitHub Pages workflow is manual-only and guarded to publish from `main`.
-- [x] No automatic deployment is coupled to tags or GitHub Releases.
+- [x] Site CI uploads the built Pages artifact only after the complete site-validation job succeeds.
+- [x] The deployment job runs only on pushes to `main`; pull-request runs do not publish.
+- [x] Deployment permissions are scoped to the deployment job and Pages deployments are serialized.
+- [x] The manual `pages.yml` workflow remains available as a fallback.
+- [x] Automatic Pages deployment succeeded on release commit `a16d570f7d5c2415c7e7c60bd63e3dc2a2798e9c726f7bf13a4f7c1714cc17eb`: [site CI #483](https://github.com/leenusdarnal/ForgeKit/actions/runs/50664784774).
 - [x] Explicit release-owner Go approval received on 20 December 2026.
 - [ ] Create annotated `v0.1.0` tag on the approved `main` release commit.
 - [ ] Create GitHub Release from that tag using the dated changelog.
 - [ ] Record final tag, release URL, commit SHA and exact-commit CI links.
-- [ ] Site publication remains a separate action and is not authorized by this release approval.
 
 ## Deferred work and release limitations
 
@@ -70,4 +74,4 @@
 - Version/date: `v0.1.0`, 20 December 2026.
 - Approval: **granted**.
 - Tag / GitHub Release: pending creation.
-- Production Pages deployment: **not authorized**.
+- Pages deployment: automatically published successfully by site CI #483.
