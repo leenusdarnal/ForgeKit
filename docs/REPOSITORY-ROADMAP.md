@@ -464,3 +464,14 @@ See [Addy Osmani Agent Skills deep review](evidence/2026-12-20/ADDY-OSMANI-AGENT
 - [ ] Before any actual tool pilot, verify the exact npm tarball and registry provenance, review the full dependency graph, and test in a disposable non-sensitive workspace. No package, CLI, MCP server, Docker image or script was installed or executed.
 
 Evidence: [Repomix deep technical review](evidence/2026-12-20/REPOMIX-DEEP-TECHNICAL-REVIEW.md). This is a pinned source review, not a complete dependency audit, runtime test, OS sandbox certification or registry-attestation verification. Issues #21 and #22 remain deferred.
+
+
+### ast-grep structural-rule source review — 20 December 2026
+
+- [x] Review ast-grep at pinned main commit `29361a498faac4ed3399209656d3772f38501548`: Rust/npm package metadata, Cargo.lock presence, CLI scan/configuration, YAML rules, SARIF/JSON output, custom-language trust policy, rewrite behavior, security policy, CI and release workflows.
+- [x] Record the main trust boundary: native custom-language libraries execute with user permissions; default policy ignores them; explicit trust is interactive but remembered by config path rather than config contents. Rewrites are mutation-capable and must remain diff-first.
+- [x] Update the source decision register and evidence index. Retain Monitor / High relevance (4/5), reference-only; no install, execution or CI gate.
+- [ ] Identify two or three actual ForgeKit checks where AST-based rules offer a measurable advantage over existing tests; build positive/negative fixtures and evaluate precision/recall before any optional isolated pilot.
+- [ ] Before a tool pilot, verify exact npm/Cargo artifacts, platform binaries, lifecycle scripts, dependencies, licences, advisories and provenance.
+
+Evidence: [ast-grep technical source review](evidence/2026-12-20/AST-GREP-TECHNICAL-REVIEW.md). This is a source review only, not a complete dependency/artifact audit or runtime test. Issues #21 and #22 remain deferred.
