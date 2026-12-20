@@ -89,3 +89,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 
 - [Static scanner candidate reassessment](2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md). Rechecks Razin 1.6.0 and SkillClash 0.1.0 against current source and package metadata; records a shell-injection concern and Action threshold bug in SkillClash, release metadata discrepancies for Razin, and the ten-case offline synthetic fixture pack under `tests/fixtures/scanner-benchmark/`. No candidate was executed or adopted.
 - [Static scanner benchmark fixtures](../../tests/fixtures/scanner-benchmark/README.md). Ten synthetic cases, negative controls, safety constraints and scoring guidance; no candidate benchmark results are claimed.
+
+
+## Design and UI-skill source deep review — 20 December 2026
+
+- [Design and UI-skill source deep review](2026-12-20/DESIGN-AND-UI-SKILL-DEEP-REVIEW.md). Reviews selected current source files from Emil Kowalski's skills, Vercel Web Interface Guidelines and Impeccable; records licences, installer/hooks, network/privacy boundaries and adaptation decisions. Two original-wording improvements were made to ForgeKit's Research skill and Design System Guide. No third-party tools or skills were installed.
