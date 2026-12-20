@@ -3,8 +3,8 @@
 **Curated reference list.** This catalogue contains only upstream sources that materially support ForgeKit's purpose: guide-first, technology-neutral, agent-neutral software engineering; project discovery and specification; reliable implementation and verification; accessible interfaces; security and supply-chain practices; release and maintenance; or optional evaluation and integration guidance.
 
 **Snapshot date:** 20 December 2026  
-**Active catalogue:** 151 canonical source URLs retained. The source manifests contain 601 input rows; canonical URL/alias consolidation yields 598 unique source records. 447 unique sources are excluded from the active list. 
-**Per-source assessment:** [598-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
+**Active catalogue:** 153 canonical source URLs retained. The source manifests contain 603 input rows; canonical URL/alias consolidation yields 600 unique source records. 447 unique sources are excluded from the active list. 
+**Per-source assessment:** [600-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
 
 ## Selection rules
 
@@ -64,6 +64,9 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [Vega-Lite](https://github.com/vega/vega-lite) — Declarative grammar for interactive data visualization.
 
 ## Testing, verification and quality
+
+- [Hypothesis](https://github.com/HypothesisWorks/hypothesis) — Reference for property-based testing, generated edge cases, shrinking, stateful sequences and reproducible failures; Python implementation only, no ForgeKit dependency.
+- [Pact official documentation](https://docs.pact.io/) — Consumer-driven interaction contracts and provider verification; useful for known service consumers/providers, not a replacement for functional, performance or end-to-end tests.
 
 - [Can I Use](https://caniuse.com/) — Browser support tables for web technologies.
 - [Baseline Web Status](https://web.dev/baseline) — Cross-browser availability status for web features.
@@ -125,8 +128,8 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [ast-grep | structural search/rewrite tool for many languages](https://ast-grep.github.io/)
 - [microsoft/playwright-cli: CLI for common Playwright actions. Record and generate Playwright code,…](https://github.com/microsoft/playwright-cli)
 - [microsoft/playwright-mcp: Playwright MCP server](https://github.com/microsoft/playwright-mcp)
-- [stryker-mutator/stryker-js: Mutation testing for JavaScript and friends](https://github.com/stryker-mutator/stryker-js)
-- [NodeJS | Stryker Mutator](https://stryker-mutator.io/docs/stryker-js/guides/nodejs/)
+- [stryker-mutator/stryker-js: Mutation testing for JavaScript and friends](https://github.com/stryker-mutator/stryker-js) — Reference implementation for targeted mutation testing; interpret mutant states and equivalent mutants, and do not impose a universal score gate.
+- [NodeJS | Stryker Mutator](https://stryker-mutator.io/docs/stryker-js/guides/nodejs/) — JavaScript implementation guide; incremental reports have explicit cache limitations.
 
 ## Quality gates and web performance
 

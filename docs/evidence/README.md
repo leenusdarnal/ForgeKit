@@ -144,3 +144,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## Agent interoperability and protocol-boundary review — 20 December 2026
 
 - [Agent interoperability and protocol-boundary review](2026-12-20/AGENT-INTEROPERABILITY-AND-PROTOCOL-BOUNDARY-REVIEW.md). Pinned review of AGENTS.md, Agent Skills, MCP/SEP-2640 and A2A. Distinguishes repository instructions, portable skills, tool/resource access and remote-agent delegation; adapts stable compatibility metadata and external trust-boundary guidance. No SDK, server, CLI or remote endpoint was used.
+
+
+## Deeper verification methods comparative review — 20 December 2026
+
+- [Deeper verification methods comparative review](2026-12-20/DEEPER-VERIFICATION-METHODS-COMPARATIVE-REVIEW.md). Compares property-based testing, consumer/provider contract testing and mutation testing; adds risk-based, language-neutral selection guidance to ForgeKit quality gates. No testing framework or broker was installed or executed.
