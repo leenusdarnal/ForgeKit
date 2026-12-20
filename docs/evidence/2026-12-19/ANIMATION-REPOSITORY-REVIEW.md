@@ -87,4 +87,4 @@ This was a metadata and documentation review only. No source-code security audit
 
 ## Outcome
 
-The findings are summarized in [Animation and Motion Tooling](../../references/ANIMATION.md). The catalogue adds navigation and selection guidance only. It does not add dependencies, recommend bulk installation, approve a third-party skill or change ForgeKit's guide-first, language-neutral scope.
+The findings are summarized in [Animation and Motion Tooling](ANIMATION-TOOLING-REVIEW.md). The catalogue adds navigation and selection guidance only. It does not add dependencies, recommend bulk installation, approve a third-party skill or change ForgeKit's guide-first, language-neutral scope.
