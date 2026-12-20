@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+  <title id="title">Example validation decision flow</title>
+  <desc id="desc">A request enters validation. If valid, it is processed and a success result is returned. If invalid, a specific error is shown and the requester can correct and resubmit the request. The failure path is explicit rather than disappearing.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="none" stroke="#475569" stroke-width="1.5"/></marker></defs>
+  <rect x="48" y="178" width="150" height="76" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="123" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0f172a">Request</text>
+  <path d="M198 216 H300" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <polygon points="390,145 480,216 390,287 300,216" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="390" y="211" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#78350f">Valid?</text>
+  <text x="390" y="232" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#78350f">Required fields</text>
+  <path d="M480 216 H600" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="540" y="201" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#166534">Yes</text>
+  <rect x="610" y="178" width="150" height="76" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="685" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#14532d">Process</text>
+  <path d="M760 216 H810" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="818" y="178" width="112" height="76" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="874" y="210" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#14532d">Success</text>
+  <text x="874" y="231" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#166534">Result</text>
+  <path d="M390 287 V354 H590" fill="none" stroke="#c2410c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="420" y="328" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#9a3412">No</text>
+  <rect x="600" y="322" width="220" height="76" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="710" y="352" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#9a3412">Explain the error</text>
+  <text x="710" y="374" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#9a3412">Identify field and correction</text>
+  <path d="M600 360 H124 V264" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <text x="345" y="383" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#9a3412">Correct and resubmit</text>
+</svg>
