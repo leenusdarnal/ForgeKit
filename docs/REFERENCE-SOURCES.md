@@ -290,3 +290,13 @@ See [the detailed source review](evidence/2026-12-20/DESIGN-AND-UI-SKILL-DEEP-RE
 - **Adaptable methods:** realistic positive/negative eval prompts, held-out sets, qualitative review for subjective outputs, evidence-based UI design, semantic Playwright tests, and least-privilege MCP design.
 
 See [the full deep review](evidence/2026-12-20/ANTHROPIC-SKILLS-DEEP-REVIEW.md). No skills, packages, MCP servers, scripts or accounts were installed or executed.
+
+
+### NVIDIA SkillSpector — deep source review, 20 December 2026
+
+- **Disposition:** retain as a leading isolated benchmark candidate; do not add as a ForgeKit runtime dependency or security gate. Reviewed commit `c41a67a6e4a1832d0af964e4880f3f930863f602`, package 2.14.0, Apache-2.0, Python 3.12–3.15.
+- **Positive design:** static-only scanning of the target skill; bounded/SSRF-checked input; opt-in npm tarball inspection with SHA-512 SRI, no package execution, Linux seccomp worker and fail-closed resource limits; SARIF and explicit coverage accounting.
+- **Data boundary:** semantic analysis sends eligible file contents to a configured provider; OSV receives dependency names/versions even with `--no-llm`. A no-LLM flag is not network isolation.
+- **Supply chain:** Dockerfile does not consume tracked `uv.lock`; PyPI artifact hashes and attestations were not independently verified. Large Python/provider dependency surface makes direct integration unattractive.
+
+See [the full source review](evidence/2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md). No installation, execution or fixture benchmark was performed.

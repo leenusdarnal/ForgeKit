@@ -99,3 +99,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## Anthropic skills repository deep review — 20 December 2026
 
 - [Anthropic skills repository deep review](2026-12-20/ANTHROPIC-SKILLS-DEEP-REVIEW.md). Inspects selected skill-authoring, frontend design, MCP builder, webapp testing, PDF and documentation-coauthoring materials at immutable commit `c82f95bc9d46711013adb11f692bcd915f559ce0`. Finds 18 of 19 skill folders carry Apache-2.0 licence files; `doc-coauthoring` has no per-skill licence and there is no root licence. Records subprocess, shell execution, credential/network and test-harness boundaries. Recommends adapting evaluation and design methods only; no upstream code or skills executed or adopted.
+
+
+## NVIDIA SkillSpector deep source review — 20 December 2026
+
+- [NVIDIA SkillSpector deep source review](2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md). Reviews the pinned 2.14.0 source architecture, static-only trust boundary, SSRF and resource limits, optional dependency inspection sandbox, LLM/OSV data egress and packaging reproducibility. Retained as an isolated benchmark candidate only; no install or benchmark performed.
