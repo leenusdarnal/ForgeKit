@@ -41,6 +41,27 @@ The current `site/src/lib/server/markdown.ts` call site was inspected. It allows
 
 Consequently, several advisory proof conditions are not enabled by the current configuration: iframe/script host allowlists, case-preserving parsing, SVG/style iframe fallback, and srcset processing. The URL-comment processing issue (GHSA-w6cg-jj4j-v96r) concerns URL attributes and is the most directly relevant vector to review; deeply nested HTML processing (GHSA-c66r-83j7-mw2j) is also a package-level availability concern. Because source content is committed to the repository and rendered at build time, this is not equivalent to exposing a public request-time HTML sanitizer endpoint. This configuration review narrows likely exposure; it does not change the affected package-version ranges or remove the requirement to update before release.
 
+## Transitive advisory cross-check (manual research)
+
+A manual cross-check was performed against published GitHub-reviewed npm advisories for selected packages in the committed lockfile. This is research against published affected-version ranges, not an automated dependency scan and not a claim that every one of the 141 package entries has been exhaustively reviewed.
+
+| Locked package | Version | Published advisory reviewed | Range comparison |
+|---|---:|---|---|
+| `source-map-js` | 1.3.0 | GHSA-68fv-2mgg-jv7q / CVE-2026-93749 (High) | Affects `>=1.0.0, <1.2.2`; patched in 1.2.2. Locked 1.3.0 is outside the affected range. |
+| `postcss` | 8.5.35 | GHSA-r28c-9q8g-f849 / CVE-2026-73646 (High) | Affects versions through 8.5.17; patched in 8.5.18. Locked 8.5.35 is outside the affected range. |
+| `devalue` | 6.0.4 | GHSA-vw5p-8cq8-m7mv, GHSA-cfw5-2vxh-hr84, GHSA-77vg-94rm-hx3p, GHSA-hx4r-w6wj-j8fg and GHSA-j22f-vq7h-c4qm | Reviewed affected ranges end at 5.9.2 or earlier; locked 6.0.4 is outside the published ranges. |
+| `nanoid` | 3.3.20 | GHSA-28wg-ghj8-5hjv, GHSA-xwg4-73v4-xw9w and GHSA-2v37-7h3g-55p8 | Recent 3.x advisories are fixed by 3.3.18 or earlier; locked 3.3.20 is outside those ranges. |
+| `picomatch` | 4.0.7 | GHSA-c2c7-rcm5-vvqj and GHSA-3v7f-55p6-f55p | Both reviewed advisories affect versions below 4.0.4; locked 4.0.7 is outside those ranges. A separate advisory alleging a 4.0.7 ReDoS (GHSA-fc5q-39xc-vjpf) was withdrawn on 18 November 2026 as not a security issue. |
+| `vite` | 8.4.2 | GHSA-140097 (critical, CVE-2026-140097), GHSA-9jrq-w75r-8gcw, GHSA-vfpm-58rq-9qcg and GHSA-rq7h-c2jc-7f22 | The reviewed 2026 advisories affect earlier 8.0–8.3 release ranges and are fixed in 8.3.7 or earlier; locked 8.4.2 is outside those ranges. |
+| `svelte` | 5.60.2 | GHSA-6738-r8g5-qwp3, GHSA-f7gr-6p89-r883, GHSA-phwv-c562-gvmh, GHSA-9rmh-mm8f-r9h6 and GHSA-rcqx-6q8c-2c42 | Reviewed affected ranges end at 5.55.6 or earlier; locked 5.60.2 is outside those ranges. |
+| `marked` | 18.4.1 | GHSA-6v9c-7cg6-27q7 (High) | Affects 18.0.0–18.0.1; patched in 18.0.2. Locked 18.4.1 is outside the affected range. |
+| `@sveltejs/kit` | 3.5.2 | GHSA-PFHG-Q3QV-9Q6R | Affects versions before 3.0.0; fixed in 3.0.0. Locked 3.5.2 is outside the affected range. |
+| `sanitize-html` | 2.19.0 | GHSA-vccv-cmxp-4j9h, GHSA-g8qq-57p8-ggw5, GHSA-9mrh-v2v3-xpfm, plus the seven 16 December 2026 advisories above | The older advisories are fixed in 2.17.3–2.17.7; the seven December advisories are fixed in 2.19.0. Locked 2.19.0 is outside all reviewed affected ranges. |
+
+The `undici-types@8.9.0` entry is a TypeScript declaration package, not the `undici` runtime package. The undici advisories found during research target the runtime package and do not establish a vulnerability in this type-only package. No `undici` runtime package entry appears in the inspected lockfile.
+
+These checks found no affected-version match among the selected packages. They do not establish that every other transitive package is clear, and package-version comparison alone does not determine exploitability or reachability in the application.
+
 ## Lockfile inventory and Dependabot configuration
 
 The committed npm lockfile is lockfile version 3 and contains 141 package entries: 90 production and 51 development entries. Optional and peer metadata overlap those totals. This is an inventory of the resolved dependency graph, not a vulnerability assessment; no advisory matching or scanner was run against these 141 entries.
@@ -93,3 +114,30 @@ A separate owner-supplied screenshot of the Dependabot alerts page shows the fil
 - https://github.com/vitejs/vite/security/advisories/GHSA-qppr-rxr4-jjq2
 - https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 - https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates
+- https://github.com/advisories/GHSA-68fv-2mgg-jv7q
+- https://github.com/advisories/GHSA-r28c-9q8g-f849
+- https://github.com/advisories/GHSA-vw5p-8cq8-m7mv
+- https://github.com/advisories/GHSA-cfw5-2vxh-hr84
+- https://github.com/advisories/GHSA-77vg-94rm-hx3p
+- https://github.com/advisories/GHSA-hx4r-w6wj-j8fg
+- https://github.com/advisories/GHSA-j22f-vq7h-c4qm
+- https://github.com/advisories/GHSA-28wg-ghj8-5hjv
+- https://github.com/advisories/GHSA-xwg4-73v4-xw9w
+- https://github.com/advisories/GHSA-2v37-7h3g-55p8
+- https://github.com/advisories/GHSA-c2c7-rcm5-vvqj
+- https://github.com/advisories/GHSA-3v7f-55p6-f55p
+- https://github.com/advisories/GHSA-fc5q-39xc-vjpf
+- https://github.com/advisories/GHSA-140097
+- https://github.com/advisories/GHSA-9jrq-w75r-8gcw
+- https://github.com/advisories/GHSA-vfpm-58rq-9qcg
+- https://github.com/advisories/GHSA-rq7h-c2jc-7f22
+- https://github.com/advisories/GHSA-6738-r8g5-qwp3
+- https://github.com/advisories/GHSA-f7gr-6p89-r883
+- https://github.com/advisories/GHSA-phwv-c562-gvmh
+- https://github.com/advisories/GHSA-9rmh-mm8f-r9h6
+- https://github.com/advisories/GHSA-rcqx-6q8c-2c42
+- https://github.com/advisories/GHSA-6v9c-7cg6-27q7
+- https://github.com/advisories/GHSA-PFHG-Q3QV-9Q6R
+- https://github.com/advisories/GHSA-vccv-cmxp-4j9h
+- https://github.com/advisories/GHSA-g8qq-57p8-ggw5
+- https://github.com/advisories/GHSA-9mrh-v2v3-xpfm
