@@ -68,7 +68,9 @@ Describe the essential user journeys and system behavior. Identify:
 
 Use examples and diagrams where they make the design clearer. Do not design hypothetical features that are not required.
 
-**Exit gate:** Important behavior, boundaries, data and failure cases are clear enough to plan.
+When a project has domain-specific or overloaded terminology, maintain a lightweight root-level `GLOSSARY.md` (or one per bounded context). Record the canonical term, plain-language meaning, aliases or terms to avoid, and one example or boundary where it prevents ambiguity. Add or revise an entry when the project owner resolves a term; do not invent domain meaning. Keep the glossary free of implementation details. Skip it when the domain is simple and the glossary would add more maintenance than value. Use an ADR for a consequential design trade-off, not as a substitute for a vocabulary definition.
+
+**Exit gate:** Important behavior, boundaries, data and failure cases are clear enough to plan; important domain terms are unambiguous or explicitly unresolved.
 
 ### Stage 5 — Agree the architecture
 
