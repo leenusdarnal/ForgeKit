@@ -169,3 +169,23 @@ Fresh requests to the PyPI Integrity API for the recorded 2.14.0 wheel and sdist
 - SkillClash: composite Action remains rejected; CLI remains evidence-only pending fixes and distribution/provenance verification.
 
 The ten synthetic fixtures remain unchanged. No scanner is approved as a dependency, execution, benchmark result or CI gate. Issues #21 and #22 remain deferred.
+
+
+#### Publisher-run and source-commit cross-check — 20 December 2026
+
+A follow-up read of the public GitHub API independently confirmed the referenced publisher workflow run and source commit:
+
+- GitHub Actions run [43001399092](https://github.com/theinfosecguy/razin/actions/runs/43001399092) exists, is named **Release to PyPI**, was triggered by `workflow_dispatch`, and completed with conclusion `success`.
+- The run's `head_sha` is `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113`, matching the source commit named in both PyPI attestation certificates.
+- GitHub's commit API reports that exact source commit's GPG signature as verified (`reason: valid`).
+
+This is an independent consistency check of the workflow-run and source-commit claims. It is not a substitute for Sigstore bundle verification and does not prove the build was reproducible.
+
+#### Exact-byte verification remains outstanding
+
+The available read-only fetch interfaces returned the PyPI JSON and Integrity API payloads but did not provide the wheel or sdist as raw downloadable bytes. The artifact URLs exposed by the canonical JSON API are:
+
+- Wheel: https://files.pythonhosted.org/packages/6f/8f/65d58f7b5d95b94dc7edea9e005f94c3f6eb85e06155e0de5add954c98dc/razin-1.6.0-py3-none-any.whl
+- sdist: https://files.pythonhosted.org/packages/09/ea/121e680ee29bf751b67750d5c10cbd02982edc988f82f62aea7ec689574a8c45bc0e48b1c/razin-1.6.0.tar.gz
+
+No raw artifact bytes were obtained in this review, so the published SHA-256 values have **not** been independently recomputed. The Sigstore bundles and transparency proofs also remain unverified by a cryptographic verifier. Do not mark either artifact as locally hash-verified or cryptographically verified. The next safe step is a download-only retrieval into disposable staging, followed by SHA-256 and Sigstore verification without installing or executing package code.
