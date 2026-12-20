@@ -41,6 +41,13 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-20/AGENT-INTEROPERABILITY-AND-PROTOCOL-BOUNDARY-REVIEW.md',
   'docs/evidence/2026-12-20/DEEPER-VERIFICATION-METHODS-COMPARATIVE-REVIEW.md',
   'docs/evidence/2026-12-20/SPEC-DRIVEN-DEVELOPMENT-COMPARATIVE-REVIEW.md',
+  // Historical reference catalogues are retained as evidence, not duplicate public guides.
+  'docs/evidence/2026-12-14/AGENT-RESOURCE-REVIEW.md',
+  'docs/evidence/2026-12-14/DESIGN-RESOURCE-REVIEW.md',
+  'docs/evidence/2026-12-14/MCP-RESOURCE-REVIEW.md',
+  'docs/evidence/2026-12-14/SECURITY-RESOURCE-REVIEW.md',
+  'docs/evidence/2026-12-14/STANDARDS-RESOURCE-REVIEW.md',
+  'docs/evidence/2026-12-19/ANIMATION-TOOLING-REVIEW.md',
   // Historical reports and deferred pilot protocols remain in Git but are not reader-facing guides.
   'docs/evidence/2026-12-14/UI-AUDIT-2026-12-14.md',
   'docs/DEVELOPER-ADOPTION-PILOT.md',
