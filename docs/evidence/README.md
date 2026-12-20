@@ -109,3 +109,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## Addy Osmani Agent Skills deep review — 20 December 2026
 
 - [Addy Osmani Agent Skills deep review](2026-12-20/ADDY-OSMANI-AGENT-SKILLS-DEEP-REVIEW.md). Reviews the 26-skill workflow pack, skill evaluation model, opt-in Claude behavioral runner, multi-host manifests and optional shell hooks. Recommends adapting test/plan/review methods only; do not import the full pack or its file-mutating hooks.
+
+
+## Repomix deep technical review — 20 December 2026
+
+- [Repomix deep technical review](2026-12-20/REPOMIX-DEEP-TECHNICAL-REVIEW.md). Reviews pinned source commit `bff06827107ebbb55cff2c61e1089bab670cbce2`, including MCP sandbox/path controls, executable configuration and processor boundaries, remote trust, security regression tests, CI, CodeQL and OIDC npm publishing. Retains Adapt/Medium, reference-only; no install, build, runtime test or integration.

@@ -454,3 +454,13 @@ See [NVIDIA SkillSpector deep source review](evidence/2026-12-20/SKILLSPECTOR-DE
 - [x] Retain as a reference-only source. Keep ForgeKit's five-skill core; assess TDD and vertical-slice coverage before any new skill is added. Do not import upstream pack or hooks.
 
 See [Addy Osmani Agent Skills deep review](evidence/2026-12-20/ADDY-OSMANI-AGENT-SKILLS-DEEP-REVIEW.md). No install or execution. Issues #21 and #22 remain deferred.
+
+
+### Repomix deep technical verification — 20 December 2026
+
+- [x] Review Repomix at pinned main commit `bff06827107ebbb55cff2c61e1089bab670cbce2`: package identity/licence/runtime metadata, MCP tool registration, workspace path and symlink confinement, configuration loading, file-processor execution gates, remote repository trust, security regression tests, CI matrix, CodeQL and npm publishing workflow.
+- [x] Record the positive controls and residual risks: sandbox mode is application-level path confinement, not an OS sandbox; non-sandbox MCP has broader host access; JavaScript/TypeScript configs execute on load; processors execute external commands when enabled; secret scanning is heuristic; remote packing is networked and unavailable in sandbox mode.
+- [x] Update the canonical source decision row and evidence index. Keep Repomix Adapt/Medium (3/5), reference-only; adapt a tool-neutral context-bundle scope, exclusion, provenance, token-budget and human-review gate.
+- [ ] Before any actual tool pilot, verify the exact npm tarball and registry provenance, review the full dependency graph, and test in a disposable non-sensitive workspace. No package, CLI, MCP server, Docker image or script was installed or executed.
+
+Evidence: [Repomix deep technical review](evidence/2026-12-20/REPOMIX-DEEP-TECHNICAL-REVIEW.md). This is a pinned source review, not a complete dependency audit, runtime test, OS sandbox certification or registry-attestation verification. Issues #21 and #22 remain deferred.
