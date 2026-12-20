@@ -242,6 +242,8 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 ## Optional AI runtimes and integrations
 
+- [E2B Runtime](https://github.com/e2b-dev/runtime) — Reference architecture for isolated agent sandboxes, per-sandbox networking and lifecycle controls; review management API exposure, telemetry and network egress before any use. Reference-only; no runtime adoption.
+
 - [Ollama](https://ollama.com/) — Run and manage open-weight LLMs locally on macOS, Linux, and Windows.
 - [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) — Client/server protocol for tools, resources and prompts; final SEP-2640 optionally transports Agent Skills as resources.
 
