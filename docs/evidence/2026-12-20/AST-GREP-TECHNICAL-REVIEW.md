@@ -89,3 +89,18 @@ Pinned links:
 - [Coverage and lint workflow](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/.github/workflows/coverage.yaml)
 - [Release workflow](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/.github/workflows/release.yml)
 - [NAPI build and publish workflow](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/.github/workflows/napi.yml)
+
+
+## 7. ForgeKit fit assessment — 20 December 2026
+
+A read-only comparison against ForgeKit's current validator and regression tests was completed after PR #133 merged. The three proposed candidate areas were checked against what the repository actually validates:
+
+| Candidate area | Existing implementation | Does ast-grep fit? | Decision |
+|---|---|---|---|
+| Skill frontmatter | A deliberately constrained YAML-subset parser in `scripts/validate_repository.py`, with tests for duplicate/unknown keys, indentation, block descriptions and SemVer metadata. | No. Frontmatter is YAML embedded in Markdown, not a supported programming-language AST target. A real YAML parser plus an explicit schema would be the appropriate comparison if broader YAML compatibility becomes necessary. | Keep current validator; consider YAML parser/schema only if the supported metadata contract expands. |
+| Markdown links and heading anchors | Markdown-aware preprocessing plus regex extraction and filesystem/anchor checks, covered by focused regression tests. | No. Markdown syntax is not an ast-grep structural target. A CommonMark/GFM parser is the relevant alternative if nested destinations, reference definitions or extension syntax create demonstrated gaps. | Keep current checks; add parser-backed handling only for a reproduced Markdown edge case. |
+| GitHub Actions security | Constrained YAML-pattern validation for action SHA pins, permissions, triggers, checkout credentials and untrusted shell interpolation. | No. Workflow files are YAML; ast-grep's structural code patterns do not replace YAML parsing or GitHub Actions semantic validation. A YAML parser/schema and workflow-specific policy tests are better matched. | Keep existing targeted controls; evaluate YAML parsing for robustness before considering any AST tool. |
+
+**Conclusion: no current ForgeKit check justifies adopting ast-grep.** The earlier candidate list was exploratory; source-level inspection shows all three areas are non-code formats for which ast-grep is a poor technical fit. Introducing its Rust/npm binaries, platform packages, postinstall path and rule-maintenance burden would add supply-chain and operational cost without a demonstrated benefit. Retain the source as Monitor / High relevance (4/5), reference-only, but do not build an ast-grep pilot or CI gate now.
+
+Reopen this decision only if ForgeKit gains a concrete source-code invariant (for example, a Python/TypeScript API or call-pattern rule) that existing tests and linters cannot express reliably. Define positive and hard-negative fixtures first; then compare a minimal AST rule against the current baseline before any installation or execution approval. No package was installed, no scanner was executed, and no CI configuration or dependency was changed during this fit assessment.
