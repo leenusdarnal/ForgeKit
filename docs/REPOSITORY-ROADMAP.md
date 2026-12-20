@@ -510,7 +510,7 @@ Evidence: [Spec-driven development comparative source review](evidence/2026-12-2
 
 ### Agent interoperability and protocol-boundary review — 20 December 2026
 
-- [x] Review AGENTS.md, the official Agent Skills specification and repository, MCP 2026-07-28 security guidance/SEP-2640, and A2A 1.0.0 at pinned source commits.
+- [x] Review AGENTS.md, the official Agent Skills specification and repository, MCP 2026-07-28 security guidance/SEP-2640, and A2A 1.0.1 at pinned source commits.
 - [x] Distinguish repository instructions, reusable skill content, MCP tool/resource access and A2A remote-agent task delegation; document when each layer is appropriate.
 - [x] Adapt MCP local stdio trust boundaries and A2A authentication/in-task authorization requirements into ForgeKit's security and integration guidance.
 - [x] Add stable Agent Skills compatibility metadata support (1–500 characters) to ForgeKit's local validator with positive, empty and over-limit regression tests. Keep experimental allowed-tools unsupported.

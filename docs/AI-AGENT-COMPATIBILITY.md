@@ -115,4 +115,4 @@ Use repository instructions and skills alone for most projects. Add MCP only whe
 
 The Agent Skills specification defines `compatibility` as an optional string of up to 500 characters for genuine environment requirements. ForgeKit's validator supports that field. The `allowed-tools` field remains experimental in the specification and has inconsistent host support; ForgeKit does not use it as a permission boundary. A SKILL.md file cannot grant or enforce tool permissions, and its presence does not prove that a host loaded or followed it.
 
-Official protocol references: [Agent Skills specification](https://agentskills.io/specification), [MCP Skills extension SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension), [A2A protocol specification 1.0.0](https://a2a-protocol.org/v1.0.0/specification).
+Official protocol references: [Agent Skills specification](https://agentskills.io/specification), [MCP Skills extension SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension), [A2A protocol specification 1.0.1](https://a2a-protocol.org/v1.0.1/specification).

@@ -40,7 +40,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 ## Agent interoperability protocols
 
-- [a2aproject/A2A](https://github.com/a2aproject/A2A) — Optional open protocol for discovery and task delegation between independent agents; distinguish from MCP tool/resource access and Agent Skills instructions. No SDK/server adoption.
+- [a2aproject/A2A](https://github.com/a2aproject/A2A) — Optional open protocol (latest observed release v1.0.1) for discovery and task delegation between independent agents; distinguish from MCP tool/resource access and Agent Skills instructions. No SDK/server adoption.
 
 ## Interface design and accessibility
 
