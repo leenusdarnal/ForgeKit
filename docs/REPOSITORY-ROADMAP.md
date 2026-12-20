@@ -475,3 +475,13 @@ Evidence: [Repomix deep technical review](evidence/2026-12-20/REPOMIX-DEEP-TECHN
 - [x] Close the ast-grep fit assessment with a no-adoption decision; no tool pilot is justified for the current YAML/Markdown validation needs. Reopen only if a concrete source-code invariant cannot be expressed by existing tests/linters; any future proposal must first verify exact npm/Cargo artifacts, platform binaries, lifecycle scripts, dependencies, licences, advisories and provenance.
 
 Evidence: [ast-grep technical source review](evidence/2026-12-20/AST-GREP-TECHNICAL-REVIEW.md). This is a source review only, not a complete dependency/artifact audit or runtime test. Issues #21 and #22 remain deferred.
+
+
+### Goose agent runtime source review — 20 December 2026
+
+- [x] Review Goose at pinned commit `d7dcf763dfddd8e2fe123320fcee593c555406e6`: identity/licence/release metadata, Rust/oi-kit architecture, permission configuration and persistence, confirmation state, shell process launch, MCP stdio/HTTP paths, optional adversary inspection, egress logging, message-content telemetry opt-in, security guidance and CI.
+- [x] Record the important trust-boundary distinction: the adversary inspector is optional and fails open on errors; the egress inspector logs detected destinations and returns Allow; shell/MCP process launch and optional Docker execution do not establish universal OS isolation. Goose's own SECURITY.md recommends VM/container isolation and human confirmation for consequential actions.
+- [x] Adapt the distinction into the Security and Software Supply-Chain Guide: tool-level permissions and inspection are defense-in-depth, not OS isolation; enforce process, filesystem, credential and network boundaries outside the agent.
+- [x] Retain Goose as Monitor / reference-only. No CLI, binary, package, extension, MCP server, provider, installer or script was installed or executed. No dependency or CI gate added.
+
+Evidence: [Goose agent runtime technical review](evidence/2026-12-20/GOOSE-AGENT-RUNTIME-TECHNICAL-REVIEW.md). This is selected pinned-source inspection, not a complete dependency/artifact-provenance audit, privacy audit, runtime test or security certification.

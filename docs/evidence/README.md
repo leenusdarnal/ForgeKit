@@ -119,3 +119,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## ast-grep technical source review — 20 December 2026
 
 - [ast-grep technical source review](2026-12-20/AST-GREP-TECHNICAL-REVIEW.md). Pinned review of structural scan/rules, configuration, native custom-language trust, rewrite behavior, security policy, CI and multi-platform release workflows. Follow-up fit assessment found no suitable current ForgeKit use case because the candidate checks are YAML/Markdown rather than code ASTs; retain Monitor / High relevance (4/5), reference-only, with no pilot, install, execution or CI gate.
+
+
+## Goose agent runtime technical review — 20 December 2026
+
+- [Goose agent runtime technical review](2026-12-20/GOOSE-AGENT-RUNTIME-TECHNICAL-REVIEW.md). Reviews Goose at pinned commit `d7dcf763dfddd8e2fe123320fcee593c555406e6`, including Apache-2.0 scope, Rust/oi-kit architecture, tool permission persistence, shell and MCP process launch, optional fail-open adversary inspection, egress logging, message-content telemetry opt-in, security guidance and CI. Retains Monitor/reference-only; adds an explicit ForgeKit distinction between tool-level checks and OS-enforced isolation. No runtime or installer was installed or executed.

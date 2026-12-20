@@ -72,6 +72,12 @@ Version tags are convenient but may be movable. Immutable references improve sup
 - Review who can change workflows, release artifacts, secrets and deployment settings.
 - Scan for accidental secrets and revoke exposed credentials immediately; deleting the visible file alone does not invalidate a leaked credential.
 
+### Agent execution boundaries
+
+Tool-level permission prompts, command allow/deny lists, prompt-injection classifiers, malware heuristics and egress logging are useful defense-in-depth signals; none is an operating-system sandbox or a guarantee that an action is safe. A review component may be bypassed, incomplete or fail open, and a destination logger does not block network access.
+
+When an agent or untrusted code can execute commands, enforce the boundary outside the agent process. Prefer a disposable VM or container with an unprivileged identity, restricted filesystem mounts, explicit network policy, no ambient production credentials, short-lived task-scoped secrets and resource limits. Require human confirmation for consequential or externally visible actions. Verify the actual host/container configuration rather than inferring isolation from a tool's permission prompt or product label.
+
 ## 6. Test and monitor security
 
 Use controls appropriate to the system:
