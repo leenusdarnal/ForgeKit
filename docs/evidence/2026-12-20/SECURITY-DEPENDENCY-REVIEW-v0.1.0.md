@@ -16,7 +16,7 @@ Versions below are taken from `site/package.json` and `site/package-lock.json`.
 | `svelte` | 5.60.2 | The reviewed November 2026 advisories include GHSA-p965-6jxv-r66x, affecting versions through 5.59.1 and fixed in 5.59.2. | No affected-version match identified in the sources reviewed. The locked version is later than the published fix. Upstream 5.62.0 is a routine update, not a security-required fix identified here. |
 | `@sveltejs/adapter-static` | 4.0.1 | GHSA-jf9x-2fg2-hx4w / CVE-2026-128121 affects versions before 4.0.1 in the 4.x line. | Locked version is the patched release. |
 | `marked` | 18.4.1 | GHSA-6v9c-7cg6-27q7 affects 18.0.0 and 18.0.1; fixed in 18.0.2. | No affected-version match identified in the sources reviewed. The locked version is later than the published fix. Upstream 18.4.2 is a routine update, not a security-required fix identified here. |
-| `sanitize-html` | 2.19.0 on `main` (merged PR #154) | Seven maintainer advisories published 16 December 2026 list affected ranges that include 2.18.2 and identify 2.19.0 as the patched release. | The maintainer-fixed 2.19.0 release is now on `main`. Repository CI passed on merge commit `b3f5546`; post-merge site CI #452 was still running at review time. |
+| `sanitize-html` | 2.19.0 on `main` (merged PR #154) | Seven maintainer advisories published 16 December 2026 list affected ranges that include 2.18.2 and identify 2.19.0 as the patched release. | The maintainer-fixed 2.19.0 release is now on `main`. Repository CI #680 and site CI #452 both passed on merge commit `b3f5546`; site CI included browser, keyboard and accessibility tests. |
 | `vite` | 8.4.2 | The reviewed stable-release advisory GHSA-p4f5-76q4-ffq7 affects earlier branches through 8.3.6; GHSA-qppr-rxr4-jjq2 is limited to 8.4.0 beta.1. | No affected-version match identified in the sources reviewed. The locked stable version is outside those ranges. |
 
 ## sanitize-html findings requiring remediation
@@ -33,7 +33,7 @@ The maintainer's 2.19.0 changelog and associated advisories identify these issue
 | GHSA-cf69-6xgm-vvhf | `<2.19.0` | A long comma sequence in an allowed srcset value can cause quadratic processing; applicability depends on allowing the relevant image attributes. |
 | GHSA-w6cg-jj4j-v96r | `<2.19.0` | Repeated copying while removing HTML comments from URLs can cause quadratic processing; the maintainer changelog records a linear-time fix in 2.19.0. |
 
-The site is built as a static documentation site, which reduces the relevance of request-time server denial-of-service scenarios. The affected 2.18.2 package has now been replaced by the maintainer-fixed 2.19.0 release on `main`; the post-merge site workflow remains to be confirmed.
+The site is built as a static documentation site, which reduces the relevance of request-time server denial-of-service scenarios. The affected 2.18.2 package has now been replaced by the maintainer-fixed 2.19.0 release on `main`; both post-merge workflows passed on merge commit `b3f5546`.
 
 ## Current sanitizer configuration and exposure
 
