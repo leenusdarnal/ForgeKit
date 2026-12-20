@@ -520,3 +520,14 @@ Evidence: [Spec-driven development comparative source review](evidence/2026-12-2
 Evidence: [Agent interoperability and protocol-boundary review](evidence/2026-12-20/AGENT-INTEROPERABILITY-AND-PROTOCOL-BOUNDARY-REVIEW.md). Issues #21 and #22 remain deferred.
 
 
+
+
+### Deeper verification methods comparative review — 20 December 2026
+
+- [x] Review Hypothesis at pinned source commit 446ed4f00e18c003aeb0883e8d507e3bf7bfaedc, current Pact Docs, and StrykerJS at pinned commit 1e0289ad6735bfdcc353e1ab4e89077b178eec0d; verify licences, maintenance and implementation limits.
+- [x] Compare property-based generation/shrinking/replay, consumer-provider contract generation/verification, and mutation testing states/score limitations.
+- [x] Add optional, risk-based guidance to ForgeKit Quality Gates; do not prescribe a language-specific framework, broker or universal score threshold.
+- [x] Update the two new source records and existing Stryker assessments; catalogue now contains 600 unique records, 603 input rows and 153 active URLs.
+- [x] Keep Hypothesis, Pact, Stryker and all related services/packages reference-only; no package, broker or runtime test performed.
+
+Evidence: [Deeper verification methods comparative review](evidence/2026-12-20/DEEPER-VERIFICATION-METHODS-COMPARATIVE-REVIEW.md). Issues #21 and #22 remain deferred.

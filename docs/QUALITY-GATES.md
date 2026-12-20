@@ -101,3 +101,32 @@ For maintained projects, follow docs/MAINTENANCE-AND-RETIREMENT.md and record th
 Use templates/verification-report.md. State what changed, which checks ran with exact commands or procedures and results, what was not run and why, actual CI run/commit evidence when applicable, and remaining defects, risks and assumptions.
 
 A local pass does not prove hosted CI passed. A successful build does not prove the feature works. A test that was not run must never be reported as passed.
+
+
+## Optional deeper verification techniques
+
+Use these methods when the risk, input space or integration topology justifies them. They complement ordinary examples, unit/integration tests and acceptance checks; none is a universal release gate.
+
+### Property-based testing
+
+- State the invariant or relationship the system must preserve, then generate valid, invalid, boundary and adversarial inputs from explicit strategies.
+- Use shrinking/minimization to reduce a failure to a small, understandable counterexample.
+- Use stateful action-sequence testing only when behavior depends on transitions across operations.
+- Reproduce a discovered defect as an explicit, stable regression example. Treat generated-example databases as caches: they may be invalidated by test or library changes and are not a permanent correctness guarantee.
+- Keep tests deterministic and isolate external state, timing, randomness and shared fixtures so a failing case can be replayed.
+
+### Consumer/provider contract testing
+
+- Use contract tests when the consumer/provider relationship is known and both sides can coordinate. Generate interaction contracts from the consumer's actual client tests; verify them against a locally running provider in CI and publish verification results.
+- Keep provider state setup explicit and isolate downstream dependencies where appropriate. Verify the provider version relevant to the deployment decision.
+- Treat contracts as a set of concrete interaction examples, not a complete schema of every possible state. They do not test provider business logic, performance/load or all user journeys; retain functional and appropriate end-to-end tests.
+- Avoid imposing consumer-driven contracts on public APIs with many unknown consumers or where no collaboration/verification loop exists.
+
+### Mutation testing
+
+- Use targeted mutation testing on high-risk logic to ask whether tests fail when plausible behavior changes are introduced.
+- Review killed, survived, no-coverage, timeout, invalid, ignored and equivalent mutants separately. A surviving mutant may expose a missing assertion; an equivalent mutant may be impossible to kill without changing semantics.
+- Treat mutation scores as diagnostics, not proof of quality or universal thresholds. Denominators and mutant operators vary by tool/language; report the underlying counts and exclusions.
+- Incremental mutation caches are an optimization, not a substitute for full runs after relevant dependency, environment, configuration or test-runner changes. Verify the incremental tool's limitations before relying on it in CI.
+
+Choose the smallest method that addresses a stated risk. Record what was tested, the generated or contract corpus, tool/version and configuration, failures found, exclusions, and what remains unverified.
