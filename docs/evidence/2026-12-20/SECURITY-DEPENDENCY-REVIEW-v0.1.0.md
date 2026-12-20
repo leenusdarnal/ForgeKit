@@ -57,7 +57,6 @@ A separate owner-supplied screenshot of the Dependabot alerts page shows the fil
 - Dependabot is configured for weekly GitHub Actions and npm version updates, with a seven-day npm cooldown and grouped development dependencies. The owner-supplied repository settings screenshot confirms the dependency graph and Dependabot alerts are enabled; automatic Dependabot security updates and malware alerts are disabled.
 - GitHub Actions in the Pages workflow are pinned to full commit SHAs.
 - The repository has a private vulnerability-reporting policy in `SECURITY.md`.
-- Owner-supplied GitHub screenshots confirm Dependabot alerts are enabled and show zero open and zero closed alerts at the time of capture; this is a point-in-time inbox observation, not a complete transitive dependency audit.
 - The site is a static documentation site; it is not a hosted application or customer-data service.
 
 ## Findings and required decisions
@@ -66,7 +65,7 @@ A separate owner-supplied screenshot of the Dependabot alerts page shows the fil
 2. The lockfile was generated and validated by the repository workflow; it was not hand-edited. The merged dependency fix is part of `main`, not merely the release-evidence branch.
 3. The reviewed versions of SvelteKit, Svelte, adapter-static, marked and Vite had no matching affected-version advisory identified in the sources reviewed. Routine newer releases should be handled separately unless a fresh advisory review changes that conclusion.
 4. This is not a complete transitive dependency audit. The owner-supplied Dependabot alerts screenshot shows zero open and zero closed alerts at capture time, but does not substitute for advisory matching across every resolved transitive package. No npm audit, OSV scan, secret scan, third-party scanner or other scanner was executed. The workflow's `npm ci` and `npm ls sanitize-html --depth=0` checks validate installation and the direct package, not the absence of vulnerabilities throughout the dependency tree.
-5. Transitive package findings, current Dependabot alert state, license changes and advisories not found by this research remain unverified. Review and triage them before release approval.
+5. Transitive package findings, license changes and advisories not found by this research remain unverified. The Dependabot inbox was checked and showed zero open and zero closed alerts at capture time; recheck it before release approval because its state can change.
 6. Do not describe this review as a security certification or as proof that the complete dependency tree is vulnerability-free.
 
 ## Advisory and upstream references
