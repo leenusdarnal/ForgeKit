@@ -19,13 +19,10 @@
 
 ## Quality and CI evidence
 
-- [x] Repository validation passed on preparation baseline: [CI run #660](https://github.com/leenusdarnal/ForgeKit/actions/runs/50639599675).
-- [x] Documentation-site unit tests, Svelte/TypeScript checks, build, Playwright browser tests, keyboard tests and accessibility tests passed on the preparation baseline: [site run #434](https://github.com/leenusdarnal/ForgeKit/actions/runs/50639599626).
-- [x] Both required workflows passed on preparation commit `6ccff3783f2f0ba617c3af5f72a984625e6c13ade5d953b5c80ecabfc19d42c9`: [repository CI #665](https://github.com/leenusdarnal/ForgeKit/actions/runs/50644245314) and [site CI #439](https://github.com/leenusdarnal/ForgeKit/actions/runs/50644245285).
-- [x] Both required workflows passed on PR head `454f7f8b426ec323f7a3435e2e239b05de3424eec36f0b8929e74bffca73a3ea`: [repository CI #669](https://github.com/leenusdarnal/ForgeKit/actions/runs/50650422804) and [site CI #443](https://github.com/leenusdarnal/ForgeKit/actions/runs/50650422808). The site run included unit tests, Svelte/TypeScript checks, production build, Playwright browser tests, keyboard tests and accessibility tests. These results apply to this exact PR head only; rerun both workflows after any further changes and verify the final merge candidate.
-- [x] Both required workflows passed on the previous PR head `943ee7dda4e670097fa7ced010ba5b9db4fd4bfe2fba4f6543fb1c7294e4c088`: [repository CI #676](https://github.com/leenusdarnal/ForgeKit/actions/runs/50654914470) and [site CI #448](https://github.com/leenusdarnal/ForgeKit/actions/runs/50654914463).
-- [x] Both required workflows passed on PR head `112a740e2a241a14e92667910b4d9c21d7deebbf5183ad7763f65ee5751301df`: repository CI #678 and site CI #450 ([repository](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657028579), [site](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657028604)). This records the exact parent head before the present checklist status correction; rerun both workflows on the resulting branch head.
-- [ ] Repeat both required workflows on the exact final release commit after all release-preparation changes merge.
+- [x] Repository validation passed on the initial preparation baseline: [CI run #660](https://github.com/leenusdarnal/ForgeKit/actions/runs/50639599675).
+- [x] Documentation-site unit tests, Svelte/TypeScript checks, production build, browser, keyboard and accessibility tests passed on the initial preparation baseline: [site run #434](https://github.com/leenusdarnal/ForgeKit/actions/runs/50639599626).
+- [x] Both required workflows passed on the current PR head `8bcf5276c513b050e6c6064ef4542f90b4512dca847a5f0ab9974b8c5d271ed9`: [repository CI #682](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657904981) and [site CI #454](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657905024). Site CI included unit tests, Svelte/TypeScript checks, production build, Playwright browser tests, keyboard tests and accessibility tests.
+- [ ] After PR #152 is merged, rerun both workflows on the resulting exact `main` release candidate and record those run links.
 - [ ] Inspect final diff and verify release evidence links against the final commit.
 
 ## Security and dependencies
