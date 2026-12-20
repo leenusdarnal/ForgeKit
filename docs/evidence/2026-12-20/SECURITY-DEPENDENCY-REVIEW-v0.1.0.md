@@ -89,3 +89,5 @@ Dependabot version-update configuration is separate from the repository's Depend
 - https://github.com/advisories/GHSA-6v9c-7cg6-27q7
 - https://github.com/advisories/GHSA-p4f5-76q4-ffq7
 - https://github.com/vitejs/vite/security/advisories/GHSA-qppr-rxr4-jjq2
+- https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+- https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates
