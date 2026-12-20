@@ -18,6 +18,10 @@ This folder contains dated research, audits and verification records. These file
 
 The source register is the row-level record. The catalogue is the short, active reading list. The dated pruning and link-audit reports preserve earlier snapshots; their historical totals must not be read as today's catalogue count.
 
+## Archived reference snapshots
+
+The former public resource pages are retained here as dated research records, not as a second live catalogue: [agent and skills](2026-12-14/AGENT-RESOURCE-REVIEW.md), [design](2026-12-14/DESIGN-RESOURCE-REVIEW.md), [MCP](2026-12-14/MCP-RESOURCE-REVIEW.md), [security](2026-12-14/SECURITY-RESOURCE-REVIEW.md), [standards](2026-12-14/STANDARDS-RESOURCE-REVIEW.md) and [animation tooling](2026-12-19/ANIMATION-TOOLING-REVIEW.md). Use the active [reference catalogue](../REFERENCE-SOURCES.md) instead of these snapshots when choosing current sources.
+
 ## Product and repository reviews
 
 - [Repository baseline and follow-up](2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md).
