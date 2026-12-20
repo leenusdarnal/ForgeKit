@@ -271,3 +271,12 @@ Add a source only when it supports a documented ForgeKit workflow, standard, eng
 ### Scanner candidate reassessment — 20 December 2026
 
 The current source reassessment is recorded in [the scanner candidate report](evidence/2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md). Razin 1.6.0 remains the first isolated benchmark candidate, subject to source-to-package provenance verification. SkillClash remains evidence-only; its composite GitHub Action must not be used until its input interpolation and gate-threshold defects are fixed. The ten-case synthetic fixture corpus is under `tests/fixtures/scanner-benchmark/`. No candidate is installed, executed, or approved as a CI gate.
+
+
+### Design and UI source review — 20 December 2026
+
+- **Emil Kowalski skills:** Adapt selected animation and UI-research principles into ForgeKit-owned guidance. Root MIT licence; reviewed selected Markdown skills and plugin metadata; no runtime scripts or package adoption.
+- **Vercel Web Interface Guidelines:** Adapt framework-neutral accessibility and interaction checks. MIT; do not run the global installer because it writes to agent configuration directories from an unpinned remote Markdown source. Reject the `maximum-scale=1` zoom-disabling suggestion as inconsistent with its own zoom rule.
+- **Impeccable:** Adapt surface-intent and deterministic quality-check concepts only. Apache-2.0; full CLI/native engine has lifecycle hooks, optional account/telemetry, browser tooling and conditional `DESIGN.md` upload. Not a ForgeKit dependency.
+
+See [the detailed source review](evidence/2026-12-20/DESIGN-AND-UI-SKILL-DEEP-REVIEW.md). No upstream tool, installer or skill was executed.

@@ -17,6 +17,17 @@ Before choosing a layout or component, establish:
 
 Write a one-sentence task statement, for example: "A project maintainer needs to identify failed checks and reach the relevant log without searching through unrelated settings."
 
+### Identify the dominant surface intent
+
+| Intent | User outcome | Design priority |
+|---|---|---|
+| **Persuade** | Decide whether to trust, choose or act. | Clear value, credible evidence, objections and a focused next action. |
+| **Operate** | Complete a task or manage a workflow. | Scanability, predictable controls, status feedback and efficient recovery. |
+| **Read** | Understand information or guidance. | Structure, legibility, navigation and traceable sources. |
+| **Experience** | Explore or appreciate an artifact. | Let the work lead; keep surrounding controls and chrome out of the way. |
+
+A product can combine these intents, but name the dominant one for the screen being designed. Do not let conversion patterns dominate a task interface or dashboard density dominate a reading experience.
+
 Then define the primary action and the information needed to complete it. Organize the screen around that task, not around internal service boundaries, database entities or the component tree.
 
 Do not invent user research. Label assumptions and validate high-impact assumptions before committing to a costly design.
@@ -206,15 +217,17 @@ For a substantial interface change, build a small coverage matrix before declari
 | Viewport | Actual project breakpoints and meaningful content widths, including the width just below and at each relevant breakpoint. |
 | State | Relevant default, selected, empty, loading, error, disabled, expanded and long-content states. |
 | Input mode | Keyboard/focus first, then pointer and touch where relevant; include zoom and reduced motion. |
-| Evidence | Browser and viewport used, screenshot or observed result, issue found, and whether it was fixed or left for a design decision. |
+| Evidence | Browser and viewport used; whether the claim was measured, inspected in source, documented or seen in a screenshot; issue found; and whether it was fixed or left for a design decision. |
 
-Use the project's own breakpoints and realistic fixtures. A source-level width or CSS rule tells you what to inspect; it is not proof that the rendered interface failed. A visual finding needs a browser observation at a named width. If a browser, route, authenticated state or fixture is unavailable, mark that coverage **Not verified** and state why; do not imply that uninspected routes passed. Avoid installing a new browser tool just for the audit without approval. Fix bounded constraint failures within the agreed scope; a new layout, navigation pattern or redesign is a product decision that needs owner approval.
+Use the project's own breakpoints and realistic fixtures. Label each material observation as measured, inspected in source, documented or seen in a screenshot. A source-level width or CSS rule tells you what to inspect; it is not proof that the rendered interface failed. A visual finding needs a browser observation at a named width. If a browser, route, authenticated state or fixture is unavailable, mark that coverage **Not verified** and state why; do not imply that uninspected routes passed. Avoid installing a new browser tool just for the audit without approval. Fix bounded constraint failures within the agreed scope; a new layout, navigation pattern or redesign is a product decision that needs owner approval.
 
 ## 11. Use motion only when it helps
 
 Motion should communicate a state change, spatial relationship or feedback. It must not delay or block the task.
 
 - Prefer short, interruptible transitions for toggles and repeated interactions.
+- For very frequent actions, such as command-palette toggles or common toolbar controls, prefer an immediate state change unless motion materially improves spatial understanding.
+- Reuse the project's existing easing and duration tokens. Do not invent precise timing values without a design rationale and a way to verify the result.
 - Animate opacity and modest movement before complex layout changes.
 - Avoid gratuitous parallax, bouncing, looping decoration or movement on every element.
 - Respect reduced-motion preferences and keep functionality available without animation.
