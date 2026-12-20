@@ -52,7 +52,6 @@ A manual cross-check was performed against published GitHub-reviewed npm advisor
 | `devalue` | 6.0.4 | GHSA-vw5p-8cq8-m7mv, GHSA-cfw5-2vxh-hr84, GHSA-77vg-94rm-hx3p, GHSA-hx4r-w6wj-j8fg and GHSA-j22f-vq7h-c4qm | Reviewed affected ranges end at 5.9.2 or earlier; locked 6.0.4 is outside the published ranges. |
 | `nanoid` | 3.3.20 | GHSA-28wg-ghj8-5hjv, GHSA-xwg4-73v4-xw9w and GHSA-2v37-7h3g-55p8 | Recent 3.x advisories are fixed by 3.3.18 or earlier; locked 3.3.20 is outside those ranges. |
 | `picomatch` | 4.0.7 | GHSA-c2c7-rcm5-vvqj and GHSA-3v7f-55p6-f55p | Both reviewed advisories affect versions below 4.0.4; locked 4.0.7 is outside those ranges. A separate advisory alleging a 4.0.7 ReDoS (GHSA-fc5q-39xc-vjpf) was withdrawn on 18 November 2026 as not a security issue. |
-| `chokidar` | 4.0.3 | GHSA-vfj7-8cjw-p6xm (braces dependency) | The reported dependency chain concerns chokidar 2.x–3.6.0 and `braces`; the locked 4.0.3 is on the newer line that removed the `braces` dependency. |
 | `fsevents` | 2.3.3 | GHSA-xv2f-5jw4-v95m / CVE-2023-45311 | The malware incident affected versions before 1.2.11; the locked 2.x release is outside the affected range. |
 | `vite` | 8.4.2 | GHSA-p4f5-76q4-ffq7 (critical, CVE-2026-140097), GHSA-9jrq-w75r-8gcw, GHSA-vfpm-58rq-9qcg and GHSA-rq7h-c2jc-7f22 | The reviewed 2026 advisories affect earlier 8.0–8.3 release ranges and are fixed in 8.3.7 or earlier; locked 8.4.2 is outside those ranges. |
 | `svelte` | 5.60.2 | GHSA-6738-r8g5-qwp3, GHSA-f7gr-6p89-r883, GHSA-phwv-c562-gvmh, GHSA-9rmh-mm8f-r9h6 and GHSA-rcqx-6q8c-2c42 | Reviewed affected ranges end at 5.55.6 or earlier; locked 5.60.2 is outside those ranges. |
@@ -66,7 +65,7 @@ These checks found no affected-version match among the selected packages. They d
 
 ## Lockfile inventory and Dependabot configuration
 
-The committed npm lockfile is lockfile version 3 and contains 141 package entries: 90 production and 51 development entries. Optional and peer metadata overlap those totals. This is an inventory of the resolved dependency graph, not a vulnerability assessment; no advisory matching or scanner was run against these 141 entries.
+The committed npm lockfile is lockfile version 3 and contains 141 package entries: 90 production and 51 development entries. Optional and peer metadata overlap those totals. The manual advisory cross-check above covers only the explicitly listed packages; the remaining lockfile entries have not been individually matched against advisory databases. No scanner was run.
 
 The committed `.github/dependabot.yml` configures weekly checks for GitHub Actions and npm in `/site`, a seven-day npm cooldown, a grouped development-dependency update rule, and an ignore rule for TypeScript major **version updates**. GitHub's current documentation states that `ignore.update-types` applies to version updates, not security updates. Therefore, the TypeScript major-version ignore is not evidence that TypeScript security updates are suppressed.
 
@@ -129,7 +128,6 @@ A separate owner-supplied screenshot of the Dependabot alerts page shows the fil
 - https://github.com/advisories/GHSA-c2c7-rcm5-vvqj
 - https://github.com/advisories/GHSA-3v7f-55p6-f55p
 - https://github.com/advisories/GHSA-fc5q-39xc-vjpf
-- https://github.com/advisories/GHSA-vfj7-8cjw-p6xm
 - https://github.com/advisories/GHSA-xv2f-5jw4-v95m
 - https://github.com/advisories/GHSA-p4f5-76q4-ffq7
 - https://github.com/advisories/GHSA-9jrq-w75r-8gcw
