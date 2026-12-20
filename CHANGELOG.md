@@ -12,6 +12,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Changed
 
+- Distinguish baseline, conditional, optional and informational quality checks; keep network-dependent monitoring and noisy measurements non-blocking unless a stable threshold is deliberately adopted.
 - Remove repeated skill-selection tables, duplicate implementation checklists and overlapping MCP security instructions; link to the canonical skill, quality and security guides instead.
 - Shorten the AI Agent Guide and Make No Mistakes Standard while preserving their distinct roles and required safeguards.
 - Consolidate resource discovery into one current reference catalogue, archive six dated resource-review pages and remove their duplicate public-site routes.

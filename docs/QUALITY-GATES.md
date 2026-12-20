@@ -2,6 +2,17 @@
 
 Quality gates are language- and tool-neutral. Select concrete commands and tools only after identifying the project's implementation stack. A gate is complete only when it has actually been run and its result recorded.
 
+## How to classify checks
+
+Do not treat every useful check as a mandatory merge blocker. Classify checks before adding them to a workflow:
+
+- **Baseline:** applicable to every change, such as requirement traceability, full-diff review, and truthful reporting.
+- **Conditional:** required when the change touches a relevant area, such as accessibility checks for UI changes, migration checks for data changes, or threat modelling for sensitive functionality.
+- **Optional diagnostics:** techniques such as property-based, contract or mutation testing. Use them when they address a stated risk; they are not universal gates.
+- **Informational monitoring:** scheduled or manually triggered signals that depend on external services or noisy measurements. Keep them non-blocking unless repeated evidence justifies a stable threshold and the owner explicitly adopts it. See [Quality Observability](QUALITY-OBSERVABILITY.md).
+
+A check becomes a required CI gate only when its scope, reliability, failure policy and remediation owner are clear. Do not silently convert an informational workflow into a merge requirement.
+
 ## 1. Requirements and design
 
 - Every change maps to an approved requirement or documented maintenance need.

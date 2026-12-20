@@ -1,6 +1,6 @@
 # Quality observability
 
-ForgeKit keeps network-dependent quality signals outside required pull-request CI. This avoids blocking ordinary contributions because a third-party site rate-limits a request or an external network is temporarily unavailable.
+ForgeKit keeps network-dependent and measurement-sensitive quality signals outside required pull-request CI. These workflows provide evidence for maintenance decisions; they do not block ordinary contributions or prove that a system is healthy. See [Quality Gates](QUALITY-GATES.md) for the distinction between baseline, conditional, optional and informational checks.
 
 ## External links
 
