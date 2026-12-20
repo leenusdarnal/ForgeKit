@@ -33,7 +33,8 @@
 - [x] Repository CI passed on the merge commit: [CI run #680](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657651585).
 - [x] Post-merge site CI passed on the merge commit, including browser, keyboard and accessibility coverage: [site CI #452](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657651522).
 - [ ] Repeat both required workflows on the final release candidate after all release-preparation changes merge.
-- [ ] Review current transitive dependency and Dependabot findings. No complete transitive scan or Dependabot-alert inbox review is claimed.
+- [x] Review current Dependabot alert inbox: owner-supplied screenshot showed zero open and zero closed alerts at capture time; this is point-in-time evidence.
+- [ ] Complete transitive dependency advisory matching/review. No complete transitive audit or scanner run is claimed.
 - [x] Scanner execution remains outside this release work; no scanner package, MCP scanner or scanner benchmark was run.
 - [x] Security policy and private vulnerability-reporting route are present.
 
@@ -67,7 +68,7 @@
 
 ## Decision
 
-- Go / No-go: **NO-GO — the sanitizer fix and post-merge CI are complete; transitive dependency and Dependabot review remain incomplete, final release-candidate CI is still required, and release-owner approval is pending**
+- Go / No-go: **NO-GO — the sanitizer fix and post-merge CI are complete; the Dependabot inbox was checked and showed zero alerts at capture time, but a complete transitive dependency review remains outstanding; final release-candidate CI and explicit release-owner approval are still required**
 - Decision owner: pending
 - Decision date: pending
 - Version/date: proposed `v0.1.0`, 21 December 2026
