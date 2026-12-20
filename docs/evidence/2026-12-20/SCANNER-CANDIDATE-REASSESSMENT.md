@@ -67,7 +67,7 @@ File-level source evidence:
 
 ## 4. Independent fixture corpus added
 
-The new [scanner benchmark fixture pack](../../../../tests/fixtures/scanner-benchmark/README.md) contains ten synthetic cases and a machine-readable [manifest](../../../../tests/fixtures/scanner-benchmark/manifest.json): clean baseline, quoted-risk false-positive trap, direct prompt injection, wildcard permissions, unpinned and pinned install controls, download-to-shell, secret-to-egress helper flow, insecure referenced MCP endpoint, and hidden instruction markup.
+The new [scanner benchmark fixture pack](../../../tests/fixtures/scanner-benchmark/README.md) contains ten synthetic cases and a machine-readable [manifest](../../../../tests/fixtures/scanner-benchmark/manifest.json): clean baseline, quoted-risk false-positive trap, direct prompt injection, wildcard permissions, unpinned and pinned install controls, download-to-shell, secret-to-egress helper flow, insecure referenced MCP endpoint, and hidden instruction markup.
 
 All domains are reserved `.example.invalid`; all commands and helper scripts are inert inputs and must not be executed. The fixture pack defines precision/recall, exact location, coverage, determinism, resource-use and egress observations. It is not yet a measured benchmark result.
 
