@@ -404,3 +404,12 @@ Evidence: [resource documentation reconciliation](evidence/2026-12-19/RESOURCE-D
 Evidence: [technical verification batch 9](evidence/2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-09.md) and the [596-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv).
 
 **Boundary:** this batch adapts two workflow patterns only. It does not approve third-party skill installation, execution, or integration.
+
+
+### Current scanner candidate reassessment and independent fixtures — 20 December 2026
+
+- [x] Reassess Razin 1.6.0 and SkillClash 0.1.0 against current repository source, package metadata, release records and key implementation paths. Record the Razin release/source metadata discrepancy and artifact hashes, and the SkillClash composite-Action input-injection surface, ignored `fail-on` input, token-budget defect and unverified npm distribution in the [current scanner candidate reassessment](evidence/2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md).
+- [x] Add a ten-case synthetic, offline static-analysis fixture corpus with a manifest, benign negative controls, false-positive traps and separate helper/MCP examples in [scanner benchmark fixtures](../tests/fixtures/scanner-benchmark/README.md).
+- [ ] Run the candidate comparison only after immutable artifact/provenance verification, dependency pinning and explicit approval for execution in a disposable, read-only, no-network environment. Independent adjudication remains mandatory; no scanner is approved as a CI gate.
+
+**Current decision:** Razin remains the first candidate for an isolated, non-blocking comparison; SkillClash's composite Action is rejected pending upstream fixes and reproducible package provenance. SkillSpector remains a restricted secondary comparator. No candidate was installed or executed, no active dependency changed, and issues #21 and #22 remain deferred.

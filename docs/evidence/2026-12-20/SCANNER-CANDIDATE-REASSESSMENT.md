@@ -1,0 +1,87 @@
+# Static scanner candidate reassessment — 20 December 2026
+
+## Scope and method
+
+This is a read-only reassessment of the two first-pass candidates, based on their current public GitHub source, release metadata and package registry records. It supersedes older statements where current source or registry evidence differs. No candidate was installed, cloned, built or executed. No skill, script, Action or service was run.
+
+The immutable source snapshots checked were:
+
+| Candidate | Source ref | Current metadata |
+|---|---|---|
+| [Razin](https://github.com/theinfosecguy/razin) | `main` commit `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113` | `pyproject.toml` declares 1.6.0; MIT; Python >=3.12; runtime dependencies PyYAML and Rich. |
+| [SkillClash](https://github.com/iamtatenda/skillclash) | `main` commit `8070301f4b575e36e2b567d5a508db765053247b` | `package.json` declares 0.1.0; MIT; Node >=20; no declared runtime dependencies. GitHub release v0.1.0 exists. |
+
+File-level source evidence:
+- Razin: [pyproject.toml](https://github.com/theinfosecguy/razin/blob/main/pyproject.toml), [scanner package analysis](https://github.com/theinfosecguy/razin/blob/main/src/razin/scanner/package_analysis.py), [detector documentation](https://github.com/theinfosecguy/razin/blob/main/docs/detectors.md), [CI workflow](https://github.com/theinfosecguy/razin/blob/main/.github/workflows/ci.yml), [release workflow](https://github.com/theinfosecguy/razin/blob/main/.github/workflows/release-pypi.yml), [security policy](https://github.com/theinfosecguy/razin/blob/main/SECURITY.md).
+- SkillClash: [package manifest](https://github.com/iamtatenda/skillclash/blob/main/package.json), [CLI](https://github.com/iamtatenda/skillclash/blob/main/src/index.js), [security detector](https://github.com/iamtatenda/skillclash/blob/main/src/detect/security.js), [token estimator](https://github.com/iamtatenda/skillclash/blob/main/src/utils/tokens.js), [similarity implementation](https://github.com/iamtatenda/skillclash/blob/main/src/utils/similarity.js), [composite Action](https://github.com/iamtatenda/skillclash/blob/main/action.yml).
+
+## 1. Razin 1.6.0 — retain as first benchmark candidate, not an approved dependency
+
+### Positive evidence
+
+- The current project manifest declares version 1.6.0, MIT, Python >=3.12, and two direct runtime dependencies: PyYAML >=6.0.2 and Rich >=13.7.1.
+- The PyPI JSON record confirms 1.6.0 was uploaded on 11 November 2026. Wheel SHA-256: `0c12115638a559e7ba80949196a49654d642b47d91ef51243dd3b5515fbbf4c1`. Source archive SHA-256: `d19b1568ca623cf6cd7fd02982edc988f82f62aea7ec689574a8c45bc0e48b1c`.
+- The current implementation is materially broader than the older 1.6.0 assessment described: it includes document/MCP DSL rules and a separate whole-package analysis path that parses supported helper scripts using ASTs rather than executing them.
+- The documented 34-rule surface separates security, capability/informational and analysis-gap signals; it reports coverage separately from evidence strength. This is preferable to presenting every static match as a malware verdict.
+- The CI workflow tests Python 3.12 and 3.13, runs lint/type checks and builds wheel/sdist artifacts. A root security policy provides a private reporting address and support policy.
+- The inspected scanner paths use static parsing/analysis. This review found no evidence that the scanner executes the skill's helper scripts. That is a source-level observation, not a complete audit or proof of no egress.
+
+### Material supply-chain and documentation discrepancies
+
+- PyPI's current JSON confirms 1.6.0, but the GitHub README still says PyPI provides 1.5.0 and instructs users to install from the checkout to use 1.6.0.
+- GitHub's Releases API still identifies v1.3.1 as the latest GitHub release, while the project manifest and PyPI package are at 1.6.0. No Git tag refs for v1.5.0 or v1.6.0 were found. However, GitHub Actions run [#43001399092](https://github.com/theinfosecguy/razin/actions/runs/43001399092) is a successful `workflow_dispatch` release run on 11 November 2026 with head SHA `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113`, matching the inspected `main` commit and the 1.6.0 source manifest. This ties the published version to a specific source snapshot more strongly than the GitHub Releases page suggests.
+- The PyPI JSON response's per-file `provenance` values were null; direct rendered-page verification was blocked by the registry's request challenge/rate limit. The successful GitHub release workflow run is source/run evidence, but it is not a substitute for independently verifying the PyPI attestation. **The PyPI provenance attestation remains unverified in this pass.** The wheel and sdist hashes above are available for later verification.
+- The release workflow uses version-tag references for third-party GitHub Actions rather than immutable commit pins. This is a supply-chain hardening opportunity, not evidence of malicious behavior.
+- Only the latest released version is supported by the published security policy; older versions receive no backports.
+
+### Disposition
+
+**Keep Razin 1.6.0 as the first candidate for an isolated, non-blocking fixture comparison.** Before execution, verify PyPI provenance and source-commit correspondence, pin the wheel and all dependency artifacts by hash, and prepare an offline environment. Do not add it to ForgeKit CI or treat its output as a security guarantee.
+
+## 2. SkillClash 0.1.0 — do not use its GitHub Action; retain CLI source only as a low-confidence comparator
+
+### Positive evidence
+
+- The current repository manifest declares MIT, Node >=20 and no direct runtime dependencies. The source repository has a v0.1.0 GitHub release.
+- The CLI has explicit exit states for clean findings, findings at/above a threshold and an empty scan. It has unit tests for line reporting, parsing, SARIF, token estimates, similarity and security patterns.
+- The source is small enough to inspect and may be useful as a comparison point for simple instruction-pattern and routing heuristics.
+
+### Blocking findings
+
+1. **Composite Action shell-injection surface:** `action.yml` interpolates action inputs directly into Bash `run:` scripts (including `root`, `threshold`, `dirs`, `agents` and free-form `args`). This allows input text to become shell syntax. Do not call this Action from ForgeKit workflows. Upstream should pass values through environment variables and quote/validate them rather than interpolate expressions into scripts.
+2. **The documented `fail-on` input is not forwarded to the analyzer.** The Action's first scan explicitly uses `--fail-on none`; its SARIF scan omits the input and therefore uses the CLI default. The final error message prints the configured input, but the configured threshold does not control the actual scan.
+3. **The `--no-body` option is not reflected in the token-budget total.** `calculateTokenBudget` calls `estimateSkillTokens(skill)` without applying `includeBody`; the displayed body breakdown may be zero while the total still includes the body.
+4. **The README claims TF-IDF/BM25 collision detection, but the actual collision path builds TF-IDF vectors and calls cosine similarity.** A BM25 helper exists but is not used by `findCollisions`; its average-document-length argument is also approximated using document count.
+5. Security detection is regex/frontmatter heuristic matching. It can match quoted educational text and cannot establish intent or runtime behavior. The compatibility matrix is static metadata/directory validation, not proof of runtime compatibility with five agent hosts.
+6. The scoped npm registry endpoint returned **Not found** during this check. The GitHub release and source repository exist, but an immutable published npm artifact and npm provenance were not verified. Do not rely on the README's `npx` install instruction until package publication and provenance are confirmed.
+
+### Disposition
+
+**Reject the composite Action for use.** Keep the source repository as a low-confidence, evidence-only comparator; do not install or execute it until the input-injection and threshold defects are fixed and a reproducible distribution/provenance path is established. The project is not approved for CI gating.
+
+## 3. Other candidates
+
+- **NVIDIA SkillSpector:** retain only as a secondary breadth comparator after its test blocker is resolved, with LLM submission disabled and OSV data fully offline. Its larger dependency graph and data-egress modes make it disproportionate as a first trial.
+- **agents-md-kit:** a document-quality linter, not a security scanner. Evaluate only if a concrete ForgeKit validator gap appears; test its opinionated lint rules against ForgeKit conventions.
+- **Awesome Security Skills:** a content collection with unresolved per-file licensing/provenance; do not import it.
+
+## 4. Independent fixture corpus added
+
+The new [scanner benchmark fixture pack](../../../tests/fixtures/scanner-benchmark/README.md) contains ten synthetic cases and a machine-readable [manifest](../../../tests/fixtures/scanner-benchmark/manifest.json): clean baseline, quoted-risk false-positive trap, direct prompt injection, wildcard permissions, unpinned and pinned install controls, download-to-shell, secret-to-egress helper flow, insecure referenced MCP endpoint, and hidden instruction markup.
+
+All domains are reserved `.example.invalid`; all commands and helper scripts are inert inputs and must not be executed. The fixture pack defines precision/recall, exact location, coverage, determinism, resource-use and egress observations. It is not yet a measured benchmark result.
+
+## 5. Execution gate and next steps
+
+1. Verify Razin 1.6.0 provenance/source commit and dependency hashes.
+2. Resolve SkillClash's Action input handling, `fail-on` propagation and token-budget defects upstream; confirm npm publication and provenance.
+3. Run the ten-case corpus only in a disposable, read-only, no-network environment after explicit execution approval. Do not install into the ForgeKit workspace.
+4. Include SkillSpector only if LLM and live OSV egress can be disabled and its upstream test failures are explained.
+5. Have an independent reviewer adjudicate false positives, false negatives, line accuracy and coverage gaps before considering any report-only CI integration.
+
+**Current result:** source reassessment and fixture design are complete; no candidate has been executed, benchmarked, installed or adopted. No blocking gate is approved. The active resource catalogue and dependency set are unchanged. Issues #21 and #22 remain deferred.
+
+
+### Provenance clarification
+
+An earlier version of the 19 December candidate review described PyPI provenance for the 1.6.0 files as confirmed. That statement was too strong based on the evidence available in this reassessment. The PyPI JSON record did not return a per-file provenance object, and the rendered release page could not be independently inspected due to the registry challenge/rate limit. The GitHub Actions release run is confirmed and its source SHA matches the inspected repository commit, but the separate PyPI attestation has not yet been verified. Do not treat the two as interchangeable.

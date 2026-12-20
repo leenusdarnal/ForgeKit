@@ -83,3 +83,9 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 - [Original 50-repository technical verification — batch 7](2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-07.md). Ten further exact shortlist entries reviewed; eight public repositories inspected and two exact paths retained as unresolved 404s.
 - [Original 50-repository technical verification — batch 9](2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-09.md). Seven further exact, accessible shortlist repositories reviewed; two evidence-based workflow patterns adapted into ForgeKit-owned guidance, two sources monitored and three rejected. No third-party skills or dependencies adopted.
 - [Skill discovery-directory review — 20 December 2026](2026-12-20/SKILL-DISCOVERY-DIRECTORY-REVIEW.md). Adds current source snapshots and licence/operational boundaries for Agentic Awesome Skills, VoltAgent's directory and Heilcheng's index; all remain Low (1/5), Reject/evidence-only, with no active catalogue change.
+
+
+## Scanner candidate reassessment — 20 December 2026
+
+- [Static scanner candidate reassessment](2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md). Rechecks Razin 1.6.0 and SkillClash 0.1.0 against current source and package metadata; records a shell-injection concern and Action threshold bug in SkillClash, release metadata discrepancies for Razin, and the ten-case offline synthetic fixture pack under `tests/fixtures/scanner-benchmark/`. No candidate was executed or adopted.
+- [Static scanner benchmark fixtures](../../tests/fixtures/scanner-benchmark/README.md). Ten synthetic cases, negative controls, safety constraints and scoring guidance; no candidate benchmark results are claimed.

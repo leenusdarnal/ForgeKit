@@ -133,3 +133,21 @@ For document linting, run the same ForgeKit-owned `SKILL.md` and `AGENTS.md` sam
 ---
 
 **Conclusion:** Razin and SkillClash are the most proportionate first candidates for a controlled static-analysis benchmark, with their different rule sets, token-count behavior and known limitations measured against the same fixtures. SkillSpector is a useful breadth comparator only with strict egress controls. agents-md-kit may help with optional document linting but needs ForgeKit-specific false-positive testing. The security-skill collection is not a scanner and should not be imported. No integration is approved by this source-level review.
+
+
+---
+
+## Current source reassessment — 20 December 2026
+
+The earlier recommendations above are historical source-review decisions. The current follow-up in [SCANNER-CANDIDATE-REASSESSMENT.md](../2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md) supersedes the relevant implementation and release details:
+
+- Razin 1.6.0 is confirmed in PyPI JSON with exact wheel/sdist hashes, but the current GitHub README and latest GitHub release metadata are behind the package version. Provenance/source-commit correspondence remains to be independently verified before execution.
+- SkillClash's current composite Action directly interpolates inputs into Bash run scripts; its configured `fail-on` input is not passed to the scanner. The Action is not approved for use. Additional source defects are recorded in the current reassessment.
+- A ten-case synthetic offline fixture pack is now preserved under `tests/fixtures/scanner-benchmark/`. It is a benchmark input, not benchmark results.
+
+The current result remains source review only. No scanner was installed, executed or adopted; no CI gate is approved.
+
+
+## Provenance correction — 20 December 2026
+
+The earlier statement that PyPI provenance was confirmed for Razin 1.6.0 was too strong. The current reassessment confirms the 1.6.0 PyPI upload and its artifact hashes, plus a successful GitHub Actions `workflow_dispatch` release run (#43001399092) on the matching source commit. The PyPI JSON per-file provenance values were null and the rendered release page could not be independently inspected. The separate PyPI attestation remains unverified; do not conflate a successful publisher workflow run with verification of the registry attestation. See the [current reassessment](../2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md).

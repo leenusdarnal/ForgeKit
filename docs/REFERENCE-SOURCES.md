@@ -266,3 +266,8 @@ The dated audit files preserve removed URLs so prior research and decisions rema
 ## Maintenance rule
 
 Add a source only when it supports a documented ForgeKit workflow, standard, engineering decision or active validation task. Record why it is needed, prefer a primary/authoritative URL, avoid duplicating a repository's homepage and documentation unless each has a distinct purpose, and add the exact source to the pruning record on the next relevance review. Recheck time-sensitive references before adoption and at least quarterly; remove sources when their distinct contribution no longer exists.
+
+
+### Scanner candidate reassessment — 20 December 2026
+
+The current source reassessment is recorded in [the scanner candidate report](evidence/2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md). Razin 1.6.0 remains the first isolated benchmark candidate, subject to source-to-package provenance verification. SkillClash remains evidence-only; its composite GitHub Action must not be used until its input interpolation and gate-threshold defects are fixed. The ten-case synthetic fixture corpus is under `tests/fixtures/scanner-benchmark/`. No candidate is installed, executed, or approved as a CI gate.
