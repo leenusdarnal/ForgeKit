@@ -381,3 +381,13 @@ Evidence: [resource documentation reconciliation](evidence/2026-12-19/RESOURCE-D
 - [ ] Run controlled synthetic-fixture benchmarks for the scanner/linter candidates and independently review false positives/negatives. This remains a separate pre-adoption gate; no executable integration is approved.
 
 **Current boundary:** the catalogue count is reconciled; technical verification and controlled candidate benchmarks remain incomplete. Issues #21 and #22 and the other owner-deferred adoption/agent trials remain deferred.
+
+
+### Skill discovery-directory follow-up — 20 December 2026
+
+- [x] Complete a current source-level review of the three discovery-directory repositories in the original 50-entry list that were not covered by the prior focused repository batches: [Agentic Awesome Skills](evidence/2026-12-20/SKILL-DISCOVERY-DIRECTORY-REVIEW.md#1-agentic-awesome-skills-aas), [VoltAgent's Agent Skills directory](evidence/2026-12-20/SKILL-DISCOVERY-DIRECTORY-REVIEW.md#2-voltagent-awesome-agent-skills) and [Heilcheng's Agent Skill Index](evidence/2026-12-20/SKILL-DISCOVERY-DIRECTORY-REVIEW.md#3-heilcheng-agent-skill-index).
+- [x] Record current commit/release signals, repository-level licence scope, third-party skill licence boundaries, contribution/curation practices and AAS Core's plan-preview/privacy limitations.
+- [x] Keep all three at Low (1/5), Reject/evidence-only. No active URL, package, skill, MCP server, Action or hosted service is added.
+- [ ] Continue the exact-source verification matrix for the original 50 entries where the current evidence remains incomplete. Do not infer completion from the number of batches or from repository path reachability; source review, per-skill licensing, security/data-flow inspection and runtime/host compatibility are separate evidence states.
+
+**Boundary:** this follow-up closes only the three directory-source snapshots. It does not complete the original 50-repository technical review or authorize a skill-discovery integration.

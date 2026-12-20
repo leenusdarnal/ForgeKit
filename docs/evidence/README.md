@@ -23,7 +23,7 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 ## Complete AI and product engineering resource audit — 19 December 2026
 
-- [Resource source assessment and decision register](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) and [594-source decision CSV](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) — canonical URL/alias consolidation, relevance ratings, workflow mappings, Adopt/Adapt/Monitor/Reject dispositions and explicit pre-adoption gates.
+- [Resource source assessment and decision register](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) and [596-source decision CSV](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) — canonical URL/alias consolidation, relevance ratings, workflow mappings, Adopt/Adapt/Monitor/Reject dispositions and explicit pre-adoption gates.
 
 - [Legacy reference URL revalidation — 19 December 2026](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv) — 190 unique archive-only URLs checked in batches of 10; includes resolved destination, page title, evidence excerpt and non-page-result handling.
 - [Resource catalogue pruning report](2026-12-19/RESOURCE-CATALOGUE-PRUNING.md) — 146 URLs retained and 450 removed from the active catalogue, with category totals and selection criteria.
@@ -81,3 +81,4 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 - [GitHub starred-repository triage CSV — 20 December 2026](2026-12-20/GITHUB-STARRED-REPOSITORY-TRIAGE.csv). Row-level relevance ratings, workflow mappings and dispositions for the complete 180-repository public Stars inventory.
 
 - [Original 50-repository technical verification — batch 7](2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-07.md). Ten further exact shortlist entries reviewed; eight public repositories inspected and two exact paths retained as unresolved 404s.
+- [Skill discovery-directory review — 20 December 2026](2026-12-20/SKILL-DISCOVERY-DIRECTORY-REVIEW.md). Adds current source snapshots and licence/operational boundaries for Agentic Awesome Skills, VoltAgent's directory and Heilcheng's index; all remain Low (1/5), Reject/evidence-only, with no active catalogue change.
