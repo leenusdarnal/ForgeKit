@@ -186,6 +186,6 @@ This is an independent consistency check of the workflow-run and source-commit c
 The available read-only fetch interfaces returned the PyPI JSON and Integrity API payloads but did not provide the wheel or sdist as raw downloadable bytes. The artifact URLs exposed by the canonical JSON API are:
 
 - Wheel: https://files.pythonhosted.org/packages/6f/8f/65d58f7b5d95b94dc7edea9e005f94c3f6eb85e06155e0de5add954c98dc/razin-1.6.0-py3-none-any.whl
-- sdist: https://files.pythonhosted.org/packages/09/ea/121e680ee29bf751b67750d5c10cbd02982edc988f82f62aea7ec689574a8c45bc0e48b1c/razin-1.6.0.tar.gz
+- sdist: https://files.pythonhosted.org/packages/09/ea/121e680ee29bf751b67750d5c10cbd218003adaf9962bde1b5522f7d4329/razin-1.6.0.tar.gz
 
 No raw artifact bytes were obtained in this review, so the published SHA-256 values have **not** been independently recomputed. The Sigstore bundles and transparency proofs also remain unverified by a cryptographic verifier. Do not mark either artifact as locally hash-verified or cryptographically verified. The next safe step is a download-only retrieval into disposable staging, followed by SHA-256 and Sigstore verification without installing or executing package code.
