@@ -422,3 +422,13 @@ Evidence: [technical verification batch 9](evidence/2026-12-20/RESOURCE-TECHNICA
 - [x] Keep the sources as references only. Do not run Vercel's global installer or import Impeccable's CLI, native engine, hooks, account service or generated provider copies. No active dependency or catalogue count changed.
 
 **Boundary:** selected source review only, not a complete audit of every upstream skill or a runtime compatibility test. No third-party code was installed or executed. Issues #21 and #22 remain deferred.
+
+
+### SkillSpector deep source review — 20 December 2026
+
+- [x] Inspect NVIDIA SkillSpector at pinned commit `c41a67a6e4a1832d0af964e4880f3f930863f602`: package metadata, trust model, CLI, input handling, SSRF tests, static/taint analysis, optional LLM/OSV data flows, dependency-content worker, Dockerfile and CI.
+- [x] Record positive controls: scanned skill code is not executed; bounded input and SSRF checks; optional locked npm artifact analysis verifies SHA-512 and uses a Linux seccomp worker with resource limits; unsupported surfaces remain explicit gaps.
+- [x] Record material limits: LLM analysis sends eligible file contents; OSV sends dependency coordinates even with `--no-llm`; the Docker build does not consume tracked `uv.lock`; published artifact provenance was not independently verified.
+- [x] Retain as an isolated benchmark candidate only. Next step requires a pinned, provenance-verified distribution and explicit approval for a disposable read-only/no-network run against the ten synthetic fixtures. Do not add it as a ForgeKit runtime dependency or security gate yet.
+
+See [NVIDIA SkillSpector deep source review](evidence/2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md). No install, execution or benchmark was performed. Issues #21 and #22 remain deferred.
