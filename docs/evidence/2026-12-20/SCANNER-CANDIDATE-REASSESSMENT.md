@@ -160,12 +160,12 @@ No artifact was downloaded, no signature was locally verified, no package was in
 
 #### SkillSpector 2.14.0 status
 
-Fresh requests to the PyPI Integrity API for the recorded 2.14.0 wheel and sdist filenames returned HTTP 404. This is consistent with the previously recorded PyPI "Without provenance" state. Keep SkillSpector blocked unless a provenance-verified artifact or approved reproducible source-build path is established.
+Fresh requests to the PyPI Integrity API for the recorded 2.14.0 wheel and sdist filenames returned HTTP 404, consistent with PyPI's "Without provenance" state. At this point the separate GitHub release/build chain had not yet been cross-checked; the follow-up verification below supersedes the earlier blocked distribution assessment. The lack of per-file PyPI attestation remains a recorded limitation.
 
 #### Corrected overall decision
 
 - Razin 1.6.0: PyPI Publish attestations present for wheel and sdist; advance to exact-byte hash and independent signature verification only.
-- SkillSpector 2.14.0: no per-file PyPI provenance returned; remain blocked.
+- SkillSpector 2.14.0: no per-file PyPI provenance returned; subsequent GitHub source/build/release/publish chain and artifact digests are corroborated below, but no PyPI Sigstore attestation is claimed.
 - SkillClash: composite Action remains rejected; CLI remains evidence-only pending fixes and distribution/provenance verification.
 
 The ten synthetic fixtures remain unchanged. No scanner is approved as a dependency, execution, benchmark result or CI gate. Issues #21 and #22 remain deferred.
@@ -224,5 +224,42 @@ Pinned source references: [pyproject.toml at the attested commit](https://github
 #### Current gate
 
 - Razin 1.6.0 remains eligible for further artifact verification only. Exact-byte SHA-256 recomputation and cryptographic Sigstore verification remain outstanding.
-- SkillSpector 2.14.0 remains blocked: both recorded PyPI provenance endpoints return 404, and its alternative source-build path still requires a pinned source plus a complete lockfile-consistent, hash-verified offline build environment.
+- SkillSpector 2.14.0's PyPI Integrity endpoints still return 404, but its GitHub release chain is now corroborated: signed source commit, peer-approved release PR, lockfile-based build, downloaded release artifact hashes independently recomputed, and subsequent Trusted Publishing succeeded. This is not a PyPI per-file attestation; keep it as a restricted secondary comparator and do not install or execute without explicit approval.
 - No scanner was installed, cloned, built, executed or benchmarked by this reassessment. The ten synthetic benchmark fixtures remain unchanged. No CI scanner gate is approved. Issues #21 and #22 remain deferred.
+
+
+### SkillSpector 2.14.0 release-chain and artifact-byte cross-check — 20 December 2026
+
+This follow-up supersedes the earlier conclusion that no source-build route had been established. It remains read-only with respect to the scanner: no SkillSpector package, dependency or verifier was installed, and no scanner command was run.
+
+#### Source and approval chain
+
+- GitHub tag v2.14.0 resolves to commit 507556b02a3025923859f9e6bc3b539d46ef8c4e. GitHub reports its GPG signature as verified (reason: valid). The commit merges release PR #1410, "Release SkillSpector 2.14.0".
+- PR #1410 was merged into main on 15 December 2026 and carried the release:publish label. The release approval check reports a peer approval from mohgupta-ship-it on the final release source.
+- The pinned release workflow at that commit uses uv 0.10.10 and `uv sync --locked --extra dev --no-install-project`, then `uv run --no-sync python -m build --no-isolation`, `twine check` and a bundled-asset check. The 168-package uv.lock includes hashed records for the locked build toolchain, including build 1.5.0, hatchling 1.31.0 and twine 6.2.0. This is a lockfile-controlled build path, unlike the Razin release workflow examined above; it is not a separate reproducible-build certification.
+
+#### Build and publish runs
+
+- GitHub Actions run [49613117873](https://github.com/NVIDIA/SkillSpector/actions/runs/49613117873) checked out merge commit 507556b..., passed the release-source and peer-approval check, completed the locked build and distribution checks, verified 15 bundled runtime assets, and passed the installed-distribution regression gate. It uploaded the resulting `release-distributions-1` artifact (ID 16916005589) and created the v2.14.0 GitHub Release.
+- The publish-index job in that PR-close run failed. Its detailed log was not available from the retained Actions-log endpoint, so the cause is not inferred.
+- The subsequent [workflow_dispatch run 49613865309](https://github.com/NVIDIA/SkillSpector/actions/runs/49613865309) completed successfully. Its logs show the v2.14.0 tag and peer approval were rechecked; the exact wheel and sdist SHA-256 values were supplied; the GitHub release assets were downloaded and their actual bytes verified against those pins; the tag was checked against the approved source commit; and installed-distribution regression checks passed. The Publish to Python package index job then downloaded the qualified artifact, rechecked `SHA256SUMS`, and successfully uploaded both files to PyPI using Trusted Publishing.
+- GitHub's release metadata reports these same SHA-256 digests for its two v2.14.0 assets:
+  - Wheel `skillspector-2.14.0-py3-none-any.whl`: `c3e5b68d1094562676cfaf2b12c15935cac06f7b9e9916498cec6b61419109af`, 1,405,274 bytes.
+  - sdist `skillspector-2.14.0.tar.gz`: `5485cd90f3ffac49a696134611a3e7b031e6af78dde01ac54fd226b5f7a482b8`, 1,294,124 bytes.
+
+#### Independent byte check of the GitHub Actions build artifact
+
+The `release-distributions-1` workflow artifact was downloaded from run 49613117873 without extracting or executing its contents. The archive size was 2,685,449 bytes and its locally recomputed SHA-256 was `79cd10362d6632106216d00bb8bd4df90db70795afde96b576045c10c47e5716`, matching the GitHub Actions artifact API digest. Reading the ZIP entries as inert bytes and recomputing their SHA-256 values produced:
+
+| File | Local size | Locally recomputed SHA-256 |
+|---|---:|---|
+| `skillspector-2.14.0-py3-none-any.whl` | 1,405,274 | `c3e5b68d1094562676cfaf2b12c15935cac06f7b9e9916498cec6b61419109af` |
+| `skillspector-2.14.0.tar.gz` | 1,294,124 | `5485cd90f3ffac49a696134611a3e7b031e6af78dde01ac54fd226b5f7a482b8` |
+
+Both recomputed values match the PyPI canonical file records, GitHub Release asset digest fields, the `SHA256SUMS` file inside the workflow artifact, and the hashes passed to the successful Trusted Publishing run. The published PyPI binary URLs were not directly downloaded; this is an independently recomputed GitHub Actions artifact whose hashes match the PyPI metadata and the publishing logs, not a claim that the PyPI bytes themselves were downloaded locally.
+
+#### Revised SkillSpector disposition
+
+**The SkillSpector 2.14.0 distribution chain is corroborated by the signed source commit, peer-approved release, lockfile-controlled build, GitHub release asset digests, independently recomputed workflow-artifact bytes, and successful Trusted Publishing run.** The two PyPI Integrity API endpoints still return 404, so do not describe the files as carrying per-file PyPI provenance attestations or Sigstore bundles.
+
+Keep SkillSpector as a restricted secondary benchmark candidate, not a dependency or security gate. Its optional LLM data egress, OSV network requests, large dependency graph and other source-review limitations remain material. No scanner was installed or executed here, no ForgeKit benchmark fixture was touched, and explicit approval for a disposable read-only/no-network execution remains required.
