@@ -41,4 +41,4 @@ ForgeKit 0.1.0 is the first pre-1.0 release of the guide-first engineering workf
 - The identified `sanitize-html` 2.18.2 advisories were remediated by updating to 2.19.0 in merged PR #154; repository CI #680 and site CI #452 passed on the merge commit.
 - The owner-checked Dependabot inbox showed zero open and zero closed alerts at capture time; this point-in-time check is not a complete transitive dependency audit.
 - No scanner execution or scanner benchmark is included.
-- Documentation-site publication remains a separate, manually triggered owner-controlled action.
+- Documentation-site deployment is automated on pushes to `main` after the complete site-validation job succeeds. Pull-request runs validate and build the site but do not publish it; the manual Pages workflow remains available as a fallback.
