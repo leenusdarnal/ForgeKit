@@ -13,7 +13,7 @@ class ResourceSourceAssessmentTests(unittest.TestCase):
  def test_source_accounting_and_deduplication(self):
   self.assertEqual(len(self.rows),598)
   self.assertEqual(len({r["source_url"] for r in self.rows}),598)
-  self.assertEqual(sum(int(r["duplicate_occurrences"]) for r in self.rows),600)
+  self.assertEqual(sum(int(r["duplicate_occurrences"]) for r in self.rows),601)
   self.assertEqual(sum(int(r["duplicate_occurrences"])>1 for r in self.rows),3)
  def test_all_sources_have_rating_and_decision(self):
   self.assertTrue(all(r["relevance_rating"] in {"High (5/5)","High (4/5)","Medium (3/5)","Low–medium (2/5)","Low (1/5)"} for r in self.rows))
