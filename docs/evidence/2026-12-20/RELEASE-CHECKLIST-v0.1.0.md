@@ -39,7 +39,7 @@
 
 ## Documentation and release notes
 
-- [x] Dated v0.1.0 release notes are in the root [CHANGELOG.md](../../CHANGELOG.md).
+- [x] Dated v0.1.0 release notes are in the root [CHANGELOG.md](../../../CHANGELOG.md).
 - [x] The dated draft remains in this evidence folder as preparation history; the root changelog is canonical.
 - [x] Database migration, customer-data backup and data-integrity items: **N/A** — ForgeKit is a guide/skills repository and does not operate a customer-data application or database.
 - [x] Application deployment, production monitoring and service rollback: **N/A** — no hosted ForgeKit application exists. Documentation-site publishing is a separate owner-controlled operation.
