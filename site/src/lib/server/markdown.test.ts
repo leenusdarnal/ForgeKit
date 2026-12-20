@@ -101,16 +101,16 @@ describe('renderMarkdown', () => {
 
   it('rewrites relative Markdown links to published article routes and preserves fragments', () => {
     const result = renderMarkdown(
-      '[Project setup](../docs/PROJECT-SETUP.md#ask-the-agent-to-plan-first)',
+      '[First project workflow](../docs/FIRST-PROJECT-WORKFLOW.md#the-first-60-90-minutes)',
       {
         sourcePath: 'docs/PRODUCT-CHARTER.md',
         basePath: '/ForgeKit',
         records: [
           {
             section: 'guides',
-            slug: 'project-setup',
-            sourcePath: 'docs/PROJECT-SETUP.md',
-            summary: 'Project setup guide.',
+            slug: 'first-project-workflow',
+            sourcePath: 'docs/FIRST-PROJECT-WORKFLOW.md',
+            summary: 'First project workflow guide.',
             related: []
           }
         ]
@@ -118,7 +118,7 @@ describe('renderMarkdown', () => {
     );
 
     expect(result.html).toContain(
-      'href="/ForgeKit/guides/project-setup/#ask-the-agent-to-plan-first"'
+      'href="/ForgeKit/guides/first-project-workflow/#the-first-60-90-minutes"'
     );
   });
 

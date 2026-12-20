@@ -8,6 +8,7 @@ The time is a planning aid, not a service-level promise. Actual effort depends o
 
 ### 1. Prepare the project context
 
+- For a new repository, choose its owner, visibility, licence, default branch and initial access controls; record consequential choices in the project brief or README.
 - Create or inspect the repository.
 - Read its README, instructions, source tree, dependency manifests, tests, scripts, CI and recent changes.
 - Copy and complete [Project Brief](../templates/project-brief.md).

@@ -56,4 +56,3 @@ The canonical skill source is `skills/`. Keep the byte-identical native mirrors 
 
 - CONTRIBUTING.md
 - SECURITY.md
-- docs/REPOSITORY-AUDIT.md
