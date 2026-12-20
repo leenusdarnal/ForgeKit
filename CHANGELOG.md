@@ -4,32 +4,41 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ## Unreleased
 
+No unreleased user-visible changes.
+
+## v0.1.0 — 2026-12-20
+
+ForgeKit 0.1.0 is the first pre-1.0 release of the guide-first engineering workflow for building, verifying, releasing and maintaining software with AI coding agents.
+
 ### Added
 
-- A guide-first project lifecycle spanning discovery, specifications, architecture, implementation, testing, security, release and maintenance.
-- Five reusable, language-neutral agent skills with explicit inputs, outputs, completion criteria and safety boundaries.
-- Adaptable project templates, a worked lifecycle example and a searchable documentation website with responsive navigation, local search, reading preferences and accessibility coverage.
+- A complete, technology-neutral project lifecycle covering discovery, specification, architecture, implementation, verification, security, release and maintenance.
+- Five reusable skills: Research and Documentation, Spec-Driven Development, Debug and Verify, Production Code Review, and Threat Modeling.
+- Adaptable project templates and a worked end-to-end lifecycle example.
+- A searchable, responsive documentation website with navigation, reading preferences and accessibility coverage.
 
 ### Changed
 
-- Refresh Codex, GitHub Copilot and Claude Code instruction/skill discovery paths and version/surface caveats against current official documentation; keep compatibility claims separate from live agent trials.
-- Distinguish baseline, conditional, optional and informational quality checks; keep network-dependent monitoring and noisy measurements non-blocking unless a stable threshold is deliberately adopted.
-- Remove repeated skill-selection tables, duplicate implementation checklists and overlapping MCP security instructions; link to the canonical skill, quality and security guides instead.
-- Shorten the AI Agent Guide and Make No Mistakes Standard while preserving their distinct roles and required safeguards.
-- Consolidate resource discovery into one current reference catalogue, archive six dated resource-review pages and remove their duplicate public-site routes.
-- Reconcile the evidence index and current source totals with the 600-record register; label earlier 146-source counts as historical snapshots.
-- Simplify onboarding around one short [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) and one complete [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md).
-- Curate the active reference catalogue to project-relevant sources; detailed assessments, exclusions and historical snapshots remain in the evidence archive.
-- Keep third-party skills, tools, scanners and MCP services optional and subject to separate provenance, licensing, security and approval checks.
-- Consolidate repository navigation and keep historical research out of the active product roadmap.
-- Clarify first-project skill installation paths and manual-use fallback; align the website's final onboarding step with release preparation.
+- Clarified Codex, GitHub Copilot, Claude Code, ChatGPT and API compatibility boundaries, including instruction discovery, skill paths and host-specific limitations.
+- Defined explicit skill inputs, outputs, completion criteria, escalation rules and limitations.
+- Distinguished skill discovery, reading, native loading, invocation and manual application; file presence alone is not evidence of runtime use.
+- Consolidated overlapping onboarding, quality, security, resource and repository guidance.
+- Curated the active reference catalogue and moved historical research into the evidence archive.
+- Kept optional integrations, third-party skills, scanners and MCP services outside the mandatory core workflow.
 
 ### Removed
 
-- Remove the standalone repository-setup guide because its useful steps are covered by the First Project Workflow.
-- Move historical repository and owner-project audits out of the active guide directory while preserving their dated records in the evidence archive.
+- Redundant repository-setup guidance where the First Project Workflow now provides the necessary steps.
+- Duplicate public resource-review pages in favor of one active reference catalogue and retained historical evidence.
 
-### Notes
+### Security and compatibility notes
 
-- This remains an Unreleased development record. No formal ForgeKit version or release tag has been created.
-- The documentation website is a presentation layer; canonical Markdown remains in the repository.
+- This is a guide and reusable-skill release, not a hosted application or security certification.
+- Native skill discovery and instruction precedence vary by agent, client, version and configuration. The compatibility guide records documented paths; it does not claim a completed live cross-agent trial.
+- Claude Code is documented but not included in the active mirror/validation denominator. No `.claude/skills/` mirror is provided.
+- The five canonical skills are mirrored byte-for-byte in `.agents/skills/` and `.github/skills/`; this verifies repository content parity, not host runtime behavior.
+- Issues #21 (independent developer adoption pilot) and #22 (controlled cross-agent skill revalidation) remain deferred. No independent adoption or controlled cross-agent trial is claimed.
+- The identified `sanitize-html` 2.18.2 advisories were remediated by updating to 2.19.0 in merged PR #154; repository CI #680 and site CI #452 passed on the merge commit.
+- The owner-checked Dependabot inbox showed zero open and zero closed alerts at capture time; this point-in-time check is not a complete transitive dependency audit.
+- No scanner execution or scanner benchmark is included.
+- Documentation-site publication remains a separate, manually triggered owner-controlled action.
