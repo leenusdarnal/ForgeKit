@@ -147,7 +147,7 @@ The pilot is a single-repository, single-release, read-only lint observation—n
 
 ### 11. Agent instruction and skill discovery references — 16 December 2026
 
-These official product references were checked for the dated compatibility matrix in [AI Agent Compatibility and Instruction Portability](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/AI-AGENT-COMPATIBILITY.md#verified-agent-instruction-and-skill-paths-16-december-2026).
+These official product references were checked for the dated compatibility matrix in [AI Agent Compatibility and Instruction Portability](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/AI-AGENT-COMPATIBILITY.md#verified-agent-instruction-and-skill-paths-20-december-2026).
 
 | Source | Verified scope | Use in ForgeKit | Limitation |
 |---|---|---|---|
