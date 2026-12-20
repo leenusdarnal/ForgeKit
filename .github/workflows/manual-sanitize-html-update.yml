@@ -2,17 +2,9 @@ name: Manual sanitize-html dependency update
 
 on:
   workflow_dispatch:
-    inputs:
-      target_branch:
-        description: "Existing dependency-fix branch to update"
-        required: true
-        type: choice
-        options:
-          - fix/sanitize-html-2.19.0
-        default: fix/sanitize-html-2.19.0
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: manual-sanitize-html-update
@@ -20,24 +12,15 @@ concurrency:
 
 jobs:
   update-dependency:
-    name: Update sanitize-html and push lockfile
+    name: Generate and validate dependency update
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Validate target branch
-        env:
-          TARGET_BRANCH: ${{ inputs.target_branch }}
-        run: |
-          if [ "$TARGET_BRANCH" != "fix/sanitize-html-2.19.0" ]; then
-            echo "::error::Refusing to update an unapproved branch: $TARGET_BRANCH"
-            exit 1
-          fi
-
       - name: Check out dependency-fix branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ inputs.target_branch }}
-          persist-credentials: true
+          ref: fix/sanitize-html-2.19.0
+          persist-credentials: false
 
       - name: Set up Node.js 26
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v6
@@ -86,7 +69,7 @@ jobs:
           npm ci --no-audit --no-fund
           npm ls sanitize-html --depth=0
 
-      - name: Ensure only the intended files changed
+      - name: Prepare reviewable update artifact
         run: |
           unexpected="$(git status --short | awk '$2 != "site/package.json" && $2 != "site/package-lock.json" { print }')"
           if [ -n "$unexpected" ]; then
@@ -96,19 +79,20 @@ jobs:
           fi
 
           if git diff --quiet -- site/package.json site/package-lock.json; then
-            echo "::error::No dependency changes were produced; refusing to create an empty commit."
+            echo "::error::No dependency changes were produced; refusing to publish an empty artifact."
             exit 1
           fi
 
           git diff --check
+          mkdir -p dependency-update
+          cp site/package.json site/package-lock.json dependency-update/
+          git diff --binary -- site/package.json site/package-lock.json > dependency-update/sanitize-html-2.19.0.patch
           git status --short
 
-      - name: Commit and push dependency update
-        env:
-          TARGET_BRANCH: ${{ inputs.target_branch }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- site/package.json site/package-lock.json
-          git commit -m "fix(deps): update sanitize-html to 2.19.0"
-          git push origin "HEAD:$TARGET_BRANCH"
+      - name: Upload dependency update artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sanitize-html-2.19.0-update
+          path: dependency-update/
+          if-no-files-found: error
+          retention-days: 7
