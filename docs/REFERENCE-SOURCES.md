@@ -314,3 +314,12 @@ See [the full source review](evidence/2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW
 - **ForgeKit fit:** retain the existing five-skill core; assess TDD and vertical-slice gaps before adding any new skill. Issues #21 and #22 remain deferred.
 
 See [the full deep review](evidence/2026-12-20/ADDY-OSMANI-AGENT-SKILLS-DEEP-REVIEW.md).
+
+
+### E2B execution sandbox and runtime review — 20 December 2026
+
+- **E2B Runtime:** use as an architecture reference for per-session Firecracker microVMs, separate control/data planes, per-sandbox network namespaces and nftables egress filtering, sandbox lifecycle and externally brokered secrets. The reviewed runtime main head is unsigned; no artifact or runtime was installed or executed.
+- **Important deployment limits:** E2B Embed's own guide warns that its orchestrator port 5008 is an unauthenticated create/kill control API and that nine of twelve host-bound ports must remain unreachable. Its daily usage report is enabled by default and sends coarse usage/machine/install metadata to E2B; operators can opt out. SDK docs say outbound internet is enabled by default unless disabled or restricted.
+- **Disposition:** adapt the generic isolation, network, identity, lifecycle and telemetry practices into ForgeKit guidance; retain E2B as Monitor/reference-only. No E2B service, account, SDK, image, Terraform module, Kubernetes manifest or script is approved.
+
+See [the pinned runtime and deployment-security review](evidence/2026-12-20/E2B-RUNTIME-TECHNICAL-SECURITY-REVIEW.md). The report is a selected-source review, not a security certification or penetration test.

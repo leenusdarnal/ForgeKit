@@ -485,3 +485,13 @@ Evidence: [ast-grep technical source review](evidence/2026-12-20/AST-GREP-TECHNI
 - [x] Retain Goose as Monitor / reference-only. No CLI, binary, package, extension, MCP server, provider, installer or script was installed or executed. No dependency or CI gate added.
 
 Evidence: [Goose agent runtime technical review](evidence/2026-12-20/GOOSE-AGENT-RUNTIME-TECHNICAL-REVIEW.md). This is selected pinned-source inspection, not a complete dependency/artifact-provenance audit, privacy audit, runtime test or security certification.
+
+
+### E2B runtime and execution-sandbox review — 20 December 2026
+
+- [x] Review E2B Runtime at pinned main commit `7e86344ae76c1a9a07c7bb9b7ac3cca6cd9b627b`: repository identity/licence and commit verification state, architecture, Firecracker/network namespace/firewall source, all-protocol deny-egress test, API network and secret handlers, Embed Compose deployment guide and usage-report script.
+- [x] Review E2B SDK metadata and latest observed release `e2b@2.68.0`; record the SDK main signature and release immutability/provenance limitations separately from the unsigned runtime head.
+- [x] Record critical operational and privacy conditions: SDK internet egress is on by default unless disabled/restricted; Embed binds twelve host ports and warns that its port 5008 control API is unauthenticated; the daily usage report is enabled by default and can be disabled; pause/snapshot state persists; raw credentials in a guest remain accessible to guest code.
+- [x] Adapt technology-neutral per-task sandbox, network, ingress authorization, secret broker, lifecycle and telemetry practices into the Security and Software Supply-Chain Guide. Keep E2B Monitor/reference-only; no SDK, runtime, service, image, Terraform, Kubernetes, script or account installed, executed or connected.
+
+Evidence: [E2B Runtime technical security review](evidence/2026-12-20/E2B-RUNTIME-TECHNICAL-SECURITY-REVIEW.md). Selected-source inspection only; no full dependency/SBOM audit, artifact provenance verification, host deployment, penetration test or security certification. Any test against E2B service requires prior written consent. Issues #21 and #22 remain deferred.
