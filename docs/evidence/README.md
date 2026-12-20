@@ -17,7 +17,7 @@ These are historical repository-inspection reports, not proof of native skill lo
 
 ## Canonical resource catalogue
 
-- [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) is the active relevance-filtered list: 146 unique URLs retained from the earlier 596-URL inventory. The catalogue is a shortlist of directly useful references, not a full mirror of every collected URL.
+- [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) is the active relevance-filtered list: 149 unique URLs retained from the 596-record canonical inventory (current snapshot: 20 December 2026). The catalogue is a shortlist of directly useful references, not a full mirror of every collected URL.
 - [Complete reference catalogue archive — 16 December 2026](2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md) remains preserved as historical source evidence. Its original 190 archive-only URLs were rechecked in 20 batches; 97 were retained in the active catalogue and 93 were removed from it. The complete recheck remains in [the legacy reference link revalidation CSV](2026-12-19/LEGACY-REFERENCE-LINK-REVALIDATION.csv). Two formatting variants were normalised and deduplicated.
 - [Resource catalogue pruning report — 19 December 2026](2026-12-19/RESOURCE-CATALOGUE-PRUNING.md) explains the relevance criteria and retention/removal totals. The two decision manifests preserve a reason for each of the 407 current-source rows and 190 historical URLs.
 
@@ -30,13 +30,17 @@ These are historical repository-inspection reports, not proof of native skill lo
 - [Current-source pruning manifest](2026-12-19/RESOURCE-CATALOGUE-PRUNING.csv) — retention/removal reason for all 407 original current-source rows.
 - [Historical-source pruning manifest](2026-12-19/LEGACY-RESOURCE-CATALOGUE-PRUNING.csv) — retention/removal reason for all 190 archive-only URLs.
 
-- The original owner-supplied resource collection was consolidated for review, then relevance-curated. The active [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) now contains 146 unique URLs; 450 URLs from the 596-URL inventory were removed from the active list. The full original source records and pruning reasons remain in dated audit CSVs. The duplicate uploaded source copy was removed after approval; no original audit evidence was deleted.
+- The original owner-supplied resource collection was consolidated for review, then relevance-curated. The active [ForgeKit Resource Catalogue](../REFERENCE-SOURCES.md) now contains 149 unique URLs; 447 canonical records are evidence-only or rejected. The earlier 146-URL/450-exclusion figures are preserved as the 19 December access-gate snapshot. The full original source records and pruning reasons remain in dated audit CSVs. The duplicate uploaded source copy was removed after approval; no original audit evidence was deleted.
 - [Complete resource link audit](2026-12-19/COMPLETE-RESOURCE-LINK-AUDIT.md) — 406 distinct URL extraction and cross-source research review.
 - [Resource link page-extraction CSV](2026-12-19/RESOURCE-LINK-AUDIT.csv) — 407 source rows, including duplicate occurrence traceability.
 - [Resource link deep-research CSV](2026-12-19/RESOURCE-LINK-DEEP-RESEARCH.csv) — 340 source rows covering all 339 distinct non-GitHub URLs, classified by lifecycle, rights, hosted-service and description risks.
 
 - [Live resource-link audit](2026-12-19/RESOURCE-LINK-AUDIT.md) — 155 candidate URLs checked; nine inaccessible links subsequently excluded, leaving 146 directly reachable public references.
 - [Resource documentation reconciliation](2026-12-19/RESOURCE-DOCUMENTATION-RECONCILIATION.md) — reconciles the active catalogue, assessment register, pruning manifests, evidence index, roadmap, tests and automation after access-based cleanup.
+
+## Current catalogue reconciliation — 20 December 2026
+
+The current active catalogue contains **149 canonical URLs**. The 19 December strict-accessibility snapshot of 146 URLs is historical; subsequent approved reference additions and reassessments are recorded in PRs [#118](https://github.com/leenusdarnal/ForgeKit/pull/118), [#119](https://github.com/leenusdarnal/ForgeKit/pull/119) and [#120](https://github.com/leenusdarnal/ForgeKit/pull/120). The current source register contains 599 source rows, 596 unique canonical records, 149 active sources and 447 evidence-only/rejected records. The active catalogue and register are the current source of truth; dated pruning and link-audit reports retain their original historical counts.
 
 ## Additional reference review
 
