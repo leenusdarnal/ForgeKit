@@ -134,3 +134,13 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## Spec-driven development comparative review — 20 December 2026
 
 - [Spec-driven development comparative source review](2026-12-20/SPEC-DRIVEN-DEVELOPMENT-COMPARATIVE-REVIEW.md). Pinned reviews of GitHub Spec Kit and OpenSpec; adapts prioritized independent user journeys, measurable success criteria, pre-implementation review gates and optional file-based change records into ForgeKit's existing SDD skill. Both upstream CLIs remain reference-only; no packages or extensions installed or executed.
+
+
+## Agent interoperability and protocol-boundary review — 20 December 2026
+
+- [Agent interoperability and protocol-boundary review](2026-12-20/AGENT-INTEROPERABILITY-AND-PROTOCOL-BOUNDARY-REVIEW.md). Pinned review of AGENTS.md, Agent Skills, MCP/SEP-2640 and A2A. Distinguishes repository instructions, portable skills, tool/resource access and remote-agent delegation; adapts stable compatibility metadata and external trust-boundary guidance. No SDK, server, CLI or remote endpoint was used.
+
+
+## Agent interoperability and protocol-boundary review — 20 December 2026
+
+- [Agent interoperability and protocol-boundary review](2026-12-20/AGENT-INTEROPERABILITY-AND-PROTOCOL-BOUNDARY-REVIEW.md). Pinned review of AGENTS.md, Agent Skills, MCP/SEP-2640 and A2A. Distinguishes repository instructions, portable skills, tool/resource access and remote-agent delegation; adapts stable compatibility metadata and external trust-boundary guidance. No SDK, server, CLI or remote endpoint was used.

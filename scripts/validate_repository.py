@@ -113,8 +113,8 @@ def validate_required_files(root: Path = ROOT) -> None:
 def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
     """Validate the supported Agent Skills frontmatter subset without a YAML dependency.
 
-    ForgeKit skill metadata supports name, description, license and a string-valued
-    metadata map. The parser intentionally rejects unsupported YAML constructs.
+    ForgeKit skill metadata supports name, description, license, compatibility and a
+    string-valued metadata map. The experimental allowed-tools field remains unsupported.
     """
     content = path.read_text(encoding="utf-8")
     if not content.startswith("---\n"):
@@ -142,7 +142,7 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
             raise ValidationError(f"{path}: malformed frontmatter field: {line!r}")
 
         key, raw_value = field_match.group(1), field_match.group(2) or ""
-        if key not in {"name", "description", "license", "metadata"}:
+        if key not in {"name", "description", "license", "metadata", "compatibility"}:
             raise ValidationError(f"{path}: unsupported frontmatter key: {key}")
         if key in fields:
             raise ValidationError(f"{path}: duplicate frontmatter key: {key}")
@@ -192,6 +192,14 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
                 else "\n".join(content_lines).strip()
             )
             fields[key] = value
+        elif key == "compatibility":
+            if value.startswith('"') and value.endswith('"'):
+                value = value[1:-1]
+            if not value:
+                raise ValidationError(f"{path}: compatibility must not be empty when provided")
+            if len(value) > 500:
+                raise ValidationError(f"{path}: compatibility must not exceed 500 characters")
+            fields[key] = value
         elif key == "description" and not value:
             raise ValidationError(f"{path}: description must not be empty")
         elif key == "name" and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value):
@@ -209,8 +217,12 @@ def validate_skill_frontmatter(path: Path, expected_name: str) -> None:
         raise ValidationError(f"{path}: missing required frontmatter key(s): {', '.join(missing)}")
     if fields["name"] != expected_name:
         raise ValidationError(f"{path}: frontmatter name must be exactly {expected_name!r}")
+    if len(fields["name"]) > 64:
+        raise ValidationError(f"{path}: name must not exceed 64 characters")
     if len(fields["description"].strip()) < 40:
         raise ValidationError(f"{path}: needs one useful description (at least 40 characters)")
+    if len(fields["description"].strip()) > 1024:
+        raise ValidationError(f"{path}: description must not exceed 1024 characters")
     if expected_name in REQUIRED_SKILLS:
         if not {"author", "version"}.issubset(metadata):
             raise ValidationError(f"{path}: metadata must include author and version")

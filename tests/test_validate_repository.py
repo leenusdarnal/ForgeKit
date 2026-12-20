@@ -111,6 +111,43 @@ class SkillValidationTests(unittest.TestCase):
                 )
                 validate_skill_frontmatter(path, "sample-skill")
 
+
+    def test_accepts_compatibility_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\nname: sample-skill\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "compatibility: Requires Python 3.11+ and git.\n"
+                "---\n",
+                encoding="utf-8",
+            )
+            validate_skill_frontmatter(path, "sample-skill")
+
+    def test_rejects_compatibility_over_500_characters(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\nname: sample-skill\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "compatibility: " + ("x" * 501) + "\n---\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "compatibility must not exceed 500"):
+                validate_skill_frontmatter(path, "sample-skill")
+
+    def test_rejects_empty_compatibility(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "SKILL.md"
+            path.write_text(
+                "---\nname: sample-skill\n"
+                "description: A sufficiently detailed description for this reusable skill.\n"
+                "compatibility: \n---\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "compatibility must not be empty"):
+                validate_skill_frontmatter(path, "sample-skill")
+
     def test_rejects_duplicate_frontmatter_keys(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "SKILL.md"

@@ -3,8 +3,8 @@
 **Curated reference list.** This catalogue contains only upstream sources that materially support ForgeKit's purpose: guide-first, technology-neutral, agent-neutral software engineering; project discovery and specification; reliable implementation and verification; accessible interfaces; security and supply-chain practices; release and maintenance; or optional evaluation and integration guidance.
 
 **Snapshot date:** 20 December 2026  
-**Active catalogue:** 150 canonical source URLs retained. The source manifests contain 600 input rows; canonical URL/alias consolidation yields 597 unique source records. 447 unique sources are excluded from the active list. 
-**Per-source assessment:** [597-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
+**Active catalogue:** 151 canonical source URLs retained. The source manifests contain 601 input rows; canonical URL/alias consolidation yields 598 unique source records. 447 unique sources are excluded from the active list. 
+**Per-source assessment:** [598-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
 
 ## Selection rules
 
@@ -37,6 +37,10 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [vercel-labs/skills](https://github.com/vercel-labs/skills) — Standard open CLI (`npx skills add/find/update`) supporting 75+ coding agents and `skills-lock.json` pinning.
 - [reaatech/agents-md-kit](https://github.com/reaatech/agents-md-kit) — CLI linter, schema validator, and scaffolder for durable `AGENTS.md` and `SKILL.md` files.
 - [iamtatenda/skillclash](https://github.com/iamtatenda/skillclash) — Statically analyzes `SKILL.md` files for routing collisions, token budget bloat, and cross-agent compatibility.
+
+## Agent interoperability protocols
+
+- [a2aproject/A2A](https://github.com/a2aproject/A2A) — Optional open protocol for discovery and task delegation between independent agents; distinguish from MCP tool/resource access and Agent Skills instructions. No SDK/server adoption.
 
 ## Interface design and accessibility
 
@@ -163,9 +167,9 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 ## Agent instructions, portability and host compatibility
 
-- [agentsmd/agents.md: AGENTS.md — a simple, open format for guiding coding agents](https://github.com/agentsmd/agents.md)
-- [AGENTS.md](https://agents.md)
-- [agentskills/agentskills: Specification and documentation for Agent Skills](https://github.com/agentskills/agentskills)
+- [agentsmd/agents.md: AGENTS.md — a simple, open format for guiding coding agents](https://github.com/agentsmd/agents.md) — Repository-instruction convention; verify host discovery and precedence, not a universal agent runtime.
+- [AGENTS.md](https://agents.md) — Common repository instruction filename for project context and development conventions; host support and precedence vary.
+- [agentskills/agentskills: Specification and documentation for Agent Skills](https://github.com/agentskills/agentskills) — Official open skill format and reference validator; the skills-ref library is explicitly demonstration-only.
 - [mgechev/skills-best-practices: Write professional-grade skills for agents, validate them using LL…](https://github.com/mgechev/skills-best-practices)
 - [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
 - [Skills | OpenAI API](https://developers.openai.com/api/docs/guides/tools-skills)
@@ -195,14 +199,14 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 ## Standards and official implementation documentation
 
-- [Specification - Agent Skills](https://agentskills.io/specification)
+- [Specification - Agent Skills](https://agentskills.io/specification) — Portable SKILL.md format with progressive disclosure; compatibility is optional and allowed-tools remains experimental.
 - [Dependabot options reference - GitHub Docs](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
 - [Optimizing the creation of pull requests for Dependabot version updates - GitHub Docs](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/optimizing-pr-creation-version-updates)
 - [Configuring Vite](https://vite.dev/config/)
 - [@sveltejs/kit/vite • SvelteKit Docs](https://svelte.dev/docs/kit/%40sveltejs-kit-vite)
 - [Diátaxis, a new foundation for Canonical documentation | Canonical](https://canonical.com/blog/diataxis-a-new-foundation-for-canonical-documentation)
 - [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)
-- [Security Best Practices - Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
+- [Security Best Practices - Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) — OAuth, confused-deputy, authorization and trust-boundary guidance; local stdio still requires external isolation.
 - [What’s New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
 
 ## Architecture, documentation and implementation references
@@ -228,7 +232,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 ## Optional AI runtimes and integrations
 
 - [Ollama](https://ollama.com/) — Run and manage open-weight LLMs locally on macOS, Linux, and Windows.
-- [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) — Open standard for connecting AI agents to local tools, databases, and repositories.
+- [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) — Client/server protocol for tools, resources and prompts; final SEP-2640 optionally transports Agent Skills as resources.
 
 ## Historical audit anchors
 
