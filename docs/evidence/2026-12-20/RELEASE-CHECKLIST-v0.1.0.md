@@ -34,7 +34,8 @@
 - [x] Post-merge site CI passed on the merge commit, including browser, keyboard and accessibility coverage: [site CI #452](https://github.com/leenusdarnal/ForgeKit/actions/runs/50657651522).
 - [ ] Repeat both required workflows on the final release candidate after all release-preparation changes merge.
 - [x] Review current Dependabot alert inbox: owner-supplied screenshot showed zero open and zero closed alerts at capture time; this is point-in-time evidence.
-- [ ] Complete transitive dependency advisory matching/review. No complete transitive audit or scanner run is claimed.
+- [x] Manually compare selected high-value transitive packages against published advisories; no affected-version match was identified in the selected set. See the package/version table in the security review.
+- [ ] Complete advisory matching across the remaining lockfile entries. The selected-package review is not an exhaustive transitive audit; no scanner was run.
 - [x] Scanner execution remains outside this release work; no scanner package, MCP scanner or scanner benchmark was run.
 - [x] Security policy and private vulnerability-reporting route are present.
 
