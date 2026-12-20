@@ -319,3 +319,15 @@ The review separates the cases rather than converting all crawler failures into 
 The original extraction status columns remain unchanged to preserve the historical capture. Manual observations are stored separately. A resolved/canonical destination in the CSV does not claim an HTTP redirect unless one was directly observed.
 
 No account was created, no login performed, and no product, package, plugin, extension or source repository was installed or executed.
+
+
+---
+
+## Current canonical-path reconciliation — 20 December 2026
+
+The earlier seven-unresolved count is historical. The current source assessment and canonical register confirm two URL corrections:
+
+- `google-labs-code/design-md` → [google-labs-code/design.md](https://github.com/google-labs-code/design.md).
+- `vercel-labs/web-design-guidelines` → [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines). The nested installable skill under `vercel-labs/agent-skills` is a distinct resource.
+
+The current result is **45 of 50 paths confirmed or corrected, with five exact paths unresolved**: `google-labs-code/stitch-loop`, `testmu-ai/vitest-skill`, `testmu-ai/cypress-skill`, `testmu-ai/flutter-testing-skill` and `cloudflare/agents-sdk`. Original supplied URLs remain in the source register for provenance; no related repository is silently substituted.
