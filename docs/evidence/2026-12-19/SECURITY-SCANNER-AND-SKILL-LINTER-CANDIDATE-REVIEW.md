@@ -146,3 +146,8 @@ The earlier recommendations above are historical source-review decisions. The cu
 - A ten-case synthetic offline fixture pack is now preserved under `tests/fixtures/scanner-benchmark/`. It is a benchmark input, not benchmark results.
 
 The current result remains source review only. No scanner was installed, executed or adopted; no CI gate is approved.
+
+
+## Provenance correction — 20 December 2026
+
+The earlier statement that PyPI provenance was confirmed for Razin 1.6.0 was too strong. The current reassessment confirms the 1.6.0 PyPI upload and its artifact hashes, plus a successful GitHub Actions `workflow_dispatch` release run (#43001399092) on the matching source commit. The PyPI JSON per-file provenance values were null and the rendered release page could not be independently inspected. The separate PyPI attestation remains unverified; do not conflate a successful publisher workflow run with verification of the registry attestation. See the [current reassessment](../2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md).
