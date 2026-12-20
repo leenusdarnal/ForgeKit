@@ -413,3 +413,12 @@ Evidence: [technical verification batch 9](evidence/2026-12-20/RESOURCE-TECHNICA
 - [ ] Run the candidate comparison only after immutable artifact/provenance verification, dependency pinning and explicit approval for execution in a disposable, read-only, no-network environment. Independent adjudication remains mandatory; no scanner is approved as a CI gate.
 
 **Current decision:** Razin remains the first candidate for an isolated, non-blocking comparison; SkillClash's composite Action is rejected pending upstream fixes and reproducible package provenance. SkillSpector remains a restricted secondary comparator. No candidate was installed or executed, no active dependency changed, and issues #21 and #22 remain deferred.
+
+
+### Design and UI-skill deep review — 20 December 2026
+
+- [x] Deep-review selected current source files from Emil Kowalski's skills, Vercel Web Interface Guidelines and Impeccable. Record MIT/Apache licences, current source SHAs, installer and hook behavior, optional network/data flows, the Vercel zoom-rule contradiction and Impeccable's conditional `DESIGN.md` upload. See [design and UI-skill source deep review](evidence/2026-12-20/DESIGN-AND-UI-SKILL-DEEP-REVIEW.md).
+- [x] Adapt useful concepts in ForgeKit-owned language: evidence-basis labels and untrusted-source handling in the Research and Documentation skill; dominant surface-intent framing and clearer UI evidence records in the Design System Guide.
+- [x] Keep the sources as references only. Do not run Vercel's global installer or import Impeccable's CLI, native engine, hooks, account service or generated provider copies. No active dependency or catalogue count changed.
+
+**Boundary:** selected source review only, not a complete audit of every upstream skill or a runtime compatibility test. No third-party code was installed or executed. Issues #21 and #22 remain deferred.
