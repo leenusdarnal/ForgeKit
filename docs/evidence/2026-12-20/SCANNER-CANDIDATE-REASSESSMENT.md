@@ -85,3 +85,37 @@ All domains are reserved `.example.invalid`; all commands and helper scripts are
 ### Provenance clarification
 
 An earlier version of the 19 December candidate review described PyPI provenance for the 1.6.0 files as confirmed. That statement was too strong based on the evidence available in this reassessment. The PyPI JSON record did not return a per-file provenance object, and the rendered release page could not be independently inspected due to the registry challenge/rate limit. The GitHub Actions release run is confirmed and its source SHA matches the inspected repository commit, but the separate PyPI attestation has not yet been verified. Do not treat the two as interchangeable.
+
+
+### Public package-registry cross-check — 20 December 2026
+
+This addendum records a fresh public-page check after the earlier source reassessment. It does not install or execute either candidate.
+
+#### NVIDIA SkillSpector 2.14.0
+
+The PyPI release page lists both the 2.14.0 source distribution and wheel as **Without provenance**, and its Security section explicitly says no files in the release have provenance metadata. The page nevertheless reports Trusted Publishing as the upload method; that signal is not equivalent to a verifiable per-file attestation.
+
+Published file SHA-256 values shown by PyPI:
+- sdist `skillspector-2.14.0.tar.gz`: `5485cd90f3ffac49a696134611a3e7b031e6af78dde01ac54fd226b5f7a482b8`
+- wheel `skillspector-2.14.0-py3-none-any.whl`: `c3e5b68d1094562676cfaf2b12c15935cac06f7b9e9916498cec6b61419109af`
+
+The GitHub v2.14.0 release search record identifies a GitHub-verified signed release commit (short SHA `507556b`). A signed source tag/release is useful source-integrity evidence, but it does not replace the missing PyPI artifact attestation or prove that the uploaded wheel/sdist were built from that source commit.
+
+**Disposition unchanged:** do not treat the PyPI 2.14.0 artifacts as provenance-verified. A future source-build route would need a pinned signed tag, exact source tree verification, lockfile-consistent dependencies, hash-verified offline dependency cache, and a reproducible build record before the execution gate can be reconsidered.
+
+#### Razin 1.6.0
+
+A fresh read of the public PyPI project page currently renders **1.3.2** as the latest release and lists release history only through 1.3.2. The exact `/project/razin/1.6.0/` page could not be retrieved in this check. This conflicts with the earlier reassessment's statement that PyPI JSON confirmed 1.6.0 and with the previously recorded 1.6.0 artifact hashes.
+
+The inspected GitHub `main` source manifest declares 1.6.0, and the earlier record identifies a successful GitHub Actions release workflow run against source commit `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113`. Those facts establish a source snapshot and workflow run, but the current public PyPI page does not independently establish that 1.6.0 is an available, attested PyPI release. The public PyPI page does show provenance for the older 1.3.2 release, whose source commit is `c4b44a3bffee6ea3afe0caa3175be0b3668595cb`; that older release is not interchangeable with the 1.6.0 source under review.
+
+**Required resolution:** obtain the exact 1.6.0 PyPI file records and Integrity API attestations, verify both wheel and sdist hashes against downloaded bytes, and match the attested repository/workflow/source commit. If no 1.6.0 artifact exists, decide whether to benchmark the attested 1.3.2 release as a separately scoped older baseline or prepare a reproducible source build of the pinned 1.6.0 commit. Do not silently substitute one for the other.
+
+#### Updated execution decision
+
+Neither candidate is cleared for installation based solely on the current evidence:
+- SkillSpector 2.14.0: published artifacts have no PyPI provenance.
+- Razin 1.6.0: public PyPI release identity and provenance remain contradictory/unresolved.
+- SkillClash: remains rejected for its composite Action and low-confidence CLI source; no npm artifact/provenance confirmation.
+
+The ten-fixture corpus remains immutable. No scanner has been installed, executed, benchmarked or approved as a CI gate. The benchmark still requires an explicit approval for execution in a disposable, read-only, no-network environment and independent result adjudication.
