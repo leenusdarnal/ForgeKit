@@ -33,7 +33,7 @@ ForgeKit 0.1.0 is the first pre-1.0 release of the guide-first engineering workf
 - The five canonical skills are mirrored byte-for-byte in `.agents/skills/` and `.github/skills/`; this verifies repository content parity, not host runtime behavior.
 - Issues #21 (independent developer adoption pilot) and #22 (controlled cross-agent skill revalidation) remain deferred. No independent adoption or controlled cross-agent trial is claimed.
 - The identified `sanitize-html` 2.18.2 advisories were remediated by updating to 2.19.0 in merged PR #154; repository CI #680 and site CI #452 passed on the merge commit.
-- No complete transitive dependency audit or live Dependabot-alert review is claimed.
+- The owner-checked Dependabot inbox showed zero open and zero closed alerts at capture time; this point-in-time check is not a complete transitive dependency audit.
 - No scanner execution or scanner benchmark is included.
 - Documentation-site publication remains a separate, manually triggered owner-controlled action.
 
