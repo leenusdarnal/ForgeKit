@@ -103,3 +103,22 @@ This is a dated assessment snapshot, not continuous verification. Recheck quarte
 The current canonical register contains 599 source rows and 596 unique canonical records, with 149 active catalogue URLs and 447 evidence-only/rejected records. The original source snapshot and its historical row identities remain preserved. The starred review added Onlook as an active source and MarkItDown as evidence-only; Repomix was promoted from its existing row. Emil Kowalski's focused skills reference was also retained as an active source in the preceding supplemental review.
 
 The seven dated technical review batches now cover 55 reviewed references across engineering, security, design and agent workflows. The 180-repository public GitHub Stars inventory has a separate row-level triage file. The original numbered 50-repository shortlist is still not fully source-level verified; see [the roadmap](../../REPOSITORY-ROADMAP.md) for remaining work. The most recent original-shortlist review is [batch 7](../2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-07.md), which records eight accessible repositories and two exact unresolved 404 paths. No replacement was silently substituted and no third-party executable integration was approved.
+
+
+---
+
+## Follow-up source-level decisions — 20 December 2026
+
+A focused review of seven further accessible exact repositories from the original 50-entry shortlist is recorded in [technical verification batch 9](../2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-09.md). The current decision register has been reconciled as follows:
+
+| Source | Current relevance | Current decision | Applied ForgeKit improvement |
+|---|---:|---|---|
+| jakubkrehel/skills | Medium (3/5) | Monitor (pattern adapted) | Evidence-backed route × viewport × state coverage procedure in the Design System Guide; no skill import. |
+| mattpocock/skills | Medium (3/5) | Monitor (pattern adapted) | Optional domain glossary practice in the Project Starter and AI Agent guides; no skill import. |
+| mastepanoski/claude-skills | Low (2/5) | Monitor | Existing accessibility guidance retained; no new feature or compliance claim. |
+| rsoffer/linus-level-skill | Low (2/5) | Monitor | Existing task classification and human-approval policy retained; no competing numeric autonomy dial. |
+| Jeffallan/claude-skills | Low (1/5) | Reject | Claude-specific workflow/runtime overlaps ForgeKit; shell-write containment caveat preserved. |
+| Leonxlnx/taste-skill | Low (1/5) | Reject | Design-art-direction pack overlaps existing visual guidance; no assets or sponsor services imported. |
+| PeterHdd/agent-skills | Low (1/5) | Reject | Framework-specific skill pack and runnable scripts add no distinct agent-neutral workflow. |
+
+All seven remain evidence-only; the active catalogue remains at 149 URLs. These are source-level decisions, not per-skill code/security certification or runtime compatibility results. The separate seven unresolved exact repository paths remain unresolved.

@@ -94,3 +94,19 @@ Unresolved paths by batch:
 A separate supplementary GitHub/CLI destination review was also performed in two batches (10 and 7): the first batch covered the GitHub AI Skills topic, Bolt.diy, OpenHands, GitHub Copilot, Vitesse, Canvas Confetti, React Grid Layout, Fluent UI System Icons, llama.cpp and wllama; the second covered pgvector, Stagehand, lazygit, GitHub CLI, ripgrep, fd and fzf. All 17 destination pages returned a result. GitHub CLI was the one non-`github.com` URL outside the 339-row deep-research CSV and was included in this separate batch review.
 
 This batch log supplements, but does not replace, the earlier detailed per-path findings and the legacy URL batch register.
+
+
+---
+
+## Current canonical-path reconciliation — 20 December 2026
+
+The seven-unresolved count above is the 19 December path-revalidation snapshot. A later canonical source assessment confirmed two corrections; they are no longer unresolved for the active catalogue:
+
+| Original supplied path | Current canonical path | Current treatment |
+|---|---|---|
+| `google-labs-code/design-md` | [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Canonical URL corrected and retained as a design-spec format/CLI reference; original URL remains in the source record for provenance. |
+| `vercel-labs/web-design-guidelines` | [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Canonical guideline repository corrected and retained; the nested installable skill under `vercel-labs/agent-skills` remains a separate resource. |
+
+**Current exact-path status: 45/50 confirmed or corrected; 5/50 remain unresolved.** The remaining exact paths are `google-labs-code/stitch-loop`, `testmu-ai/vitest-skill`, `testmu-ai/cypress-skill`, `testmu-ai/flutter-testing-skill` and `cloudflare/agents-sdk`.
+
+The related repositories/subdirectories listed in the original report remain separate evidence and are not replacements for the five unresolved owner-supplied paths. The original seven-unresolved table above is preserved as a dated historical snapshot; the current source register and active catalogue use the corrected paths.

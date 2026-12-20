@@ -196,6 +196,20 @@ Identify the supported viewport range and test meaningful content widths, not on
 
 Do not hide essential information or functionality merely to make a layout fit. Prefer content-driven breakpoints and robust wrapping over device-specific assumptions.
 
+### Make responsive verification repeatable
+
+For a substantial interface change, build a small coverage matrix before declaring the UI verified:
+
+| Coverage dimension | Record |
+|---|---|
+| Route or page template | Each affected route; identify dynamic templates and representative content. |
+| Viewport | Actual project breakpoints and meaningful content widths, including the width just below and at each relevant breakpoint. |
+| State | Relevant default, selected, empty, loading, error, disabled, expanded and long-content states. |
+| Input mode | Keyboard/focus first, then pointer and touch where relevant; include zoom and reduced motion. |
+| Evidence | Browser and viewport used, screenshot or observed result, issue found, and whether it was fixed or left for a design decision. |
+
+Use the project's own breakpoints and realistic fixtures. A source-level width or CSS rule tells you what to inspect; it is not proof that the rendered interface failed. A visual finding needs a browser observation at a named width. If a browser, route, authenticated state or fixture is unavailable, mark that coverage **Not verified** and state why; do not imply that uninspected routes passed. Avoid installing a new browser tool just for the audit without approval. Fix bounded constraint failures within the agreed scope; a new layout, navigation pattern or redesign is a product decision that needs owner approval.
+
 ## 11. Use motion only when it helps
 
 Motion should communicate a state change, spatial relationship or feedback. It must not delay or block the task.

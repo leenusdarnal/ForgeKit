@@ -391,3 +391,15 @@ Evidence: [resource documentation reconciliation](evidence/2026-12-19/RESOURCE-D
 - [ ] Continue the exact-source verification matrix for the original 50 entries where the current evidence remains incomplete. Do not infer completion from the number of batches or from repository path reachability; source review, per-skill licensing, security/data-flow inspection and runtime/host compatibility are separate evidence states.
 
 **Boundary:** this follow-up closes only the three directory-source snapshots. It does not complete the original 50-repository technical review or authorize a skill-discovery integration.
+
+
+### Seven further original-shortlist repository reviews — 20 December 2026
+
+- [x] Complete focused source-level reviews for seven further accessible exact repository paths: Jakub Krehel, Jeff Allan, Leonxlnx/Taste Skill, Mastepanoski, Matt Pocock, PeterHdd and Rsoffer. Record commit/release/maintenance signals, licence metadata, selected skill instructions, toolchain and operational boundaries.
+- [x] Adapt two distinct ideas into ForgeKit-owned guidance without importing third-party skills: an evidence-backed route × viewport × state matrix in [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md), and optional domain-glossary practice in the [Project Starter Guide](PROJECT-STARTER-GUIDE.md) and [AI Agent Guide](AI-AGENT-GUIDE.md).
+- [x] Update the source decision register: Jakub Krehel and Matt Pocock are Monitor (selected documentation patterns adapted only); Mastepanoski and Rsoffer are also Monitor; Jeff Allan, Taste Skill and PeterHdd remain Reject. All seven remain evidence-only; the active catalogue stays at 149 URLs.
+- [ ] Continue resolving the original 50-list denominator: five exact paths remain unresolved after the two canonical URL corrections. Source-level review, per-skill licence/security review and host/runtime compatibility remain distinct evidence states.
+
+Evidence: [technical verification batch 9](evidence/2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-09.md) and the [596-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv).
+
+**Boundary:** this batch adapts two workflow patterns only. It does not approve third-party skill installation, execution, or integration.

@@ -8,10 +8,10 @@ At the beginning of a task:
 - read the root README and all applicable agent instruction files;
 - inspect repository structure, relevant source, tests, configuration and recent changes;
 - identify the active branch and working-tree changes when the environment exposes them;
-- locate the requirements, specifications, decisions and known issues;
+- locate the requirements, specifications, decisions, known issues and any domain glossary;
 - identify tools and permissions actually available.
 
-Do not overwrite or discard existing user changes. Do not assume that an old conversation, generated plan or previous agent summary reflects the current repository state.
+Do not overwrite or discard existing user changes. Do not assume that an old conversation, generated plan or previous agent summary reflects the current repository state. Treat an existing glossary as the project's source of truth for domain terms; if a user statement conflicts with it or a term is overloaded, surface the conflict and ask only the question needed to resolve it. Update the glossary only after the owner clarifies the meaning, and keep implementation choices in specifications or ADRs.
 
 ## 2. Classify the task
 
