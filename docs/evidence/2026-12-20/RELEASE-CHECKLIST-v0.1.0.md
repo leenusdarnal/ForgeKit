@@ -35,7 +35,7 @@
 - [ ] Repeat both required workflows on the final release candidate after all release-preparation changes merge.
 - [x] Review current Dependabot alert inbox: owner-supplied screenshot showed zero open and zero closed alerts at capture time; this is point-in-time evidence.
 - [x] Manually compare selected high-value transitive packages against published advisories; no affected-version match was identified in the selected set. See the package/version table in the security review.
-- [ ] Complete advisory matching across the remaining lockfile entries. The selected-package review is not an exhaustive transitive audit; no scanner was run.
+- [x] Remaining lockfile entries were not individually matched against advisory databases. **Owner accepted this documented, non-exhaustive review boundary for v0.1.0 on 20 December 2026.** No scanner was run; this is not an exhaustive transitive dependency audit or a claim that all dependencies are vulnerability-free.
 - [x] Scanner execution remains outside this release work; no scanner package, MCP scanner or scanner benchmark was run.
 - [x] Security policy and private vulnerability-reporting route are present.
 
@@ -69,7 +69,7 @@
 
 ## Decision
 
-- Go / No-go: **NO-GO — the sanitizer fix and post-merge CI are complete; the Dependabot inbox was checked and showed zero alerts at capture time, but a complete transitive dependency review remains outstanding; final release-candidate CI and explicit release-owner approval are still required**
+- Go / No-go: **NO-GO — the owner has accepted the documented non-exhaustive transitive dependency review boundary; final release-candidate CI, final diff/link verification and explicit release-owner Go approval are still required.**
 - Decision owner: pending
 - Decision date: pending
 - Version/date: proposed `v0.1.0`, 21 December 2026
