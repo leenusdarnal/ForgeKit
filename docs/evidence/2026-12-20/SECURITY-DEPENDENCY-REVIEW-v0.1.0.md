@@ -47,12 +47,12 @@ The committed npm lockfile is lockfile version 3 and contains 141 package entrie
 
 The committed `.github/dependabot.yml` configures weekly checks for GitHub Actions and npm in `/site`, a seven-day npm cooldown, a grouped development-dependency update rule, and an ignore rule for TypeScript major **version updates**. GitHub's current documentation states that `ignore.update-types` applies to version updates, not security updates. Therefore, the TypeScript major-version ignore is not evidence that TypeScript security updates are suppressed.
 
-Dependabot version-update configuration is separate from the repository's Dependabot alert/security-update settings. The configuration file alone does not establish that dependency graph, Dependabot alerts or security updates are enabled, nor does it reveal the current open-alert inbox. Those repository settings and live alerts remain unverified in this review.
+A repository-owner screenshot of Settings → Code security and analysis was supplied during this review. It confirms that the dependency graph and Dependabot alerts are ON, while automatic dependency submission, malware alerts, Dependabot security updates and grouped security updates are OFF; one Dependabot auto-triage rule is enabled. Dependabot version updates remain configured through the committed YAML file. The screenshot does not show the alert inbox, so the number, severity, package names, status and disposition of current alerts remain unverified.
 
 ## Other controls reviewed
 
 - `site/package-lock.json` is committed and the site CI uses `npm ci`.
-- Dependabot is configured for weekly GitHub Actions and npm updates, with a seven-day npm cooldown and grouped development dependencies.
+- Dependabot is configured for weekly GitHub Actions and npm version updates, with a seven-day npm cooldown and grouped development dependencies. The owner-supplied repository settings screenshot confirms the dependency graph and Dependabot alerts are enabled; automatic Dependabot security updates and malware alerts are disabled.
 - GitHub Actions in the Pages workflow are pinned to full commit SHAs.
 - The repository has a private vulnerability-reporting policy in `SECURITY.md`.
 - The site is a static documentation site; it is not a hosted application or customer-data service.
@@ -62,7 +62,7 @@ Dependabot version-update configuration is separate from the repository's Depend
 1. **Sanitizer remediation integrated:** `sanitize-html@2.19.0` is now present in `main` following PR [#154](https://github.com/leenusdarnal/ForgeKit/pull/154), merge commit `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9`. The manually dispatched workflow validated the exact versions, `npm ci --no-audit --no-fund`, and `npm ls sanitize-html --depth=0`; both PR workflows passed on the exact PR head. Repository CI #680 and site CI #452 both passed on the merge commit; the site run included browser, keyboard and accessibility tests. Repeat both workflows on the final release candidate.
 2. The lockfile was generated and validated by the repository workflow; it was not hand-edited. The merged dependency fix is part of `main`, not merely the release-evidence branch.
 3. The reviewed versions of SvelteKit, Svelte, adapter-static, marked and Vite had no matching affected-version advisory identified in the sources reviewed. Routine newer releases should be handled separately unless a fresh advisory review changes that conclusion.
-4. This is not a complete transitive dependency audit. The repository's live Dependabot alert inbox could not be inspected in this session, and no npm audit, OSV scan, secret scan, third-party scanner or other scanner was executed. The workflow's `npm ci` and `npm ls sanitize-html --depth=0` checks validate installation and the direct package, not the absence of vulnerabilities throughout the dependency tree.
+4. This is not a complete transitive dependency audit. The owner-supplied settings screenshot confirms Dependabot alerts are enabled, but the live alert inbox could not be inspected in this session. No npm audit, OSV scan, secret scan, third-party scanner or other scanner was executed. The workflow's `npm ci` and `npm ls sanitize-html --depth=0` checks validate installation and the direct package, not the absence of vulnerabilities throughout the dependency tree.
 5. Transitive package findings, current Dependabot alert state, license changes and advisories not found by this research remain unverified. Review and triage them before release approval.
 6. Do not describe this review as a security certification or as proof that the complete dependency tree is vulnerability-free.
 
