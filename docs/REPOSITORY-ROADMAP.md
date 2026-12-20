@@ -316,7 +316,7 @@ See the [evidence archive index](evidence/README.md) for dated audit and cross-a
 - [x] Complete the read-only source-level review of Razin 1.6.0, NVIDIA SkillSpector 2.14.0, SkillClash 0.1.0 (repository manifest), agents-md-kit 1.0.1 and the security-skill collection; record licensing, runtime, data-egress and adoption limitations in the dated evidence report.
 - [ ] Run the controlled synthetic-fixture benchmark and independent false-positive review before recommending any optional integration. No skills, packages or MCP servers are approved or installed by this documentation PR.
 
-**Scope:** source preservation, relevance curation and documentation only. The active catalogue is a 146-URL shortlist, not a blanket endorsement, compatibility certification or adoption list. The full 596-URL inventory and all 450 active-catalogue exclusion decisions remain in dated audit evidence.
+**Scope:** source preservation, relevance curation and documentation only. The current active catalogue is a 149-URL shortlist, not a blanket endorsement, compatibility certification or adoption list. The 146-URL figure above is the historical 19 December accessibility snapshot; see the current reconciliation addendum below. The full 596-URL inventory and all 450 active-catalogue exclusion decisions remain in dated audit evidence.
 
 
 ### Complete resource link audit — 19 December 2026
@@ -370,3 +370,14 @@ Evidence: [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md)
 - [x] Tighten the repeatable link-audit script to audit exactly the active 146 URLs; add regression coverage that active entries must be publicly reachable 2xx links.
 
 Evidence: [resource documentation reconciliation](evidence/2026-12-19/RESOURCE-DOCUMENTATION-RECONCILIATION.md), [live link audit](evidence/2026-12-19/RESOURCE-LINK-AUDIT.md), [active catalogue](REFERENCE-SOURCES.md).
+
+
+### Current resource-catalogue reconciliation — 20 December 2026
+
+- [x] Reconcile the active catalogue, source decision register and evidence index after the latest resource-review merges. The current snapshot is **149 active canonical URLs**, **596 unique canonical source records**, **599 source-row occurrences**, and **447 evidence-only/rejected records**. The 146-active/448-evidence-only figures in the 19 December access-gate report are retained as a dated historical snapshot, not current totals.
+- [x] Record the Onlook visual implementation/review workflow and Repomix context-bundle quality gate as optional, reference-only improvements; keep MarkItDown evidence-only. See [the starred-repository review](evidence/2026-12-20/ONLOOK-AND-STARRED-REPOSITORY-REVIEW.md) and [the source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md).
+- [x] Merge [PR #120](https://github.com/leenusdarnal/ForgeKit/pull/120), the seventh technical verification batch, after exact-head checks passed. Its three required workflows passed; eight exact repositories were inspected and two exact paths remain unresolved 404s.
+- [ ] Complete source-level technical verification of the original numbered 50-repository shortlist. The seven-batch evidence set is a mixture of shortlist reviews and supplemental/starred-resource reviews; do not infer that the 50-entry denominator is complete from the 55-reference total.
+- [ ] Run controlled synthetic-fixture benchmarks for the scanner/linter candidates and independently review false positives/negatives. This remains a separate pre-adoption gate; no executable integration is approved.
+
+**Current boundary:** the catalogue count is reconciled; technical verification and controlled candidate benchmarks remain incomplete. Issues #21 and #22 and the other owner-deferred adoption/agent trials remain deferred.
