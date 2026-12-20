@@ -4,7 +4,7 @@ description: Research current official documentation, technologies, APIs, standa
 license: MIT
 metadata:
   author: ForgeKit
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Research and Documentation
