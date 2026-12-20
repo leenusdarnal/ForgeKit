@@ -25,7 +25,8 @@ The former public resource pages are retained here as dated research records, no
 ## Product and repository reviews
 
 - [Repository baseline and follow-up](2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md).
-- [Release-readiness baseline review](2026-12-20/RELEASE-READINESS-BASELINE.md) — exact-main CI evidence, current release gaps and explicit no-go status; not a release approval.
+- [Release-readiness baseline review](2026-12-20/RELEASE-READINESS-BASELINE.md) — initial exact-main CI evidence and release gaps.
+- [Security and dependency review](2026-12-20/SECURITY-DEPENDENCY-REVIEW-v0.1.0.md), [v0.1.0 changelog draft](2026-12-20/CHANGELOG-v0.1.0-DRAFT.md) and [v0.1.0 release checklist](2026-12-20/RELEASE-CHECKLIST-v0.1.0.md) — current first-release preparation evidence; none is release approval.
 - [Owner-project pilot validation](2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md) — read-only repository review, not an independent adoption study or full code audit.
 - [Documentation reconciliation](2026-12-16/DOCUMENTATION-RECONCILIATION.md) — historical review of repository guidance and deployment policy.
 - [UI audit](2026-12-14/UI-AUDIT-2026-12-14.md) and [Lighthouse repeat-run review](2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md).
