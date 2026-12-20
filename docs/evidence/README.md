@@ -114,3 +114,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## Repomix deep technical review — 20 December 2026
 
 - [Repomix deep technical review](2026-12-20/REPOMIX-DEEP-TECHNICAL-REVIEW.md). Reviews pinned source commit `bff06827107ebbb55cff2c61e1089bab670cbce2`, including MCP sandbox/path controls, executable configuration and processor boundaries, remote trust, security regression tests, CI, CodeQL and OIDC npm publishing. Retains Adapt/Medium, reference-only; no install, build, runtime test or integration.
+
+
+## ast-grep technical source review — 20 December 2026
+
+- [ast-grep technical source review](2026-12-20/AST-GREP-TECHNICAL-REVIEW.md). Pinned review of structural scan/rules, configuration, native custom-language trust, rewrite behavior, security policy, CI and multi-platform release workflows. Retain Monitor / High relevance (4/5), reference-only; no install, execution or CI gate.
