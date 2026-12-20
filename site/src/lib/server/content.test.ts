@@ -30,6 +30,7 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-09.md',
   'docs/evidence/2026-12-20/SKILL-DISCOVERY-DIRECTORY-REVIEW.md',
   'docs/evidence/2026-12-20/SCANNER-CANDIDATE-REASSESSMENT.md',
+  'docs/evidence/2026-12-20/RELEASE-READINESS-BASELINE.md',
   'docs/evidence/2026-12-20/DESIGN-AND-UI-SKILL-DEEP-REVIEW.md',
   'docs/evidence/2026-12-20/ANTHROPIC-SKILLS-DEEP-REVIEW.md',
   'docs/evidence/2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md',
