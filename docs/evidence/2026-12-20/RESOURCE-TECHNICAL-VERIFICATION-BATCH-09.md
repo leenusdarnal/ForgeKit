@@ -9,15 +9,15 @@
 
 | Repository | Relevance | Decision | Finding |
 |---|---:|---|---|
-| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | Medium (3/5) | **Adapt** | Distinct evidence-first UI verification workflows: route/viewport sweeps and component scenario harnesses. Adapt the method into ForgeKit's design guide; keep the skill pack evidence-only. |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Medium (3/5) | **Adapt** | Domain modeling pattern: clarify overloaded terms, maintain a lightweight glossary, and record only consequential trade-offs as ADRs. Add an optional glossary practice to ForgeKit's starter/agent guides; do not import the pack. |
+| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | Medium (3/5) | **Monitor** (pattern adapted) | Distinct evidence-first UI verification workflows: route/viewport sweeps and component scenario harnesses. Adapt the method into ForgeKit's design guide; keep the skill pack evidence-only. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Medium (3/5) | **Monitor** (pattern adapted) | Domain modeling pattern: clarify overloaded terms, maintain a lightweight glossary, and record only consequential trade-offs as ADRs. Add an optional glossary practice to ForgeKit's starter/agent guides; do not import the pack. |
 | [mastepanoski/claude-skills](https://github.com/mastepanoski/claude-skills) | Low (2/5) | **Monitor** | Useful WCAG/heuristics audit structure and untrusted-page-input warning, but overlaps ForgeKit's existing accessibility guidance and makes broad legal-compliance claims that require qualification. |
 | [rsoffer/linus-level-skill](https://github.com/rsoffer/linus-level-skill) | Low (2/5) | **Monitor** | Explicit risk/autonomy/decision-ownership calibration and a clear instruction-precedence rule. ForgeKit already has task classification and human-approval boundaries; a numeric dial would add false precision and is not adopted. |
 | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | Low (1/5) | **Reject** | Large Claude Code plugin/workflow system overlaps ForgeKit's lifecycle and is host-specific; its own goal-run documentation notes that a shell write is not denied merely by the tool deny list. |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Low (1/5) | **Reject** | Design/art-direction and browser-check skill with a very large media/example repository; overlaps the existing design guide and already reviewed visual/design references. |
 | [PeterHdd/agent-skills](https://github.com/PeterHdd/agent-skills) | Low (1/5) | **Reject** | Nine engineering skills with runnable Bash/Python scripts, low adoption and stale activity; several framework/performance thresholds are presented as general decision rules without project-specific calibration. |
 
-The two Adapt decisions mean **adopt the narrow workflow ideas in ForgeKit-owned documentation only**. The seven third-party repositories remain outside the active catalogue; no third-party dependency or skill is approved.
+The two Monitor decisions mean selected workflow ideas are adapted in ForgeKit-owned documentation only; the original repositories remain evidence-only and are not approved for integration. No third-party dependency or skill is approved.
 
 ## Repository snapshots
 
@@ -95,6 +95,6 @@ The README advertises nine engineering skills with `SKILL.md`, reference files a
 ## Reconciliation
 
 - These seven exact source URLs already exist in the original 50-repository source collection and current decision register.
-- The source decision register is updated: Jakub Krehel and Matt Pocock are **Adapt** (documentation patterns only); Mastepanoski and Rsoffer are **Monitor**; Jeff Allan, Taste Skill and PeterHdd remain **Reject**.
+- The source decision register is updated: Jakub Krehel and Matt Pocock are **Monitor** (selected documentation patterns adapted only); Mastepanoski and Rsoffer are also **Monitor**; Jeff Allan, Taste Skill and PeterHdd remain **Reject**.
 - All seven remain evidence-only; the active 149-source catalogue is unchanged.
 - This batch closes focused source-level review for these seven accessible paths only. It does not resolve the separate seven exact paths that remain unresolved in the path-revalidation report, nor does it complete per-skill code/licence/security review or runtime compatibility testing.
