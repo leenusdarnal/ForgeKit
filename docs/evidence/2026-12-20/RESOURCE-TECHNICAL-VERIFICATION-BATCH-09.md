@@ -97,4 +97,4 @@ The README advertises nine engineering skills with `SKILL.md`, reference files a
 - These seven exact source URLs already exist in the original 50-repository source collection and current decision register.
 - The source decision register is updated: Jakub Krehel and Matt Pocock are **Monitor** (selected documentation patterns adapted only); Mastepanoski and Rsoffer are also **Monitor**; Jeff Allan, Taste Skill and PeterHdd remain **Reject**.
 - All seven remain evidence-only; the active 149-source catalogue is unchanged.
-- This batch closes focused source-level review for these seven accessible paths only. It does not resolve the separate seven exact paths that remain unresolved in the path-revalidation report, nor does it complete per-skill code/licence/security review or runtime compatibility testing.
+- This batch closes focused source-level review for these seven accessible paths only. It does not resolve the five exact paths that remain unresolved after the two canonical URL corrections recorded in the current source assessment, nor does it complete per-skill code/licence/security review or runtime compatibility testing.
