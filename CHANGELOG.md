@@ -22,6 +22,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 - Curate the active reference catalogue to project-relevant sources; detailed assessments, exclusions and historical snapshots remain in the evidence archive.
 - Keep third-party skills, tools, scanners and MCP services optional and subject to separate provenance, licensing, security and approval checks.
 - Consolidate repository navigation and keep historical research out of the active product roadmap.
+- Clarify first-project skill installation paths and manual-use fallback; align the website's final onboarding step with release preparation.
 
 ### Removed
 
