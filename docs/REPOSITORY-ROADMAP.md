@@ -442,3 +442,13 @@ See [Anthropic skills repository deep review](evidence/2026-12-20/ANTHROPIC-SKIL
 - [x] Retain as an isolated benchmark candidate only. Next step requires a pinned, provenance-verified distribution and explicit approval for a disposable read-only/no-network run against the ten synthetic fixtures. Do not add it as a ForgeKit runtime dependency or security gate yet.
 
 See [NVIDIA SkillSpector deep source review](evidence/2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md). No install, execution or benchmark was performed. Issues #21 and #22 remain deferred.
+
+
+### Addy Osmani Agent Skills source deep review — 20 December 2026
+
+- [x] Inspect Addy Osmani Agent Skills at pinned commit `6d9652ef3c1d10676d2bd61284e66c86cd3c6b41`: 26 skills, MIT licence, plugin manifests, CI validators, eval runner, selected TDD/spec/planning/review/security skills and optional shell hooks.
+- [x] Record adaptable skill-quality methods: positive and hard-negative triggers, behavior fixtures, deterministic rank/collision/coverage checks, optional model-based grading, test-first reproduction, incremental slices, mutation testing and trust-boundary review.
+- [x] Record execution risks: Tier-3 runner invokes Claude with Bash/WebFetch/WebSearch and auto-accepted edits; simplify-ignore mutates files in place; SDD cache's URL-text SSRF check has a documented DNS-rebinding gap.
+- [x] Retain as a reference-only source. Keep ForgeKit's five-skill core; assess TDD and vertical-slice coverage before any new skill is added. Do not import upstream pack or hooks.
+
+See [Addy Osmani Agent Skills deep review](evidence/2026-12-20/ADDY-OSMANI-AGENT-SKILLS-DEEP-REVIEW.md). No install or execution. Issues #21 and #22 remain deferred.
