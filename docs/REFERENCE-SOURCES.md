@@ -3,8 +3,8 @@
 **Curated reference list.** This catalogue contains only upstream sources that materially support ForgeKit's purpose: guide-first, technology-neutral, agent-neutral software engineering; project discovery and specification; reliable implementation and verification; accessible interfaces; security and supply-chain practices; release and maintenance; or optional evaluation and integration guidance.
 
 **Snapshot date:** 20 December 2026  
-**Active catalogue:** 149 canonical source URLs retained. The source manifests contain 599 input rows; canonical URL/alias consolidation yields 596 unique source records. 447 unique sources are excluded from the active list. 
-**Per-source assessment:** [596-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
+**Active catalogue:** 150 canonical source URLs retained. The source manifests contain 600 input rows; canonical URL/alias consolidation yields 597 unique source records. 447 unique sources are excluded from the active list. 
+**Per-source assessment:** [597-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) assigns every unique source a relevance rating, a ForgeKit workflow mapping where retained, and an Adopt / Adapt / Monitor / Reject decision. See the [assessment report](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md). Adopt/Adapt decisions are reference/method-only; no executable integration is approved.
 
 ## Selection rules
 
@@ -318,7 +318,7 @@ See [the full deep review](evidence/2026-12-20/ADDY-OSMANI-AGENT-SKILLS-DEEP-REV
 
 ### E2B execution sandbox and runtime review — 20 December 2026
 
-- **E2B Runtime:** use as an architecture reference for per-session Firecracker microVMs, separate control/data planes, per-sandbox network namespaces and nftables egress filtering, sandbox lifecycle and externally brokered secrets. The reviewed runtime main head is unsigned; no artifact or runtime was installed or executed.
+- **E2B Runtime** ([repository](https://github.com/e2b-dev/runtime)): use as an architecture reference for per-session Firecracker microVMs, separate control/data planes, per-sandbox network namespaces and nftables egress filtering, sandbox lifecycle and externally brokered secrets. The reviewed runtime main head is unsigned; no artifact or runtime was installed or executed.
 - **Important deployment limits:** E2B Embed's own guide warns that its orchestrator port 5008 is an unauthenticated create/kill control API and that nine of twelve host-bound ports must remain unreachable. Its daily usage report is enabled by default and sends coarse usage/machine/install metadata to E2B; operators can opt out. SDK docs say outbound internet is enabled by default unless disabled or restricted.
 - **Disposition:** adapt the generic isolation, network, identity, lifecycle and telemetry practices into ForgeKit guidance; retain E2B as Monitor/reference-only. No E2B service, account, SDK, image, Terraform module, Kubernetes manifest or script is approved.
 
