@@ -398,7 +398,7 @@ Evidence: [resource documentation reconciliation](evidence/2026-12-19/RESOURCE-D
 - [x] Complete focused source-level reviews for seven further accessible exact repository paths: Jakub Krehel, Jeff Allan, Leonxlnx/Taste Skill, Mastepanoski, Matt Pocock, PeterHdd and Rsoffer. Record commit/release/maintenance signals, licence metadata, selected skill instructions, toolchain and operational boundaries.
 - [x] Adapt two distinct ideas into ForgeKit-owned guidance without importing third-party skills: an evidence-backed route × viewport × state matrix in [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md), and optional domain-glossary practice in the [Project Starter Guide](PROJECT-STARTER-GUIDE.md) and [AI Agent Guide](AI-AGENT-GUIDE.md).
 - [x] Update the source decision register: Jakub Krehel and Matt Pocock are Monitor (selected documentation patterns adapted only); Mastepanoski and Rsoffer are also Monitor; Jeff Allan, Taste Skill and PeterHdd remain Reject. All seven remain evidence-only; the active catalogue stays at 149 URLs.
-- [ ] Continue resolving the original 50-list denominator: seven exact paths remain unresolved in the separate path-revalidation report. Source-level review, per-skill licence/security review and host/runtime compatibility remain distinct evidence states.
+- [ ] Continue resolving the original 50-list denominator: five exact paths remain unresolved after the two canonical URL corrections. Source-level review, per-skill licence/security review and host/runtime compatibility remain distinct evidence states.
 
 Evidence: [technical verification batch 9](evidence/2026-12-20/RESOURCE-TECHNICAL-VERIFICATION-BATCH-09.md) and the [596-source decision register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv).
 
