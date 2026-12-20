@@ -38,6 +38,7 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-20/AST-GREP-TECHNICAL-REVIEW.md',
   'docs/evidence/2026-12-20/GOOSE-AGENT-RUNTIME-TECHNICAL-REVIEW.md',
   'docs/evidence/2026-12-20/E2B-RUNTIME-TECHNICAL-SECURITY-REVIEW.md',
+  'docs/evidence/2026-12-20/SPEC-DRIVEN-DEVELOPMENT-COMPARATIVE-REVIEW.md',
 ]);
 
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {

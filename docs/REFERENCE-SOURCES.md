@@ -93,8 +93,8 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 ## Specifications, architecture and API contracts
 
-- [Fission-AI/OpenSpec: Spec-driven development (SDD) for AI coding assistants.](https://github.com/Fission-AI/OpenSpec)
-- [github/spec-kit: 💫 Toolkit to help you get started with SDD or any other process!](https://github.com/github/spec-kit)
+- [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) — Reference for non-linear, file-based change records: proposal, specification deltas, design/tasks, PR review and post-merge archive; no CLI adoption required.
+- [github/spec-kit](https://github.com/github/spec-kit) — Reference for prioritized independently testable user journeys, measurable success criteria and explicit specification/plan review gates; no CLI or community extension adoption.
 - [architecture-decision-record/architecture-decision-record: Architecture decision record (ADR) exa…](https://github.com/architecture-decision-record/architecture-decision-record)
 - [Architecture Decision Record (ADR)](https://architecture-decision-record.github.io)
 - [mermaid-js/mermaid: Generation of diagrams like flowcharts or sequence diagrams from text in a si…](https://github.com/mermaid-js/mermaid)
@@ -201,7 +201,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [Configuring Vite](https://vite.dev/config/)
 - [@sveltejs/kit/vite • SvelteKit Docs](https://svelte.dev/docs/kit/%40sveltejs-kit-vite)
 - [Diátaxis, a new foundation for Canonical documentation | Canonical](https://canonical.com/blog/diataxis-a-new-foundation-for-canonical-documentation)
-- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/)
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)
 - [Security Best Practices - Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 - [What’s New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
 
