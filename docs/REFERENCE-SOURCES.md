@@ -280,3 +280,13 @@ The current source reassessment is recorded in [the scanner candidate report](ev
 - **Impeccable:** Adapt surface-intent and deterministic quality-check concepts only. Apache-2.0; full CLI/native engine has lifecycle hooks, optional account/telemetry, browser tooling and conditional `DESIGN.md` upload. Not a ForgeKit dependency.
 
 See [the detailed source review](evidence/2026-12-20/DESIGN-AND-UI-SKILL-DEEP-REVIEW.md). No upstream tool, installer or skill was executed.
+
+
+### Anthropic skills repository — deep review, 20 December 2026
+
+- **Disposition:** Adapt methods only; retain reference-only status and no executable adoption. Reviewed selected `skill-creator`, `frontend-design`, `mcp-builder`, `webapp-testing`, `pdf` and `doc-coauthoring` files at commit `c82f95bc9d46711013adb11f692bcd915f559ce0`.
+- **Licence boundary:** 18/19 skill directories have Apache-2.0 `LICENSE.txt` files; `doc-coauthoring` has none and the repository has no root licence. Do not copy or redistribute `doc-coauthoring` pending clarification.
+- **Execution boundary:** Do not import the trigger evaluator, MCP connection helper or webapp server helper. They launch subprocesses, connect to arbitrary endpoints or run server command strings with `shell=True`; the MCP evaluation flow also uses Anthropic API credentials and tool calls. Inspect before execution, require approval and isolate.
+- **Adaptable methods:** realistic positive/negative eval prompts, held-out sets, qualitative review for subjective outputs, evidence-based UI design, semantic Playwright tests, and least-privilege MCP design.
+
+See [the full deep review](evidence/2026-12-20/ANTHROPIC-SKILLS-DEEP-REVIEW.md). No skills, packages, MCP servers, scripts or accounts were installed or executed.
