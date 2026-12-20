@@ -47,7 +47,7 @@ A manual cross-check was performed against published GitHub-reviewed npm advisor
 
 | Locked package | Version | Published advisory reviewed | Range comparison |
 |---|---:|---|---|
-| `source-map-js` | 1.3.0 | GHSA-68fv-2mgg-jv7q / CVE-2026-93749 (High) | Affects `>=1.0.0, <1.2.2`; patched in 1.2.2. Locked 1.3.0 is outside the affected range. |
+| `source-map-js` | 1.3.0 | GHSA-68fv-2mgg-jv7q / CVE-2026-93749 (High) | Affects `>=1.0.0, <1.2.2`; patched in 1.2.2. Locked 1.3.0 is outside the affected range. Lockfile parent paths: `postcss@8.5.35` and `@tailwindcss/node@4.3.5`. |
 | `postcss` | 8.5.35 | GHSA-r28c-9q8g-f849 / CVE-2026-73646 (High) | Affects versions through 8.5.17; patched in 8.5.18. Locked 8.5.35 is outside the affected range. |
 | `devalue` | 6.0.4 | GHSA-vw5p-8cq8-m7mv, GHSA-cfw5-2vxh-hr84, GHSA-77vg-94rm-hx3p, GHSA-hx4r-w6wj-j8fg and GHSA-j22f-vq7h-c4qm | Reviewed affected ranges end at 5.9.2 or earlier; locked 6.0.4 is outside the published ranges. |
 | `nanoid` | 3.3.20 | GHSA-28wg-ghj8-5hjv, GHSA-xwg4-73v4-xw9w and GHSA-2v37-7h3g-55p8 | Recent 3.x advisories are fixed by 3.3.18 or earlier; locked 3.3.20 is outside those ranges. |
