@@ -53,6 +53,7 @@ A manual cross-check was performed against published GitHub-reviewed npm advisor
 | `nanoid` | 3.3.20 | GHSA-28wg-ghj8-5hjv, GHSA-xwg4-73v4-xw9w and GHSA-2v37-7h3g-55p8 | Recent 3.x advisories are fixed by 3.3.18 or earlier; locked 3.3.20 is outside those ranges. |
 | `picomatch` | 4.0.7 | GHSA-c2c7-rcm5-vvqj and GHSA-3v7f-55p6-f55p | Both reviewed advisories affect versions below 4.0.4; locked 4.0.7 is outside those ranges. A separate advisory alleging a 4.0.7 ReDoS (GHSA-fc5q-39xc-vjpf) was withdrawn on 18 November 2026 as not a security issue. |
 | `chokidar` | 4.0.3 | GHSA-vfj7-8cjw-p6xm (braces dependency) | The reported dependency chain concerns chokidar 2.x–3.6.0 and `braces`; the locked 4.0.3 is on the newer line that removed the `braces` dependency. |
+| `fsevents` | 2.3.3 | GHSA-xv2f-5jw4-v95m / CVE-2023-45311 | The malware incident affected versions before 1.2.11; the locked 2.x release is outside the affected range. |
 | `vite` | 8.4.2 | GHSA-p4f5-76q4-ffq7 (critical, CVE-2026-140097), GHSA-9jrq-w75r-8gcw, GHSA-vfpm-58rq-9qcg and GHSA-rq7h-c2jc-7f22 | The reviewed 2026 advisories affect earlier 8.0–8.3 release ranges and are fixed in 8.3.7 or earlier; locked 8.4.2 is outside those ranges. |
 | `svelte` | 5.60.2 | GHSA-6738-r8g5-qwp3, GHSA-f7gr-6p89-r883, GHSA-phwv-c562-gvmh, GHSA-9rmh-mm8f-r9h6 and GHSA-rcqx-6q8c-2c42 | Reviewed affected ranges end at 5.55.6 or earlier; locked 5.60.2 is outside those ranges. |
 | `marked` | 18.4.1 | GHSA-6v9c-7cg6-27q7 (High) | Affects 18.0.0–18.0.1; patched in 18.0.2. Locked 18.4.1 is outside the affected range. |
@@ -129,6 +130,7 @@ A separate owner-supplied screenshot of the Dependabot alerts page shows the fil
 - https://github.com/advisories/GHSA-3v7f-55p6-f55p
 - https://github.com/advisories/GHSA-fc5q-39xc-vjpf
 - https://github.com/advisories/GHSA-vfj7-8cjw-p6xm
+- https://github.com/advisories/GHSA-xv2f-5jw4-v95m
 - https://github.com/advisories/GHSA-140097
 - https://github.com/advisories/GHSA-9jrq-w75r-8gcw
 - https://github.com/advisories/GHSA-vfpm-58rq-9qcg
