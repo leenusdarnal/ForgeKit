@@ -25,9 +25,9 @@
 
 ## 3. Repository instruction compliance
 
-Read in full from the local clone, in this order: `AGENTS.md` (57 lines), `docs/MAKE-NO-MISTAKES.md` (98 lines), `CONTRIBUTING.md` (40 lines), `SECURITY.md` (27 lines). Then `.github/workflows/ci.yml`, `scripts/validate_repository.py`, `tests/test_validate_repository.py`, `.github/dependabot.yml`, the Copilot and ChatGPT reports, `README.md`, the tail of `docs/REPOSITORY-AUDIT.md`, and the five skills.
+Read in full from the local clone, in this order: `AGENTS.md` (57 lines), `docs/MAKE-NO-MISTAKES.md` (98 lines), `CONTRIBUTING.md` (40 lines), `SECURITY.md` (27 lines). Then `.github/workflows/ci.yml`, `scripts/validate_repository.py`, `tests/test_validate_repository.py`, `.github/dependabot.yml`, the Copilot and ChatGPT reports, `README.md`, the tail of `docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md`, and the five skills.
 
-**Not read in full:** `docs/PROJECT-STARTER-GUIDE.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY-AND-SUPPLY-CHAIN.md`, `docs/STACK-SELECTION.md`, `docs/QUALITY-GATES.md`, `docs/PILOT-VALIDATION.md`, `docs/REFERENCE-SOURCES.md`, the templates and the worked example. They were covered only by keyword scans (language and vendor neutrality, TODO markers, object-format mentions) and by the validator's link check. This is shallower than the task asked for.
+**Not read in full:** `docs/PROJECT-STARTER-GUIDE.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY-AND-SUPPLY-CHAIN.md`, `docs/STACK-SELECTION.md`, `docs/QUALITY-GATES.md`, `docs/evidence/2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md`, `docs/REFERENCE-SOURCES.md`, the templates and the worked example. They were covered only by keyword scans (language and vendor neutrality, TODO markers, object-format mentions) and by the validator's link check. This is shallower than the task asked for.
 
 How the main rules were applied:
 
@@ -103,7 +103,7 @@ The original `2026-12-12 (UTC)` label conflicted with PR #12's creation and merg
 **F-3 (Low; addressed in follow-up): the cross-agent reports were not linked from the README.**
 At the time of this inspection, README navigation omitted the Copilot and ChatGPT reports and `REQUIRED_FILES` did not protect them. The follow-up documentation change adds all three reports (Copilot, ChatGPT and Claude) to README navigation and to the validator's required-file list.
 
-**F-4 (Low; partially addressed): `docs/REPOSITORY-AUDIT.md` listed cross-agent testing as an open residual risk.**
+**F-4 (Low; partially addressed): `docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md` listed cross-agent testing as an open residual risk.**
 The audit now records three independent repository-inspection reports (Copilot, ChatGPT and Claude) and distinguishes those reports from the still-outstanding implementation trials on at least two real projects. The historical run #45 figures (32 local Markdown links and 30 required files) remain as a dated baseline, not current totals. At the time of this report, branch-protection enforcement and PR #9's outcome had not been verified. A post-report check on 12 December 2026 now confirms the active `Protect main branch` ruleset requires the canonical CI check; PR #9 emitted the expected failing check on its intentionally broken link. No merge attempt was recorded, so the probe does not independently prove a merge rejection.
 
 **F-5 (Low; resolved): validator blind spots (reproduced).**
@@ -111,7 +111,7 @@ The original validator did not check `<a href>` links, skill paths listed in `AG
 
 ### Observations
 
-- The repository uses the SHA-256 object format. It is documented in `docs/REPOSITORY-AUDIT.md` (lines 23 and 40). Copilot reported malformed-blob-SHA errors from its contents tool, which fits tooling that assumes 40-character IDs. My connector's failure was a permission error (403), not a format error.
+- The repository uses the SHA-256 object format. It is documented in `docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md` (lines 23 and 40). Copilot reported malformed-blob-SHA errors from its contents tool, which fits tooling that assumes 40-character IDs. My connector's failure was a permission error (403), not a format error.
 - `skills/research-and-documentation/SKILL.md:28` names Context7, conditionally ("only when available and relevant"). This is acceptable under the neutrality rules but is the one named tool in the skill set.
 - CI hygiene is good: `permissions: contents: read`, `persist-credentials: false`, a concurrency group, a 5-minute timeout, pinned action SHAs and Dependabot for Actions.
 - No secrets, TODO or FIXME markers were found by pattern search. The scan was keyword-based, not a secret-scanner run.

@@ -30,7 +30,7 @@
 
   const journey = [
     { number: '01', label: 'Understand', detail: 'Define the outcome', href: 'guides/product-charter/' },
-    { number: '02', label: 'Plan', detail: 'Shape the work', href: 'guides/project-setup/' },
+    { number: '02', label: 'Plan', detail: 'Shape the work', href: 'guides/first-project-workflow/' },
     { number: '03', label: 'Build', detail: 'Work with your agent', href: 'guides/ai-agent-guide/' },
     { number: '04', label: 'Verify', detail: 'Prove it works', href: 'guides/quality-gates/' },
     { number: '05', label: 'Maintain', detail: 'Keep it dependable', href: 'guides/maintenance-and-retirement/' }

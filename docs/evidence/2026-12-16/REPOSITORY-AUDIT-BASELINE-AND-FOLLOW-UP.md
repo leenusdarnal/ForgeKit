@@ -101,11 +101,11 @@ Repeat the relevant portions after a major structure change, new reusable skill,
 
 ## Owner-project pilot review
 
-The current read-only pilot cohort is the five most recently committed non-forked owner repositories: [GuitarLab](PILOT-VALIDATION.md#pilot-1-guitarlab), [Sikkim Gazette Research Desk](PILOT-VALIDATION.md#pilot-2-sikkim-gazette-research-desk), [PDF Utils](PILOT-VALIDATION.md#pilot-3-pdf-utils), [StillLex](PILOT-VALIDATION.md#pilot-4-stilllex) and [WatchMovie](PILOT-VALIDATION.md#pilot-5-watchmovie). Exact default-branch HEAD SHAs and matching workflow evidence are recorded in the pilot report. The forked `awesome-free-ai-apis` repository is excluded. This bounded review is not a full source-code/security audit or an executed coding-agent trial.
+The current read-only pilot cohort is the five most recently committed non-forked owner repositories: [GuitarLab](../2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md#pilot-1-guitarlab), [Sikkim Gazette Research Desk](../2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md#pilot-2-sikkim-gazette-research-desk), [PDF Utils](../2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md#pilot-3-pdf-utils), [StillLex](../2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md#pilot-4-stilllex) and [WatchMovie](../2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md#pilot-5-watchmovie). Exact default-branch HEAD SHAs and matching workflow evidence are recorded in the pilot report. The forked `awesome-free-ai-apis` repository is excluded. This bounded review is not a full source-code/security audit or an executed coding-agent trial.
 
 ## Maintenance process
 
-The [Maintenance and Project Retirement Guide](MAINTENANCE-AND-RETIREMENT.md) and associated templates are now part of the required repository structure. The guide covers routine dependency/security reviews, operational health, change safety, continuation decisions, archive and decommissioning evidence.
+The [Maintenance and Project Retirement Guide](../../MAINTENANCE-AND-RETIREMENT.md) and associated templates are now part of the required repository structure. The guide covers routine dependency/security reviews, operational health, change safety, continuation decisions, archive and decommissioning evidence.
 
 ## Documentation and deployment-control follow-up (16 December 2026)
 
@@ -119,7 +119,7 @@ A follow-up reconciliation against the current `main` baseline found one materia
 
 **Correction:** PR [#100](https://github.com/leenusdarnal/ForgeKit/pull/100) removed the `push` trigger and retained `workflow_dispatch` only. It merged at `0293d64f765746940c92fa97408dea3612c4a5802b281274c11c66a57bcadc3d`. ForgeKit CI and site CI both passed on the PR head ([ForgeKit CI](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835986114), [site CI](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835986199)); the merge commit's ForgeKit CI also passed ([run #49837844703](https://github.com/leenusdarnal/ForgeKit/actions/runs/49837844703)). The Pages workflow did not run on the PR #100 merge commit.
 
-The normative deployment instructions are corrected in [GitHub Pages Deployment](GITHUB-PAGES-DEPLOYMENT.md). The full scope and remaining limitations are recorded in the [16 December documentation reconciliation](evidence/2026-12-16/DOCUMENTATION-RECONCILIATION.md).
+The normative deployment instructions are corrected in [GitHub Pages Deployment](../../GITHUB-PAGES-DEPLOYMENT.md). The full scope and remaining limitations are recorded in the [16 December documentation reconciliation](DOCUMENTATION-RECONCILIATION.md).
 
 This is a follow-up finding, not a rewrite of the 11 December baseline audit. Historical run records and dated reports remain unchanged.
 

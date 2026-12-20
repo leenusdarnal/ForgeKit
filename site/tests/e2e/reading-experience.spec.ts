@@ -135,9 +135,9 @@ test('long mobile table of contents scrolls independently without taking over th
 
 test('wide Markdown tables are named keyboard-scrollable regions on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
-  await page.goto('about/repository-audit/');
+  await page.goto('guides/interface-design-and-data-visualization/');
 
-  const tableRegion = page.getByRole('region', { name: 'Scrollable table: ID, Severity, Finding' }).first();
+  const tableRegion = page.getByRole('region', { name: 'Scrollable table: Need, Useful primitive, Verify before adopting' }).first();
   await expect(tableRegion).toBeVisible();
 
   const dimensions = await tableRegion.evaluate((element) => ({
@@ -164,7 +164,7 @@ test('wide Markdown tables are named keyboard-scrollable regions on mobile', asy
 test('documentation articles use a clean, readable print layout', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ media: 'print' });
-  await page.goto('about/repository-audit/');
+  await page.goto('guides/interface-design-and-data-visualization/');
 
   const article = page.locator('.article-content');
   await expect(article).toBeVisible();
