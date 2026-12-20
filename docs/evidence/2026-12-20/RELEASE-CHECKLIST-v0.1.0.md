@@ -21,8 +21,9 @@
 
 - [x] Repository validation passed on the initial preparation baseline: [CI run #660](https://github.com/leenusdarnal/ForgeKit/actions/runs/50639599675).
 - [x] Documentation-site unit tests, Svelte/TypeScript checks, production build, browser, keyboard and accessibility tests passed on the initial preparation baseline: [site run #434](https://github.com/leenusdarnal/ForgeKit/actions/runs/50639599626).
-- [x] Both required workflows passed on the immediately preceding PR head `1c9ebb0fbf2d0ea1091f25fe61243d070f90790e6ffac86a7e78606402101334` (before this checklist-only evidence update): [repository CI #684](https://github.com/leenusdarnal/ForgeKit/actions/runs/50658257444) and [site CI #456](https://github.com/leenusdarnal/ForgeKit/actions/runs/50658257427). Site CI included unit tests, Svelte/TypeScript checks, production build, Playwright browser tests, keyboard tests and accessibility tests.
-- [ ] After PR #152 is merged, rerun both workflows on the resulting exact `main` release candidate and record those run links.
+- [x] Both required workflows passed on the immediately preceding PR head `1c9ebb0fbf2d0ea1091f25fe61243d070f90790e6ffac86a7e78606402101334` (before the checklist-only evidence update): [repository CI #684](https://github.com/leenusdarnal/ForgeKit/actions/runs/50658257444) and [site CI #456](https://github.com/leenusdarnal/ForgeKit/actions/runs/50658257427). Site CI included unit tests, Svelte/TypeScript checks, production build, Playwright browser tests, keyboard tests and accessibility tests.
+- [x] Both required workflows passed on PR #155 head `fb621e53e96a227f606bcb0d29512cef8df727205c4341c8910a10e4fe9c432e`: [repository CI #701](https://github.com/leenusdarnal/ForgeKit/actions/runs/50662114587) and [site CI #473](https://github.com/leenusdarnal/ForgeKit/actions/runs/50662114636). Site CI included unit tests, Svelte/TypeScript checks, production build, Playwright browser tests, keyboard tests and accessibility tests.
+- [ ] After all release-preparation changes merge, rerun both workflows on the resulting exact `main` release candidate and record those run links.
 - [ ] Inspect final diff and verify release evidence links against the final commit.
 
 ## Security and dependencies
