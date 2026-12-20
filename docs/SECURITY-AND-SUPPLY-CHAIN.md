@@ -78,6 +78,20 @@ Tool-level permission prompts, command allow/deny lists, prompt-injection classi
 
 When an agent or untrusted code can execute commands, enforce the boundary outside the agent process. Prefer a disposable VM or container with an unprivileged identity, restricted filesystem mounts, explicit network policy, no ambient production credentials, short-lived task-scoped secrets and resource limits. Require human confirmation for consequential or externally visible actions. Verify the actual host/container configuration rather than inferring isolation from a tool's permission prompt or product label.
 
+### Per-task sandbox checklist
+
+For arbitrary agent-generated code or untrusted input, select an execution boundary that matches the threat model. A process or container is not automatically equivalent to a VM or microVM; document the host kernel, hypervisor, privilege and escape assumptions. Prefer a disposable per-task or per-user sandbox when code is untrusted.
+
+- Default outbound network access to deny; add narrowly scoped destinations only when necessary. Test DNS, redirects, proxy behavior and access to private/internal addresses.
+- Keep sandbox ingress and management APIs private or strongly authenticated. Authorize every execute, file, port-forward, pause, resume and kill operation against the authenticated user/session; a sandbox ID is not an authorization credential.
+- Keep raw secrets outside the guest environment and filesystem where possible. Use short-lived, task-scoped credentials or a trusted egress broker; remember that a sandbox can still misuse any credential or destination it is authorized to access.
+- Apply request, command and sandbox timeouts, CPU/memory/storage/process limits, cancellation and child-process cleanup. Explicitly destroy one-off sandboxes.
+- Treat paused sandboxes and snapshots as retained sensitive state. Define expiry, access controls, encryption, backup and deletion behavior.
+- Document telemetry endpoints, fields, identifiers, defaults, opt-out controls, persistence and retention before deployment.
+- Review every host port and management listener. Never expose an unauthenticated control API to a LAN or public interface; verify host firewall rules, not just container-network settings.
+
+These controls are defense in depth. A microVM or cloud sandbox still needs a threat model, secure host configuration, patching, provenance checks and independent testing; do not infer safety from a product label or vendor security page alone.
+
 ## 6. Test and monitor security
 
 Use controls appropriate to the system:

@@ -124,3 +124,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## Goose agent runtime technical review — 20 December 2026
 
 - [Goose agent runtime technical review](2026-12-20/GOOSE-AGENT-RUNTIME-TECHNICAL-REVIEW.md). Reviews Goose at pinned commit `d7dcf763dfddd8e2fe123320fcee593c555406e6`, including Apache-2.0 scope, Rust/oi-kit architecture, tool permission persistence, shell and MCP process launch, optional fail-open adversary inspection, egress logging, message-content telemetry opt-in, security guidance and CI. Retains Monitor/reference-only; adds an explicit ForgeKit distinction between tool-level checks and OS-enforced isolation. No runtime or installer was installed or executed.
+
+
+## E2B runtime and deployment-security review — 20 December 2026
+
+- [E2B runtime technical security review](2026-12-20/E2B-RUNTIME-TECHNICAL-SECURITY-REVIEW.md). Reviews the pinned Go runtime and SDK metadata, Firecracker microVM architecture, per-sandbox nftables egress controls, network defaults, secret/identity handling, sandbox lifecycle, Embed host-port exposure warning and default daily usage telemetry. Adapts generic per-task sandbox guidance; E2B remains reference-only. No service, SDK, image, script or account was used.

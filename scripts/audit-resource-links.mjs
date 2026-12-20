@@ -35,7 +35,7 @@ const urlIndex = headers.indexOf("source_url");
 const nameIndex = headers.indexOf("source_name");
 if ([statusIndex, urlIndex, nameIndex].some(i => i < 0)) throw new Error("Assessment CSV is missing required columns.");
 const sources = rows.filter(r => r[statusIndex] === "active").map(r => ({ name: r[nameIndex], url: r[urlIndex] }));
-if (sources.length !== 149) throw new Error(`Expected 149 active source URLs; found ${sources.length}. Refusing incomplete audit.`);
+if (sources.length !== 150) throw new Error(`Expected 150 active source URLs; found ${sources.length}. Refusing incomplete audit.`);
 
 const results = new Array(sources.length);
 let cursor = 0;
