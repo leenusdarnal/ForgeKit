@@ -113,8 +113,8 @@ A focused review of seven further accessible exact repositories from the origina
 
 | Source | Current relevance | Current decision | Applied ForgeKit improvement |
 |---|---:|---|---|
-| jakubkrehel/skills | Medium (3/5) | Adapt | Evidence-backed route × viewport × state coverage procedure in the Design System Guide; no skill import. |
-| mattpocock/skills | Medium (3/5) | Adapt | Optional domain glossary practice in the Project Starter and AI Agent guides; no skill import. |
+| jakubkrehel/skills | Medium (3/5) | Monitor (pattern adapted) | Evidence-backed route × viewport × state coverage procedure in the Design System Guide; no skill import. |
+| mattpocock/skills | Medium (3/5) | Monitor (pattern adapted) | Optional domain glossary practice in the Project Starter and AI Agent guides; no skill import. |
 | mastepanoski/claude-skills | Low (2/5) | Monitor | Existing accessibility guidance retained; no new feature or compliance claim. |
 | rsoffer/linus-level-skill | Low (2/5) | Monitor | Existing task classification and human-approval policy retained; no competing numeric autonomy dial. |
 | Jeffallan/claude-skills | Low (1/5) | Reject | Claude-specific workflow/runtime overlaps ForgeKit; shell-write containment caveat preserved. |
