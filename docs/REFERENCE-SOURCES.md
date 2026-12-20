@@ -93,8 +93,8 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 
 ## Specifications, architecture and API contracts
 
-- [Fission-AI/OpenSpec: Spec-driven development (SDD) for AI coding assistants.](https://github.com/Fission-AI/OpenSpec)
-- [github/spec-kit: 💫 Toolkit to help you get started with SDD or any other process!](https://github.com/github/spec-kit)
+- [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) — Reference for non-linear, file-based change records: proposal, specification deltas, design/tasks, PR review and post-merge archive; no CLI adoption required.
+- [github/spec-kit](https://github.com/github/spec-kit) — Reference for prioritized independently testable user journeys, measurable success criteria and explicit specification/plan review gates; no CLI or community extension adoption.
 - [architecture-decision-record/architecture-decision-record: Architecture decision record (ADR) exa…](https://github.com/architecture-decision-record/architecture-decision-record)
 - [Architecture Decision Record (ADR)](https://architecture-decision-record.github.io)
 - [mermaid-js/mermaid: Generation of diagrams like flowcharts or sequence diagrams from text in a si…](https://github.com/mermaid-js/mermaid)

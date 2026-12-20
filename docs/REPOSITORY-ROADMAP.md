@@ -495,3 +495,14 @@ Evidence: [Goose agent runtime technical review](evidence/2026-12-20/GOOSE-AGENT
 - [x] Adapt technology-neutral per-task sandbox, network, ingress authorization, secret broker, lifecycle and telemetry practices into the Security and Software Supply-Chain Guide. Keep E2B Monitor/reference-only; no SDK, runtime, service, image, Terraform, Kubernetes, script or account installed, executed or connected.
 
 Evidence: [E2B Runtime technical security review](evidence/2026-12-20/E2B-RUNTIME-TECHNICAL-SECURITY-REVIEW.md). Selected-source inspection only; no full dependency/SBOM audit, artifact provenance verification, host deployment, penetration test or security certification. Any test against E2B service requires prior written consent. Issues #21 and #22 remain deferred.
+
+
+### Spec-driven development comparative source review — 20 December 2026
+
+- [x] Review GitHub Spec Kit at pinned commit ef49c03881f773da55019f50bc41156a6334ec43 and OpenSpec at pinned commit b63cc4fb9a9c57b3685d2189113107eefca8ffcb; verify repository identity, GitHub commit-signature metadata, root MIT licences, security policies, package metadata, templates, workflow and CI documentation.
+- [x] Compare both methods against ForgeKit's existing SDD skill. Identify specific additions: prioritized independently testable journeys, measurable success criteria, explicit specification/plan review gates, non-linear updates and file-based specification deltas reviewed with code.
+- [x] Add an optional change-record pattern to all three mirrored copies of ForgeKit's existing SDD skill. Keep small changes lightweight and do not add an upstream CLI, extension, package or community catalogue dependency.
+- [x] Update the two existing source-register records and curated reference descriptions. Preserve the 597-record catalogue; do not duplicate source rows.
+- [x] Record upstream limitations: Spec Kit's sample tasks mark tests optional unless explicitly requested; OpenSpec's team conventions are not CLI-enforced; OpenSpec telemetry is enabled by default with documented opt-out; package provenance and runtime compatibility were not verified.
+
+Evidence: [Spec-driven development comparative source review](evidence/2026-12-20/SPEC-DRIVEN-DEVELOPMENT-COMPARATIVE-REVIEW.md). Selected pinned-source inspection only; no package installation, build, runtime test, full dependency audit or artifact provenance verification. Issues #21 and #22 remain deferred.

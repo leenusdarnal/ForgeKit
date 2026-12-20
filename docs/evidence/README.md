@@ -129,3 +129,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## E2B runtime and deployment-security review — 20 December 2026
 
 - [E2B runtime technical security review](2026-12-20/E2B-RUNTIME-TECHNICAL-SECURITY-REVIEW.md). Reviews the pinned Go runtime and SDK metadata, Firecracker microVM architecture, per-sandbox nftables egress controls, network defaults, secret/identity handling, sandbox lifecycle, Embed host-port exposure warning and default daily usage telemetry. Adapts generic per-task sandbox guidance; E2B remains reference-only. No service, SDK, image, script or account was used.
+
+
+## Spec-driven development comparative review — 20 December 2026
+
+- [Spec-driven development comparative source review](2026-12-20/SPEC-DRIVEN-DEVELOPMENT-COMPARATIVE-REVIEW.md). Pinned reviews of GitHub Spec Kit and OpenSpec; adapts prioritized independent user journeys, measurable success criteria, pre-implementation review gates and optional file-based change records into ForgeKit's existing SDD skill. Both upstream CLIs remain reference-only; no packages or extensions installed or executed.

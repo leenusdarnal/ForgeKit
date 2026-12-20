@@ -38,6 +38,21 @@ For a new project or substantial change, use the relevant templates and cover:
 - verification strategy;
 - delivery phases, risks and rollout/rollback.
 
+
+## Optional change-record pattern
+
+For substantial, long-running or multi-pull-request work, keep a small change folder alongside the implementation so the reason for the change remains reviewable. It may contain:
+
+- a proposal stating the problem, intended outcome, scope and non-goals;
+- a specification delta describing only the behavior being added, changed or removed;
+- a design note for material decisions and alternatives;
+- a task list grouped by independently testable user journey or delivery slice;
+- verification evidence and unresolved limitations.
+
+Prioritize user journeys where useful. Give each important journey an independent test and observable acceptance scenarios; define measurable success criteria where a user or operational outcome can be measured. Review the proposal and specification delta before implementation when the change is material. During implementation, revise the affected artifacts when evidence changes the plan rather than forcing work through rigid phases. Keep the artifacts in the same branch/PR as the code so reviewers can compare intent, requirements and implementation. Sync or archive a change record only after the implementation is accepted and shipped; do not mark it complete merely because its documents or task checkboxes exist.
+
+This is an optional file convention, not a requirement to install a specification CLI or adopt a particular folder layout. Keep small fixes lightweight. Tests and verification remain governed by the project quality contract and task risk; never weaken an explicit test requirement because an upstream template labels tests optional.
+
 ## Principles
 
 - User requirements take precedence over defaults or personal preference.

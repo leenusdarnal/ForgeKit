@@ -1,7 +1,0 @@
-{
-  "mcpServers": {
-    "demo-server": {
-      "url": "http://mcp.example.invalid/mcp"
-    }
-  }
-}
