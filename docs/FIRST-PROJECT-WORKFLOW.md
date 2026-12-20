@@ -29,7 +29,9 @@ The time is a planning aid, not a service-level promise. Actual effort depends o
 
 Select only the workflows needed for this task. ForgeKit's five skills cover research, specification, debugging, production review and threat modeling; their triggers, inputs, outputs and limits are defined in the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md).
 
-Do not treat the skills as a checklist. Explain why each selected skill applies. Distinguish discovery, reading, native loading, invocation and actual application; do not claim a skill was used merely because its file exists. If the chosen agent cannot load skills natively, provide the relevant instructions explicitly.
+For native skill discovery, copy only the selected skill directories from ForgeKit's `skills/` into the project skill path documented for the chosen host in [AI Agent Compatibility](AI-AGENT-COMPATIBILITY.md). Do not assume the canonical `skills/` directory is automatically discovered by every agent.
+
+Do not treat the skills as a checklist. Explain why each selected skill applies. Distinguish discovery, reading, native loading, invocation and actual application; do not claim a skill was used merely because its file exists. If native loading is unavailable, keep the relevant `SKILL.md` available in the repository and explicitly provide it or ask the agent to read and apply it. Report that as manual application, not native loading or invocation.
 
 **Output:** the relevant skill names, why they apply and how their instructions will be used.
 
