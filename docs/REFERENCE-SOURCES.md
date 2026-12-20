@@ -300,3 +300,13 @@ See [the full deep review](evidence/2026-12-20/ANTHROPIC-SKILLS-DEEP-REVIEW.md).
 - **Supply chain:** Dockerfile does not consume tracked `uv.lock`; PyPI artifact hashes and attestations were not independently verified. Large Python/provider dependency surface makes direct integration unattractive.
 
 See [the full source review](evidence/2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md). No installation, execution or fixture benchmark was performed.
+
+
+### Addy Osmani Agent Skills — deep review, 20 December 2026
+
+- **Disposition:** adapt workflow and skill-quality methods only; do not import the full 26-skill pack or host-specific adapters. MIT, plugin version 0.6.20, 26 skills, reviewed at commit `6d9652ef3c1d10676d2bd61284e66c86cd3c6b41`.
+- **Useful:** positive and hard-negative trigger evals per skill; deterministic CI rank/collision/coverage checks; opt-in behavioral evaluation; test-first reproduction; incremental vertical slices; mutation testing; clean-ref reviews; trust-boundary and privacy analysis.
+- **Boundaries:** Tier 3 invokes Claude with Bash/WebFetch/WebSearch and auto-accepted edits; simplify-ignore rewrites source files in place; SDD cache uses URL-text validation and documents a DNS-rebinding gap. No upstream hooks/scripts were installed or run.
+- **ForgeKit fit:** retain the existing five-skill core; assess TDD and vertical-slice gaps before adding any new skill. Issues #21 and #22 remain deferred.
+
+See [the full deep review](evidence/2026-12-20/ADDY-OSMANI-AGENT-SKILLS-DEEP-REVIEW.md).
