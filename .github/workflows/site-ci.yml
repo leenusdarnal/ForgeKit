@@ -1,6 +1,17 @@
 name: ForgeKit site CI
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/**"
+      - "skills/**"
+      - "templates/**"
+      - "examples/**"
+      - "README.md"
+      - ".github/workflows/site-ci.yml"
+      - ".github/workflows/pages.yml"
   pull_request:
     branches: [main]
     paths:
