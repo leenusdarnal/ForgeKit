@@ -118,4 +118,4 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 
 ## ast-grep technical source review — 20 December 2026
 
-- [ast-grep technical source review](2026-12-20/AST-GREP-TECHNICAL-REVIEW.md). Pinned review of structural scan/rules, configuration, native custom-language trust, rewrite behavior, security policy, CI and multi-platform release workflows. Retain Monitor / High relevance (4/5), reference-only; no install, execution or CI gate.
+- [ast-grep technical source review](2026-12-20/AST-GREP-TECHNICAL-REVIEW.md). Pinned review of structural scan/rules, configuration, native custom-language trust, rewrite behavior, security policy, CI and multi-platform release workflows. Follow-up fit assessment found no suitable current ForgeKit use case because the candidate checks are YAML/Markdown rather than code ASTs; retain Monitor / High relevance (4/5), reference-only, with no pilot, install, execution or CI gate.
