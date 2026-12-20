@@ -67,4 +67,4 @@ No third-party skill, package or MCP server from this list is approved or instal
 
 ## Review record and limits
 
-The [dated repository review](../evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md) records the source post, repository metadata, release signals, licence checks and research limitations. GitHub's last-push date is only one maintenance signal. This review did not perform source-code security audits, package installation, browser benchmarks, runtime accessibility testing, dependency-licence auditing or independent maintainer interviews. Recheck upstream sources, current package registries and terms before any project adopts a tool.
+The [dated repository review](ANIMATION-REPOSITORY-REVIEW.md) records the source post, repository metadata, release signals, licence checks and research limitations. GitHub's last-push date is only one maintenance signal. This review did not perform source-code security audits, package installation, browser benchmarks, runtime accessibility testing, dependency-licence auditing or independent maintainer interviews. Recheck upstream sources, current package registries and terms before any project adopts a tool.
