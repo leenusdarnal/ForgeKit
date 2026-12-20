@@ -119,3 +119,73 @@ Neither candidate is cleared for installation based solely on the current eviden
 - SkillClash: remains rejected for its composite Action and low-confidence CLI source; no npm artifact/provenance confirmation.
 
 The ten-fixture corpus remains immutable. No scanner has been installed, executed, benchmarked or approved as a CI gate. The benchmark still requires an explicit approval for execution in a disposable, read-only, no-network environment and independent result adjudication.
+
+
+### PyPI Integrity API correction — 20 December 2026
+
+This addendum supersedes the earlier Razin 1.6.0 registry/provenance uncertainty above. The previous public-page observation was stale or incomplete; it must not be used to claim that 1.6.0 is absent from PyPI.
+
+A fresh read of the canonical PyPI JSON API (https://pypi.org/pypi/razin/json) returned info.version: 1.6.0 and two non-yanked 1.6.0 files, both uploaded on 11 November 2026:
+
+| File | SHA-256 | Size |
+|---|---|---:|
+| razin-1.6.0-py3-none-any.whl | 0c12115638a559e7ba80949196a49654d642b47d91ef51243dd3b5515fbbf4c1 | 218,204 bytes |
+| razin-1.6.0.tar.gz | d19b1568ca623cf6cd7fd02982edc988f82f62aea7ec689574a8c45bc0e48b1c | 384,667 bytes |
+
+The PyPI Integrity API returned a provenance object for each exact file:
+- https://pypi.org/integrity/razin/1.6.0/razin-1.6.0-py3-none-any.whl/provenance
+- https://pypi.org/integrity/razin/1.6.0/razin-1.6.0.tar.gz/provenance
+
+The decoded in-toto statements identify the matching filename and SHA-256 digest. Both attestations use the PyPI Publish predicate and carry Sigstore verification material whose certificate claims:
+- Trusted Publisher repository: theinfosecguy/razin
+- Workflow: .github/workflows/release-pypi.yml
+- Event: workflow_dispatch
+- Source ref: refs/heads/main
+- Source commit: 2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113
+- GitHub Actions run: 43001399092
+
+This aligns the published file statements, their recorded SHA-256 values, and the previously inspected source commit/workflow. PyPI's documentation states that it verifies the Trusted Publisher identity for PyPI Publish attestations at upload time. These are **PyPI Publish attestations**, not SLSA build-provenance attestations: they establish the publishing identity and artifact digest, not a complete reproducible build chain. The attestation payloads were retrieved and their statements/certificate claims decoded in this review; an independent local cryptographic verification of the Sigstore bundles and transparency proofs has **not** been performed.
+
+The PyPI JSON description still contains stale README text saying PyPI provides 1.5.0 and that 1.6.0 is not yet published. That text conflicts with the same API response's structured info.version and releases["1.6.0"] records. Treat the structured release/file records and per-file Integrity API responses as the relevant evidence; record the README inconsistency as an upstream documentation defect, not as evidence that the release is missing.
+
+#### Revised Razin disposition
+
+**Razin 1.6.0 advances from provenance-blocked to artifact-verification eligible.** Before any scanner execution:
+1. Download the two exact PyPI files into a disposable staging area and independently recompute SHA-256 against the values above.
+2. Verify both Sigstore attestations and transparency-log inclusion with a trusted verifier, checking repository, workflow, event, ref, commit and subject digest.
+3. Resolve and hash-pin the complete dependency set, including transitive dependencies, for an offline environment.
+4. Obtain the user's explicit approval before installing or executing the candidate in a disposable, read-only, no-network environment.
+
+No artifact was downloaded, no signature was locally verified, no package was installed or executed, and no fixture was run.
+
+#### SkillSpector 2.14.0 status
+
+Fresh requests to the PyPI Integrity API for the recorded 2.14.0 wheel and sdist filenames returned HTTP 404. This is consistent with the previously recorded PyPI "Without provenance" state. Keep SkillSpector blocked unless a provenance-verified artifact or approved reproducible source-build path is established.
+
+#### Corrected overall decision
+
+- Razin 1.6.0: PyPI Publish attestations present for wheel and sdist; advance to exact-byte hash and independent signature verification only.
+- SkillSpector 2.14.0: no per-file PyPI provenance returned; remain blocked.
+- SkillClash: composite Action remains rejected; CLI remains evidence-only pending fixes and distribution/provenance verification.
+
+The ten synthetic fixtures remain unchanged. No scanner is approved as a dependency, execution, benchmark result or CI gate. Issues #21 and #22 remain deferred.
+
+
+#### Publisher-run and source-commit cross-check — 20 December 2026
+
+A follow-up read of the public GitHub API independently confirmed the referenced publisher workflow run and source commit:
+
+- GitHub Actions run [43001399092](https://github.com/theinfosecguy/razin/actions/runs/43001399092) exists, is named **Release to PyPI**, was triggered by `workflow_dispatch`, and completed with conclusion `success`.
+- The run's `head_sha` is `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113`, matching the source commit named in both PyPI attestation certificates.
+- GitHub's commit API reports that exact source commit's GPG signature as verified (`reason: valid`).
+
+This is an independent consistency check of the workflow-run and source-commit claims. It is not a substitute for Sigstore bundle verification and does not prove the build was reproducible.
+
+#### Exact-byte verification remains outstanding
+
+The available read-only fetch interfaces returned the PyPI JSON and Integrity API payloads but did not provide the wheel or sdist as raw downloadable bytes. The artifact URLs exposed by the canonical JSON API are:
+
+- Wheel: https://files.pythonhosted.org/packages/6f/8f/65d58f7b5d95b94dc7edea9e005f94c3f6eb85e06155e0de5add954c98dc/razin-1.6.0-py3-none-any.whl
+- sdist: https://files.pythonhosted.org/packages/09/ea/121e680ee29bf751b67750d5c10cbd218003adaf9962bde1b5522f7d4329/razin-1.6.0.tar.gz
+
+No raw artifact bytes were obtained in this review, so the published SHA-256 values have **not** been independently recomputed. The Sigstore bundles and transparency proofs also remain unverified by a cryptographic verifier. Do not mark either artifact as locally hash-verified or cryptographically verified. The next safe step is a download-only retrieval into disposable staging, followed by SHA-256 and Sigstore verification without installing or executing package code.
