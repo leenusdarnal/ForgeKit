@@ -201,7 +201,7 @@ Inclusion means **useful for reference**, not endorsed, installed, tested, licen
 - [Configuring Vite](https://vite.dev/config/)
 - [@sveltejs/kit/vite • SvelteKit Docs](https://svelte.dev/docs/kit/%40sveltejs-kit-vite)
 - [Diátaxis, a new foundation for Canonical documentation | Canonical](https://canonical.com/blog/diataxis-a-new-foundation-for-canonical-documentation)
-- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/)
 - [Security Best Practices - Model Context Protocol](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 - [What’s New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
 
