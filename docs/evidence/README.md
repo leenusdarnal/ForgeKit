@@ -94,3 +94,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## Design and UI-skill source deep review — 20 December 2026
 
 - [Design and UI-skill source deep review](2026-12-20/DESIGN-AND-UI-SKILL-DEEP-REVIEW.md). Reviews selected current source files from Emil Kowalski's skills, Vercel Web Interface Guidelines and Impeccable; records licences, installer/hooks, network/privacy boundaries and adaptation decisions. Two original-wording improvements were made to ForgeKit's Research skill and Design System Guide. No third-party tools or skills were installed.
+
+
+## NVIDIA SkillSpector deep source review — 20 December 2026
+
+- [NVIDIA SkillSpector deep source review](2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md). Reviews the pinned 2.14.0 source architecture, static-only trust boundary, SSRF and resource limits, optional dependency inspection sandbox, LLM/OSV data egress and packaging reproducibility. Retained as an isolated benchmark candidate only; no install or benchmark performed.
