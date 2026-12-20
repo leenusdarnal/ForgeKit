@@ -104,3 +104,8 @@ The [revalidation protocol](../CROSS-AGENT-SKILL-REVALIDATION.md) defines the co
 ## NVIDIA SkillSpector deep source review — 20 December 2026
 
 - [NVIDIA SkillSpector deep source review](2026-12-20/SKILLSPECTOR-DEEP-SOURCE-REVIEW.md). Reviews the pinned 2.14.0 source architecture, static-only trust boundary, SSRF and resource limits, optional dependency inspection sandbox, LLM/OSV data egress and packaging reproducibility. Retained as an isolated benchmark candidate only; no install or benchmark performed.
+
+
+## Addy Osmani Agent Skills deep review — 20 December 2026
+
+- [Addy Osmani Agent Skills deep review](2026-12-20/ADDY-OSMANI-AGENT-SKILLS-DEEP-REVIEW.md). Reviews the 26-skill workflow pack, skill evaluation model, opt-in Claude behavioral runner, multi-host manifests and optional shell hooks. Recommends adapting test/plan/review methods only; do not import the full pack or its file-mutating hooks.
