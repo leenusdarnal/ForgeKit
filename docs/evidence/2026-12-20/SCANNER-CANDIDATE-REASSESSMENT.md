@@ -189,3 +189,40 @@ The available read-only fetch interfaces returned the PyPI JSON and Integrity AP
 - sdist: https://files.pythonhosted.org/packages/09/ea/121e680ee29bf751b67750d5c10cbd218003adaf9962bde1b5522f7d4329/razin-1.6.0.tar.gz
 
 No raw artifact bytes were obtained in this review, so the published SHA-256 values have **not** been independently recomputed. The Sigstore bundles and transparency proofs also remain unverified by a cryptographic verifier. Do not mark either artifact as locally hash-verified or cryptographically verified. The next safe step is a download-only retrieval into disposable staging, followed by SHA-256 and Sigstore verification without installing or executing package code.
+
+
+### Read-only artifact retrieval and build reproducibility follow-up — 20 December 2026
+
+This follow-up records additional verification attempts against the pinned Razin 1.6.0 source commit and the exact PyPI artifacts. It does not install, build or execute Razin.
+
+#### Rekor v1 index interpretation
+
+The wheel's PyPI transparency entry reports an outer logIndex of 3807700462, while the nested inclusion proof reports logIndex 3685796200 and a checkpoint tree size of 3685796215. This is **not a mismatch or evidence of a malformed bundle**. Sigstore's Rekor client guidance explains that Rekor v1 used both a global index and a shard-specific index; the top-level value is global and the nested inclusion-proof value is shard-specific. See [Sigstore's Rekor client migration guidance](https://github.com/sigstore/rekor-tiles/blob/main/CLIENTS.md#L306-L315). This interpretation removes the apparent index discrepancy; it does not itself verify the inclusion proof or signed checkpoint.
+
+#### Exact artifact retrieval attempt
+
+The exact wheel and sdist URLs recorded above were attempted as download-only requests. The available browser and page-extraction interfaces rejected the binary content type, and the local download attempt could not resolve files.pythonhosted.org. No wheel or sdist bytes were obtained. Consequently:
+- the two SHA-256 values remain PyPI-published metadata, not independently recomputed results;
+- no archive was extracted or inspected;
+- the Sigstore envelope signatures, Fulcio certificate chain and Rekor checkpoint/inclusion proofs have not been cryptographically verified.
+
+No trusted Sigstore verifier (cosign or sigstore) was already available in the local environment. No verifier or package was installed. The Sigstore Trust Root is the trust basis for verifying Fulcio certificates and Rekor entries; see [Sigstore's security model](https://docs.sigstore.dev/about/security/). A complete verification must use a current, trusted TUF root and verify both the publisher identity and transparency-log evidence, not merely decode the statement or compare the attested digest text.
+
+#### Pinned source-build review
+
+The attested source commit 2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113 contains a uv.lock with 56 package records and hashes for its locked runtime, development and documentation dependency groups. Its direct runtime packages resolve to PyYAML 6.0.3 and Rich 14.3.3.
+
+However, the release workflow does not use that lockfile for its build toolchain:
+- pyproject.toml specifies hatchling>=1.24.2 as the PEP 517 build backend requirement, without an exact version or hash.
+- .github/workflows/release-pypi.yml installs build and twine using pip install --upgrade build twine, then invokes python -m build.
+- The workflow does not resolve or install a locked build dependency set from uv.lock; the isolated build environment can resolve a different Hatchling version as the index changes.
+
+Pinned source references: [pyproject.toml at the attested commit](https://github.com/theinfosecguy/razin/blob/2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113/pyproject.toml), [uv.lock at the attested commit](https://github.com/theinfosecguy/razin/blob/2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113/uv.lock), and [release workflow at the attested commit](https://github.com/theinfosecguy/razin/blob/2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113/.github/workflows/release-pypi.yml).
+
+**Conclusion:** the lockfile is useful evidence for application dependencies, but it does not make the published build reproducible. A source-build fallback must additionally pin and hash the build frontend/backend and every build dependency, establish an offline wheelhouse, and preserve the exact build environment and output hashes. Do not represent the current upstream workflow as a reproducible source build.
+
+#### Current gate
+
+- Razin 1.6.0 remains eligible for further artifact verification only. Exact-byte SHA-256 recomputation and cryptographic Sigstore verification remain outstanding.
+- SkillSpector 2.14.0 remains blocked: both recorded PyPI provenance endpoints return 404, and its alternative source-build path still requires a pinned source plus a complete lockfile-consistent, hash-verified offline build environment.
+- No scanner was installed, cloned, built, executed or benchmarked by this reassessment. The ten synthetic benchmark fixtures remain unchanged. No CI scanner gate is approved. Issues #21 and #22 remain deferred.
