@@ -2,8 +2,8 @@
 
 - Review date: 20 December 2026
 - Proposed release: `v0.1.0` (pending owner approval)
-- Reviewed source: `main` at `c1e0b10268d9a3e1f2eb599fa91ebee3155f429c742fb941c4c59e561af460a4` (20 December 2026)
-- Remediation candidate: PR [#154](https://github.com/leenusdarnal/ForgeKit/pull/154), head `18de8b191bd3bdd71d0c6501f9807c088059ec799240d3965292a3d21f02eb16`
+- Reviewed source: `main` at merge commit `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9` (20 December 2026)
+- Remediation: PR [#154](https://github.com/leenusdarnal/ForgeKit/pull/154), merged at `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9`
 - Scope: six direct documentation-site dependencies and relevant public advisories; research-only review, no scanner execution.
 
 ## Direct dependency review
@@ -16,7 +16,7 @@ Versions below are taken from `site/package.json` and `site/package-lock.json`.
 | `svelte` | 5.60.2 | The reviewed November 2026 advisories include GHSA-p965-6jxv-r66x, affecting versions through 5.59.1 and fixed in 5.59.2. | No affected-version match identified in the sources reviewed. The locked version is later than the published fix. Upstream 5.62.0 is a routine update, not a security-required fix identified here. |
 | `@sveltejs/adapter-static` | 4.0.1 | GHSA-jf9x-2fg2-hx4w / CVE-2026-128121 affects versions before 4.0.1 in the 4.x line. | Locked version is the patched release. |
 | `marked` | 18.4.1 | GHSA-6v9c-7cg6-27q7 affects 18.0.0 and 18.0.1; fixed in 18.0.2. | No affected-version match identified in the sources reviewed. The locked version is later than the published fix. Upstream 18.4.2 is a routine update, not a security-required fix identified here. |
-| `sanitize-html` | 2.18.2 on `main`; 2.19.0 in PR #154 | Seven maintainer advisories published 16 December 2026 list affected ranges that include 2.18.2 and identify 2.19.0 as the patched release. | **Still a release blocker on `main`.** PR #154 proposes 2.19.0; its workflow validation and both required PR CI workflows passed. It remains unmerged, so the release branch still contains 2.18.2. |
+| `sanitize-html` | 2.19.0 on `main` (merged PR #154) | Seven maintainer advisories published 16 December 2026 list affected ranges that include 2.18.2 and identify 2.19.0 as the patched release. | The maintainer-fixed 2.19.0 release is now on `main`. Repository CI passed on merge commit `b3f5546`; post-merge site CI #452 was still running at review time. |
 | `vite` | 8.4.2 | The reviewed stable-release advisory GHSA-p4f5-76q4-ffq7 affects earlier branches through 8.3.6; GHSA-qppr-rxr4-jjq2 is limited to 8.4.0 beta.1. | No affected-version match identified in the sources reviewed. The locked stable version is outside those ranges. |
 
 ## sanitize-html findings requiring remediation
@@ -33,7 +33,7 @@ The maintainer's 2.19.0 changelog and associated advisories identify these issue
 | GHSA-cf69-6xgm-vvhf | `<2.19.0` | A long comma sequence in an allowed srcset value can cause quadratic processing; applicability depends on allowing the relevant image attributes. |
 | GHSA-w6cg-jj4j-v96r | `<2.19.0` | Repeated copying while removing HTML comments from URLs can cause quadratic processing; the maintainer changelog records a linear-time fix in 2.19.0. |
 
-The site is built as a static documentation site, which reduces the relevance of request-time server denial-of-service scenarios. It does not make the vulnerable package version acceptable for release: sanitizer behavior and build-time processing still need to be reviewed, and the package should be updated to the maintainer's fixed release.
+The site is built as a static documentation site, which reduces the relevance of request-time server denial-of-service scenarios. The affected 2.18.2 package has now been replaced by the maintainer-fixed 2.19.0 release on `main`; the post-merge site workflow remains to be confirmed.
 
 ## Current sanitizer configuration and exposure
 
@@ -51,8 +51,8 @@ Consequently, several advisory proof conditions are not enabled by the current c
 
 ## Findings and required decisions
 
-1. **Release blocker on current `main`:** `sanitize-html@2.18.2` is within the affected ranges for the seven advisories above. PR [#154](https://github.com/leenusdarnal/ForgeKit/pull/154) proposes the maintainer-fixed `2.19.0` release and updates the lockfile. The manually dispatched workflow validated the exact versions, `npm ci --no-audit --no-fund`, and `npm ls sanitize-html --depth=0`; both required PR workflows also passed on the exact PR head. The PR remains unmerged and awaits review. The blocker is not cleared until the change is reviewed and merged, then both required workflows pass on the resulting release candidate.
-2. The lockfile was generated and validated by the repository workflow; it was not hand-edited. The release-evidence branch does not itself contain the dependency fix.
+1. **Sanitizer remediation integrated:** `sanitize-html@2.19.0` is now present in `main` following PR [#154](https://github.com/leenusdarnal/ForgeKit/pull/154), merge commit `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9`. The manually dispatched workflow validated the exact versions, `npm ci --no-audit --no-fund`, and `npm ls sanitize-html --depth=0`; both PR workflows passed on the exact PR head. Repository CI #680 passed on the merge commit; site CI #452 was still running when this review was updated. Confirm that run and repeat both workflows on the final release candidate.
+2. The lockfile was generated and validated by the repository workflow; it was not hand-edited. The merged dependency fix is part of `main`, not merely the release-evidence branch.
 3. The reviewed versions of SvelteKit, Svelte, adapter-static, marked and Vite had no matching affected-version advisory identified in the sources reviewed. Routine newer releases should be handled separately unless a fresh advisory review changes that conclusion.
 4. This is not a complete transitive dependency audit. The repository's live Dependabot alert inbox could not be inspected in this session, and no npm audit, OSV scan, secret scan, third-party scanner or other scanner was executed. The workflow's `npm ci` and `npm ls sanitize-html --depth=0` checks validate installation and the direct package, not the absence of vulnerabilities throughout the dependency tree.
 5. Transitive package findings, current Dependabot alert state, license changes and advisories not found by this research remain unverified. Review and triage them before release approval.
