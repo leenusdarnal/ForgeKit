@@ -250,6 +250,10 @@ Ratchet remains a non-adopted candidate. Its root repository link is retained fo
 
 The pilot result is historical evidence, not approval to add Ratchet to required CI.
 
+### Goose agent runtime review — 20 December 2026
+
+- [Goose agent runtime technical review](evidence/2026-12-20/GOOSE-AGENT-RUNTIME-TECHNICAL-REVIEW.md) — pinned source review of the AAIF Goose runtime, tool permissions, shell/MCP process launch, optional adversary inspection, egress logging, telemetry and CI. Monitor/reference-only; no installation or execution. The key ForgeKit adaptation distinguishes tool-level controls from OS-enforced isolation.
+
 ## Dated evidence
 
 - [Resource catalogue pruning report](evidence/2026-12-19/RESOURCE-CATALOGUE-PRUNING.md) — criteria, retained/removed totals and category-level rationale.
