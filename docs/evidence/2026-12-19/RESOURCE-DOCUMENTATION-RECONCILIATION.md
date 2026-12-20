@@ -1,5 +1,7 @@
 # Resource documentation reconciliation and cleanup
 
+> **Historical snapshot (19 December 2026).** This report records the 146-source state at the time of PR #111. Later source reviews expanded the active catalogue to 153 URLs. Use the [current source assessment](RESOURCE-SOURCE-ASSESSMENT.md) and [reference catalogue](../../REFERENCE-SOURCES.md) for today's totals.
+
 **Date:** 19 December 2026  
 **Repository:** [ForgeKit](https://github.com/leenusdarnal/ForgeKit)  
 **Working branch:** `docs/complete-source-assessment-register-2026-12-19`  
