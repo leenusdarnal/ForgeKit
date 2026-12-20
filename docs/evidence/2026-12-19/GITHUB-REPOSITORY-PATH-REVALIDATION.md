@@ -110,3 +110,16 @@ The seven-unresolved count above is the 19 December path-revalidation snapshot. 
 **Current exact-path status: 45/50 confirmed or corrected; 5/50 remain unresolved.** The remaining exact paths are `google-labs-code/stitch-loop`, `testmu-ai/vitest-skill`, `testmu-ai/cypress-skill`, `testmu-ai/flutter-testing-skill` and `cloudflare/agents-sdk`.
 
 The related repositories/subdirectories listed in the original report remain separate evidence and are not replacements for the five unresolved owner-supplied paths. The original seven-unresolved table above is preserved as a dated historical snapshot; the current source register and active catalogue use the corrected paths.
+
+
+## Original 50-entry evidence coverage reconciliation — 20 December 2026
+
+The source decision register now maps **all 50 original GitHub repository entries** to a specific source-review or path-revalidation report in the `technical_review_status` field. Each row also retains its relevance rating, feature/workflow mapping, decision, licence/security/maintenance notes where available, and next action.
+
+- **45/50** supplied paths are confirmed or corrected to a canonical repository path.
+- **5/50** remain unresolved at the exact supplied URL: `google-labs-code/stitch-loop`, `testmu-ai/vitest-skill`, `testmu-ai/cypress-skill`, `testmu-ai/flutter-testing-skill` and `cloudflare/agents-sdk`.
+- The two corrected paths are `google-labs-code/design-md` → `google-labs-code/design.md` and `vercel-labs/web-design-guidelines` → `vercel-labs/web-interface-guidelines`.
+- Evidence is mapped across technical verification batches 1, 2, 3, 5, 7 and 9, the supplemental skill-directory review, the scanner/linter candidate review and this path-revalidation report. Batch 4 is a broader security/supply-chain review, not a substitute for per-source execution testing.
+- The five unresolved rows retain their original URLs and point to related parent/nested sources only where verified; no related repository is silently treated as a rename or redirect.
+
+**Completion boundary:** source identity, relevance and source-level evidence mapping are complete for the original 50. This does not certify every skill's complete source tree, dependencies, individual licence, permission scope, network/data egress, agent-host compatibility or runtime behavior. Those deeper checks remain mandatory before adoption; controlled scanner/linter benchmarks are a separate pending gate.
