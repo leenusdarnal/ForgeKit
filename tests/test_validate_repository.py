@@ -420,10 +420,16 @@ class WorkflowSecurityValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValidationError, "must be read-only"):
                 validate_workflow_security(root)
 
-    def test_rejects_pages_permissions_in_other_workflow(self) -> None:
+    def test_accepts_scoped_pages_permissions_in_site_ci(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             self.write_workflow(root, self.pages_workflow(), "site-ci.yml")
+            validate_workflow_security(root)
+
+    def test_rejects_pages_permissions_in_unrelated_workflow(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.write_workflow(root, self.pages_workflow(), "other.yml")
             with self.assertRaisesRegex(ValidationError, "must be read-only"):
                 validate_workflow_security(root)
 

@@ -529,7 +529,7 @@ def _is_pages_deploy_permissions_block(
     workflow: Path, active_lines: list[str], permission_index: int, indent: int
 ) -> bool:
     """Recognize only jobs.deploy.permissions in the dedicated Pages workflow."""
-    if workflow.name != "pages.yml" or indent != 4:
+    if workflow.name not in {"pages.yml", "site-ci.yml"} or indent != 4:
         return False
 
     in_jobs = False
