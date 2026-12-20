@@ -27,19 +27,11 @@ The time is a planning aid, not a service-level promise. Actual effort depends o
 
 ### 3. Choose the relevant skills
 
-Use the skills as workflows, not as a checklist that must all run on every task.
+Select only the workflows needed for this task. ForgeKit's five skills cover research, specification, debugging, production review and threat modeling; their triggers, inputs, outputs and limits are defined in the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md).
 
-| Need | Skill | When to use |
-|---|---|---|
-| Current facts, APIs, versions or technology choices | [Research and Documentation](../skills/research-and-documentation/SKILL.md) | External or version-sensitive facts matter |
-| New project, substantial feature, refactor or migration | [Spec-Driven Development](../skills/spec-driven-development/SKILL.md) | Requirements and acceptance criteria need definition |
-| Failed tests, CI, runtime errors or regressions | [Debug and Verify](../skills/debug-and-verify/SKILL.md) | Something fails or behaves unexpectedly |
-| Pre-merge, pre-release or production readiness | [Production Code Review](../skills/production-code-review/SKILL.md) | Review actual changes and release risks |
-| Sensitive data, privileged actions or internet-facing features | [Threat Modeling](../skills/threat-modeling/SKILL.md) | Identify assets, trust boundaries and credible threats |
+Do not treat the skills as a checklist. Explain why each selected skill applies. Distinguish discovery, reading, native loading, invocation and actual application; do not claim a skill was used merely because its file exists. If the chosen agent cannot load skills natively, provide the relevant instructions explicitly.
 
-Each skill defines the inputs it needs, outputs it should produce, completion criteria and escalation boundaries. See the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md). Before claiming a skill was used, the agent must state whether it discovered the skill, read/loaded its instructions, invoked/applied its workflow and what evidence shows the workflow influenced the work. If the agent cannot prove automatic discovery or invocation, it must say so and use the skill instructions explicitly in task context. Do not confuse a file being present with a skill being loaded or applied.
-
-**Output:** a short list of relevant skills and the reason each applies.
+**Output:** the relevant skill names, why they apply and how their instructions will be used.
 
 ### 4. Run the kickoff
 
