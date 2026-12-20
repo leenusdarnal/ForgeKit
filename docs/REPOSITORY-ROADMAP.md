@@ -506,3 +506,17 @@ Evidence: [E2B Runtime technical security review](evidence/2026-12-20/E2B-RUNTIM
 - [x] Record upstream limitations: Spec Kit's sample tasks mark tests optional unless explicitly requested; OpenSpec's team conventions are not CLI-enforced; OpenSpec telemetry is enabled by default with documented opt-out; package provenance and runtime compatibility were not verified.
 
 Evidence: [Spec-driven development comparative source review](evidence/2026-12-20/SPEC-DRIVEN-DEVELOPMENT-COMPARATIVE-REVIEW.md). Selected pinned-source inspection only; no package installation, build, runtime test, full dependency audit or artifact provenance verification. Issues #21 and #22 remain deferred.
+
+
+### Agent interoperability and protocol-boundary review — 20 December 2026
+
+- [x] Review AGENTS.md, the official Agent Skills specification and repository, MCP 2026-07-28 security guidance/SEP-2640, and A2A 1.0.1 at pinned source commits.
+- [x] Distinguish repository instructions, reusable skill content, MCP tool/resource access and A2A remote-agent task delegation; document when each layer is appropriate.
+- [x] Adapt MCP local stdio trust boundaries and A2A authentication/in-task authorization requirements into ForgeKit's security and integration guidance.
+- [x] Add stable Agent Skills compatibility metadata support (1–500 characters) to ForgeKit's local validator with positive, empty and over-limit regression tests. Keep experimental allowed-tools unsupported.
+- [x] Update existing source assessments and add A2A as an active reference; update the catalogue to 598 unique records, 601 source rows and 151 active URLs.
+- [x] Keep all upstream CLIs, SDKs, servers and reference validators uninstalled and unexecuted. No host compatibility claim or protocol runtime test is made.
+
+Evidence: [Agent interoperability and protocol-boundary review](evidence/2026-12-20/AGENT-INTEROPERABILITY-AND-PROTOCOL-BOUNDARY-REVIEW.md). Issues #21 and #22 remain deferred.
+
+

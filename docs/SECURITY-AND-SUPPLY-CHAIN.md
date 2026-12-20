@@ -92,6 +92,15 @@ For arbitrary agent-generated code or untrusted input, select an execution bound
 
 These controls are defense in depth. A microVM or cloud sandbox still needs a threat model, secure host configuration, patching, provenance checks and independent testing; do not infer safety from a product label or vendor security page alone.
 
+
+## MCP and remote-agent trust boundaries
+
+Treat a local MCP stdio server as third-party code running with the launching user's privileges unless the host enforces an external boundary. The protocol and SDK do not sandbox the process. Before connection, verify the exact source, version, startup command, dependency tree, environment variables, filesystem scope, network egress, tool descriptions, telemetry and update behavior. Remove unused servers. Use a disposable unprivileged process/container/VM with restricted mounts, credentials and egress when the server is not fully trusted.
+
+For remote MCP and A2A services, require TLS, authenticate every request and authorize each operation against the authenticated principal, resource and action. Do not assume authentication implies authorization. Use short-lived, narrowly scoped credentials delivered through a secure out-of-band channel where possible. Never treat an A2A task's TASK_STATE_AUTH_REQUIRED state as approval for a specific action; define credential scope, validity and revocation explicitly. Avoid passing reusable secrets through multi-agent chains. Require human approval for destructive, costly or externally visible actions. If asynchronous callbacks or push notifications are enabled, validate and constrain destinations and authenticate callbacks.
+
+MCP tool names/descriptions and agent-provided content are untrusted instructions, not policy. Keep host authorization outside model-controlled descriptions and verify that tool permissions cannot be expanded by a server response.
+
 ## 6. Test and monitor security
 
 Use controls appropriate to the system:

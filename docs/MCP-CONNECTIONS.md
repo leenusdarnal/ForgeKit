@@ -31,3 +31,10 @@ Use each provider's official setup guide to confirm the current endpoint, authen
 ## Agent fallback
 
 If an integration is unavailable, use accessible project files and official public documentation where appropriate. State any limitation. Do not invent tool output or silently switch to an unsafe method.
+
+
+## Distinguish MCP from skills and agent-to-agent protocols
+
+MCP exposes tools, resources and prompts from a server to a client. Agent Skills (`SKILL.md`) are reusable workflow instructions; the final MCP Skills extension (SEP-2640) optionally exposes those files as MCP resources. A2A is a separate protocol for task collaboration between independent agents. Do not install an MCP server or A2A SDK unless the project has a concrete external capability or remote-agent use case.
+
+For local stdio servers, assume the process runs with the user's privileges unless the host enforces OS-level isolation. Verify the exact command, package/revision, permissions, environment variables, filesystem access, outbound network, authentication, telemetry and update behavior before connection. MCP itself is not a sandbox.

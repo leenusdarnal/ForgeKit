@@ -94,3 +94,25 @@ Official references:
 - [GitHub Copilot CLI — skill locations and priority](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
 - [Claude Code — project instructions and AGENTS.md behavior](https://code.claude.com/docs/en/memory)
 - [Claude Code — skill locations](https://code.claude.com/docs/en/skills)
+
+
+## Interoperability layers: instructions, skills, tools and agents
+
+These formats and protocols solve different problems. Choose the smallest layer that meets the need:
+
+| Need | Use | Boundary |
+|---|---|---|
+| Repository-specific context, commands and conventions | `AGENTS.md` or the selected host's native instruction adapter | A filename convention does not guarantee discovery or define one universal precedence order. |
+| Reusable procedures and task expertise | Agent Skills (`SKILL.md`) | A portable content format does not guarantee host loading, invocation, permissions or safe script execution. |
+| External tools, resources and prompts | Model Context Protocol (MCP) | MCP connects a client to servers; it is not itself an agent-to-agent task protocol. |
+| Delegation between independent remote agents | Agent2Agent (A2A) | A2A manages agent discovery and task/message/artifact exchange; it does not replace repository instructions or skills. |
+
+The Agent Skills format is independent of MCP. The final MCP Skills extension (SEP-2640) optionally serves Agent Skills files as MCP resources; it does not redefine the SKILL.md format. Client support for the extension must be checked rather than assumed.
+
+Use repository instructions and skills alone for most projects. Add MCP only when a project needs external tools/resources. Add A2A only when it needs delegation between independently operated agents. Do not add either protocol merely to make a project appear agent-compatible.
+
+### Stable metadata and host portability
+
+The Agent Skills specification defines `compatibility` as an optional string of up to 500 characters for genuine environment requirements. ForgeKit's validator supports that field. The `allowed-tools` field remains experimental in the specification and has inconsistent host support; ForgeKit does not use it as a permission boundary. A SKILL.md file cannot grant or enforce tool permissions, and its presence does not prove that a host loaded or followed it.
+
+Official protocol references: [Agent Skills specification](https://agentskills.io/specification), [MCP Skills extension SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension), [A2A protocol specification 1.0.1](https://a2a-protocol.org/v1.0.1/specification).
