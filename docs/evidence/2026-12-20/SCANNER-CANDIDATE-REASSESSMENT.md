@@ -29,8 +29,8 @@ File-level source evidence:
 ### Material supply-chain and documentation discrepancies
 
 - PyPI's current JSON confirms 1.6.0, but the GitHub README still says PyPI provides 1.5.0 and instructs users to install from the checkout to use 1.6.0.
-- GitHub's Releases API still identifies v1.3.1 as the latest GitHub release, while the project manifest and PyPI package are at 1.6.0. The source-to-release mapping must be explained and the exact published source commit/attestation independently verified before execution.
-- The PyPI JSON response used in this review did not expose a provenance record for the 1.6.0 files; direct rendered-page verification was blocked by the registry's request challenge/rate limit. **Do not infer either presence or absence of provenance from this incomplete check.** The wheel and sdist hashes above are available for later verification.
+- GitHub's Releases API still identifies v1.3.1 as the latest GitHub release, while the project manifest and PyPI package are at 1.6.0. No Git tag refs for v1.5.0 or v1.6.0 were found. However, GitHub Actions run [#43001399092](https://github.com/theinfosecguy/razin/actions/runs/43001399092) is a successful `workflow_dispatch` release run on 11 November 2026 with head SHA `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113`, matching the inspected `main` commit and the 1.6.0 source manifest. This ties the published version to a specific source snapshot more strongly than the GitHub Releases page suggests.
+- The PyPI JSON response's per-file `provenance` values were null; direct rendered-page verification was blocked by the registry's request challenge/rate limit. The successful GitHub release workflow run is source/run evidence, but it is not a substitute for independently verifying the PyPI attestation. **The PyPI provenance attestation remains unverified in this pass.** The wheel and sdist hashes above are available for later verification.
 - The release workflow uses version-tag references for third-party GitHub Actions rather than immutable commit pins. This is a supply-chain hardening opportunity, not evidence of malicious behavior.
 - Only the latest released version is supported by the published security policy; older versions receive no backports.
 
@@ -80,3 +80,8 @@ All domains are reserved `.example.invalid`; all commands and helper scripts are
 5. Have an independent reviewer adjudicate false positives, false negatives, line accuracy and coverage gaps before considering any report-only CI integration.
 
 **Current result:** source reassessment and fixture design are complete; no candidate has been executed, benchmarked, installed or adopted. No blocking gate is approved. The active resource catalogue and dependency set are unchanged. Issues #21 and #22 remain deferred.
+
+
+### Provenance clarification
+
+An earlier version of the 19 December candidate review described PyPI provenance for the 1.6.0 files as confirmed. That statement was too strong based on the evidence available in this reassessment. The PyPI JSON record did not return a per-file provenance object, and the rendered release page could not be independently inspected due to the registry challenge/rate limit. The GitHub Actions release run is confirmed and its source SHA matches the inspected repository commit, but the separate PyPI attestation has not yet been verified. Do not treat the two as interchangeable.
