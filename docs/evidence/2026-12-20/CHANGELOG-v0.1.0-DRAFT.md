@@ -1,6 +1,6 @@
 # ForgeKit v0.1.0 — release notes draft
 
-> **Draft only.** Proposed release date: 21 December 2026. The `sanitize-html` 2.19.0 remediation is merged; post-merge site CI, transitive dependency and Dependabot review, final exact-commit CI, checklist closure and explicit owner approval remain pending. Do not publish these notes or create a tag from this draft.
+> **Draft only.** Proposed release date: 21 December 2026. The `sanitize-html` 2.19.0 remediation is merged and both post-merge CI workflows passed; transitive dependency and Dependabot review, final exact-commit CI, checklist closure and explicit owner approval remain pending. Do not publish these notes or create a tag from this draft.
 
 ForgeKit 0.1.0 is the first pre-1.0 release of the guide-first engineering workflow for building, verifying, releasing and maintaining software with AI coding agents.
 
@@ -32,7 +32,7 @@ ForgeKit 0.1.0 is the first pre-1.0 release of the guide-first engineering workf
 - Claude Code is documented but not included in the active mirror/validation denominator. No `.claude/skills/` mirror is provided.
 - The five canonical skills are mirrored byte-for-byte in `.agents/skills/` and `.github/skills/`; this verifies repository content parity, not host runtime behavior.
 - Issues #21 (independent developer adoption pilot) and #22 (controlled cross-agent skill revalidation) remain deferred. No independent adoption or controlled cross-agent trial is claimed.
-- The identified `sanitize-html` 2.18.2 advisories were remediated by updating to 2.19.0 in merged PR #154; post-merge site CI still requires confirmation.
+- The identified `sanitize-html` 2.18.2 advisories were remediated by updating to 2.19.0 in merged PR #154; repository CI #680 and site CI #452 passed on the merge commit.
 - No complete transitive dependency audit or live Dependabot-alert review is claimed.
 - No scanner execution or scanner benchmark is included.
 - Documentation-site publication remains a separate, manually triggered owner-controlled action.
