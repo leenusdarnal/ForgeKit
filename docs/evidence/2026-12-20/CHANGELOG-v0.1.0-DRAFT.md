@@ -1,6 +1,6 @@
 # ForgeKit v0.1.0 — release notes draft
 
-> **Draft only.** Proposed release date: 21 December 2026. The `sanitize-html` 2.19.0 remediation is merged and both post-merge CI workflows passed; transitive dependency and Dependabot review, final exact-commit CI, checklist closure and explicit owner approval remain pending. Do not publish these notes or create a tag from this draft.
+> **Draft only.** Proposed release date: 21 December 2026. The `sanitize-html` 2.19.0 remediation is merged and both post-merge CI workflows passed; the Dependabot inbox has been checked and showed zero alerts at capture time, but transitive dependency review, final exact-commit CI, checklist closure and explicit owner approval remain pending. Do not publish these notes or create a tag from this draft.
 
 ForgeKit 0.1.0 is the first pre-1.0 release of the guide-first engineering workflow for building, verifying, releasing and maintaining software with AI coding agents.
 
