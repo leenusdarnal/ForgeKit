@@ -471,7 +471,7 @@ Evidence: [Repomix deep technical review](evidence/2026-12-20/REPOMIX-DEEP-TECHN
 - [x] Review ast-grep at pinned main commit `29361a498faac4ed3399209656d3772f38501548`: Rust/npm package metadata, Cargo.lock presence, CLI scan/configuration, YAML rules, SARIF/JSON output, custom-language trust policy, rewrite behavior, security policy, CI and release workflows.
 - [x] Record the main trust boundary: native custom-language libraries execute with user permissions; default policy ignores them; explicit trust is interactive but remembered by config path rather than config contents. Rewrites are mutation-capable and must remain diff-first.
 - [x] Update the source decision register and evidence index. Retain Monitor / High relevance (4/5), reference-only; no install, execution or CI gate.
-- [ ] Identify two or three actual ForgeKit checks where AST-based rules offer a measurable advantage over existing tests; build positive/negative fixtures and evaluate precision/recall before any optional isolated pilot.
+- [x] Compare the proposed frontmatter, Markdown-link and GitHub Actions checks against ForgeKit's current validator. All three are YAML/Markdown rather than programming-language AST targets; ast-grep is not a fit and no pilot is justified. Record the no-adoption decision and reopen only for a concrete source-code invariant that existing tests/linters cannot express.
 - [ ] Before a tool pilot, verify exact npm/Cargo artifacts, platform binaries, lifecycle scripts, dependencies, licences, advisories and provenance.
 
 Evidence: [ast-grep technical source review](evidence/2026-12-20/AST-GREP-TECHNICAL-REVIEW.md). This is a source review only, not a complete dependency/artifact audit or runtime test. Issues #21 and #22 remain deferred.
