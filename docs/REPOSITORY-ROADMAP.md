@@ -422,3 +422,13 @@ Evidence: [technical verification batch 9](evidence/2026-12-20/RESOURCE-TECHNICA
 - [x] Keep the sources as references only. Do not run Vercel's global installer or import Impeccable's CLI, native engine, hooks, account service or generated provider copies. No active dependency or catalogue count changed.
 
 **Boundary:** selected source review only, not a complete audit of every upstream skill or a runtime compatibility test. No third-party code was installed or executed. Issues #21 and #22 remain deferred.
+
+
+### Anthropic skills source deep review — 20 December 2026
+
+- [x] Inspect selected current files from `anthropics/skills` at pinned commit `c82f95bc9d46711013adb11f692bcd915f559ce0`: skill creator, frontend design, MCP builder, webapp testing, PDF and doc co-authoring.
+- [x] Record licence scope: 18/19 skill directories contain Apache-2.0 licence files; doc-coauthoring has no per-skill licence and the repository has no root licence. No copying/redistribution approval for doc-coauthoring.
+- [x] Identify execution and data boundaries: Claude CLI subprocesses and project command-file writes in the evaluator; arbitrary stdio commands/remote URLs/headers in MCP helper; Anthropic API use in MCP evaluation; `shell=True` in the webapp test server helper; no upstream scripts were run.
+- [x] Retain reference-only disposition and adapt evaluation, design and verification methods in ForgeKit-owned guidance. Do not add upstream scripts, skills, packages, MCP servers or accounts.
+
+See [Anthropic skills repository deep review](evidence/2026-12-20/ANTHROPIC-SKILLS-DEEP-REVIEW.md). This is selected source inspection, not a full 566-entry tree, dependency or runtime audit. Issues #21 and #22 remain deferred.
