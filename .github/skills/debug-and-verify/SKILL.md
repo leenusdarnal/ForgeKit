@@ -20,7 +20,7 @@ Do not guess, suppress symptoms or declare success without evidence. Preserve th
 3. Reproduce the smallest reliable failure. If reproduction is impossible, state what evidence is available and what is missing.
 4. Find the first meaningful error and distinguish root cause from downstream symptoms.
 5. Form a falsifiable hypothesis. Identify the smallest experiment or test that can confirm or reject it.
-6. Add or identify a regression test before changing behavior when practical.
+6. Add or identify a regression test before changing behavior when practical. For a reproducible behavior defect with a meaningful automated test, run it against the unfixed behavior first and confirm that it fails for the expected reason. After the fix, rerun the same test and confirm that it passes. If a meaningful automated test is impractical (for example, for documentation-only or static configuration changes), state the alternative verification used.
 7. Make the smallest safe fix that addresses the cause. Avoid unrelated refactoring during incident repair.
 8. Run targeted verification, then related tests, static checks, build/package checks and end-to-end or deployment checks as applicable.
 9. Inspect the full diff for side effects, unsafe workarounds and accidental changes.
