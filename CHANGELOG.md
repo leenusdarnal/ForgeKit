@@ -4,7 +4,9 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ## Unreleased
 
-No unreleased user-visible changes.
+### Changed
+
+- Strengthened AI-agent reuse-before-building guidance and test-first regression-debugging expectations (PR #162).
 
 ## v0.1.0 — 2026-12-20
 
