@@ -2,7 +2,7 @@
 
 Optional references for the engineering practices covered by ForgeKit. The catalogue is grouped by the problem each source can help with; it is not a list of required tools or a recommended technology stack.
 
-**Source-assessment snapshot — 20 December 2026:** 153 active URLs. Each URL matches one active record in the [600-source assessment register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv); the other 447 records are evidence-only or rejected. A fresh live URL audit on 21 December 2026 rechecked all 153 active URLs: 153 returned HTTP 200 or 206, with 17 redirects and zero exceptions. Reachability does not establish relevance, quality or approval to adopt.
+**Source-assessment snapshot — 20 December 2026:** 153 active URLs. Each URL matches one active record in the [600-source assessment register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv); the other 447 records are evidence-only or rejected. A fresh live URL audit on 21 December 2026 rechecked all 153 active URLs: 153 returned HTTP 200 or 206, redirects followed, and zero exceptions. Reachability does not establish relevance, quality or approval to adopt.
 
 ## How to use this catalogue
 
