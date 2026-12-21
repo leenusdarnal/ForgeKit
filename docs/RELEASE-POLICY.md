@@ -44,7 +44,7 @@ A release may be created only when:
 4. Security-sensitive changes and third-party content have documented provenance, licensing and review.
 5. The changelog accurately describes the user-visible changes and known limitations.
 6. The release checklist is completed and the release notes identify any deferred or unverified work.
-7. Any site publication is handled separately under the owner-controlled [GitHub Pages deployment process](GITHUB-PAGES-DEPLOYMENT.md).
+7. The documentation site is published automatically after successful site validation on `main`; the owner-triggered manual fallback is documented in the [GitHub Pages deployment process](GITHUB-PAGES-DEPLOYMENT.md).
 
 Do not create a release merely because CI is green. CI is necessary, not sufficient.
 
@@ -54,7 +54,7 @@ Do not create a release merely because CI is green. CI is necessary, not suffici
 - Do not move or reuse a published version tag. Correct a release with a new version and a clear note.
 - Create a GitHub Release from that tag and use the corresponding dated changelog section as its notes.
 - Do not create tags from pull-request branches or unmerged commits.
-- Do not imply that a GitHub Release automatically publishes the documentation website; Pages publication remains a separate, manually triggered action.
+- A GitHub Release does not trigger Pages publication. The site deploys after successful validation on `main`; a manual fallback is available.
 - Record the tag, release URL, commit SHA and CI run links in the release record.
 
 ## First formal release
