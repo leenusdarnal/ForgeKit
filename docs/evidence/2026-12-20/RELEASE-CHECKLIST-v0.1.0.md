@@ -1,10 +1,11 @@
 # ForgeKit v0.1.0 release checklist
 
-- Status: **approved for release; publication steps in progress**
+- Status: **published; post-release record reconciled**
 - Version: `v0.1.0`
 - Release date: 20 December 2026
 - Reviewed preparation baseline: `cba7ff062c3b6aa267204474b5bc4287e9ebbf75ba3b7c2ffc76943f3a6b8159`
-- Release commit: `a16d570f7d5c2415c7e7c60bd63e3dc2a2798e9c726f7bf13a4f7c1714cc17eb` (PR #158 merge; exact commit selected for the tag)
+- Approved release-preparation commit: `a16d570f7d5c2415c7e7c60bd63e3dc2a2798e9c726f7bf13a4f7c1714cc17eb` (PR #158 merge).
+- Published tag target: `05043992ac98ff1badfe9d43dfd98b08ed5811b94ac12b64baf37b3382208ea3` (PR #159 merge; includes the final documentation reconciliation).
 - Release owner / approval: repository owner approved release on 20 December 2026.
 
 ## Scope and product baseline
@@ -54,9 +55,11 @@
 - [x] The manual `pages.yml` workflow remains available as a fallback.
 - [x] Automatic Pages deployment succeeded on release commit `a16d570f7d5c2415c7e7c60bd63e3dc2a2798e9c726f7bf13a4f7c1714cc17eb`: [site CI #483](https://github.com/leenusdarnal/ForgeKit/actions/runs/50664784774).
 - [x] Explicit release-owner Go approval received on 20 December 2026.
-- [ ] Create annotated `v0.1.0` tag on the approved `main` release commit.
-- [ ] Create GitHub Release from that tag using the dated changelog.
-- [ ] Record final tag, release URL, commit SHA and exact-commit CI links.
+- [x] Create the `v0.1.0` tag; GitHub reports it points to `05043992ac98ff1badfe9d43dfd98b08ed5811b94ac12b64baf37b3382208ea3`.
+- [x] Publish [ForgeKit v0.1.0](https://github.com/leenusdarnal/ForgeKit/releases/tag/v0.1.0) on 20 December 2026; GitHub reports `draft: false` and `prerelease: false`.
+- [x] Record the published tag target, release URL and post-merge verification links below.
+
+**Tag-target note:** the published tag points to the documentation-only PR #159 merge commit, not the originally selected PR #158 release-preparation commit. The tag was not moved; the published target is recorded accurately.
 
 ## Deferred work and release limitations
 
@@ -73,5 +76,8 @@
 - Decision date: 20 December 2026.
 - Version/date: `v0.1.0`, 20 December 2026.
 - Approval: **granted**.
-- Tag / GitHub Release: pending creation.
+- Tag / GitHub Release: published; tag target is the PR #159 documentation merge commit.
+- Release URL: https://github.com/leenusdarnal/ForgeKit/releases/tag/v0.1.0
+- Published tag target: `05043992ac98ff1badfe9d43dfd98b08ed5811b94ac12b64baf37b3382208ea3`.
+- Post-merge CI after PR #159: ForgeKit CI #712 and Site CI #484 passed; subsequent main runs ForgeKit CI #713 and Site CI #485 passed.
 - Pages deployment: automatically published successfully by site CI #483.
