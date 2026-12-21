@@ -4,29 +4,25 @@ Optional references for the engineering practices covered by ForgeKit. The catal
 
 **Current snapshot — 20 December 2026:** 153 active URLs. Each URL matches one active record in the [600-source assessment register](evidence/2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv); all 153 active records currently show a successful HTTP 200 or 206 check. The other 447 records remain in the register as evidence-only or rejected sources.
 
-## How to use this list
+## How to use this catalogue
 
-- Start with the relevant ForgeKit guide; use these links only when they answer a specific question.
+- Start with the relevant ForgeKit guide; use a reference only when it answers a specific question.
 - Prefer standards, specifications and official documentation over secondary summaries.
-- Inclusion means reference relevance, not endorsement, security certification, licence clearance or approval to install, execute or connect a service.
+- Inclusion means useful for reference, not endorsement, security certification, licence clearance, redistribution permission or approval to install, execute or connect a service.
 - Before adopting a dependency, skill, action, API, MCP server or hosted service, complete the [resource evaluation record](../templates/resource-evaluation.md) and obtain the required project approval.
+- Verify the current version, maintenance, licence, access, pricing, data handling and security before adoption. Framework-specific links are optional examples, not stack recommendations.
 
 ## Selection rules
 
 Keep a source only when it contributes a distinct, reusable method, standard, workflow or implementation example to project discovery, design, implementation, verification, security, release or maintenance. Remove duplicates, inaccessible active URLs, unrelated products and sources with no clear ForgeKit use. Popularity and open-source status are not relevance or safety evidence.
 
-
-A source remains only when it provides at least one of these:
+A source must provide at least one of these:
 - an authoritative standard, protocol, primary technical specification or official platform documentation used by a ForgeKit guide;
 - a reusable workflow, skill format, engineering method or validation technique with clear relevance to the software project lifecycle;
 - a practical testing, accessibility, security, supply-chain, release or maintenance reference;
 - an optional implementation example that illustrates a general engineering choice without becoming a ForgeKit requirement.
 
 Sources were removed when they were mainly generic learning portals, personal portfolios, inspiration feeds, uncurated directories, standalone AI products, narrow framework/component alternatives, icon/stock-media/texture/audio/brand asset libraries, unrelated commercial services, or duplicate/specialist tools with no distinct contribution to ForgeKit. Popularity, reachability or an open-source label was not treated as evidence of relevance or approval.
-
-## How to use this catalogue
-
-Inclusion means **useful for reference**, not endorsed, installed, tested, licensed for redistribution or approved to receive project data. Prefer the official standard or primary project documentation. Verify current version, maintenance, licence, access, pricing, data handling and security before adoption. Framework-specific links are optional examples, not stack recommendations.
 
 ## Product discovery and requirements
 
