@@ -43,7 +43,7 @@ All five skills follow the [Skill Usage and Quality Contract](docs/SKILL-USAGE-A
 
 The [ForgeKit documentation website](site/README.md) presents canonical Markdown from `docs/`, `skills/`, `templates/` and `examples/` in a searchable SvelteKit interface. The repository Markdown remains the source of truth.
 
-Production publishing is owner-controlled and manually triggered. Follow the [GitHub Pages deployment guide](docs/GITHUB-PAGES-DEPLOYMENT.md) after configuring the repository's Pages source as **GitHub Actions**. Pull-request checks do not publish the production site.
+A successful validation run on `main` automatically publishes the documentation site. Pull-request checks validate but do not deploy. The [GitHub Pages deployment guide](docs/GITHUB-PAGES-DEPLOYMENT.md) documents the automatic path and the owner-triggered manual fallback.
 
 ## Repository map
 
