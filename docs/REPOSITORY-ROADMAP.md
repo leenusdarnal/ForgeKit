@@ -37,13 +37,13 @@ These are maintained capabilities, not a commitment to add more documents or int
 - [ ] Reassess the active reference catalogue at least quarterly and before adopting a source in a real project.
 - [ ] Keep dependency and workflow updates focused, reviewed and compatible with supported runtimes.
 
-### 3. Prepare a deliberate first release
+### 3. Maintain the released baseline
 
-- [ ] Review the current guides, skills, templates, validation contract and known limitations as one coherent baseline.
-- [ ] Confirm release checklist completion and passing required checks on the exact release commit.
-- [ ] Obtain the owner's explicit decision before creating the first version tag or GitHub Release.
+- [x] Publish the first versioned release, `v0.1.0`, on 20 December 2026.
+- [x] Publish the documentation site automatically after successful main-branch site validation.
+- [ ] Keep release notes, tags, checklists and roadmap status consistent when preparing future releases.
 
-No release date is committed. A green CI run alone is not release approval.
+The v0.1.0 release record is in the [changelog](../CHANGELOG.md) and [release checklist](evidence/2026-12-20/RELEASE-CHECKLIST-v0.1.0.md).
 
 ## Deferred work — do not start automatically
 
