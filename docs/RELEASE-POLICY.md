@@ -57,12 +57,14 @@ Do not create a release merely because CI is green. CI is necessary, not suffici
 - A GitHub Release does not trigger Pages publication. The site deploys after successful validation on `main`; a manual fallback is available.
 - Record the tag, release URL, commit SHA and CI run links in the release record.
 
-## First formal release
+## Published releases
 
-The current `Unreleased` changelog is a development record, not a release. No version is assigned in advance. PR #94 has been merged; the first formal release remains pending a fresh review of the current `main` baseline, completion of the release checklist, passing required CI on the exact release commit, and the owner's explicit decision that the guide and skill set are ready to publish.
+- [ForgeKit v0.1.0](https://github.com/leenusdarnal/ForgeKit/releases/tag/v0.1.0) was approved and published on 20 December 2026.
+- The published `v0.1.0` tag points to the PR #159 documentation merge commit, as recorded in the [completed release checklist](evidence/2026-12-20/RELEASE-CHECKLIST-v0.1.0.md). The tag was not moved.
+- Future releases must follow the readiness, changelog, tag and publication controls above. The current `Unreleased` section records changes made after v0.1.0.
 
 ## Deferred and conditional items
 
 - `CITATION.cff` is not required unless citation metadata becomes a real project need.
-- No automated tag or release workflow is required for the initial release. Manual annotated tagging provides a deliberate approval point; automation can be considered after the process has been used successfully.
-- No automatic production deployment is coupled to a release tag.
+- Automated tagging or release workflows are not required. Manual annotated tagging remains the deliberate approval point unless the owner approves a change to that process.
+- A GitHub Release does not trigger production deployment; the documentation site deploys after successful validation on `main`.
