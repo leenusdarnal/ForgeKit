@@ -47,7 +47,7 @@ npx playwright install chromium
 npm run test:e2e
 ~~~
 
-The site CI runs these same unit, Svelte/TypeScript, production-build and Playwright checks for relevant pull requests. Browser tests cover keyboard interaction and accessibility as well as navigation and responsive behavior. If a browser test fails, reproduce the failure and fix its cause; do not weaken or skip the check to obtain a green run. Production Pages deployment is a separate, manually triggered workflow and is not part of pull-request validation.
+The site CI runs these same unit, Svelte/TypeScript, production-build and Playwright checks for relevant pull requests. Browser tests cover keyboard interaction and accessibility as well as navigation and responsive behavior. If a browser test fails, reproduce the failure and fix its cause; do not weaken or skip the check to obtain a green run. A successful push to `main` triggers production Pages deployment after the site-validation job passes. Pull-request validation does not deploy. An owner-triggered manual fallback is also available; see the [GitHub Pages deployment guide](docs/GITHUB-PAGES-DEPLOYMENT.md).
 
 ## Pull requests
 

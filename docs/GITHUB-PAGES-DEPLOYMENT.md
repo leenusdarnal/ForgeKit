@@ -1,6 +1,6 @@
 # Publishing the ForgeKit documentation site
 
-The documentation site is a static SvelteKit site published to GitHub Pages. **Production publication is owner-controlled and manual-only.** The Pages workflow is triggered only by `workflow_dispatch`; pushes, merged pull requests, schedules and release events do not publish the site.
+The documentation site is a static SvelteKit site published to GitHub Pages. **The normal production path is automatic:** a push to `main` runs the site-validation workflow and deploys only after all validation steps pass. An owner-triggered manual workflow remains available as a recovery fallback.
 
 The repository Markdown in `docs/`, `skills/`, `templates/` and `examples/` remains the source of truth. The site is a presentation layer for that content.
 
@@ -13,9 +13,15 @@ The repository Markdown in `docs/`, `skills/`, `templates/` and `examples/` rema
 
 The `actions/configure-pages` step reads the configured Pages metadata and supplies the correct base path to SvelteKit. The build therefore supports a project-site path such as `/ForgeKit/` and an empty base path if the repository later uses a custom domain.
 
-## Manual publishing
+## Automatic publishing
 
-Only an owner-authorized workflow dispatch can start a production Pages build and deployment:
+A push to `main` runs `.github/workflows/site-ci.yml`. Its `site-validation` job installs locked dependencies, runs unit tests, checks Svelte and TypeScript, builds the site, and runs browser, keyboard and accessibility tests. The `deploy` job runs only for a push to `main` and only after validation succeeds.
+
+Pull-request checks validate the site but never deploy it. A GitHub Release or tag does not independently trigger deployment.
+
+## Manual fallback
+
+If the automatic deployment needs to be retried, an owner can dispatch `.github/workflows/pages.yml` against `main`: 
 
 1. Confirm the intended documentation changes have been merged to `main`.
 2. Open the repository's **Actions** tab.
@@ -28,9 +34,9 @@ The public project-site address is https://leenusdarnal.github.io/ForgeKit/.
 
 ## Workflow and security behavior
 
-- `.github/workflows/pages.yml` declares `workflow_dispatch` as its **only trigger**. There is no `push`, `pull_request`, `schedule` or release trigger.
-- Both build and deploy jobs are guarded to run only when the selected ref is `refs/heads/main`. A dispatch against another branch will not publish it.
-- Pull-request validation is separate. `.github/workflows/site-ci.yml` runs the site checks for relevant pull requests; it does not deploy.
+- `.github/workflows/site-ci.yml` is the normal path: `push` to `main` triggers validation and then deployment. Its pull-request trigger runs validation only.
+- `.github/workflows/pages.yml` is a manually dispatched fallback; both jobs are guarded to run only when the selected ref is `refs/heads/main`.
+- A dispatch against another branch will not publish it.
 - The Pages build installs locked dependencies, runs unit tests, checks Svelte and TypeScript, builds for the configured Pages path, installs Playwright Chromium, and runs the browser, keyboard and accessibility suite.
 - The build uploads a Pages artifact only after all validation steps pass. The deploy job depends on the successful build and is the only job granted `pages: write` and `id-token: write`.
 - Top-level token permissions are read-only. The build job reads repository content and Pages configuration.
@@ -38,7 +44,7 @@ The public project-site address is https://leenusdarnal.github.io/ForgeKit/.
 - The site publishes public repository documentation. Review content for confidential or private information before dispatching a deployment.
 - No personal access token, deploy key, database, analytics or external search service is required.
 
-Do not add automatic publishing without an explicit owner decision and a corresponding update to the release policy, README, contributor guidance and this document.
+The automatic publishing behavior is the current owner-approved workflow. Any change to its trigger, validation prerequisites or deployment permissions must be reflected in the README, contributor guidance, release policy and this document.
 
 ## Local verification before requesting publication
 
