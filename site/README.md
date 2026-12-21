@@ -33,6 +33,6 @@ npm run test:e2e
 
 ## GitHub Pages publishing
 
-Production publishing is separate from pull-request CI and is not automatic. After the site changes are merged to `main`, configure the repository's Pages source as **GitHub Actions**, then manually run the **Deploy ForgeKit documentation to GitHub Pages** workflow from the `main` branch.
+The normal production path is automatic: a push to `main` runs the complete site-validation workflow and deploys only after every required validation step passes. Pull-request runs validate and build the site but do not publish it. A manually dispatched Pages workflow remains available as an owner-triggered recovery fallback.
 
-The publishing workflow builds using the configured Pages base path and deploys only from `main`. It is not run as part of this pull request. See the repository's [GitHub Pages deployment guide](../docs/GITHUB-PAGES-DEPLOYMENT.md) for the one-time setup and publishing steps.
+The repository's Pages source must be set to **GitHub Actions**. See the [GitHub Pages deployment guide](../docs/GITHUB-PAGES-DEPLOYMENT.md) for one-time setup, validation requirements and fallback steps.
