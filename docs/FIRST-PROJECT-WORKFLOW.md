@@ -76,7 +76,12 @@ Before release, use the [Release Checklist](../templates/release-checklist.md). 
 | Feature Specification | A feature has meaningful behavior or risk | Requirements, edge cases, acceptance criteria |
 | Project Plan | Work spans multiple slices or dependencies | Sequence, owners, risks, evidence |
 | Decision Record | A consequential choice needs traceability | Options, rationale, consequences, revisit trigger |
+| Bug Report | Recording a reproducible defect for investigation | Expected and actual behavior, reproduction, environment and evidence |
 | Verification Report | Work is ready for review or completion | Actual checks, results, evidence, limitations |
+| Release Checklist | Preparing an authorized release | Release scope, required checks, migration, rollback and approval |
+| Project Handover | Transferring project or operational ownership | Current state, responsibilities, access, risks and outstanding work |
+| Maintenance Review | Performing a scheduled or risk-triggered maintenance review | Dependency, security, backup, operational and ownership findings |
+| Project Retirement | Archiving or decommissioning a project | Data disposition, access revocation, service shutdown and retained evidence |
 
 Do not fill every template by default. Use the smallest set that makes the work understandable, safe and verifiable.
 
