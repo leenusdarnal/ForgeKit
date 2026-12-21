@@ -38,7 +38,7 @@ jobs:
           fi
 
           changed_files="$(git diff --name-only "$BASE_SHA...$HEAD_SHA")"
-          if printf '%s\\n' "$changed_files" | grep -Eq '^(site/|docs/|skills/|templates/|examples/|README\\.md$|\\.github/workflows/(site-ci|pages)\\.yml$)'; then
+          if printf '%s\n' "$changed_files" | grep -Eq '^(site/|docs/|skills/|templates/|examples/|README[.]md$|[.]github/workflows/(site-ci|pages)[.]yml$)'; then
             echo "site_changed=true" >> "$GITHUB_OUTPUT"
             echo "Relevant documentation-site changes detected."
           else
@@ -46,55 +46,55 @@ jobs:
             echo "No documentation-site inputs changed; expensive site checks are skipped."
           fi
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Set up Node.js
+        if: steps.scope.outputs.site_changed == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: npm
           cache-dependency-path: site/package-lock.json
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Install locked dependencies
+        if: steps.scope.outputs.site_changed == 'true'
         working-directory: site
         run: npm ci --no-audit --no-fund
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Run all unit tests
+        if: steps.scope.outputs.site_changed == 'true'
         working-directory: site
         run: npm test -- --run
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Check Svelte and TypeScript
+        if: steps.scope.outputs.site_changed == 'true'
         working-directory: site
         run: npm run check
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Build GitHub Pages site
+        if: steps.scope.outputs.site_changed == 'true'
         working-directory: site
         env:
           BASE_PATH: /ForgeKit
         run: npm run build
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Cache Playwright browsers
+        if: steps.scope.outputs.site_changed == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('site/package-lock.json') }}
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Install Playwright Chromium
+        if: steps.scope.outputs.site_changed == 'true'
         working-directory: site
         run: npx playwright install --with-deps chromium
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Run browser, keyboard and accessibility tests
+        if: steps.scope.outputs.site_changed == 'true'
         working-directory: site
         run: npm run test:e2e
 
-      - if: steps.scope.outputs.site_changed == 'true'
       - name: Upload validated Pages artifact
+        if: steps.scope.outputs.site_changed == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: site/build
