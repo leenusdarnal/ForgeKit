@@ -42,6 +42,7 @@ Never invent APIs, compatibility, tool output, benchmark results or test evidenc
 ## 5. Implement in small, reviewable changes
 
 - Follow established project conventions and approved decisions.
+- Before building, inspect existing code, shared components and services; then consider suitable native platform or standard-library capabilities and already-installed dependencies. Add a new abstraction or dependency only when these options are unsuitable, and explain the reason. Do not force reuse of a poor fit.
 - Make the smallest coherent change; avoid unrelated refactoring and unnecessary dependencies.
 - For behavior changes, add or identify a regression test before changing behavior where practical.
 - Preserve compatibility unless a breaking change is intended and approved.
