@@ -35,7 +35,7 @@ These are maintained capabilities, not a commitment to add more documents or int
 - [ ] Keep repository validation, skill metadata/mirror parity, site checks and accessibility tests passing on every relevant change.
 - [x] Protect the exact repository-validation and documentation-site check names with regression-tested repository validation.
 - [x] Keep external-link monitoring informational and focus it on maintained guidance; treat authentication and method restrictions as inconclusive rather than confirmed dead links.
-- [ ] Add `Build and test documentation site` to the active `Protect main branch` ruleset alongside `Validate repository structure, skills and tests`. The current ruleset still requires only the repository-validation check.
+- [x] Require both `Validate repository structure, skills and tests` and `Build and test documentation site` in the active `Protect main branch` ruleset.
 - [ ] Reassess the active reference catalogue at least quarterly and before adopting a source in a real project.
 - [ ] Keep dependency and workflow updates focused, reviewed and compatible with supported runtimes.
 
