@@ -511,13 +511,13 @@ def validate_required_site_ci_job_name(root: Path = ROOT) -> None:
             continue
         if not in_jobs:
             continue
-        if re.match(r"^\\S", line):
+        if re.match(r"^\S", line):
             break
-        if re.match(r"^  [A-Za-z0-9_-]+:\\s*$", line):
+        if re.match(r"^  [A-Za-z0-9_-]+:\s*$", line):
             in_required_job = line.strip() == "site-validation:"
             continue
         if in_required_job:
-            match = re.match(r"^    name:\\s*(.*?)\\s*$", line)
+            match = re.match(r"^    name:\s*(.*?)\s*$", line)
             if match:
                 found_name = match.group(1).strip('"') == (
                     "Build and test documentation site"
