@@ -21,7 +21,9 @@ export interface SearchDocument {
   section: string;
   href: string;
   headings: string[];
-  bodyText: string;
+  titleTerms: string[];
+  headingTerms: string[];
+  bodyTerms: string[];
   excerpt: string;
 }
 
@@ -63,6 +65,29 @@ function deriveTitle(markdown: string, fallback: string): string {
     .replace(new RegExp(String.fromCharCode(96), 'g'), '')
     .replace(/[*_~]/g, '')
     .trim() || fallback;
+}
+
+// Static generation visits the same content from many route loaders. Share each
+// parsed article promise so Markdown is read and rendered once per build process.
+const articleCache = new Map<string, Promise<Article>>();
+
+function loadOneCached(record: ContentRecord, rootRealPath: string): Promise<Article> {
+  const key = rootRealPath + '\\0' + record.sourcePath + '\\0' + JSON.stringify(record);
+  const cached = articleCache.get(key);
+  if (cached) return cached;
+
+  const pending = loadOne(record, rootRealPath).catch((error: unknown) => {
+    if (articleCache.get(key) === pending) articleCache.delete(key);
+    throw error;
+  });
+  articleCache.set(key, pending);
+  return pending;
+}
+
+function searchTerms(value: string): string[] {
+  return [...new Set(
+    value.normalize('NFKC').toLocaleLowerCase().match(/[\\p{L}\\p{N}_+#.-]+/gu) ?? []
+  )];
 }
 
 async function loadOne(record: ContentRecord, rootRealPath: string): Promise<Article> {
@@ -120,7 +145,7 @@ export async function loadArticles(
   assertUniqueContentRoutes(records);
   assertRelatedRoutes(records);
   const rootRealPath = await realpath(root);
-  return Promise.all(records.map((record) => loadOne(record, rootRealPath)));
+  return Promise.all(records.map((record) => loadOneCached(record, rootRealPath)));
 }
 
 export async function loadArticle(
@@ -133,16 +158,21 @@ export async function loadArticle(
   const record = records.find((item) => item.section === section && item.slug === slug);
   if (!record) return null;
   const rootRealPath = await realpath(root);
-  return loadOne(record, rootRealPath);
+  return loadOneCached(record, rootRealPath);
 }
 
 export function buildSearchIndex(articles: readonly Article[]): SearchDocument[] {
-  return articles.map((article) => ({
-    title: article.title,
-    section: article.section,
-    href: '/' + article.section + '/' + article.slug + '/',
-    headings: article.headings.map((heading) => heading.text),
-    bodyText: article.plainText,
-    excerpt: article.plainText.slice(0, 220)
-  }));
+  return articles.map((article) => {
+    const headings = article.headings.map((heading) => heading.text);
+    return {
+      title: article.title,
+      section: article.section,
+      href: '/' + article.section + '/' + article.slug + '/',
+      headings,
+      titleTerms: searchTerms(article.title),
+      headingTerms: searchTerms(headings.join(' ')),
+      bodyTerms: searchTerms(article.plainText),
+      excerpt: article.plainText.slice(0, 220)
+    };
+  });
 }
