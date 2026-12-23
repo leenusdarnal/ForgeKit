@@ -57,9 +57,9 @@
   - `python scripts/validate_repository.py`
 - I inspected the workflow definition but did **not** execute either command locally; no local shell or checkout was available.
 - GitHub Actions run #68 completed successfully on the inspected `main` commit (`9f3b53a1d530d5a5a88edf46fe827e37f41eff9fc0af3e83993ae4fb790e2f1b`). The job steps for checkout, Python setup, unit tests and repository validation all reported success:
-  - https://github.com/leenusdarnal/ForgeKit/actions/runs/48852868235
+  - 
 - The Copilot report PR's required check also completed successfully on its PR head commit in run #67:
-  - https://github.com/leenusdarnal/ForgeKit/actions/runs/48852125179
+  - 
 
 **Assessment / limitation**
 
