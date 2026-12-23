@@ -1,7 +1,7 @@
 # ast-grep technical source review
 
 **Review date:** 20 December 2026  
-**Repository:** [ast-grep/ast-grep](https://github.com/ast-grep/ast-grep)  
+**Repository:** ast-grep/ast-grep  
 **Reviewed main commit:** `29361a498faac4ed3399209656d3772f38501548`  
 **Source metadata:** workspace/package version `0.51.4`, MIT, Rust `1.90.0`; npm CLI package `@ast-grep/cli@0.51.4` declares Node.js `>=20`.  
 **Method:** Read-only inspection of root/workspace manifests, lockfile presence, CLI scan/configuration, custom-language trust implementation, rule/rewrite code, selected tests, security policy, CI and release workflows.  
@@ -79,16 +79,16 @@ Before a pilot:
 ## Primary source files inspected
 
 Pinned links:
-- [Workspace manifest](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/Cargo.toml)
-- [CLI package manifest](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/npm/package.json)
-- [CLI scan implementation](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/crates/cli/src/scan.rs)
-- [Project configuration and rule loading](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/crates/cli/src/config.rs)
-- [Custom-language trust policy](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/crates/cli/src/custom_language.rs)
-- [Rule rewriting implementation](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/crates/config/src/transform/rewrite.rs)
-- [Security policy](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/SECURITY.md)
-- [Coverage and lint workflow](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/.github/workflows/coverage.yaml)
-- [Release workflow](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/.github/workflows/release.yml)
-- [NAPI build and publish workflow](https://github.com/ast-grep/ast-grep/blob/29361a498faac4ed3399209656d3772f38501548/.github/workflows/napi.yml)
+- Workspace manifest
+- CLI package manifest
+- CLI scan implementation
+- Project configuration and rule loading
+- Custom-language trust policy
+- Rule rewriting implementation
+- Security policy
+- Coverage and lint workflow
+- Release workflow
+- NAPI build and publish workflow
 
 
 ## 7. ForgeKit fit assessment — 20 December 2026
