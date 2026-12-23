@@ -17,6 +17,7 @@ from scripts.validate_repository import (
     validate_skill_sections,
     validate_skills,
     validate_required_ci_job_name,
+    validate_required_site_ci_job_name,
     validate_workflow_action_pins,
     validate_workflow_security,
 )
@@ -633,6 +634,39 @@ class RepositoryConfigurationValidationTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValidationError, "required job name"):
                 validate_required_ci_job_name(root)
+
+    def test_accepts_canonical_required_site_ci_job_name(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workflow = root / ".github" / "workflows"
+            workflow.mkdir(parents=True)
+            (workflow / "site-ci.yml").write_text(
+                "jobs:\n"
+                "  site-validation:\n"
+                "    name: Build and test documentation site\n"
+                "    runs-on: ubuntu-latest\n",
+                encoding="utf-8",
+            )
+            validate_required_site_ci_job_name(root)
+
+    def test_rejects_changed_required_site_ci_job_name(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            workflow = root / ".github" / "workflows"
+            workflow.mkdir(parents=True)
+            (workflow / "site-ci.yml").write_text(
+                "jobs:\n"
+                "  site-validation:\n"
+                "    name: Renamed site check\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValidationError, "required job name"):
+                validate_required_site_ci_job_name(root)
+
+    def test_rejects_missing_site_ci_workflow(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValidationError, "site-ci.yml is missing"):
+                validate_required_site_ci_job_name(Path(temp))
 
     def test_accepts_full_sha_pinned_workflow_actions(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

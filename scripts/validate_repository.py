@@ -494,6 +494,43 @@ def validate_required_ci_job_name(root: Path = ROOT) -> None:
         )
 
 
+def validate_required_site_ci_job_name(root: Path = ROOT) -> None:
+    """Protect the exact documentation-site check name used by the main ruleset."""
+    workflow = root / ".github" / "workflows" / "site-ci.yml"
+    if not workflow.is_file():
+        raise ValidationError(".github/workflows/site-ci.yml is missing")
+
+    lines = workflow.read_text(encoding="utf-8").splitlines()
+    in_jobs = False
+    in_required_job = False
+    found_name = False
+
+    for line in lines:
+        if line == "jobs:":
+            in_jobs = True
+            continue
+        if not in_jobs:
+            continue
+        if re.match(r"^\S", line):
+            break
+        if re.match(r"^  [A-Za-z0-9_-]+:\s*$", line):
+            in_required_job = line.strip() == "site-validation:"
+            continue
+        if in_required_job:
+            match = re.match(r"^    name:\s*(.*?)\s*$", line)
+            if match:
+                found_name = match.group(1).strip('"') == (
+                    "Build and test documentation site"
+                )
+                break
+
+    if not found_name:
+        raise ValidationError(
+            ".github/workflows/site-ci.yml: required job name must remain "
+            "'Build and test documentation site'"
+        )
+
+
 def validate_workflow_action_pins(root: Path = ROOT) -> int:
     """Require external GitHub Actions to use immutable 40-character commit SHAs."""
     workflow_root = root / ".github" / "workflows"
@@ -716,6 +753,8 @@ def main() -> int:
         skill_mirror_count = validate_agent_skill_mirrors()
         skill_reference_count = validate_agent_skill_references()
         action_pin_count = validate_workflow_action_pins()
+        validate_required_ci_job_name()
+        validate_required_site_ci_job_name()
         validate_workflow_security()
         link_count = validate_internal_markdown_links()
     except ValidationError as error:
