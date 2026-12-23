@@ -18,7 +18,7 @@ The following capabilities are established and maintained:
 - Technology selection, architecture, security, quality, interface design, release and maintenance guidance.
 - A standard-library repository validator, unit tests and GitHub Actions checks.
 - A searchable, responsive documentation site with keyboard navigation, reader preferences and browser/accessibility coverage.
-- Self-contained engineering guidance with dated historical source assessments retained separately for provenance; no external source directory or tool integration is required.
+- Self-contained engineering guidance; retired vendor/source research directories and URL ledgers are not part of the maintained product.
 
 These are maintained capabilities, not a commitment to add more documents or integrations in each area.
 
