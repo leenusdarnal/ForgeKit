@@ -72,23 +72,22 @@ function stripYamlFrontmatter(markdown: string): string {
   return markdown.slice(match[0].length);
 }
 
-function canonicalSourceHref(sourcePath: string, suffix: string): string {
-  const encodedPath = sourcePath.split('/').map(encodeURIComponent).join('/');
-  return 'https://github.com/leenusdarnal/ForgeKit/blob/main/' + encodedPath + suffix;
-}
-
-function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): string {
+function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): string | null {
   const sourcePath = options.sourcePath;
-  if (!sourcePath || !href || href.startsWith('#')) return href;
+  if (!href) return null;
+  if (href.startsWith('#')) return href;
+  if (!sourcePath) return null;
 
   let target: URL;
   try {
     target = new URL(href, 'https://forgekit.invalid/' + sourcePath);
   } catch {
-    return '#';
+    return null;
   }
 
-  if (target.origin !== 'https://forgekit.invalid') return href;
+  // Outbound destinations are deliberately not rendered as links. ForgeKit
+  // content must remain self-contained and must never trigger remote requests.
+  if (target.origin !== 'https://forgekit.invalid') return null;
 
   const rawPath = href.split(/[?#]/, 1)[0];
   let decodedPath: string;
@@ -123,21 +122,21 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
     }
   }
 
-  return canonicalSourceHref(repositoryPath, suffix);
+  return null;
 }
 
 
-function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): string {
+function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): string | null {
   const sourcePath = options.sourcePath;
-  if (!sourcePath || !href) return href;
+  if (!sourcePath || !href) return null;
 
   let target: URL;
   try {
     target = new URL(href, 'https://forgekit.invalid/' + sourcePath);
   } catch {
-    return '#';
+    return null;
   }
-  if (target.origin !== 'https://forgekit.invalid') return href;
+  if (target.origin !== 'https://forgekit.invalid') return null;
 
   let decodedPath: string;
   try {
@@ -157,7 +156,7 @@ function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): 
     repositoryPath.startsWith('../') ||
     !repositoryPath.startsWith('site/static/')
   ) {
-    return '#';
+    return null;
   }
 
   const assetPath = repositoryPath
@@ -178,15 +177,17 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
 
   renderer.html = () => '';
   renderer.link = function (this: Renderer, token: Tokens.Link): string {
-    const href = resolveMarkdownHref(token.href, options);
-    const title = token.title ? ' title="' + escapeHtml(token.title) + '"' : '';
     const text = this.parser.parseInline(token.tokens) as string;
+    const href = resolveMarkdownHref(token.href, options);
+    if (!href) return text;
+    const title = token.title ? ' title="' + escapeHtml(token.title) + '"' : '';
     return '<a href="' + escapeHtml(href) + '"' + title + '>' + text + '</a>';
   };
 
   renderer.image = (token: Tokens.Image): string => {
     const src = resolveMarkdownImageSrc(token.href, options);
     const alt = escapeHtml(token.text);
+    if (!src) return alt;
     const title = token.title ? ' title="' + escapeHtml(token.title) + '"' : '';
     return '<img src="' + escapeHtml(src) + '" alt="' + alt + '"' + title + '>';
   };
@@ -221,7 +222,7 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
       img: ['src', 'alt', 'title'],
       td: ['align'], th: ['align']
     },
-    allowedSchemes: ['http', 'https', 'mailto', 'tel'],
+    allowedSchemes: [],
     allowedSchemesAppliedToAttributes: ['href', 'src'],
     allowProtocolRelative: false,
     disallowedTagsMode: 'completelyDiscard'
