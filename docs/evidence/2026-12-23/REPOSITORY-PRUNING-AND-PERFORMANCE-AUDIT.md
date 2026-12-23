@@ -24,7 +24,7 @@ The branch removes 53 obsolete tracked files and adds one concise current audit 
 - Removed GitHub source, repository and feedback links from the public site navigation and article pages.
 - Markdown links to external websites are rendered as ordinary text; remote Markdown images are not requested.
 - The repository validator checks every tracked Markdown file, including evidence, site documentation, tests and fixtures, and rejects external destinations and bare external URLs outside code examples.
-- Browser coverage checks representative public routes for outbound anchors and remote images.
+- Browser coverage checks every generated public route for outbound anchors, remote images and external network requests.
 - No vendor catalogue, external URL checker or link-monitoring workflow is maintained.
 
 Operational URL strings remain only where required by the product or build contract: canonical origin and social metadata for GitHub Pages, sitemap namespace, pinned GitHub Actions references and locked package-registry resolution. These are not user-facing outbound navigation links and must not be deleted without replacing the hosting or build mechanism.
@@ -47,7 +47,7 @@ The pull request must pass:
 - complete Svelte/TypeScript checks and site unit tests;
 - static production build using the project base path;
 - browser, keyboard and accessibility tests;
-- explicit regression coverage for content-cache reuse and zero outbound public-page links/images.
+- explicit regression coverage for content-cache reuse and zero outbound public-page links, images or network requests.
 
 A passing build does not by itself prove a particular Lighthouse improvement. The previous Lighthouse measurements remain historical observations; collect fresh comparable mobile and desktop measurements after deployment before setting budgets or claiming numeric speed gains.
 
