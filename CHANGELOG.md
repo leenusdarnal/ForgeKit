@@ -8,7 +8,9 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 - Strengthened AI-agent reuse-before-building guidance and test-first regression-debugging expectations (PR #162).
 - Made external-link monitoring evidence-aware, added HTTP classification regression tests, and protected both required CI check names against accidental renaming (PRs #168–#169).
-- Retired the external source directory and URL-audit workflows; preserved dated source assessments while bringing reusable problem-framing, context-pack hygiene and provenance-verification methods into core guidance.
+- Retired the external source directory and URL-audit workflows; extracted reusable problem-framing, context-pack hygiene and provenance-verification methods into core guidance, then removed the redundant vendor/source research archive and large URL ledgers.
+- Removed outbound GitHub navigation and made external Markdown links and remote images non-clickable; expanded CI validation to reject external links across every Markdown file, including evidence and tests.
+- Cached parsed Markdown during static prerendering, removed duplicated excerpt text from the lazy search index, and reduced sticky-header compositing work.
 
 ## v0.1.0 — 2026-12-20
 
