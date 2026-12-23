@@ -12,16 +12,16 @@ This batch closes ten more entries in the original shortlist. Eight exact reposi
 
 | Exact source | Snapshot / status | Licence evidence | ForgeKit relevance | Decision |
 |---|---|---|---:|---|
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Main `794513ac4b188d2bca645a9e44e258c89c8ba92e` (19 Dec 2026); release `v2.2.3` (1 Oct 2026); active | MIT root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
-| [appssemble/awesome-skill-md](https://github.com/appssemble/awesome-skill-md) | Main `233ae4f88a4ee5cd2d987911d3896246725c0d7c` (27 Oct 2026); no release observed; active | No root LICENSE found at inspected path; rights for the curated descriptions/list not established | Low (1/5) | Reject from active catalogue; retain evidence-only |
-| [boburxd/broom-design](https://github.com/boburxd/broom-design) | Main `2380589c46e95c88dee3ac424326117d17ccf12f` (6 Oct 2026); release `v1.0.0` (6 Oct 2026); active | Apache-2.0 root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
-| [ciembor/agent-rules-books](https://github.com/ciembor/agent-rules-books) | Main `893a88a6fce3a80c565bf39ac65021b43a8b2990` (10 Sep 2026); release `v0.5` (4 May 2026); active | MIT root LICENSE; book-derived source/quotation rights are a separate question | Low (1/5) | Reject from active catalogue; retain evidence-only |
-| [cloudflare/agents-sdk](https://github.com/cloudflare/agents-sdk) | Exact public repository API lookup returned 404 | Not verified | Low (1/5) | Keep unresolved; no replacement |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Main `90606af73c0848bc7d86e011a2e305c83961e0b3` (17 Dec 2026); active | MIT root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Main `c01848810e995f356b91dfcf5d1d24fa8c5dda67` (14 Dec 2026); active | MIT root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
-| [Eyadkelleh/awesome-skills-security](https://github.com/Eyadkelleh/awesome-skills-security) | Main `ae26985eb60c2b9e1f1b95f7af0e5c438ff85e6d` (8 Jun 2026); active | No root LICENSE found at inspected path; wordlist/payload provenance and rights remain unclear | Low (1/5) | Reject from active catalogue; retain evidence-only |
-| [gathanega/planmd.id](https://github.com/gathanega/planmd.id) | Main `8d7748c04bc70fd76de9f199e2f6550e83dad883` (1 Dec 2026); active | MIT root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
-| [google-labs-code/stitch-loop](https://github.com/google-labs-code/stitch-loop) | Exact public repository API lookup returned 404 | Not verified | Low (1/5) | Keep unresolved; no replacement |
+| affaan-m/ECC | Main `794513ac4b188d2bca645a9e44e258c89c8ba92e` (19 Dec 2026); release `v2.2.3` (1 Oct 2026); active | MIT root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
+| appssemble/awesome-skill-md | Main `233ae4f88a4ee5cd2d987911d3896246725c0d7c` (27 Oct 2026); no release observed; active | No root LICENSE found at inspected path; rights for the curated descriptions/list not established | Low (1/5) | Reject from active catalogue; retain evidence-only |
+| boburxd/broom-design | Main `2380589c46e95c88dee3ac424326117d17ccf12f` (6 Oct 2026); release `v1.0.0` (6 Oct 2026); active | Apache-2.0 root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
+| ciembor/agent-rules-books | Main `893a88a6fce3a80c565bf39ac65021b43a8b2990` (10 Sep 2026); release `v0.5` (4 May 2026); active | MIT root LICENSE; book-derived source/quotation rights are a separate question | Low (1/5) | Reject from active catalogue; retain evidence-only |
+| cloudflare/agents-sdk | Exact public repository API lookup returned 404 | Not verified | Low (1/5) | Keep unresolved; no replacement |
+| coreyhaines31/marketingskills | Main `90606af73c0848bc7d86e011a2e305c83961e0b3` (17 Dec 2026); active | MIT root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
+| DietrichGebert/ponytail | Main `c01848810e995f356b91dfcf5d1d24fa8c5dda67` (14 Dec 2026); active | MIT root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
+| Eyadkelleh/awesome-skills-security | Main `ae26985eb60c2b9e1f1b95f7af0e5c438ff85e6d` (8 Jun 2026); active | No root LICENSE found at inspected path; wordlist/payload provenance and rights remain unclear | Low (1/5) | Reject from active catalogue; retain evidence-only |
+| gathanega/planmd.id | Main `8d7748c04bc70fd76de9f199e2f6550e83dad883` (1 Dec 2026); active | MIT root LICENSE | Low (1/5) | Reject from active catalogue; retain evidence-only |
+| google-labs-code/stitch-loop | Exact public repository API lookup returned 404 | Not verified | Low (1/5) | Keep unresolved; no replacement |
 
 **Result:** eight sources received current repository snapshots and README/licence review. Two exact paths remain inaccessible. None meets the threshold to alter the active ForgeKit catalogue.
 
