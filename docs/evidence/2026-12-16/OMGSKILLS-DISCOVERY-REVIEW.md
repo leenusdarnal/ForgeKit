@@ -13,17 +13,17 @@ ForgeKit's five canonical skills remain the maintained source of project guidanc
 
 The public OMGSkills library documents a read-only MCP service at:
 
-- MCP endpoint: https://omgskills.com/mcp
-- Health endpoint: https://omgskills.com/mcp/health
-- Developer documentation: https://omgskills.com/developers/index.md
-- Machine-readable catalogue: https://omgskills.com/.well-known/ai-catalog.json
-- OpenAPI description: https://omgskills.com/openapi.json
-- Agent discovery instructions: https://omgskills.com/agents.md
-- Public library index: https://omgskills.com/library/index.md
+- MCP endpoint: 
+- Health endpoint: 
+- Developer documentation: 
+- Machine-readable catalogue: 
+- OpenAPI description: 
+- Agent discovery instructions: 
+- Public library index: 
 
 The documented public MCP exposes discovery and retrieval operations such as `search_skills`, `get_skill`, `get_skills`, `list_trending`, `list_gold_basket`, `list_by_author`, `related_skills`, `get_install_plan` and `get_skill_content`. The public service is documented as unauthenticated and read-only. Read-only describes the MCP service's own capabilities; it does not make returned skill instructions safe to execute.
 
-OMGSkills also documents a separate private My Skills MCP at https://my.omgskills.com. It uses sign-in/OAuth and exposes the user's own skills and Sets to which they have access. Treat its contents as private user data. Do not publish, mirror or commit private skill content unless the owner explicitly authorizes that specific disclosure.
+OMGSkills also documents a separate private My Skills MCP at  It uses sign-in/OAuth and exposes the user's own skills and Sets to which they have access. Treat its contents as private user data. Do not publish, mirror or commit private skill content unless the owner explicitly authorizes that specific disclosure.
 
 The `omgskills` CLI documents commands including:
 
@@ -77,12 +77,12 @@ A later implementation may add a small, optional discovery adapter that queries 
 
 ## Sources and limitations
 
-- [OMGSkills developer documentation](https://omgskills.com/developers/index.md)
-- [OMGSkills agents.md](https://omgskills.com/agents.md)
-- [OMGSkills public catalogue](https://omgskills.com/.well-known/ai-catalog.json)
-- [OMGSkills OpenAPI description](https://omgskills.com/openapi.json)
-- [OMGSkills MCP health endpoint](https://omgskills.com/mcp/health)
-- [OMGSkills MCP package](https://www.npmjs.com/package/omgskills-mcp)
-- [OMGSkills source repository](https://github.com/omgskillshq/omgskills)
+- OMGSkills developer documentation
+- OMGSkills agents.md
+- OMGSkills public catalogue
+- OMGSkills OpenAPI description
+- OMGSkills MCP health endpoint
+- OMGSkills MCP package
+- OMGSkills source repository
 
 This is a public documentation and catalogue review, not a penetration test, source-code audit, sandbox evaluation, license opinion or independent security certification. The MCP service was assessed by its published documentation and catalogue behavior; no third-party skill was executed.
