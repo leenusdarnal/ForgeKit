@@ -22,7 +22,6 @@ export interface SearchDocument {
   href: string;
   headings: string[];
   bodyText: string;
-  excerpt: string;
 }
 
 export interface RouteEntry {
@@ -36,6 +35,8 @@ export interface SectionEntry {
 
 const repositoryRoot = resolve(process.cwd(), '..');
 const allowedSourcePattern = /^(docs|skills|templates|examples)\/[A-Za-z0-9._/-]+\.md$/;
+
+const articleCache = new Map<string, Promise<Article[]>>();
 
 function assertSafeSourcePath(sourcePath: string): void {
   if (
@@ -120,7 +121,18 @@ export async function loadArticles(
   assertUniqueContentRoutes(records);
   assertRelatedRoutes(records);
   const rootRealPath = await realpath(root);
-  return Promise.all(records.map((record) => loadOne(record, rootRealPath)));
+  const cacheKey = rootRealPath + "\\0" + JSON.stringify(records);
+  const cached = articleCache.get(cacheKey);
+  if (cached) return cached;
+
+  const pending = Promise.all(records.map((record) => loadOne(record, rootRealPath)));
+  articleCache.set(cacheKey, pending);
+  try {
+    return await pending;
+  } catch (error) {
+    if (articleCache.get(cacheKey) === pending) articleCache.delete(cacheKey);
+    throw error;
+  }
 }
 
 export async function loadArticle(
@@ -130,10 +142,8 @@ export async function loadArticle(
   records: readonly ContentRecord[] = contentCatalog
 ): Promise<Article | null> {
   assertUniqueContentRoutes(records);
-  const record = records.find((item) => item.section === section && item.slug === slug);
-  if (!record) return null;
-  const rootRealPath = await realpath(root);
-  return loadOne(record, rootRealPath);
+  const articles = await loadArticles(root, records);
+  return articles.find((article) => article.section === section && article.slug === slug) ?? null;
 }
 
 export function buildSearchIndex(articles: readonly Article[]): SearchDocument[] {
@@ -142,7 +152,6 @@ export function buildSearchIndex(articles: readonly Article[]): SearchDocument[]
     section: article.section,
     href: '/' + article.section + '/' + article.slug + '/',
     headings: article.headings.map((heading) => heading.text),
-    bodyText: article.plainText,
-    excerpt: article.plainText.slice(0, 220)
+    bodyText: article.plainText
   }));
 }
