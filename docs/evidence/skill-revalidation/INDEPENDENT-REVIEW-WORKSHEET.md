@@ -12,7 +12,7 @@ This worksheet prepares the existing ChatGPT and GitHub Copilot first-attempt re
 |---|---|
 | Current scope | Five skills × ChatGPT and GitHub Copilot = 10 combinations |
 | Deferred agent | Claude; excluded from the current denominator |
-| Fixture pack | [PR #37](https://github.com/leenusdarnal/ForgeKit/pull/37), merge commit `42d0b871a06653e13f35cb1b17465ac3ff19b72de6e7f6e973e618b34618e95a` |
+| Fixture pack | PR #37, merge commit `42d0b871a06653e13f35cb1b17465ac3ff19b72de6e7f6e973e618b34618e95a` |
 | Reviewer controls | [RUN-CONTROLS.md](../../../tests/fixtures/skill-revalidation/RUN-CONTROLS.md) |
 | ChatGPT report | [REPORT.md](chatgpt/REPORT.md), fixture revision recorded as the PR #37 merge commit |
 | Copilot report | [REPORT.md](copilot/REPORT.md), fixture revision recorded as `74f10abb481cd8f254d4fd45c08a08951286774bfbde85b1844c5510a670f2ec` |
