@@ -47,7 +47,7 @@ A successful validation run on `main` automatically publishes the documentation 
 ## Repository map
 
 - `AGENTS.md` — instructions for contributors and coding agents working on ForgeKit.
-- `docs/` — canonical engineering guidance, reference catalogue and dated evidence archive.
+- `docs/` — canonical engineering guidance and dated evidence archive.
 - `skills/` — five canonical reusable agent workflows.
 - `templates/` and `examples/` — adaptable project artefacts and a worked lifecycle.
 - `scripts/` and `tests/` — repository validation and regression coverage.
