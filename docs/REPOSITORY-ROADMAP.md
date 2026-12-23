@@ -34,7 +34,7 @@ These are maintained capabilities, not a commitment to add more documents or int
 
 - [ ] Keep repository validation, skill metadata/mirror parity, site checks and accessibility tests passing on every relevant change.
 - [x] Protect the exact repository-validation and documentation-site check names with regression-tested repository validation.
-- [x] Retire the external source catalogue and both live URL-audit workflows; keep historical assessment records as evidence, not current recommendations.
+- [x] Retire the external source catalogue and both live URL-audit workflows; remove redundant vendor/source research ledgers after internalizing reusable engineering methods into core guidance.
 - [x] Require both `Validate repository structure, skills and tests` and `Build and test documentation site` in the active `Protect main branch` ruleset.
 - [ ] Review project-specific third-party inputs only when a real adoption decision arises; do not maintain a general-purpose resource directory.
 - [ ] Keep dependency and workflow updates focused, reviewed and compatible with supported runtimes.
