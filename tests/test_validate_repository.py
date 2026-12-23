@@ -529,7 +529,7 @@ class AgentSkillMirrorTests(unittest.TestCase):
             canonical = self.root / "skills" / skill_name / "SKILL.md"
             canonical.parent.mkdir(parents=True, exist_ok=True)
             canonical.write_text(
-                f"---\nname: {skill_name}\ndescription: Canonical skill.\n---\n",
+                f"---\\nname: {skill_name}\\ndescription: Canonical skill.\\n---\\n",
                 encoding="utf-8",
             )
             for location in (".agents/skills", ".github/skills"):
@@ -545,7 +545,7 @@ class AgentSkillMirrorTests(unittest.TestCase):
 
     def test_rejects_stale_native_skill_mirror(self) -> None:
         mirror = self.root / ".agents/skills" / sorted(REQUIRED_SKILLS)[0] / "SKILL.md"
-        mirror.write_text(mirror.read_text(encoding="utf-8") + "# stale\n", encoding="utf-8")
+        mirror.write_text(mirror.read_text(encoding="utf-8") + "# stale\\n", encoding="utf-8")
         with self.assertRaisesRegex(ValidationError, "out of sync"):
             validate_agent_skill_mirrors(self.root)
 
