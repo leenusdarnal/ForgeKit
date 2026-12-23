@@ -21,7 +21,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 1 — GuitarLab
 
-- Repository: 
+- Repository: owner-managed project; source URL intentionally omitted.
 - Product: local-first guitar learning and practice application with curriculum, learner progress, practice planning and interactive music tools.
 - Documented stack: SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4, Cloudflare Workers/D1, Drizzle, Zod, Vitest and Playwright.
 - Evidence reviewed: README, package scripts/dependencies, CI workflow, product/engineering quality tracker and exact-HEAD Actions run.
@@ -40,7 +40,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 2 — Sikkim Gazette Research Desk
 
-- Repository: 
+- Repository: owner-managed project; source URL intentionally omitted.
 - Product: SvelteKit research interface for discovering Sikkim Government Gazette records.
 - Documented stack: SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4, Vercel, Neon PostgreSQL and Drizzle.
 - Evidence reviewed: README, package scripts/dependencies, CI workflow, operations runbook reference and exact-HEAD Actions run.
@@ -59,7 +59,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 3 — PDF Utils
 
-- Repository: 
+- Repository: owner-managed project; source URL intentionally omitted.
 - Product: privacy-first browser PDF toolkit.
 - Documented stack: SvelteKit, TypeScript, Vite, Vitest and Playwright; static GitHub Pages deployment.
 - Evidence reviewed: README, package scripts/dependencies, CI/deployment workflow inventory and exact-HEAD CI plus deployment runs.
@@ -79,7 +79,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 4 — StillLex
 
-- Repository: 
+- Repository: owner-managed project; source URL intentionally omitted.
 - Product: private-team legal and regulatory knowledge repository for Sikkim liquor-regulatory material.
 - Documented stack: SvelteKit 3, Svelte 5, TypeScript, Vite, Tailwind CSS 4, Cloudflare Workers and D1/SQLite FTS5.
 - Evidence reviewed: README, package scripts/dependencies, CI workflow and exact-HEAD Actions run.
@@ -99,7 +99,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 5 — WatchMovie
 
-- Repository: 
+- Repository: owner-managed project; source URL intentionally omitted.
 - Product status: documentation and architecture stage; no implemented application was evidenced in the inspected repository snapshot.
 - Evidence reviewed: README, architecture, implementation roadmap, documentation-validation workflow and exact-HEAD Actions run.
 
