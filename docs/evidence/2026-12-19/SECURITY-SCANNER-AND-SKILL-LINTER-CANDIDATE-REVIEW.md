@@ -16,17 +16,17 @@ This review is not a security certification or a recommendation to trust any too
 
 | Candidate | Actual role | Licence / runtime | Source-level strengths | Material limitations |
 |---|---|---|---|---|
-| [Razin](https://github.com/theinfosecguy/razin) | Static scanner for `SKILL.md` agent skills | MIT; Python >=3.12; runtime dependencies declared as PyYAML and Rich | Deterministic local reports; does not execute scanned skills; 34 documented rule IDs across document/MCP and whole-package analysis; supports JSON, CSV and SARIF, severity/priority gates and coverage reporting | Static analysis cannot establish runtime behaviour; gate thresholds and rule overrides need calibration; the optional sandbox-artifact workflow is simulation-only, not an actual sandbox; repository README release note was stale at review time |
-| [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) | Broad security scanner for agent skills and plugins | Apache-2.0; Python >=3.12,<3.16; substantial Python dependency graph including YARA, Tree-sitter, LangGraph/LangChain, provider SDKs and AWS SDK | Wide documented pattern coverage; AST/YARA and static checks; resource bounds; JSON/Markdown/SARIF; non-root Docker image and read-only scan-mount guidance | Optional LLM mode sends eligible file contents to a configured provider; even static scans can send dependency names/versions to OSV.dev unless an offline snapshot is configured; native YARA wheel availability is narrower than the declared interpreter range; latest PyPI release had no provenance at review time |
-| [agents-md-kit](https://github.com/reaatech/agents-md-kit) | AGENTS.md/SKILL.md parser, validator, linter and scaffolder | MIT packages; Node >=22; pnpm monorepo | Separate parser, validator and linter packages; 18 documented lint rules; console/JSON/HTML/Markdown reports; CI-friendly exit codes | Several rules encode one particular agent/MCP template (required MCP tools, confidence threshold, observability and PII wording); these may not fit ForgeKit's skill contract; root package is private; use only individually published packages and exact versions if evaluated |
-| [SkillClash](https://github.com/iamtatenda/skillclash) | Static `SKILL.md` analyzer: security patterns, routing collisions, token estimates and a five-host metadata/directory matrix | MIT; repository package manifest v0.1.0; Node >=20; no declared runtime dependencies | Local CLI; JSON/SARIF; fixture tests; reads skill files rather than executing them | Security checks are regex/frontmatter heuristics, not semantic or runtime analysis; README overstates BM25 use (collision path is TF-IDF/cosine); token budget uses characters/4 and `includeBody:false` still includes body in totals; compatibility checks are static only; composite Action interpolates inputs into shell scripts and needs dedicated review; npm publication/provenance not confirmed |
-| [Awesome Security Skills](https://github.com/Eyadkelleh/awesome-skills-security) | Collection of seven security-testing skills and reference payloads | No repository-level `LICENSE` file was found at the expected path during this review; contains SecLists-derived and other third-party content | Useful as a discovery pointer for authorized security education and controlled testing | Not a scanner or quality gate; includes payloads, password lists and web-shell material; per-file provenance and reuse rights are not established. Do not import into ForgeKit. |
+| Razin | Static scanner for `SKILL.md` agent skills | MIT; Python >=3.12; runtime dependencies declared as PyYAML and Rich | Deterministic local reports; does not execute scanned skills; 34 documented rule IDs across document/MCP and whole-package analysis; supports JSON, CSV and SARIF, severity/priority gates and coverage reporting | Static analysis cannot establish runtime behaviour; gate thresholds and rule overrides need calibration; the optional sandbox-artifact workflow is simulation-only, not an actual sandbox; repository README release note was stale at review time |
+| NVIDIA SkillSpector | Broad security scanner for agent skills and plugins | Apache-2.0; Python >=3.12,<3.16; substantial Python dependency graph including YARA, Tree-sitter, LangGraph/LangChain, provider SDKs and AWS SDK | Wide documented pattern coverage; AST/YARA and static checks; resource bounds; JSON/Markdown/SARIF; non-root Docker image and read-only scan-mount guidance | Optional LLM mode sends eligible file contents to a configured provider; even static scans can send dependency names/versions to OSV.dev unless an offline snapshot is configured; native YARA wheel availability is narrower than the declared interpreter range; latest PyPI release had no provenance at review time |
+| agents-md-kit | AGENTS.md/SKILL.md parser, validator, linter and scaffolder | MIT packages; Node >=22; pnpm monorepo | Separate parser, validator and linter packages; 18 documented lint rules; console/JSON/HTML/Markdown reports; CI-friendly exit codes | Several rules encode one particular agent/MCP template (required MCP tools, confidence threshold, observability and PII wording); these may not fit ForgeKit's skill contract; root package is private; use only individually published packages and exact versions if evaluated |
+| SkillClash | Static `SKILL.md` analyzer: security patterns, routing collisions, token estimates and a five-host metadata/directory matrix | MIT; repository package manifest v0.1.0; Node >=20; no declared runtime dependencies | Local CLI; JSON/SARIF; fixture tests; reads skill files rather than executing them | Security checks are regex/frontmatter heuristics, not semantic or runtime analysis; README overstates BM25 use (collision path is TF-IDF/cosine); token budget uses characters/4 and `includeBody:false` still includes body in totals; compatibility checks are static only; composite Action interpolates inputs into shell scripts and needs dedicated review; npm publication/provenance not confirmed |
+| Awesome Security Skills | Collection of seven security-testing skills and reference payloads | No repository-level `LICENSE` file was found at the expected path during this review; contains SecLists-derived and other third-party content | Useful as a discovery pointer for authorized security education and controlled testing | Not a scanner or quality gate; includes payloads, password lists and web-shell material; per-file provenance and reuse rights are not established. Do not import into ForgeKit. |
 
 ## 2. Razin — first candidate for fixture testing
 
 The repository's current `pyproject.toml` declares version **1.6.0**, Python **>=3.12**, and only two runtime dependencies: `PyYAML>=6.0.2` and `rich>=13.7.1`. Its root `LICENSE` is MIT.
 
-The official [PyPI release history](https://pypi.org/project/razin/) records version 1.6.0 as published on 11 November 2026. PyPI reports provenance for both release files and lists the source archive SHA-256 as:
+The official PyPI release history records version 1.6.0 as published on 11 November 2026. PyPI reports provenance for both release files and lists the source archive SHA-256 as:
 
 `d19b1568ca623cf6cd7fd02982edc988f82f62aea7ec689574a8c45bc0e48b1c`
 
@@ -34,9 +34,9 @@ The repository README still says PyPI provides 1.5.0 and describes 1.6.0 as not 
 
 The current detector documentation describes 34 public rule IDs: 24 document/MCP rules and 10 whole-package analysis rules. It separates malicious evidence, review-required signals, capability-only findings and incomplete analysis. Coverage is reported independently from severity; an incomplete scan must not be interpreted as a clean scan.
 
-Razin's [CI guidance](https://theinfosecguy.github.io/razin/ci-and-exit-codes/) supports `--fail-on` and `--fail-on-score`. Its `audit` profile is non-blocking even when fail flags are supplied. Rule-disable and rule-override configuration can alter gate behavior, so any future policy must record the exact configuration used.
+Razin's CI guidance supports `--fail-on` and `--fail-on-score`. Its `audit` profile is non-blocking even when fail flags are supplied. Rule-disable and rule-override configuration can alter gate behavior, so any future policy must record the exact configuration used.
 
-**Important sandbox correction:** the [sandbox-verification documentation](https://theinfosecguy.github.io/razin/sandbox-verification/) explicitly states that v1 is simulation-only. It does not start a process, container, VM, shell or network connection and provides no runtime isolation or dynamic evidence. ForgeKit must not describe this feature as sandbox execution.
+**Important sandbox correction:** the sandbox-verification documentation explicitly states that v1 is simulation-only. It does not start a process, container, VM, shell or network connection and provides no runtime isolation or dynamic evidence. ForgeKit must not describe this feature as sandbox execution.
 
 **Disposition:** use Razin 1.6.0 as the first candidate in a non-blocking, isolated fixture benchmark. Do not add it to required CI until benchmark results are independently reviewed.
 
@@ -48,7 +48,7 @@ The package has a larger runtime dependency surface than Razin: YARA and Tree-si
 
 The project documents 71 vulnerability patterns across 17 categories in its README/PyPI metadata, while NVIDIA's hosted scanning guide describes 68 patterns. This documentation discrepancy should be resolved against a pinned release before relying on a claimed pattern count.
 
-The [trust model and data-egress notes](https://github.com/NVIDIA/SkillSpector#trust-model-and-data-egress) are material:
+The trust model and data-egress notes are material:
 
 - Scanned skills are not executed; analysis is static, with optional LLM evaluation.
 - LLM analysis is enabled by default in the documented standard flow and sends analyzer-eligible file contents to the configured provider. Use the documented static-only mode (`--no-llm`) to avoid sending file contents to a model.
@@ -74,7 +74,7 @@ The npm package README also carries a “Pre-1.0 — APIs may change” warning 
 
 ## 5. SkillClash — additional lightweight candidate
 
-The exact [iamtatenda/skillclash](https://github.com/iamtatenda/skillclash) repository is now confirmed. Its GitHub `package.json` declares `@iamtatenda/skillclash` version **0.1.0**, Node >=20 and no runtime dependencies, under MIT. The README advertises a local CLI for routing collisions, token budgets, security-pattern checks and a static compatibility matrix for five hosts. No npm registry publication or provenance was independently verified; do not rely on the README's `npx` command until the package identity and immutable artifact are confirmed.
+The exact iamtatenda/skillclash repository is now confirmed. Its GitHub `package.json` declares `@iamtatenda/skillclash` version **0.1.0**, Node >=20 and no runtime dependencies, under MIT. The README advertises a local CLI for routing collisions, token budgets, security-pattern checks and a static compatibility matrix for five hosts. No npm registry publication or provenance was independently verified; do not rely on the README's `npx` command until the package identity and immutable artifact are confirmed.
 
 The source review found the following implementation details that should be part of any benchmark:
 
@@ -124,11 +124,11 @@ For document linting, run the same ForgeKit-owned `SKILL.md` and `AGENTS.md` sam
 
 ## 9. Sources
 
-- [Razin repository](https://github.com/theinfosecguy/razin), [MIT licence](https://github.com/theinfosecguy/razin/blob/main/LICENSE), [PyPI 1.6.0](https://pypi.org/project/razin/1.6.0/), [detectors](https://theinfosecguy.github.io/razin/detectors), [CI gates](https://theinfosecguy.github.io/razin/ci-and-exit-codes), [sandbox verification](https://theinfosecguy.github.io/razin/sandbox-verification).
-- [NVIDIA SkillSpector repository](https://github.com/NVIDIA/SkillSpector), [Apache-2.0 licence](https://github.com/NVIDIA/SkillSpector/blob/main/LICENSE), [PyPI 2.14.0](https://pypi.org/project/skillspector/2.14.0/), [NVIDIA scanning guide](https://docs.nvidia.com/skills/scanning-agent-skills).
-- [agents-md-kit repository](https://github.com/reaatech/agents-md-kit), [MIT licence](https://github.com/reaatech/agents-md-kit/blob/main/LICENSE), [lint rules](https://github.com/reaatech/agents-md-kit/blob/main/docs/LINT_RULES.md), [npm linter package](https://www.npmjs.com/package/@reaatech/agents-markdown-linter).
-- [SkillClash repository](https://github.com/iamtatenda/skillclash), [package manifest](https://github.com/iamtatenda/skillclash/blob/main/package.json), [security detector](https://github.com/iamtatenda/skillclash/blob/main/src/detect/security.js), [similarity implementation](https://github.com/iamtatenda/skillclash/blob/main/src/utils/similarity.js), [token estimate](https://github.com/iamtatenda/skillclash/blob/main/src/utils/tokens.js), [composite Action](https://github.com/iamtatenda/skillclash/blob/main/action.yml).
-- [Awesome Security Skills repository](https://github.com/Eyadkelleh/awesome-skills-security) and its [SecLists source](https://github.com/danielmiessler/SecLists).
+- Razin repository, MIT licence, PyPI 1.6.0, detectors, CI gates, sandbox verification.
+- NVIDIA SkillSpector repository, Apache-2.0 licence, PyPI 2.14.0, NVIDIA scanning guide.
+- agents-md-kit repository, MIT licence, lint rules, npm linter package.
+- SkillClash repository, package manifest, security detector, similarity implementation, token estimate, composite Action.
+- Awesome Security Skills repository and its SecLists source.
 
 ---
 
