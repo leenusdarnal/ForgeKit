@@ -54,7 +54,7 @@ describe('site discovery documents', () => {
     const llms = buildLlmsTxt(articles, '/ForgeKit');
     expect(llms).toContain('# ForgeKit');
     expect(llms).toContain('technology-neutral');
-    expect(llms).toContain('https://github.com/leenusdarnal/ForgeKit');
+    expect(llms).not.toContain('github.com');
     expect(llms).toContain('- [ForgeKit Product Charter](https://leenusdarnal.github.io/ForgeKit/guides/product-charter/)');
     expect(llms).not.toContain('[guides: product-charter]');
   });
