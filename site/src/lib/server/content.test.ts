@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, readdir, rm, symlink, writeFile } from 'node:fs/promise
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { loadArticle, loadArticles } from './content';
+import { loadArticle, loadArticles, toArticlePage, toArticleSummary } from './content';
 import { contentCatalog, type ContentRecord } from '../content/catalog';
 
 const roots: string[] = [];
@@ -157,6 +157,29 @@ describe('canonical repository catalogue', () => {
 
     expect(articles.length).toBeGreaterThan(0);
     expect(articles.some((article) => article.sourcePath === 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md')).toBe(true);
+  });
+
+  it('reuses the canonical rendered catalogue across route loads', async () => {
+    const first = await loadArticles();
+    const second = await loadArticles();
+
+    expect(second).toBe(first);
+    expect(await loadArticle(first[0].section, first[0].slug)).toBe(first[0]);
+  });
+
+  it('creates compact collection and detail payloads', async () => {
+    const article = (await loadArticles()).find((item) => item.section === 'guides');
+    expect(article).toBeDefined();
+    if (!article) throw new Error('Expected at least one guide');
+
+    const summary = toArticleSummary(article);
+    expect(summary).not.toHaveProperty('html');
+    expect(summary).not.toHaveProperty('plainText');
+    expect(summary).not.toHaveProperty('markdown');
+
+    const page = toArticlePage(article);
+    expect(page).not.toHaveProperty('plainText');
+    expect(page).not.toHaveProperty('markdown');
   });
 
   it('maps every public Markdown source exactly once and declares internal exclusions', async () => {
