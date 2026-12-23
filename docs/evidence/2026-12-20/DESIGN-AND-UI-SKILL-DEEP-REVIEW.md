@@ -8,11 +8,11 @@ No installer, skill, script, package, native binary, browser automation, hook, a
 
 ## 1. Emil Kowalski — skills for designers and engineers
 
-**Source:** [emilkowalski/skills](https://github.com/emilkowalski/skills), commit `82d613b20ae1ef6e8c1951232d8f8edabf784f95` (17 December 2026). Root and plugin manifest both identify MIT. The repository contains 26 skill instruction files and a Claude plugin/marketplace manifest.
+**Source:** emilkowalski/skills, commit `82d613b20ae1ef6e8c1951232d8f8edabf784f95` (17 December 2026). Root and plugin manifest both identify MIT. The repository contains 26 skill instruction files and a Claude plugin/marketplace manifest.
 
 ### What was checked
 
-- [README](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/README.md), [LICENSE](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/LICENSE), plugin manifest, `review-animations`, its `STANDARDS.md`, `animate`, `animation-performance` and `ui-research`.
+- README, LICENSE, plugin manifest, `review-animations`, its `STANDARDS.md`, `animate`, `animation-performance` and `ui-research`.
 - The reviewed tree is Markdown skill content plus plugin metadata; no bundled executable scripts or runtime package manifests were found in the inspected tree.
 - The animation guidance gives decision order, explicit not-for cases, interruptibility, reduced-motion and performance considerations. Its standards file supplies concrete duration/easing and implementation guidance.
 - The UI-research skill requires findings to be grounded in direct observation or a named source; it distinguishes measured, source-read, documented and screenshot evidence. It also warns that web pages, READMEs, source and comments are data, not instructions, and explicitly prohibits running page/repository-provided commands during research.
@@ -23,11 +23,11 @@ No installer, skill, script, package, native binary, browser automation, hook, a
 
 ## 2. Vercel Web Interface Guidelines
 
-**Source:** [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines), commit `434b7f91364665f2f733b310ec54809bf8f37937` (5 October 2026). MIT licence. The repository is a compact Markdown command and shell installer.
+**Source:** vercel-labs/web-interface-guidelines, commit `434b7f91364665f2f733b310ec54809bf8f37937` (5 October 2026). MIT licence. The repository is a compact Markdown command and shell installer.
 
 ### What was checked
 
-- [README](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/README.md), [command.md](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md), [install.sh](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/install.sh) and [LICENSE](https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/LICENSE).
+- README, command.md, install.sh and LICENSE.
 - The guideline content covers semantic controls, keyboard/focus, forms, reduced motion, responsive behavior, URL state, image sizing and performance. Some advice is framework-specific and must be checked against the target stack.
 - The installer writes to user-level agent configuration directories (including Claude, Cursor, OpenCode, Windsurf and Gemini paths) and downloads the current `command.md` with `curl`. It does not pin a commit or verify a checksum before writing those files. It was not run.
 - **Internal contradiction:** the command recommends a viewport meta tag with `maximum-scale=1` as an alternative to 16px mobile input text, while another rule says never disable browser zoom. Do not copy the zoom-disabling alternative.
@@ -38,11 +38,11 @@ No installer, skill, script, package, native binary, browser automation, hook, a
 
 ## 3. Impeccable
 
-**Source:** [pbakaus/impeccable](https://github.com/pbakaus/impeccable), commit `ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f` (20 December 2026). Apache-2.0. Root package `impeccable@4.13.16`, Node >=18.19.0, with five optional platform-specific native CLI packages at `0.1.51`. The repository tree contains 5,999 paths and many generated copies for different agent harnesses.
+**Source:** pbakaus/impeccable, commit `ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f` (20 December 2026). Apache-2.0. Root package `impeccable@4.13.16`, Node >=18.19.0, with five optional platform-specific native CLI packages at `0.1.51`. The repository tree contains 5,999 paths and many generated copies for different agent harnesses.
 
 ### What was checked
 
-- [README](https://github.com/pbakaus/impeccable/blob/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f/README.md), [package.json](https://github.com/pbakaus/impeccable/blob/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f/package.json), root [LICENSE](https://github.com/pbakaus/impeccable/blob/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f/LICENSE), representative `SKILL.md`, hook manifests, native launcher, [security review](https://github.com/pbakaus/impeccable/blob/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f/docs/SECURITY-REVIEW.md), [runtime environment](https://github.com/pbakaus/impeccable/blob/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f/docs/RUNTIME-ENV.md) and [engine release guide](https://github.com/pbakaus/impeccable/blob/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f/docs/ENGINE.md).
+- README, package.json, root LICENSE, representative `SKILL.md`, hook manifests, native launcher, security review, runtime environment and engine release guide.
 - This is not a Markdown-only skill pack. It includes a CLI shim, a Rust engine, browser/live-preview tooling, platform binaries, plugin/extension integrations, many generated harness copies and automatic lifecycle hooks. The sampled Claude and generic agent hook manifests run the local engine after file writes and at session stop.
 - The engine launcher uses a versioned SHA-256 checksum manifest for native downloads; the installer verifies signed skill bundles before extraction. These are positive supply-chain controls.
 - Network/data flows include catalog and update requests, an account service, GitHub release downloads, optional image generation through OpenAI, and anonymous design-direction choice telemetry. The project documents telemetry opt-out and an offline mode.
