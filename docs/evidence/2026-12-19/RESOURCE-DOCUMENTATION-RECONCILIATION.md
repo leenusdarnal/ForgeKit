@@ -3,9 +3,9 @@
 > **Historical snapshot (19 December 2026).** This report records the 146-source state at the time of PR #111. Later source reviews expanded the active catalogue to 153 URLs. Use the [current source assessment](RESOURCE-SOURCE-ASSESSMENT.md) and [reference catalogue](../../REFERENCE-SOURCES.md) for today's totals.
 
 **Date:** 19 December 2026  
-**Repository:** [ForgeKit](https://github.com/leenusdarnal/ForgeKit)  
+**Repository:** ForgeKit  
 **Working branch:** `docs/complete-source-assessment-register-2026-12-19`  
-**Related pull request:** [#111](https://github.com/leenusdarnal/ForgeKit/pull/111)
+**Related pull request:** #111
 
 ## Final catalogue rule
 
@@ -24,7 +24,7 @@ An active resource URL must be directly accessible to an unauthenticated HTTP GE
 | URLs excluded from active catalogue against original 596-URL inventory | 450 |
 | Duplicate/alias groups consolidated | 3 |
 
-The active catalogue now has 146 URLs. All 146 rows in the source register have `live_link_status=reachable` and a recorded 2xx HTTP status. The final automated rerun confirmed 146/146 successful responses with zero exceptions: [Resource link audit run](https://github.com/leenusdarnal/ForgeKit/actions/runs/50515538359). The source register and pruning manifests retain all original URL spellings and source IDs for auditability.
+The active catalogue now has 146 URLs. All 146 rows in the source register have `live_link_status=reachable` and a recorded 2xx HTTP status. The final automated rerun confirmed 146/146 successful responses with zero exceptions: Resource link audit run. The source register and pruning manifests retain all original URL spellings and source IDs for auditability.
 
 ## Nine URLs removed from the active catalogue
 
