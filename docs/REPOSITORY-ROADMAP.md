@@ -83,7 +83,6 @@ Reject or defer proposals whose only benefit is adding another resource list, re
 ## Evidence and status
 
 - [Evidence archive](evidence/README.md) — dated audits, source reviews, experiments and verification reports.
-- [Reference catalogue](REFERENCE-SOURCES.md) — current curated sources; the archive preserves row-level decisions and historical snapshots.
 - [Changelog](../CHANGELOG.md) — user-visible product changes.
 - [Release policy](RELEASE-POLICY.md) — versioning and release-readiness requirements.
 
