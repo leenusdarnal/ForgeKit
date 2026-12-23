@@ -449,7 +449,7 @@ def validate_no_external_markdown_links(root: Path = ROOT) -> int:
                 if source.is_file() and source.suffix.lower() in {".md", ".csv", ".txt"}
             )
 
-    external_url_pattern = re.compile(r"(?i)https?://|www\\.")
+    external_url_pattern = re.compile(r"(?i)https?://|www\.")
     checked = 0
     for source in sorted(set(sources)):
         content = source.read_text(encoding="utf-8")
