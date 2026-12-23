@@ -1,5 +1,5 @@
 import { realpath, readFile } from 'node:fs/promises';
-import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { isAbsolute, relative, resolve, sep } from 'node:path';
 import {
   assertUniqueContentRoutes,
   contentCatalog,
