@@ -58,15 +58,6 @@ REQUIRED_FILES = [
     "docs/SECURITY-AND-SUPPLY-CHAIN.md",
     "docs/MCP-CONNECTIONS.md",
     "docs/REFERENCE-SOURCES.md",
-    "docs/evidence/2026-12-16/REFERENCE-SOURCES-ARCHIVE-2026-12-16.md",
-    "docs/evidence/2026-12-16/OMGSKILLS-DISCOVERY-REVIEW.md",
-    "docs/evidence/2026-12-14/STANDARDS-RESOURCE-REVIEW.md",
-    "docs/evidence/2026-12-14/SECURITY-RESOURCE-REVIEW.md",
-    "docs/evidence/2026-12-14/AGENT-RESOURCE-REVIEW.md",
-    "docs/evidence/2026-12-14/MCP-RESOURCE-REVIEW.md",
-    "docs/evidence/2026-12-14/DESIGN-RESOURCE-REVIEW.md",
-    "docs/evidence/2026-12-19/ANIMATION-TOOLING-REVIEW.md",
-    "docs/evidence/2026-12-19/ANIMATION-REPOSITORY-REVIEW.md",
     "docs/REPOSITORY-ROADMAP.md",
     "docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md",
     "docs/MAINTENANCE-AND-RETIREMENT.md",
@@ -432,35 +423,30 @@ def validate_internal_markdown_links(root: Path = ROOT) -> int:
 
 
 def validate_no_external_markdown_links(root: Path = ROOT) -> int:
-    """Keep maintained ForgeKit guidance self-contained.
-
-    Dated evidence and internal implementation plans are excluded deliberately:
-    historical source URLs are provenance, not current recommendations.
-    """
+    """Reject outbound links in every Markdown file, including dated evidence and tests."""
     root = root.resolve()
-    sources = list(root.glob("*.md"))
-    for directory in ("docs", "skills", "templates", "examples"):
-        folder = root / directory
-        if not folder.is_dir():
-            continue
-        for source in folder.rglob("*.md"):
-            relative = source.relative_to(root)
-            if relative.parts[:2] in {
-                ("docs", "evidence"),
-                ("docs", "superpowers"),
-            }:
-                continue
-            sources.append(source)
-
     checked = 0
-    for source in sorted(set(sources)):
-        for raw_target in _markdown_destinations(source.read_text(encoding="utf-8")):
+    external_schemes = {"http", "https", "mailto", "tel", "ftp", "data"}
+
+    for source in sorted(root.rglob("*.md")):
+        if any(part in {".git", "node_modules", ".venv", "build"} for part in source.parts):
+            continue
+        content = source.read_text(encoding="utf-8")
+        for raw_target in _markdown_destinations(content):
             parsed = urlsplit(raw_target.strip("<>"))
-            if parsed.scheme.lower() in {"http", "https"} or parsed.netloc:
+            if parsed.scheme.lower() in external_schemes or parsed.netloc:
                 raise ValidationError(
-                    "external HTTP(S) link in maintained guidance: "
+                    "external Markdown destination: "
                     f"{source.relative_to(root)} -> {raw_target}"
                 )
+
+        visible_text = "\\n".join(_without_code(content.splitlines()))
+        bare_url = re.search(r"(?i)\\b(?:https?|ftp)://[^\\s)>]+", visible_text)
+        if bare_url:
+            raise ValidationError(
+                "bare external URL in Markdown: "
+                f"{source.relative_to(root)} -> {bare_url.group(0)}"
+            )
         checked += 1
     return checked
 
