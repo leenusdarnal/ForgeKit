@@ -27,7 +27,7 @@ This is a source-level due-diligence pass, not a source-code audit, reproducible
 
 ### 1. NVIDIA SkillSpector — pilot candidate, with a current test blocker
 
-- Source: https://github.com/NVIDIA/SkillSpector
+- Source: 
 - Repository metadata: Apache-2.0; not archived; default branch `main`; pushed 18 December 2026.
 - Latest published release observed: `v2.14.0`, published 15 December 2026.
 - Root README documents scanning repositories, URLs, ZIPs, directories and individual files; Python 3.12/3.13 is recommended for installation due to prebuilt YARA wheels. It includes baseline/false-positive suppression, multiple formats and a documented SECURITY.md reporting route.
@@ -38,7 +38,7 @@ This is a source-level due-diligence pass, not a source-code audit, reproducible
 
 ### 2. Razin — pilot candidate, narrower static-analysis alternative
 
-- Source: https://github.com/theinfosecguy/razin
+- Source: 
 - Repository metadata: MIT; not archived; default branch `main`; latest observed push 11 November 2026.
 - Latest GitHub tagged release endpoint observed: `v1.3.1`, published 18 February 2026. **Do not confuse this with the current package version:** the checked `main` branch `pyproject.toml` declares `1.6.0`, and the earlier PyPI provenance review records PyPI 1.6.0 published 11 November 2026. The README's install/version text is stale/inconsistent. Before a pilot, pin the PyPI 1.6.0 artifact and independently verify its provenance and SHA-256 against the existing [candidate review](SECURITY-SCANNER-AND-SKILL-LINTER-CANDIDATE-REVIEW.md).
 - README describes local static analysis of SKILL.md files without executing skill code, deterministic findings, JSON/CSV/SARIF output, configuration validation and optional sandbox-artifact workflows. It documents Python 3.12+, tests, lint and type-check commands, plus a SECURITY section.
@@ -48,7 +48,7 @@ This is a source-level due-diligence pass, not a source-code audit, reproducible
 
 ### 3. Ratchet — promising deterministic policy candidate, high-impact enforcement
 
-- Source: https://github.com/itsthecsguy/ratchet
+- Source: 
 - Repository metadata: MIT; not archived; default branch `main`; latest observed push 19 December 2026.
 - Latest published release observed: `v0.4.0` (release/build evidence observed 13 December 2026).
 - README describes validation of AGENTS.md, CLAUDE.md and SKILL.md rules, stale references, cross-file contradictions and enforcement around shell commands, file reads/writes and tool/MCP calls. It documents Linux, macOS and Windows builds, checksum verification and Cargo/Homebrew installation paths.
@@ -58,7 +58,7 @@ This is a source-level due-diligence pass, not a source-code audit, reproducible
 
 ### 4. Vercel Skills CLI — useful optional distribution workflow, not a security boundary
 
-- Source: https://github.com/vercel-labs/skills
+- Source: 
 - Repository metadata: MIT; not archived; default branch `main`; latest observed push 17 December 2026.
 - Latest published release observed: `v1.11.0`, published 14 December 2026.
 - README documents discovery, adding skills from Git repositories/URLs/local paths, selecting target agents, `skills-lock.json`, restoring pinned skills and syncing dependency-provided skills. It states Node.js >=22.20.
@@ -68,7 +68,7 @@ This is a source-level due-diligence pass, not a source-code audit, reproducible
 
 ### 5. Agent Skills specification — retain as a format reference
 
-- Source: https://github.com/agentskills/agentskills
+- Source: 
 - Repository metadata: Apache-2.0 for code; README states documentation is CC-BY-4.0; not archived; last observed push 4 November 2026.
 - README defines the folder-based SKILL.md format, required name/description metadata, optional scripts/references/assets and progressive disclosure. No latest GitHub release was returned by the checked endpoint.
 - Assessment: directly relevant to ForgeKit's agent-neutral skill guidance. A format specification does not prove every host implements every feature consistently.
@@ -76,14 +76,14 @@ This is a source-level due-diligence pass, not a source-code audit, reproducible
 
 ### 6. AGENTS.md convention — retain as a format reference
 
-- Source: https://github.com/agentsmd/agents.md
+- Source: 
 - Repository metadata: MIT; not archived; last observed push 10 September 2026. No latest GitHub release was returned by the checked endpoint.
 - Assessment: relevant to repository-level agent instruction files. Treat the format as a convention and verify host-specific discovery, precedence and loading behaviour rather than claiming universal runtime support.
 - Decision: **retain as a reference; no dependency or installation**.
 
 ### 7. obra/superpowers — optional methodology example, not core dependency
 
-- Source: https://github.com/obra/superpowers
+- Source: 
 - Repository metadata: MIT; not archived; last observed push 18 December 2026.
 - Latest published release observed: `v7.1.0`, published 12 December 2026.
 - README describes an agentic development methodology with composable skills, design approval, planning, TDD and code review, and gives separate installation paths for multiple agent harnesses.
@@ -92,7 +92,7 @@ This is a source-level due-diligence pass, not a source-code audit, reproducible
 
 ### 8. reaatech/agents-md-kit — useful but low-priority alternative
 
-- Source: https://github.com/reaatech/agents-md-kit
+- Source: 
 - Repository metadata: MIT; not archived; latest observed push 14 December 2026.
 - Latest published release endpoint returned `@reaatech/agents-markdown-scaffold@1.0.1`, published 7 June 2026. README describes Zod-based schema validation, 18 lint rules, scaffolding and examples. Tests and CI workflows are present; no root SECURITY.md was found at the checked path.
 - Assessment: overlaps with ForgeKit's existing repository validation and skill metadata checks. Small project footprint and independently versioned packages require additional package-level maturity and maintenance review.
@@ -100,7 +100,7 @@ This is a source-level due-diligence pass, not a source-code audit, reproducible
 
 ### 9. iamtatenda/skillclash — defer as immature/overlapping
 
-- Source: https://github.com/iamtatenda/skillclash
+- Source: 
 - Repository metadata: MIT; not archived; created December 2026; latest published release observed `v0.1.0` (4 December 2026).
 - README describes routing-collision, token-budget and security linting with a zero-dependency Node CLI; tests and CI workflows are present. No root SECURITY.md was found at the checked path.
 - Assessment: relevant problem area, but this is a very early project and overlaps with other candidates. No comparative accuracy or false-positive evidence was established.
