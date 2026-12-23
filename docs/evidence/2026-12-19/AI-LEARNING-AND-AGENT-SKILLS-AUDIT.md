@@ -19,11 +19,11 @@ The companion audit found 407 source entries, 406 distinct URLs, 329 hostnames a
 
 | Resource | Correct classification | ForgeKit relevance | Limitation |
 |---|---|---|---|
-| [Google AI learning](https://ai.google/learn-ai-skills/) | General AI learning and education | Background learning for users developing AI literacy | Not a repository of executable agent skills or a technical compatibility standard. |
-| [Microsoft AI skills resources](https://www.microsoft.com/en-us/corporate-responsibility/ai-skills-resources) | Workforce AI learning, responsible-AI and role-oriented resources | Learning pathways and responsible-AI awareness | Training resources are not agent instructions, skill packages or code-quality gates. |
-| [Jhey Tompkins](https://www.jhey.dev/) | Designer-engineer portfolio and web experiments | Visual inspiration and frontend interaction ideas | Individual demos are not reusable licensed components by default; inspect each source and licence before reuse. |
-| [GitHub AI Skills topic](https://github.com/topics/ai-skills) | Community discovery index | Find candidate repositories for later evaluation | Topic assignment is not curation, security review, maintenance evidence or licence approval. Counts are dynamic and should not be treated as a stable metric. |
-| [Google Skills](https://www.skills.google/) | Google learning platform with courses, labs and badges | Structured learning and hands-on training | Not a general-purpose open agent-skill directory. |
+| Google AI learning | General AI learning and education | Background learning for users developing AI literacy | Not a repository of executable agent skills or a technical compatibility standard. |
+| Microsoft AI skills resources | Workforce AI learning, responsible-AI and role-oriented resources | Learning pathways and responsible-AI awareness | Training resources are not agent instructions, skill packages or code-quality gates. |
+| Jhey Tompkins | Designer-engineer portfolio and web experiments | Visual inspiration and frontend interaction ideas | Individual demos are not reusable licensed components by default; inspect each source and licence before reuse. |
+| GitHub AI Skills topic | Community discovery index | Find candidate repositories for later evaluation | Topic assignment is not curation, security review, maintenance evidence or licence approval. Counts are dynamic and should not be treated as a stable metric. |
+| Google Skills | Google learning platform with courses, labs and badges | Structured learning and hands-on training | Not a general-purpose open agent-skill directory. |
 
 ## 2. Complete 50-repository list and candidate assessment
 
@@ -47,18 +47,18 @@ These are candidates for a separate evidence-based review, not adoption recommen
 
 | Candidate | Why it merits review | Important boundary |
 |---|---|---|
-| [product-on-purpose/pm-skills](https://github.com/product-on-purpose/pm-skills), [phuryn/pm-skills](https://github.com/phuryn/pm-skills), [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | Product discovery, strategy, PRD and requirements workflows. | Compare overlap, output quality and methodology; do not adopt duplicate skill sets wholesale. |
-| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) and [anthropics/skills](https://github.com/anthropics/skills) | Official Anthropic examples for knowledge work and skill authoring. | Vendor-authored reference material, not a neutral standard or OpenAI collection. Inspect licence and host-specific assumptions per item. |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [plugin87/ux-ui-agent-skills](https://github.com/plugin87/ux-ui-agent-skills), [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | UI/UX guidance, design systems, critique and interface-quality checks. | Treat counts and gate claims as upstream claims; test against known-good and deliberately flawed interfaces. |
-| [google-labs-code/design-md](https://github.com/google-labs-code/design-md) and [vercel-labs/web-design-guidelines](https://github.com/vercel-labs/web-design-guidelines) | Design specification conventions and frontend review guidance. | Check framework, host and vendor assumptions before calling the workflows portable. |
-| [obra/superpowers](https://github.com/obra/superpowers), [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), [garrytan/gstack](https://github.com/garrytan/gstack), [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) | Planning, engineering lifecycle, review and developer workflow candidates. | Compare against ForgeKit's existing lifecycle; inspect scripts, permissions, commands and overlap. |
-| [testmu-ai/vitest-skill](https://github.com/testmu-ai/vitest-skill), [testmu-ai/cypress-skill](https://github.com/testmu-ai/cypress-skill), [testmu-ai/flutter-testing-skill](https://github.com/testmu-ai/flutter-testing-skill) | Framework-specific testing assistance. | These are framework-specific, not universal testing skills; validate generated tests and failure detection. |
-| [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector), [theinfosecguy/razin](https://github.com/theinfosecguy/razin), [Eyadkelleh/awesome-skills-security](https://github.com/Eyadkelleh/awesome-skills-security) | Security-oriented skill scanning, static analysis and defensive testing references. | Treat scanners as best-effort; benchmark false positives/negatives and review code manually. |
-| [google/skills](https://github.com/google/skills), [cloudflare/agents-sdk](https://github.com/cloudflare/agents-sdk), [microsoft/skills](https://github.com/microsoft/skills), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Official platform-specific development guidance. | Vendor-specific by design; useful selectively, but not agent-neutral merely because a skill file is portable. |
-| [vercel-labs/skills](https://github.com/vercel-labs/skills), [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills), [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills), [appssemble/awesome-skill-md](https://github.com/appssemble/awesome-skill-md) | Discovery and distribution indexes/CLIs. | Aggregation does not verify safety, licence, uniqueness, quality or ongoing maintenance. |
-| [reaatech/agents-md-kit](https://github.com/reaatech/agents-md-kit), [iamtatenda/skillclash](https://github.com/iamtatenda/skillclash) | Metadata linting, scaffolding and skill-collision analysis. | Validate against fixtures; a clean lint result does not establish semantic correctness or runtime safety. |
+| product-on-purpose/pm-skills, phuryn/pm-skills, deanpeters/Product-Manager-Skills | Product discovery, strategy, PRD and requirements workflows. | Compare overlap, output quality and methodology; do not adopt duplicate skill sets wholesale. |
+| anthropics/knowledge-work-plugins and anthropics/skills | Official Anthropic examples for knowledge work and skill authoring. | Vendor-authored reference material, not a neutral standard or OpenAI collection. Inspect licence and host-specific assumptions per item. |
+| nextlevelbuilder/ui-ux-pro-max-skill, plugin87/ux-ui-agent-skills, pbakaus/impeccable | UI/UX guidance, design systems, critique and interface-quality checks. | Treat counts and gate claims as upstream claims; test against known-good and deliberately flawed interfaces. |
+| google-labs-code/design-md and vercel-labs/web-design-guidelines | Design specification conventions and frontend review guidance. | Check framework, host and vendor assumptions before calling the workflows portable. |
+| obra/superpowers, addyosmani/agent-skills, garrytan/gstack, softaworks/agent-toolkit | Planning, engineering lifecycle, review and developer workflow candidates. | Compare against ForgeKit's existing lifecycle; inspect scripts, permissions, commands and overlap. |
+| testmu-ai/vitest-skill, testmu-ai/cypress-skill, testmu-ai/flutter-testing-skill | Framework-specific testing assistance. | These are framework-specific, not universal testing skills; validate generated tests and failure detection. |
+| NVIDIA/SkillSpector, theinfosecguy/razin, Eyadkelleh/awesome-skills-security | Security-oriented skill scanning, static analysis and defensive testing references. | Treat scanners as best-effort; benchmark false positives/negatives and review code manually. |
+| google/skills, cloudflare/agents-sdk, microsoft/skills, vercel-labs/agent-skills | Official platform-specific development guidance. | Vendor-specific by design; useful selectively, but not agent-neutral merely because a skill file is portable. |
+| vercel-labs/skills, sickn33/agentic-awesome-skills, VoltAgent/claude-code-skills, heilcheng/awesome-agent-skills, appssemble/awesome-skill-md | Discovery and distribution indexes/CLIs. | Aggregation does not verify safety, licence, uniqueness, quality or ongoing maintenance. |
+| reaatech/agents-md-kit, iamtatenda/skillclash | Metadata linting, scaffolding and skill-collision analysis. | Validate against fixtures; a clean lint result does not establish semantic correctness or runtime safety. |
 
-The source collection also includes two bonus resources outside the 50-repository count: the [Agent Skills specification](https://agentskills.io) and [AgenticSkills directory](https://agenticskills.io). They are separately labelled in the source file and are not counted as entries 1–50.
+The source collection also includes two bonus resources outside the 50-repository count: the Agent Skills specification and AgenticSkills directory. They are separately labelled in the source file and are not counted as entries 1–50.
 
 **Correction to the earlier draft:** the source file contains canonical repository URLs. Earlier tentative substitutions such as `cisco-ai-defense/skill-scanner`, `Swival/skillscheck` and `luisalima/skills-lock` are not entries in the supplied 50-repository list. They must not be represented as replacements for the owner's numbered entries. Any separately researched supplemental candidate must be labelled as such.
 
@@ -111,11 +111,11 @@ The owner-supplied resource collection was consolidated into the [ForgeKit Resou
 
 Primary resource pages and repositories:
 
-- [Google AI learning](https://ai.google/learn-ai-skills/)
-- [Microsoft AI skills resources](https://www.microsoft.com/en-us/corporate-responsibility/ai-skills-resources)
-- [Jhey Tompkins](https://www.jhey.dev/)
-- [GitHub AI Skills topic](https://github.com/topics/ai-skills)
-- [Google Skills](https://www.skills.google/)
+- Google AI learning
+- Microsoft AI skills resources
+- Jhey Tompkins
+- GitHub AI Skills topic
+- Google Skills
 - Candidate repositories linked individually in section 2.
 
 Repository counts, feature counts, compatibility matrices and marketing claims can change. Where this review records a count or feature claim, it is an upstream claim observed during the review, not an independent benchmark. Recheck primary documentation, immutable revisions, licence files and release history before any adoption decision.
@@ -150,8 +150,8 @@ The pruning decision is about ForgeKit relevance, not a finding that removed ser
 
 Two originally supplied GitHub paths unresolved in the earlier exact-path batch were rechecked against owner-scoped repository metadata and primary repository files:
 
-- Original `google-labs-code/design-md` resolves to [google-labs-code/design.md](https://github.com/google-labs-code/design.md). The repository is public and not archived; its README describes an alpha DESIGN.md format and its root LICENSE is Apache-2.0. The active catalogue now uses the canonical path. Decision: **Monitor** as an optional format; no CLI or runtime dependency.
-- Original `vercel-labs/web-design-guidelines` resolves to [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines). The repository is public and not archived; its README describes living, non-exhaustive guidance and its root LICENSE is MIT. The active catalogue now uses the canonical path. Decision: **Adapt** general interaction/accessibility principles only and filter framework-specific rules.
+- Original `google-labs-code/design-md` resolves to google-labs-code/design.md. The repository is public and not archived; its README describes an alpha DESIGN.md format and its root LICENSE is Apache-2.0. The active catalogue now uses the canonical path. Decision: **Monitor** as an optional format; no CLI or runtime dependency.
+- Original `vercel-labs/web-design-guidelines` resolves to vercel-labs/web-interface-guidelines. The repository is public and not archived; its README describes living, non-exhaustive guidance and its root LICENSE is MIT. The active catalogue now uses the canonical path. Decision: **Adapt** general interaction/accessibility principles only and filter framework-specific rules.
 
 The earlier seven-path unresolved result remains preserved as a historical snapshot. The two paths retained in the active catalogue are now resolved; other unresolved exact source paths were not silently substituted. The [canonical source register](RESOURCE-SOURCE-ASSESSMENT.csv) records the original and corrected URLs, relevance rating, workflow mapping and adoption gates.
 
