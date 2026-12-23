@@ -225,14 +225,14 @@
 
 ## Implementation References Checked (12 December 2026)
 
-- [Tailwind CSS with SvelteKit](https://tailwindcss.com/docs/installation/framework-guides/sveltekit) — the official v4 setup uses `@tailwindcss/vite`, `tailwindcss()` in `vite.config.ts`, and `@import "tailwindcss"` in `app.css`.
-- [Tailwind CSS 4.3.5](https://www.npmjs.com/package/tailwindcss) and [@tailwindcss/vite 4.3.5](https://www.npmjs.com/package/@tailwindcss/vite) — current npm package versions checked 12 December 2026.
-- [Svelte reduced-motion transition guidance](https://svelte.dev/docs/svelte/svelte-motion) — use Svelte's `prefersReducedMotion` for transitions driven by the Web Animations API.
-- [SvelteKit static site generation and GitHub Pages guidance](https://svelte.dev/docs/kit/adapter-static) — adapter-static prerendering, project-site base paths, directory-style routes and the 404 fallback.
-- [SvelteKit prerendering and dynamic route entries](https://svelte.dev/docs/kit/page-options) — explicit `entries()` for known dynamic content routes and prerender behavior.
-- [SvelteKit 3.5.2 release](https://github.com/sveltejs/kit/releases) — current stable release checked when preparing this plan.
-- [adapter-static 4.0.1 package](https://www.npmjs.com/package/@sveltejs/adapter-static) — current stable 4.x release checked when preparing this plan.
-- [Node.js current downloads and release status](https://nodejs.org/en/download/current?view=Schedule) — Node.js 26 is listed as LTS.
+- Tailwind CSS with SvelteKit — the official v4 setup uses `@tailwindcss/vite`, `tailwindcss()` in `vite.config.ts`, and `@import "tailwindcss"` in `app.css`.
+- Tailwind CSS 4.3.5 and @tailwindcss/vite 4.3.5 — current npm package versions checked 12 December 2026.
+- Svelte reduced-motion transition guidance — use Svelte's `prefersReducedMotion` for transitions driven by the Web Animations API.
+- SvelteKit static site generation and GitHub Pages guidance — adapter-static prerendering, project-site base paths, directory-style routes and the 404 fallback.
+- SvelteKit prerendering and dynamic route entries — explicit `entries()` for known dynamic content routes and prerender behavior.
+- SvelteKit 3.5.2 release — current stable release checked when preparing this plan.
+- adapter-static 4.0.1 package — current stable 4.x release checked when preparing this plan.
+- Node.js current downloads and release status — Node.js 26 is listed as LTS.
 
 Exact package versions and action commit SHAs must be rechecked when implementing and committed in the lockfile/workflows; these links are reference checks, not a substitute for the build and CI evidence.
 
