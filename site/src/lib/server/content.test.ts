@@ -11,6 +11,7 @@ const intentionallyUnpublishedSources = new Set([
   // Internal implementation artifacts and audit records are not public reader guides.
   'docs/REFERENCE-SOURCES.md',
   'docs/evidence/README.md',
+  'docs/evidence/2026-12-23/REPOSITORY-PRUNING-AND-PERFORMANCE-AUDIT.md',
   'docs/evidence/2026-12-20/RELEASE-READINESS-BASELINE.md',
   'docs/evidence/2026-12-20/SECURITY-DEPENDENCY-REVIEW-v0.1.0.md',
   'docs/evidence/2026-12-20/CHANGELOG-v0.1.0-DRAFT.md',
