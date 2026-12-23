@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { contentCatalog } from '../../src/lib/content/catalog';
 
 test('home page explains the starting tasks and project journey', async ({ page }) => {
   await page.goto('/');
@@ -314,7 +315,7 @@ test('homepage names the interface design guide without an unexplained acronym',
 
 
 
-test('public pages contain no outbound links, remote images or remote requests', async ({ page }) => {
+test('all public pages contain no outbound links, remote images or remote requests', async ({ page }) => {
   await page.goto('/');
   const localOrigin = new URL(page.url()).origin;
   const remoteRequests: string[] = [];
@@ -325,7 +326,14 @@ test('public pages contain no outbound links, remote images or remote requests',
     }
   });
 
-  for (const route of ['/', 'get-started/', 'guides/ai-agent-guide/', 'templates/project-brief/', 'examples/end-to-end-project-lifecycle/']) {
+  const routes = [...new Set([
+    '/',
+    'get-started/',
+    ...['guides', 'skills', 'templates', 'examples', 'about'].map((section) => section + '/'),
+    ...contentCatalog.map((record) => record.section + '/' + record.slug + '/')
+  ])];
+
+  for (const route of routes) {
     await page.goto(route);
     const outboundLinks = await page.locator('a[href]').evaluateAll((links) =>
       links
@@ -335,12 +343,12 @@ test('public pages contain no outbound links, remote images or remote requests',
     const remoteImages = await page.locator('img[src], img[srcset], source[src], source[srcset]').evaluateAll((images) =>
       images
         .flatMap((image) => [
-          (image as HTMLImageElement).src,
-          (image as HTMLImageElement).srcset
+          image.getAttribute('src'),
+          image.getAttribute('srcset')
         ])
-        .filter(Boolean)
-        .flatMap((value) => value.split(',').map((candidate) => candidate.trim().split(/\\s+/)[0]))
-        .filter((src) => new URL(src, window.location.href).origin !== window.location.origin)
+        .filter((value): value is string => Boolean(value))
+        .flatMap((value) => value.match(/https?:\\/\\/[^,\\s]+/g) ?? [])
+        .filter((src) => new URL(src).origin !== window.location.origin)
     );
     expect(outboundLinks, 'outbound anchors on ' + route).toEqual([]);
     expect(remoteImages, 'remote images on ' + route).toEqual([]);
