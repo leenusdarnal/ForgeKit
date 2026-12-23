@@ -432,35 +432,40 @@ def validate_internal_markdown_links(root: Path = ROOT) -> int:
 
 
 def validate_no_external_markdown_links(root: Path = ROOT) -> int:
-    """Keep maintained ForgeKit guidance self-contained.
+    """Reject outbound links and URL strings in all repository documentation.
 
-    Dated evidence and internal implementation plans are excluded deliberately:
-    historical source URLs are provenance, not current recommendations.
+    This includes dated evidence and CSV registers: provenance labels and
+    findings remain, but outbound destinations are intentionally removed.
+    Operational URLs in source code, package locks and workflow configuration
+    are outside this documentation-content policy.
     """
     root = root.resolve()
     sources = list(root.glob("*.md"))
     for directory in ("docs", "skills", "templates", "examples"):
         folder = root / directory
-        if not folder.is_dir():
-            continue
-        for source in folder.rglob("*.md"):
-            relative = source.relative_to(root)
-            if relative.parts[:2] in {
-                ("docs", "evidence"),
-                ("docs", "superpowers"),
-            }:
-                continue
-            sources.append(source)
+        if folder.is_dir():
+            sources.extend(
+                source for source in folder.rglob("*")
+                if source.is_file() and source.suffix.lower() in {".md", ".csv", ".txt"}
+            )
 
+    external_url_pattern = re.compile(r"(?i)(?:https?://|www\\.)[^\\s<>\\\"'`]+")
     checked = 0
     for source in sorted(set(sources)):
-        for raw_target in _markdown_destinations(source.read_text(encoding="utf-8")):
+        content = source.read_text(encoding="utf-8")
+        for raw_target in _markdown_destinations(content):
             parsed = urlsplit(raw_target.strip("<>"))
-            if parsed.scheme.lower() in {"http", "https"} or parsed.netloc:
+            if parsed.scheme or parsed.netloc:
                 raise ValidationError(
-                    "external HTTP(S) link in maintained guidance: "
+                    "external HTTP(S) link in repository documentation: "
                     f"{source.relative_to(root)} -> {raw_target}"
                 )
+        match = external_url_pattern.search(content)
+        if match:
+            raise ValidationError(
+                "external URL text in repository documentation: "
+                f"{source.relative_to(root)} -> {match.group(0)}"
+            )
         checked += 1
     return checked
 
