@@ -76,6 +76,7 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
   const sourcePath = options.sourcePath;
   if (!href) return null;
   if (href.startsWith('#')) return href;
+  if (!sourcePath) return null;
 
   let target: URL;
   try {
