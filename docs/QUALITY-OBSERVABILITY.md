@@ -1,17 +1,6 @@
 # Quality observability
 
-ForgeKit keeps network-dependent and measurement-sensitive quality signals outside required pull-request CI. These workflows provide evidence for maintenance decisions; they do not block ordinary contributions or prove that a system is healthy. See [Quality Gates](QUALITY-GATES.md) for the distinction between baseline, conditional, optional and informational checks.
-
-## External links
-
-The **External link monitoring** workflow runs weekly and can be started manually from Actions. It checks unique HTTP(S) destinations in maintained Markdown guidance and the active reference catalogue. It deliberately excludes `docs/evidence/**`: dated evidence preserves historical source observations and provenance, so old URLs in those records are not current recommendations or live availability commitments. Internal links in the evidence archive remain covered by repository validation.
-
-- A definitive not-found or other confirmed client-error response is reported as broken.
-- 401/403/405/408/425/429 responses, server errors, timeouts and connection failures are inconclusive. Authentication and method restrictions do not establish that a destination is dead.
-- HEAD requests fall back to GET when a server does not support HEAD.
-- The checker defaults to a 250-URL safety cap for direct/manual CLI use. The scheduled workflow explicitly raises the cap to 1,000 URLs, uses the maximum supported concurrency of 16, and has a 30-minute job limit. If maintained documentation exceeds 1,000 unique destinations, the scan fails closed and must be deliberately reviewed before raising the limit.
-- Each generated JSON report is retained as a downloadable Actions artifact for 30 days, including when the check exits unsuccessfully after writing its report.
-- This is a monitoring signal, not proof that every destination is permanently available.
+ForgeKit keeps measurement-sensitive quality signals outside required pull-request CI. Informational measurements can support maintenance decisions, but they do not block ordinary contributions or prove that a system is healthy. See [Quality Gates](QUALITY-GATES.md) for the distinction between baseline, conditional, optional and informational checks. The former external URL monitors have been retired with the public source directory; historical assessments remain in the evidence archive.
 
 ## Lighthouse
 
