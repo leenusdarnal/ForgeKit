@@ -34,7 +34,7 @@ All five skills follow the [Skill Usage and Quality Contract](docs/SKILL-USAGE-A
 
 ## References, evidence and project status
 
-- [Evidence Archive](docs/evidence/README.md) — dated research, source assessments and verification records. Historical source inventories are retained for provenance, not presented as current recommendations.
+- [Evidence Archive](docs/evidence/README.md) — dated project audits, release records and controlled validation notes. Retired vendor/source inventories and URL ledgers have been removed; reusable methods live in the core guides.
 - [Roadmap](docs/REPOSITORY-ROADMAP.md) — current priorities, completed baseline, explicit deferrals and release readiness.
 - [Changelog](CHANGELOG.md) and [Release Policy](docs/RELEASE-POLICY.md).
 
