@@ -101,32 +101,41 @@ class ExternalMarkdownLinkPolicyTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
-    def test_rejects_external_markdown_destination_in_maintained_guidance(self) -> None:
-        self.write("README.md", "[Reference](https://example.invalid/guide)\n")
+    def test_rejects_external_markdown_destination_in_root_guidance(self) -> None:
+        self.write("README.md", "[Reference](https://example.invalid/guide)\\n")
         with self.assertRaisesRegex(ValidationError, "external HTTP\\(S\\) link"):
             validate_no_external_markdown_links(self.root)
 
     def test_rejects_external_html_anchor_in_maintained_guidance(self) -> None:
-        self.write("docs/guide.md", '<a href="https://example.invalid/">Guide</a>\n')
+        self.write("docs/guide.md", '<a href="https://example.invalid/">Guide</a>\\n')
         with self.assertRaisesRegex(ValidationError, "external HTTP\\(S\\) link"):
             validate_no_external_markdown_links(self.root)
 
-    def test_preserves_external_urls_in_dated_evidence(self) -> None:
-        self.write("README.md", "# Maintained guidance\n")
-        self.write(
-            "docs/evidence/source-review.md",
-            "[Historical source](https://example.invalid/review)\n",
-        )
-        self.assertEqual(validate_no_external_markdown_links(self.root), 1)
+    def test_rejects_external_links_in_dated_evidence(self) -> None:
+        self.write("docs/evidence/source-review.md", "[Historical source](https://example.invalid/review)\\n")
+        with self.assertRaisesRegex(ValidationError, "external HTTP\\(S\\) link"):
+            validate_no_external_markdown_links(self.root)
 
-    def test_ignores_external_link_examples_inside_fenced_code(self) -> None:
+    def test_rejects_bare_external_urls_in_csv_registers(self) -> None:
+        self.write("docs/evidence/sources.csv", "name,url\\nExample,https://example.invalid\\n")
+        with self.assertRaisesRegex(ValidationError, "external URL text"):
+            validate_no_external_markdown_links(self.root)
+
+    def test_rejects_url_text_even_inside_fenced_code(self) -> None:
         fence = chr(96) * 3
         self.write(
             "docs/guide.md",
-            "Example syntax:\n\n" + fence + "markdown\n"
-            + "[Example](https://example.invalid/path)\n" + fence + "\n",
+            "Example syntax:\\n\\n" + fence + "text\\n"
+            + "https://example.invalid/path\\n" + fence + "\\n",
         )
-        self.assertEqual(validate_no_external_markdown_links(self.root), 1)
+        with self.assertRaisesRegex(ValidationError, "external URL text"):
+            validate_no_external_markdown_links(self.root)
+
+    def test_allows_relative_internal_links_and_url_free_evidence(self) -> None:
+        self.write("README.md", "[Guide](docs/guide.md)\\n")
+        self.write("docs/guide.md", "# Guide\\n\\n[Evidence](evidence/source-review.md)\\n")
+        self.write("docs/evidence/source-review.md", "# Historical source review\\n")
+        self.assertEqual(validate_no_external_markdown_links(self.root), 3)
 
 
 class SkillValidationTests(unittest.TestCase):
