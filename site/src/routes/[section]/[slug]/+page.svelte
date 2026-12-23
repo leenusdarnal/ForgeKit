@@ -112,7 +112,7 @@
   async function copyTemplateSource() {
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
-      await navigator.clipboard.writeText(data.article.markdown);
+      await navigator.clipboard.writeText(data.article.markdown ?? '');
       templateCopyStatus = 'Template copied';
     } catch {
       templateCopyStatus = 'Copy failed';
@@ -169,7 +169,7 @@
       <p class="mt-5 max-w-3xl text-lg leading-8 text-muted">{data.article.summary}</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted">
         <span>{data.article.readingMinutes} min read</span>
-        <a href={'https://github.com/leenusdarnal/ForgeKit/blob/main/' + data.article.sourcePath} target="_blank" rel="noreferrer" class="transition hover:text-brand">View source on GitHub ↗</a>
+        <span>Source file: {data.article.sourcePath}</span>
         {#if data.article.section === 'templates'}
           <button type="button" class="font-semibold text-brand transition hover:underline" onclick={() => void copyTemplateSource()} aria-describedby="template-copy-status">Copy template</button>
           <span id="template-copy-status" class="sr-only" role="status" aria-live="polite">{templateCopyStatus}</span>
@@ -205,19 +205,10 @@
     </div>
 
     <section aria-labelledby="guide-feedback-heading" class="mt-14 rounded-2xl border border-line bg-paper-raised p-6 sm:p-7">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div class="max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Help improve ForgeKit</p>
-          <h2 id="guide-feedback-heading" class="mt-2 text-xl font-semibold tracking-tight text-ink">Was this guide useful?</h2>
-          <p class="mt-2 text-sm leading-6 text-muted">Report an unclear step, missing example, outdated detail or a useful improvement. Feedback is reviewed before guidance changes; one project’s preference will not become a universal rule.</p>
-        </div>
-        <a
-          href={'https://github.com/leenusdarnal/ForgeKit/issues/new?template=documentation-feedback.yml&title=' + encodeURIComponent('Feedback: ' + data.article.title)}
-          target="_blank"
-          rel="noreferrer"
-          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >Give feedback <span aria-hidden="true" class="ml-2">↗</span></a>
-      </div>
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Improve the guidance</p>
+      <h2 id="guide-feedback-heading" class="mt-2 text-xl font-semibold tracking-tight text-ink">Have an improvement in mind?</h2>
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">ForgeKit does not collect feedback through an external service. Review the local feedback-triage guide for the evidence and review principles used when proposals are considered.</p>
+      <a href={resolve('guides/feedback-triage/')} class="mt-4 inline-flex min-h-11 items-center font-semibold text-brand hover:underline">Read the feedback-triage guide</a>
     </section>
 
     {#if data.relatedArticles.length > 0}
