@@ -31,10 +31,11 @@ Operational URL strings remain only where required by the product or build contr
 
 ## Documentation-site performance changes
 
-- Added a build-process cache for parsed Markdown collections. Article and section prerender loaders now reuse the same parsed article objects rather than rereading and reparsing the full library for every route.
+- Added a production build-process cache for parsed Markdown collections. Article and section prerender loaders now reuse the same parsed article objects rather than rereading and reparsing the full library for every route. Development mode deliberately bypasses this cache so edited Markdown remains fresh.
 - Preserved the fast null result for unknown article routes.
 - Removed the duplicated 220-character excerpt from the search JSON; excerpts are generated from the already-present body text when a search result is produced.
-- Kept the search index lazy-loaded only when the reader opens search.
+- Cache normalized search documents between keystrokes and precompute collection-card search text when a collection page loads, avoiding repeated full-document lowercasing on every query.
+- Keep the search index lazy-loaded only when the reader opens search.
 - Removed remote image loading from Markdown content.
 - Removed the sticky header's large backdrop blur to reduce scroll-time compositing work.
 - No new runtime dependencies, analytics, remote fonts or hosted search services were added.
