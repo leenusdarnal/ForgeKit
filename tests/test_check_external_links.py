@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
-from unittest.mock import MagicMock, call, patch
+from unittest.mock import MagicMock, patch
 
 from scripts.check_external_links import collect_urls, request_url
 
@@ -77,7 +77,7 @@ class RequestUrlClassificationTests(unittest.TestCase):
         self.assertEqual(result["detail"], "HTTP 405")
         self.assertEqual(open_url.call_count, 2)
         self.assertEqual(
-            [item.kwargs["method"] for item in open_url.call_args_list],
+            [item.args[0].get_method() for item in open_url.call_args_list],
             ["HEAD", "GET"],
         )
 
