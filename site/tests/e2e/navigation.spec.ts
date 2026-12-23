@@ -186,14 +186,13 @@ test('client-side route changes move focus to the new page heading', async ({ pa
 });
 
 
-test('article pages provide a contextual documentation feedback path', async ({ page }) => {
+test('article pages provide a local feedback-triage path without external destinations', async ({ page }) => {
   await page.goto('guides/quality-gates/');
-  const feedback = page.getByRole('link', { name: 'Give feedback' });
+  const feedback = page.getByRole('link', { name: 'Read the feedback-triage guide' });
   await expect(feedback).toBeVisible();
-  await expect(feedback).toHaveAttribute('target', '_blank');
-  await expect(feedback).toHaveAttribute('href', /template=documentation-feedback\.yml/);
-  await expect(feedback).toHaveAttribute('href', /title=Feedback%3A%20Quality%20gates/);
-  await expect(page.getByRole('heading', { name: 'Was this guide useful?' })).toBeVisible();
+  await expect(feedback).toHaveAttribute('href', '/ForgeKit/guides/feedback-triage/');
+  await expect(page.getByRole('heading', { name: 'Have an improvement in mind?' })).toBeVisible();
+  await expect(page.locator('a[href^="https://"]')).toHaveCount(0);
 });
 
 
