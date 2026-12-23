@@ -53,8 +53,7 @@ export function buildLlmsTxt(
     '- [Product charter](' + getPublicUrl('guides/product-charter/', basePath) + ')',
     '- [Project starter guide](' + getPublicUrl('guides/project-starter-guide/', basePath) + ')',
     '- [Make No Mistakes standard](' + getPublicUrl('guides/make-no-mistakes/', basePath) + ')', '',
-    '## Content catalogue', '', entries, '', '## Source', '',
-    '- Repository: https://github.com/leenusdarnal/ForgeKit', ''
+    '## Content catalogue', '', entries, ''
   ].join('\n');
 }
 
