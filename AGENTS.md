@@ -23,7 +23,7 @@ Follow docs/MAKE-NO-MISTAKES.md for every task. Treat it as a mandatory engineer
 - Distinguish mandatory rules, recommendations, examples and assumptions.
 - Prefer templates that can be adapted instead of one-size-fits-all configurations.
 - Avoid unnecessary tools, dependencies, services and complexity.
-- Keep the owner-shared reference catalogue distinct from official verification sources and community discovery lists.
+- Do not maintain a general external resource catalogue. Internalize reusable engineering methods into core guidance and evaluate individual third-party inputs only when a real project needs them.
 
 ## Quality and verification
 
