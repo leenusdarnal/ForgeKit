@@ -9,6 +9,16 @@ Draft / In review / Approved
 ## Problem
 What problem are we solving? Describe the situation without prescribing a solution.
 
+## Problem evidence
+
+- Current task or workaround:
+- How often the problem occurs:
+- Impact, consequence or severity:
+- Evidence observed (interviews, support cases, analytics, operational data, direct observation or other):
+- Known baseline and gaps in the evidence:
+- Assumptions that still need validation:
+- Proposed outcome measure (not a pre-approved solution):
+
 ## Intended users
 Who experiences the problem? Include their needs, context and accessibility considerations.
 
