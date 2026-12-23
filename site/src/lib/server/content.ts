@@ -121,6 +121,9 @@ export async function loadArticles(
   assertUniqueContentRoutes(records);
   assertRelatedRoutes(records);
   const rootRealPath = await realpath(root);
+  if (process.env.NODE_ENV === 'development') {
+    return Promise.all(records.map((record) => loadOne(record, rootRealPath)));
+  }
   const cacheKey = rootRealPath + "\\0" + JSON.stringify(records);
   const cached = articleCache.get(cacheKey);
   if (cached) return cached;
