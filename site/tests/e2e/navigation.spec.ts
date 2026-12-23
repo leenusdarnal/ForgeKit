@@ -314,7 +314,17 @@ test('homepage names the interface design guide without an unexplained acronym',
 
 
 
-test('public pages contain no outbound hyperlinks or remote images', async ({ page }) => {
+test('public pages contain no outbound links, remote images or remote requests', async ({ page }) => {
+  await page.goto('/');
+  const localOrigin = new URL(page.url()).origin;
+  const remoteRequests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== localOrigin) {
+      remoteRequests.push(url.origin);
+    }
+  });
+
   for (const route of ['/', 'get-started/', 'guides/ai-agent-guide/', 'templates/project-brief/', 'examples/end-to-end-project-lifecycle/']) {
     await page.goto(route);
     const outboundLinks = await page.locator('a[href]').evaluateAll((links) =>
@@ -322,12 +332,19 @@ test('public pages contain no outbound hyperlinks or remote images', async ({ pa
         .map((link) => (link as HTMLAnchorElement).href)
         .filter((href) => new URL(href).origin !== window.location.origin)
     );
-    const remoteImages = await page.locator('img[src]').evaluateAll((images) =>
+    const remoteImages = await page.locator('img[src], img[srcset], source[src], source[srcset]').evaluateAll((images) =>
       images
-        .map((image) => (image as HTMLImageElement).src)
+        .flatMap((image) => [
+          (image as HTMLImageElement).src,
+          (image as HTMLImageElement).srcset
+        ])
+        .filter(Boolean)
+        .flatMap((value) => value.split(',').map((candidate) => candidate.trim().split(/\\s+/)[0]))
         .filter((src) => new URL(src, window.location.href).origin !== window.location.origin)
     );
     expect(outboundLinks, 'outbound anchors on ' + route).toEqual([]);
     expect(remoteImages, 'remote images on ' + route).toEqual([]);
   }
+
+  expect([...new Set(remoteRequests)], 'remote network requests').toEqual([]);
 });
