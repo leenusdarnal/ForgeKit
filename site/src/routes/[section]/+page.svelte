@@ -23,7 +23,7 @@
   const filteredArticles = $derived(
     data.articles.filter((article) => {
       const matchesStage = selectedStage === 'All' || article.journeyStage === selectedStage;
-      const searchText = (article.title + ' ' + article.summary + ' ' + article.plainText).toLocaleLowerCase();
+      const searchText = (article.title + ' ' + article.summary).toLocaleLowerCase();
       const matchesQuery = !query.trim() || searchText.includes(query.trim().toLocaleLowerCase());
       return matchesStage && matchesQuery;
     })
@@ -82,7 +82,7 @@
         <input
           bind:value={query}
           class="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted"
-          placeholder="Search titles, topics and content…"
+          placeholder="Search titles and summaries…"
           type="search"
         />
         {#if query}
