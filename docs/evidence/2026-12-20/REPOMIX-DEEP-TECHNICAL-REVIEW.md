@@ -1,7 +1,7 @@
 # Repomix deep technical review
 
 **Review date:** 20 December 2026  
-**Repository:** [yamadashy/repomix](https://github.com/yamadashy/repomix)  
+**Repository:** yamadashy/repomix  
 **Reviewed default-branch commit:** `bff06827107ebbb55cff2c61e1089bab670cbce2`  
 **Package metadata at that commit:** `repomix@1.19.0`, MIT, Node.js `>=22.0.0`; npm `package-lock.json` is present.  
 **Method:** Read-only inspection of package metadata, MCP server and tool implementation, configuration loading, path confinement, remote repository handling, selected security tests, CI, CodeQL and npm publishing workflow.  
@@ -102,16 +102,16 @@ Before any optional pilot of the actual tool:
 ## Primary source files inspected
 
 All source links below are pinned to the reviewed commit:
-- [package.json](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/package.json)
-- [MCP server registration](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/src/mcp/mcpServer.ts)
-- [MCP workspace path confinement](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/src/mcp/pathScope.ts)
-- [MCP codebase packing and sandbox controls](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/src/mcp/tools/packCodebaseTool.ts)
-- [Configuration loading](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/src/config/configLoad.ts)
-- [Remote repository handling](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/src/cli/actions/remoteAction.ts)
-- [Sandbox contract tests](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/tests/mcp/tools/sandbox.contract.test.ts)
-- [Uploaded configuration execution regression test](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/website/server/tests/processZipFile.configExecution.test.ts)
-- [Uploaded Git configuration execution regression test](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/website/server/tests/processZipFile.gitConfigExecution.test.ts)
-- [CI workflow](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/.github/workflows/ci.yml)
-- [CodeQL workflow](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/.github/workflows/codeql.yml)
-- [npm publishing workflow](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/.github/workflows/npm-publish.yml)
-- [Security policy](https://github.com/yamadashy/repomix/blob/bff06827107ebbb55cff2c61e1089bab670cbce2/SECURITY.md)
+- package.json
+- MCP server registration
+- MCP workspace path confinement
+- MCP codebase packing and sandbox controls
+- Configuration loading
+- Remote repository handling
+- Sandbox contract tests
+- Uploaded configuration execution regression test
+- Uploaded Git configuration execution regression test
+- CI workflow
+- CodeQL workflow
+- npm publishing workflow
+- Security policy
