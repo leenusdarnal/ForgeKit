@@ -77,10 +77,10 @@
     </div>
 
     <aside class="rounded-2xl border border-line bg-paper-raised p-6 shadow-sm motion-enter">
-      <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">The ForgeKit approach</p>
-      <p class="mt-3 text-xl font-semibold tracking-tight text-ink">Not another starter template.</p>
-      <p class="mt-3 text-sm leading-6 text-muted">A reusable engineering process that works with your language, framework, hosting provider and AI coding agent.</p>
-      <a href={resolve('guides/product-charter/')} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">Understand the principles <span aria-hidden="true">→</span></a>
+      <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">Agent quick reference</p>
+      <p class="mt-3 text-xl font-semibold tracking-tight text-ink">One clear engineering loop.</p>
+      <p class="mt-3 text-sm leading-6 text-muted">Inspect → Plan → Implement → Verify → Report. Use the smallest relevant skill, least privilege and evidence for every completion claim.</p>
+      <a href={resolve('guides/ai-agent-guide/')} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">Open the agent guide <span aria-hidden="true">→</span></a>
     </aside>
   </section>
 
