@@ -59,7 +59,7 @@ Do not create a release merely because CI is green. CI is necessary, not suffici
 
 ## Published releases
 
-- [ForgeKit v0.1.0](https://github.com/leenusdarnal/ForgeKit/releases/tag/v0.1.0) was approved and published on 20 December 2026.
+- ForgeKit v0.1.0 was approved and published on 20 December 2026.
 - The published `v0.1.0` tag points to the PR #159 documentation merge commit, as recorded in the [completed release checklist](evidence/2026-12-20/RELEASE-CHECKLIST-v0.1.0.md). The tag was not moved.
 - Future releases must follow the readiness, changelog, tag and publication controls above. The current `Unreleased` section records changes made after v0.1.0.
 
