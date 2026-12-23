@@ -18,11 +18,11 @@ Use this as the operating reference for an AI coding agent. It is language-, fra
 
 | Need | Skill |
 |---|---|
-| Verify unfamiliar facts, versions or constraints | `research-and-documentation` |
-| Define requirements and a delivery plan | `spec-driven-development` |
-| Find a root cause and prove a fix | `debug-and-verify` |
-| Review production quality and release risk | `production-code-review` |
-| Analyze threats and trust boundaries | `threat-modeling` |
+| Verify unfamiliar facts, versions or constraints | [Research and Documentation](../skills/research-and-documentation/SKILL.md) |
+| Define requirements and a delivery plan | [Spec-Driven Development](../skills/spec-driven-development/SKILL.md) |
+| Find a root cause and prove a fix | [Debug and Verify](../skills/debug-and-verify/SKILL.md) |
+| Review production quality and release risk | [Production Code Review](../skills/production-code-review/SKILL.md) |
+| Analyze threats and trust boundaries | [Threat Modeling](../skills/threat-modeling/SKILL.md) |
 
 Canonical skill files live in `skills/`. Read the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md) before applying a skill. Finding or reading a skill is not proof that it was invoked or applied.
 
