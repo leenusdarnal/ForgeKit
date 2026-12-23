@@ -6,8 +6,8 @@
 
 ## Sources
 
-- [Workflow run #49297812047](https://github.com/leenusdarnal/ForgeKit/actions/runs/49297812047) — manual run, 14 December 2026.
-- [Workflow run #49419594500](https://github.com/leenusdarnal/ForgeKit/actions/runs/49419594500) — scheduled run, 14 December 2026.
+- Workflow run #49297812047 — manual run, 14 December 2026.
+- Workflow run #49419594500 — scheduled run, 14 December 2026.
 - Both runs' JSON and HTML artifacts were downloaded and inspected on 16 December 2026. Artifact names: `lighthouse-reports-16755859644` and `lighthouse-reports-16824630171`.
 
 ## Category scores
