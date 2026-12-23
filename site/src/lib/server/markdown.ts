@@ -72,14 +72,11 @@ function stripYamlFrontmatter(markdown: string): string {
   return markdown.slice(match[0].length);
 }
 
-function canonicalSourceHref(sourcePath: string, suffix: string): string {
-  const encodedPath = sourcePath.split('/').map(encodeURIComponent).join('/');
-  return 'https://github.com/leenusdarnal/ForgeKit/blob/main/' + encodedPath + suffix;
-}
-
-function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): string {
+function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): string | null {
   const sourcePath = options.sourcePath;
-  if (!sourcePath || !href || href.startsWith('#')) return href;
+  if (!href) return null;
+  if (href.startsWith('#')) return href;
+  if (!sourcePath) return null;
 
   let target: URL;
   try {
@@ -88,7 +85,7 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
     return '#';
   }
 
-  if (target.origin !== 'https://forgekit.invalid') return href;
+  if (target.origin !== 'https://forgekit.invalid') return null;
 
   const rawPath = href.split(/[?#]/, 1)[0];
   let decodedPath: string;
@@ -123,13 +120,13 @@ function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): stri
     }
   }
 
-  return canonicalSourceHref(repositoryPath, suffix);
+  return null;
 }
 
 
-function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): string {
+function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): string | null {
   const sourcePath = options.sourcePath;
-  if (!sourcePath || !href) return href;
+  if (!sourcePath || !href) return null;
 
   let target: URL;
   try {
@@ -137,7 +134,7 @@ function resolveMarkdownImageSrc(href: string, options: RenderMarkdownOptions): 
   } catch {
     return '#';
   }
-  if (target.origin !== 'https://forgekit.invalid') return href;
+  if (target.origin !== 'https://forgekit.invalid') return null;
 
   let decodedPath: string;
   try {
@@ -179,14 +176,16 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
   renderer.html = () => '';
   renderer.link = function (this: Renderer, token: Tokens.Link): string {
     const href = resolveMarkdownHref(token.href, options);
-    const title = token.title ? ' title="' + escapeHtml(token.title) + '"' : '';
     const text = this.parser.parseInline(token.tokens) as string;
+    if (href === null) return text;
+    const title = token.title ? ' title="' + escapeHtml(token.title) + '"' : '';
     return '<a href="' + escapeHtml(href) + '"' + title + '>' + text + '</a>';
   };
 
   renderer.image = (token: Tokens.Image): string => {
     const src = resolveMarkdownImageSrc(token.href, options);
     const alt = escapeHtml(token.text);
+    if (src === null) return alt;
     const title = token.title ? ' title="' + escapeHtml(token.title) + '"' : '';
     return '<img src="' + escapeHtml(src) + '" alt="' + alt + '"' + title + '>';
   };

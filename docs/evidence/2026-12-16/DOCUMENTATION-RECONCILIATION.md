@@ -1,6 +1,6 @@
 # Documentation Reconciliation — 16 December 2026
 
-**Repository:** https://github.com/leenusdarnal/ForgeKit  
+**Repository:**   
 **Baseline reviewed:** `main` at `0293d64f765746940c92fa97408dea3612c4a5802b281274c11c66a57bcadc3d`  
 **Purpose:** reconcile current documentation with repository structure, canonical skill content, workflow configuration, release controls and recorded project status.
 
@@ -35,10 +35,10 @@ The previous `docs/GITHUB-PAGES-DEPLOYMENT.md` incorrectly described automatic d
 
 **Event history:**
 
-- PR [#99](https://github.com/leenusdarnal/ForgeKit/pull/99) merged at `6958eadcb1b194a07e09dd4419a53b12b5e5c207559449c12a2490a1976d1c33`.
-- That merge triggered Pages run [#33](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835823890) with event `push`; the run completed successfully. This was an unintended trigger relative to the owner-approved manual-only policy.
-- PR [#100](https://github.com/leenusdarnal/ForgeKit/pull/100) removed the `push` trigger and retained `workflow_dispatch` only. It merged at `0293d64f765746940c92fa97408dea3612c4a5802b281274c11c66a57bcadc3d`.
-- Both required PR workflows passed on PR #100: [ForgeKit CI](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835986114) and [site CI](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835986199). ForgeKit CI also passed on the merge commit: [run #49837844703](https://github.com/leenusdarnal/ForgeKit/actions/runs/49837844703).
+- PR #99 merged at `6958eadcb1b194a07e09dd4419a53b12b5e5c207559449c12a2490a1976d1c33`.
+- That merge triggered Pages run #33 with event `push`; the run completed successfully. This was an unintended trigger relative to the owner-approved manual-only policy.
+- PR #100 removed the `push` trigger and retained `workflow_dispatch` only. It merged at `0293d64f765746940c92fa97408dea3612c4a5802b281274c11c66a57bcadc3d`.
+- Both required PR workflows passed on PR #100: ForgeKit CI and site CI. ForgeKit CI also passed on the merge commit: run #49837844703.
 - No Pages push-triggered run was present for the PR #100 merge commit. No manual publication was initiated by this reconciliation.
 
 ### 2. Canonical skills and mirrors — verified, no change required

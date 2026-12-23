@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { contentCatalog } from '../../src/lib/content/catalog';
 
 test('home page explains the starting tasks and project journey', async ({ page }) => {
   await page.goto('/');
@@ -186,16 +187,6 @@ test('client-side route changes move focus to the new page heading', async ({ pa
 });
 
 
-test('article pages provide a contextual documentation feedback path', async ({ page }) => {
-  await page.goto('guides/quality-gates/');
-  const feedback = page.getByRole('link', { name: 'Give feedback' });
-  await expect(feedback).toBeVisible();
-  await expect(feedback).toHaveAttribute('target', '_blank');
-  await expect(feedback).toHaveAttribute('href', /template=documentation-feedback\.yml/);
-  await expect(feedback).toHaveAttribute('href', /title=Feedback%3A%20Quality%20gates/);
-  await expect(page.getByRole('heading', { name: 'Was this guide useful?' })).toBeVisible();
-});
-
 
 test('feedback triage guide is published with its review principles', async ({ page }) => {
   await page.goto('guides/feedback-triage/');
@@ -322,3 +313,47 @@ test('homepage names the interface design guide without an unexplained acronym',
   );
 });
 
+
+
+test('all public pages contain no outbound links, remote images or remote requests', async ({ page }) => {
+  await page.goto('/');
+  const localOrigin = new URL(page.url()).origin;
+  const remoteRequests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== localOrigin) {
+      remoteRequests.push(url.origin);
+    }
+  });
+
+  const routes = [...new Set([
+    '/',
+    'get-started/',
+    ...['guides', 'skills', 'templates', 'examples', 'about'].map((section) => section + '/'),
+    ...contentCatalog.map((record) => record.section + '/' + record.slug + '/')
+  ])];
+
+  for (const route of routes) {
+    await page.goto(route);
+    const outboundLinks = await page.locator('a[href]').evaluateAll((links) =>
+      links
+        .map((link) => (link as HTMLAnchorElement).href)
+        .filter((href) => new URL(href).origin !== window.location.origin)
+    );
+    const remoteImages = await page.locator('img[src], img[srcset], source[src], source[srcset]').evaluateAll((images) =>
+      images
+        .flatMap((image) => [
+          image.getAttribute('src'),
+          image.getAttribute('srcset')
+        ])
+        .filter((value): value is string => Boolean(value))
+        .flatMap((value) => value.split(',').map((candidate) => candidate.trim().split(' ')[0]))
+        .filter((src) => src.startsWith('http://') || src.startsWith('https://'))
+        .filter((src) => new URL(src).origin !== window.location.origin)
+    );
+    expect(outboundLinks, 'outbound anchors on ' + route).toEqual([]);
+    expect(remoteImages, 'remote images on ' + route).toEqual([]);
+  }
+
+  expect([...new Set(remoteRequests)], 'remote network requests').toEqual([]);
+});

@@ -15,6 +15,27 @@ function normalize(value: string): string {
   return value.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
 }
 
+interface NormalizedSearchDocument {
+  title: string;
+  headings: string[];
+  body: string;
+}
+
+const normalizedDocumentCache = new WeakMap<SearchDocument, NormalizedSearchDocument>();
+
+function getNormalizedDocument(document: SearchDocument): NormalizedSearchDocument {
+  const cached = normalizedDocumentCache.get(document);
+  if (cached) return cached;
+
+  const normalized = {
+    title: normalize(document.title),
+    headings: document.headings.map(normalize),
+    body: normalize(document.bodyText)
+  };
+  normalizedDocumentCache.set(document, normalized);
+  return normalized;
+}
+
 /** Split display text into safe text/highlight segments without injecting HTML. */
 export function highlightMatches(text: string, query: string): HighlightSegment[] {
   const tokens = [...new Set(normalize(query).split(' ').filter(Boolean))].sort(
@@ -80,9 +101,8 @@ export function searchDocuments(index: readonly SearchDocument[], query: string,
 
   const results: SearchResult[] = [];
   for (const document of index) {
-    const title = normalize(document.title);
-    const headings = document.headings.map(normalize);
-    const body = normalize(document.bodyText);
+    const normalizedDocument = getNormalizedDocument(document);
+    const { title, headings, body } = normalizedDocument;
     let score = 0;
     let matchedTokens = 0;
     for (const token of tokens) {

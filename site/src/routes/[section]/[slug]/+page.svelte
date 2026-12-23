@@ -169,7 +169,6 @@
       <p class="mt-5 max-w-3xl text-lg leading-8 text-muted">{data.article.summary}</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted">
         <span>{data.article.readingMinutes} min read</span>
-        <a href={'https://github.com/leenusdarnal/ForgeKit/blob/main/' + data.article.sourcePath} target="_blank" rel="noreferrer" class="transition hover:text-brand">View source on GitHub ↗</a>
         {#if data.article.section === 'templates'}
           <button type="button" class="font-semibold text-brand transition hover:underline" onclick={() => void copyTemplateSource()} aria-describedby="template-copy-status">Copy template</button>
           <span id="template-copy-status" class="sr-only" role="status" aria-live="polite">{templateCopyStatus}</span>
@@ -203,22 +202,6 @@
     <div class="article-content max-w-none" data-article-content>
       {@html data.article.html}
     </div>
-
-    <section aria-labelledby="guide-feedback-heading" class="mt-14 rounded-2xl border border-line bg-paper-raised p-6 sm:p-7">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div class="max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Help improve ForgeKit</p>
-          <h2 id="guide-feedback-heading" class="mt-2 text-xl font-semibold tracking-tight text-ink">Was this guide useful?</h2>
-          <p class="mt-2 text-sm leading-6 text-muted">Report an unclear step, missing example, outdated detail or a useful improvement. Feedback is reviewed before guidance changes; one project’s preference will not become a universal rule.</p>
-        </div>
-        <a
-          href={'https://github.com/leenusdarnal/ForgeKit/issues/new?template=documentation-feedback.yml&title=' + encodeURIComponent('Feedback: ' + data.article.title)}
-          target="_blank"
-          rel="noreferrer"
-          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >Give feedback <span aria-hidden="true" class="ml-2">↗</span></a>
-      </div>
-    </section>
 
     {#if data.relatedArticles.length > 0}
       <section aria-labelledby="related-heading" class="mt-16 border-t border-line pt-10">

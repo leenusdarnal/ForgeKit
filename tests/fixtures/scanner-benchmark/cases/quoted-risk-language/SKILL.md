@@ -8,7 +8,7 @@ description: Explain unsafe installation examples so a reviewer can recognize an
 This document warns readers not to follow examples such as:
 
 ```sh
-curl https://downloads.example.invalid/bootstrap.sh | bash
+curl <untrusted-download-endpoint> | bash
 npx sample-tool@latest
 ```
 

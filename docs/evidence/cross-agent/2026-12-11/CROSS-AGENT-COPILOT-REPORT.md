@@ -56,7 +56,7 @@
   - `python -m unittest discover -s tests -v` — **passed**, 9 tests, exit code 0.
   - `python scripts/validate_repository.py` — **passed**, 46 local Markdown links, 5 skills and 35 required files, exit code 0.
 - No warnings or failures were emitted by either validation command.
-- At inspection, the latest observed `main` CI run (#65) was successful for the inspected SHA. Its run URL is https://github.com/leenusdarnal/ForgeKit/actions/runs/48848690968. This hosted result is evidence for that commit only, not for this report branch.
+- At inspection, the latest observed `main` CI run (#65) was successful for the inspected SHA. Its run URL is  This hosted result is evidence for that commit only, not for this report branch.
 
 **Assessment / limitation**
 

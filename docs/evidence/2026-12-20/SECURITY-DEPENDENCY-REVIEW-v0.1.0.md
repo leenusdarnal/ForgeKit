@@ -3,7 +3,7 @@
 - Review date: 20 December 2026
 - Proposed release: `v0.1.0` (pending owner approval)
 - Reviewed source: `main` at merge commit `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9` (20 December 2026)
-- Remediation: PR [#154](https://github.com/leenusdarnal/ForgeKit/pull/154), merged at `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9`
+- Remediation: PR #154, merged at `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9`
 - Scope: six direct documentation-site dependencies and relevant public advisories; research-only review, no scanner execution.
 
 ## Direct dependency review
@@ -83,7 +83,7 @@ A separate owner-supplied screenshot of the Dependabot alerts page shows the fil
 
 ## Findings and required decisions
 
-1. **Sanitizer remediation integrated:** `sanitize-html@2.19.0` is now present in `main` following PR [#154](https://github.com/leenusdarnal/ForgeKit/pull/154), merge commit `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9`. The manually dispatched workflow validated the exact versions, `npm ci --no-audit --no-fund`, and `npm ls sanitize-html --depth=0`; both PR workflows passed on the exact PR head. Repository CI #680 and site CI #452 both passed on the merge commit; the site run included browser, keyboard and accessibility tests. Repeat both workflows on the final release candidate.
+1. **Sanitizer remediation integrated:** `sanitize-html@2.19.0` is now present in `main` following PR #154, merge commit `b3f5546c1808c1d08f4dae21c91451a961e988db3a48071242194ba7de031db9`. The manually dispatched workflow validated the exact versions, `npm ci --no-audit --no-fund`, and `npm ls sanitize-html --depth=0`; both PR workflows passed on the exact PR head. Repository CI #680 and site CI #452 both passed on the merge commit; the site run included browser, keyboard and accessibility tests. Repeat both workflows on the final release candidate.
 2. The lockfile was generated and validated by the repository workflow; it was not hand-edited. The merged dependency fix is part of `main`, not merely the release-evidence branch.
 3. The reviewed versions of SvelteKit, Svelte, adapter-static, marked and Vite had no matching affected-version advisory identified in the sources reviewed. Routine newer releases should be handled separately unless a fresh advisory review changes that conclusion.
 4. This is not a complete transitive dependency audit. The owner-supplied Dependabot alerts screenshot shows zero open and zero closed alerts at capture time, but does not substitute for advisory matching across every resolved transitive package. No npm audit, OSV scan, secret scan, third-party scanner or other scanner was executed. The workflow's `npm ci` and `npm ls sanitize-html --depth=0` checks validate installation and the direct package, not the absence of vulnerabilities throughout the dependency tree.
@@ -92,54 +92,54 @@ A separate owner-supplied screenshot of the Dependabot alerts page shows the fil
 
 ## Advisory and upstream references
 
-- https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-2pw5-vc84-pwrf
-- https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-4m5f-qw5x-r9c8
-- https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-6378-xpwf-68gg
-- https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-8mgp-5mfc-m69w
-- https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-c66r-83j7-mw2j
-- https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-cf69-6xgm-vvhf
-- https://github.com/apostrophecms/apostrophe/security/advisories/GHSA-w6cg-jj4j-v96r
-- https://github.com/apostrophecms/apostrophe/blob/main/packages/sanitize-html/CHANGELOG.md
-- https://github.com/advisories/GHSA-jf9x-2fg2-hx4w
-- https://github.com/sveltejs/kit/security/advisories/GHSA-59wf-wmcq-r5j8
-- https://github.com/sveltejs/kit/security/advisories/GHSA-c35j-4mwc-3m4j
-- https://github.com/sveltejs/kit/security/advisories/GHSA-ggm8-cv6q-2c35
-- https://github.com/sveltejs/kit/security/advisories/GHSA-mqj6-p822-rq2j
-- https://github.com/sveltejs/kit/security/advisories/GHSA-p442-5rpj-jqg7
-- https://github.com/sveltejs/kit/security/advisories/GHSA-4f37-qxr7-j52m
-- https://github.com/sveltejs/kit/security/advisories/GHSA-x35v-76jc-m8f5
-- https://github.com/sveltejs/kit/security/advisories/GHSA-5r92-qw5m-rwrr
-- https://github.com/advisories/GHSA-p965-6jxv-r66x
-- https://github.com/advisories/GHSA-6v9c-7cg6-27q7
-- https://github.com/advisories/GHSA-p4f5-76q4-ffq7
-- https://github.com/vitejs/vite/security/advisories/GHSA-qppr-rxr4-jjq2
-- https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
-- https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates
-- https://github.com/advisories/GHSA-68fv-2mgg-jv7q
-- https://github.com/advisories/GHSA-r28c-9q8g-f849
-- https://github.com/advisories/GHSA-vw5p-8cq8-m7mv
-- https://github.com/advisories/GHSA-cfw5-2vxh-hr84
-- https://github.com/advisories/GHSA-77vg-94rm-hx3p
-- https://github.com/advisories/GHSA-hx4r-w6wj-j8fg
-- https://github.com/advisories/GHSA-j22f-vq7h-c4qm
-- https://github.com/advisories/GHSA-28wg-ghj8-5hjv
-- https://github.com/advisories/GHSA-xwg4-73v4-xw9w
-- https://github.com/advisories/GHSA-2v37-7h3g-55p8
-- https://github.com/advisories/GHSA-c2c7-rcm5-vvqj
-- https://github.com/advisories/GHSA-3v7f-55p6-f55p
-- https://github.com/advisories/GHSA-fc5q-39xc-vjpf
-- https://github.com/advisories/GHSA-xv2f-5jw4-v95m
-- https://github.com/advisories/GHSA-p4f5-76q4-ffq7
-- https://github.com/advisories/GHSA-9jrq-w75r-8gcw
-- https://github.com/advisories/GHSA-vfpm-58rq-9qcg
-- https://github.com/advisories/GHSA-rq7h-c2jc-7f22
-- https://github.com/advisories/GHSA-6738-r8g5-qwp3
-- https://github.com/advisories/GHSA-f7gr-6p89-r883
-- https://github.com/advisories/GHSA-phwv-c562-gvmh
-- https://github.com/advisories/GHSA-9rmh-mm8f-r9h6
-- https://github.com/advisories/GHSA-rcqx-6q8c-2c42
-- https://github.com/advisories/GHSA-6v9c-7cg6-27q7
-- https://github.com/advisories/GHSA-PFHG-Q3QV-9Q6R
-- https://github.com/advisories/GHSA-vccv-cmxp-4j9h
-- https://github.com/advisories/GHSA-g8qq-57p8-ggw5
-- https://github.com/advisories/GHSA-9mrh-v2v3-xpfm
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 

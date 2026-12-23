@@ -11,8 +11,8 @@ body:
     id: resource
     attributes:
       label: Resource or page
-      description: Name the guide, skill, template or example. Include its URL when possible.
-      placeholder: "https://leenusdarnal.github.io/ForgeKit/guides/..."
+      description: Name the guide, skill, template or example. Use its local repository path or published route.
+      placeholder: "docs/QUALITY-GATES.md or guides/quality-gates/"
     validations:
       required: true
   - type: dropdown
