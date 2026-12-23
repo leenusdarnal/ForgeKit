@@ -1,9 +1,9 @@
 # Goose agent runtime — technical source review
 
 **Review date:** 20 December 2026  
-**Repository:** [aaif-goose/goose](https://github.com/aaif-goose/goose)  
-**Reviewed source revision:** [`d7dcf763dfddd8e2fe123320fcee593c555406e6`](https://github.com/aaif-goose/goose/commit/d7dcf763dfddd8e2fe123320fcee593c555406e6)  
-**Latest published release observed:** [v1.64.0](https://github.com/aaif-goose/goose/releases/tag/v1.64.0), published 17 December 2026  
+**Repository:** aaif-goose/goose  
+**Reviewed source revision:** `d7dcf763dfddd8e2fe123320fcee593c555406e6`  
+**Latest published release observed:** v1.64.0, published 17 December 2026  
 **Method:** Read-only inspection of repository metadata, README, Apache-2.0 licence, SECURITY.md, Rust workspace manifest, selected permission/approval/shell/MCP/security/telemetry source files, and CI workflow. No clone, build, installation, execution, package download, MCP connection or account connection was performed.
 
 ## Executive decision
