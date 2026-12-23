@@ -1,9 +1,9 @@
 # E2B Runtime — technical source and deployment-security review
 
 **Review date:** 20 December 2026  
-**Runtime repository:** [e2b-dev/runtime](https://github.com/e2b-dev/runtime)  
-**Reviewed runtime revision:** [`7e86344ae76c1a9a07c7bb9b7ac3cca6cd9b627b`](https://github.com/e2b-dev/runtime/commit/7e86344ae76c1a9a07c7bb9b7ac3cca6cd9b627b)  
-**SDK repository:** [e2b-dev/E2B](https://github.com/e2b-dev/E2B), reviewed at `75a7d664636b25d3393e90a69de41e8a47cf0aa7`; latest observed SDK release `e2b@2.68.0` (14 December 2026).  
+**Runtime repository:** e2b-dev/runtime  
+**Reviewed runtime revision:** `7e86344ae76c1a9a07c7bb9b7ac3cca6cd9b627b`  
+**SDK repository:** e2b-dev/E2B, reviewed at `75a7d664636b25d3393e90a69de41e8a47cf0aa7`; latest observed SDK release `e2b@2.68.0` (14 December 2026).  
 **Method:** Read-only GitHub source/API inspection and official E2B documentation. Reviewed runtime architecture, Firecracker/network firewall paths, egress tests, API secret/network handlers, Embed Compose documentation and usage-report implementation, SDK metadata/release/README and E2B security/secret/safe-execution documentation. No clone, build, package download, install, execution, deployment, account connection, API key or security test was performed.
 
 ## Executive decision
@@ -22,7 +22,7 @@ The review also found deployment and privacy conditions that make a blanket "sec
 
 - Public repository: `e2b-dev/runtime`; GitHub reports Go as the primary language and declares Apache-2.0 at the repository root.
 - Reviewed main head: `7e86344ae76c1a9a07c7bb9b7ac3cca6cd9b627b`, last pushed 20 December 2026. GitHub's commit verification reports this head as **unsigned**. Do not describe it as a signed or verified commit.
-- The repository's root `SECURITY.md` path returned 404 during this review. E2B's public [security page](https://e2b.dev/security) gives a security contact and says testing against E2B requires prior written consent. This review performed no testing.
+- The repository's root `SECURITY.md` path returned 404 during this review. E2B's public security page gives a security contact and says testing against E2B requires prior written consent. This review performed no testing.
 - No full Go module dependency/licence/SBOM audit, build reproducibility assessment, binary provenance check, vulnerability assessment or review of every package was performed.
 
 ### SDK repository
@@ -61,7 +61,7 @@ This is a high-impact operational requirement. Do not deploy Embed by simply ope
 
 ## Secrets, credentials and identity
 
-E2B's official [Secrets article](https://e2b.dev/resources/introducing-e2b-secrets) describes keeping secret values in a store outside the sandbox and injecting them into configured HTTPS request headers at the egress layer. The runtime API has dedicated secret management handlers, project/team scoping, authentication, a backend timeout, fixed client-facing errors and protections against forwarding backend values into public errors/logs/spans. The SDK release notes describe randomized secret placeholders. The runtime README also describes workload identity for short-lived tokens.
+E2B's official Secrets article describes keeping secret values in a store outside the sandbox and injecting them into configured HTTPS request headers at the egress layer. The runtime API has dedicated secret management handlers, project/team scoping, authentication, a backend timeout, fixed client-facing errors and protections against forwarding backend values into public errors/logs/spans. The SDK release notes describe randomized secret placeholders. The runtime README also describes workload identity for short-lived tokens.
 
 This is a useful design pattern, not a claim that credentials are harmless once a sandbox exists. If a credential is placed in an environment variable, file, process argument or model-visible output, code in that sandbox can read, print or exfiltrate it. Egress-side secret injection reduces exposure of the raw value inside the guest, but still grants the sandbox authority to use the permitted destination and operation. E2B's own documentation says credentials remain a major residual risk; per-host request transforms are described as public beta in the reviewed material.
 
@@ -77,7 +77,7 @@ The documentation notes that code which ignores an interrupt (for example, some 
 
 ## Telemetry and data handling
 
-The self-hosted Embed Compose documentation and `embed/compose/scripts/usage-report.sh` show a daily usage report sent to `https://telemetry.e2b.dev/v1/events` by default. The script reports installation identifier, runtime/API image tags, install shape/distribution and optional organization domain; machine architecture and coarse CPU/memory bands; cloud/provider and configured limits; and daily aggregate sandbox create/resume counts, peak concurrency, distinct teams, vCPU-hours and memory GiB-hours. The documentation says it contains no source code, customer data or logs and names no person, team or sandbox. It can be disabled in place with `usage-report.sh off` or configured with `E2B_USAGE_REPORT=off`; the off choice is stored with install data and a data-volume wipe resets that state unless the environment setting is kept.
+The self-hosted Embed Compose documentation and `embed/compose/scripts/usage-report.sh` show a daily usage report sent to ` by default. The script reports installation identifier, runtime/API image tags, install shape/distribution and optional organization domain; machine architecture and coarse CPU/memory bands; cloud/provider and configured limits; and daily aggregate sandbox create/resume counts, peak concurrency, distinct teams, vCPU-hours and memory GiB-hours. The documentation says it contains no source code, customer data or logs and names no person, team or sandbox. It can be disabled in place with `usage-report.sh off` or configured with `E2B_USAGE_REPORT=off`; the off choice is stored with install data and a data-volume wipe resets that state unless the environment setting is kept.
 
 This is more transparent than silent telemetry, but still a cross-boundary data flow that operators should know about. ForgeKit should recommend documenting telemetry endpoints, payload fields, identifiers, defaults, retention, opt-out persistence and reset behavior before deploying third-party infrastructure. The runtime also exports OpenTelemetry; the Embed guide says the optional built-in collector is separately configured.
 
