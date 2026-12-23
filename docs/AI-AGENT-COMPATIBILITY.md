@@ -84,20 +84,8 @@ The following table records paths and behavior checked against current official 
 
 The paths and precedence above were checked against official documentation, not inferred from file visibility. A native path being present does not prove that a specific agent version, account, client or session loaded or followed the skill. Confirm loaded instructions/skills in the agent's own diagnostics and record host/version details before making a compatibility claim.
 
-Official references:
 
-- [Codex — custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md)
-- [Codex — agent skills and discovery locations](https://developers.openai.com/codex/skills)
-- [Codex customization overview](https://developers.openai.com/codex/concepts/customization)
-- [OpenAI API — Skills](https://developers.openai.com/api/docs/guides/tools-skills)
-- [GitHub Copilot — custom instructions and precedence](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions)
-- [GitHub Copilot — custom instruction support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support)
-- [GitHub Copilot — agent skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
-- [GitHub Copilot — code review customization](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review)
-- [GitHub Copilot CLI — skill locations and priority](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
-- [Claude Code — project instructions and AGENTS.md behavior](https://code.claude.com/docs/en/memory)
-- [Claude Code — skill locations](https://code.claude.com/docs/en/skills)
-
+The compatibility table is a dated documentation review, not a live guarantee. At project setup, verify the selected host's current instruction paths, skill behavior and permission controls in that host's own documentation; record the host, version, date and observed limitations in the project. ForgeKit intentionally does not maintain a clickable provider-documentation directory.
 
 ## Interoperability layers: instructions, skills, tools and agents
 
