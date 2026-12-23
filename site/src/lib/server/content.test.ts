@@ -43,6 +43,7 @@ async function listMarkdownFiles(root: string, directory: string): Promise<strin
 const record: ContentRecord = {
   section: 'guides',
   slug: 'sample-guide',
+  sourcePath: 'docs/sample-guide.md',
   summary: 'A sample guide for testing the content loader.',
   related: []
 };
