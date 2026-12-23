@@ -55,7 +55,7 @@ The following work remains intentionally deferred. Keep its existing protocol, f
 - **Controlled five-skill revalidation — deferred.** Issue #22 and the [revalidation protocol](CROSS-AGENT-SKILL-REVALIDATION.md) require the defined two-agent protocol and independent review. Do not run or score the trial until the owner asks to resume it. Claude remains outside the current scope.
 - **Reader-feedback collection — deferred.** The intake and triage process exist; no independent reader feedback or adoption sessions are claimed.
 - **Scanner/linter evaluation — evidence-only.** Razin, SkillClash and SkillSpector remain unapproved research candidates. Do not install or execute them, change benchmark fixtures, add scanner dependencies or gates, or run a benchmark without the required provenance/security review and the owner's explicit approval.
-- **Third-party skill/runtime integrations — not scheduled.** External directories and tools remain optional references. No third-party skill, CLI, MCP server, sandbox runtime or script is approved for installation or execution.
+- **Third-party skill/runtime integrations — not scheduled.** Historical assessments do not approve any third-party skill, CLI, MCP server, sandbox runtime or script for installation or execution. Reassess a specific candidate only when a real project has a defined need and an owner-approved adoption review.
 - **Performance budgets — deferred.** Existing Lighthouse observations are insufficient to justify score-based budgets or CI thresholds.
 
 ## How new work is accepted
