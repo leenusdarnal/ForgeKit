@@ -103,12 +103,12 @@ class ExternalMarkdownLinkPolicyTests(unittest.TestCase):
 
     def test_rejects_external_markdown_destination_in_maintained_guidance(self) -> None:
         self.write("README.md", "[Reference](https://example.invalid/guide)\n")
-        with self.assertRaisesRegex(ValidationError, "external HTTP\\(S\\) link"):
+        with self.assertRaisesRegex(ValidationError, "external Markdown destination"):
             validate_no_external_markdown_links(self.root)
 
     def test_rejects_external_html_anchor_in_maintained_guidance(self) -> None:
         self.write("docs/guide.md", '<a href="https://example.invalid/">Guide</a>\n')
-        with self.assertRaisesRegex(ValidationError, "external HTTP\\(S\\) link"):
+        with self.assertRaisesRegex(ValidationError, "external Markdown destination"):
             validate_no_external_markdown_links(self.root)
 
     def test_rejects_external_urls_in_dated_evidence(self) -> None:
