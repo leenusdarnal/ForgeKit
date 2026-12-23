@@ -20,16 +20,16 @@ The Stars page showed **180 repositories**. Every listed repository received a F
 | **Total** | **180** | Six pages of the public Stars listing |
 
 Two repositories are recommended for the active ForgeKit resource catalogue:
-1. **[onlook-dev/onlook](https://github.com/onlook-dev/onlook)** — visual design and iteration on a real running codebase.
-2. **[yamadashy/repomix](https://github.com/yamadashy/repomix)** — controlled repository-context preparation for AI agents.
+1. **onlook-dev/onlook** — visual design and iteration on a real running codebase.
+2. **yamadashy/repomix** — controlled repository-context preparation for AI agents.
 
-**[microsoft/markitdown](https://github.com/microsoft/markitdown)** is recorded as a monitored, evidence-only document-ingestion option. Its I/O and remote-service boundaries mean it should not be presented as a safe default or as a high-fidelity document converter.
+**microsoft/markitdown** is recorded as a monitored, evidence-only document-ingestion option. Its I/O and remote-service boundaries mean it should not be presented as a safe default or as a high-fidelity document converter.
 
-The starred [emilkowalski/skills](https://github.com/emilkowalski/skills) and [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) were already reassessed in batch 5; they are not duplicated in the active catalogue.
+The starred emilkowalski/skills and punkpeye/awesome-mcp-servers were already reassessed in batch 5; they are not duplicated in the active catalogue.
 
 ## 1. Onlook — High (4/5), Adapt, active catalogue
 
-**Repository:** [onlook-dev/onlook](https://github.com/onlook-dev/onlook)  
+**Repository:** onlook-dev/onlook  
 **Current default branch:** `main`  
 **Reviewed head:** `36fa3a8c4b638fdc2d04adcfdda1ad3f86cf6e8e` (19 December 2026; signed/verified commit).  
 **Latest GitHub release:** `v2.0.2`, published 19 November 2026.  
@@ -74,7 +74,7 @@ This can complement ForgeKit's existing design, responsive and accessibility wor
 
 ## 2. Repomix — Medium (3/5), Adapt, active catalogue
 
-**Repository:** [yamadashy/repomix](https://github.com/yamadashy/repomix)  
+**Repository:** yamadashy/repomix  
 **Reviewed head:** `036d3a703c6288e9c4a4c7380fc3939267c2d486` (19 December 2026).  
 **Latest GitHub release:** `v1.19.0`, published 8 November 2026.  
 **Repository and package licence:** MIT.  
@@ -112,7 +112,7 @@ The tool is a useful example of a possible implementation, not a required ForgeK
 
 ## 3. MarkItDown — Low–medium (2/5), Monitor, evidence-only
 
-**Repository:** [microsoft/markitdown](https://github.com/microsoft/markitdown)  
+**Repository:** microsoft/markitdown  
 **Reviewed head:** `3ad018d01cdd2227f8e0942c18b199df547503b5` (14 December 2026).  
 **Latest GitHub release:** `v0.1.10`, published 3 December 2026.  
 **Licence:** MIT.  
@@ -137,25 +137,25 @@ These did not meet the threshold for active ForgeKit catalogue inclusion, but th
 
 | Repository | Star-list triage | Why it stood out | Why it is not an active ForgeKit source |
 |---|---:|---|---|
-| [penpot/penpot](https://github.com/penpot/penpot) | Medium (3/5) | Open-source collaborative product-design platform; MPL-2.0; active repository. | A product/tool rather than a distinct engineering method; consider it as a design collaboration option, not a ForgeKit requirement. |
-| [tldraw/tldraw](https://github.com/tldraw/tldraw) | Low–medium (2/5) | Infinite-canvas SDK may inspire visual planning and workflow surfaces. | React-specific; GitHub repository metadata reports `NOASSERTION` for licence. Do not copy or adopt without resolving current SDK terms. |
-| [owasp-modsecurity/ModSecurity](https://github.com/owasp-modsecurity/ModSecurity) | Medium (3/5) | Apache-2.0 WAF engine with active updates; useful defence-in-depth example. | A WAF is not a replacement for secure coding, tests or application-level threat modelling; keep as a specialist option. |
-| [thedaviddias/Front-End-Performance-Checklist](https://github.com/thedaviddias/Front-End-Performance-Checklist) | Medium (3/5) | Potentially actionable performance checklist. | Check current maintenance and overlap with ForgeKit's performance guidance before inclusion. |
-| [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | Medium (3/5) | Broad system-design explanations and trade-off material. | Mostly learning/background content; existing ForgeKit architecture guidance is more project-lifecycle oriented. |
-| [browser-use/browser-use](https://github.com/browser-use/browser-use) | Low (1/5) | Browser automation for agents. | Current project description emphasises stealth and bot-wall performance; ForgeKit should prefer authorised, transparent browser automation and explicit access controls. |
-| [Armur-Ai/Pentest-Swarm-AI](https://github.com/Armur-Ai/Pentest-Swarm-AI) | Low–medium (2/5) | Autonomous testing and verification concept. | Alpha, AGPL-3.0 and security-sensitive; not a default integration or a replacement for controlled authorised testing. |
-| [engineer-man/piston](https://github.com/engineer-man/piston) | Low–medium (2/5) | Code-execution service could be a reference for isolated evaluation. | Last observed push was July 2026; no sandbox guarantee or runtime assurance established by this triage. |
-| [coollabsio/coolify](https://github.com/coollabsio/coolify) | Low–medium (2/5) | Self-hosted deployment product. | Hosting choice, not a general engineering method; ForgeKit should remain provider-neutral. |
-| [Dokploy/dokploy](https://github.com/Dokploy/dokploy) | Low–medium (2/5) | Self-hosted deployment product. | Repository API reports `NOASSERTION` for the root licence; do not assume permissive terms. |
+| penpot/penpot | Medium (3/5) | Open-source collaborative product-design platform; MPL-2.0; active repository. | A product/tool rather than a distinct engineering method; consider it as a design collaboration option, not a ForgeKit requirement. |
+| tldraw/tldraw | Low–medium (2/5) | Infinite-canvas SDK may inspire visual planning and workflow surfaces. | React-specific; GitHub repository metadata reports `NOASSERTION` for licence. Do not copy or adopt without resolving current SDK terms. |
+| owasp-modsecurity/ModSecurity | Medium (3/5) | Apache-2.0 WAF engine with active updates; useful defence-in-depth example. | A WAF is not a replacement for secure coding, tests or application-level threat modelling; keep as a specialist option. |
+| thedaviddias/Front-End-Performance-Checklist | Medium (3/5) | Potentially actionable performance checklist. | Check current maintenance and overlap with ForgeKit's performance guidance before inclusion. |
+| donnemartin/system-design-primer | Medium (3/5) | Broad system-design explanations and trade-off material. | Mostly learning/background content; existing ForgeKit architecture guidance is more project-lifecycle oriented. |
+| browser-use/browser-use | Low (1/5) | Browser automation for agents. | Current project description emphasises stealth and bot-wall performance; ForgeKit should prefer authorised, transparent browser automation and explicit access controls. |
+| Armur-Ai/Pentest-Swarm-AI | Low–medium (2/5) | Autonomous testing and verification concept. | Alpha, AGPL-3.0 and security-sensitive; not a default integration or a replacement for controlled authorised testing. |
+| engineer-man/piston | Low–medium (2/5) | Code-execution service could be a reference for isolated evaluation. | Last observed push was July 2026; no sandbox guarantee or runtime assurance established by this triage. |
+| coollabsio/coolify | Low–medium (2/5) | Self-hosted deployment product. | Hosting choice, not a general engineering method; ForgeKit should remain provider-neutral. |
+| Dokploy/dokploy | Low–medium (2/5) | Self-hosted deployment product. | Repository API reports `NOASSERTION` for the root licence; do not assume permissive terms. |
 
 ### Useful outside ForgeKit's scope
 
 A few stars appear more directly relevant to separate product areas:
-- [cjpais/Handy](https://github.com/cjpais/Handy) — MIT-licensed offline speech-to-text application.
-- [ArtefactApp/Artefact](https://github.com/ArtefactApp/Artefact) — Apache-2.0 offline Android PDF/document editor; a potential comparator for PDF/product research.
-- [VERT-sh/VERT](https://github.com/VERT-sh/VERT) — local file-conversion product under AGPL-3.0; useful for capability comparison, but do not copy code without evaluating AGPL obligations.
-- [threlte/threlte](https://github.com/threlte/threlte) — MIT-licensed Svelte 3D framework; relevant only when the target project is a Svelte/Three.js application.
-- [Naamche-Labs/kriti](https://github.com/Naamche-Labs/kriti) — MIT Nepali ASR model; a specialised language/speech research lead, not a ForgeKit engineering source.
+- cjpais/Handy — MIT-licensed offline speech-to-text application.
+- ArtefactApp/Artefact — Apache-2.0 offline Android PDF/document editor; a potential comparator for PDF/product research.
+- VERT-sh/VERT — local file-conversion product under AGPL-3.0; useful for capability comparison, but do not copy code without evaluating AGPL obligations.
+- threlte/threlte — MIT-licensed Svelte 3D framework; relevant only when the target project is a Svelte/Three.js application.
+- Naamche-Labs/kriti — MIT Nepali ASR model; a specialised language/speech research lead, not a ForgeKit engineering source.
 
 These are not recommended ForgeKit dependencies.
 
