@@ -2,8 +2,8 @@
 
 **Audit date:** 19 December 2026  
 **Scope at time of audit:** 155 candidate sources in the then-active ForgeKit reference catalogue  
-**Pull request:** [#111 — Complete canonical resource source assessment](https://github.com/leenusdarnal/ForgeKit/pull/111)  
-**Final strict-gate rerun:** [Resource link audit — 146/146 reachable](https://github.com/leenusdarnal/ForgeKit/actions/runs/50515538359)  
+**Pull request:** #111 — Complete canonical resource source assessment  
+**Final strict-gate rerun:** Resource link audit — 146/146 reachable  
 **Detailed results:** Download the `forgekit-resource-link-audit` artifact from the workflow run. It contains a row-per-URL CSV and JSON result set.
 
 ## Method
@@ -28,10 +28,10 @@ This is a reachability and destination-identity audit. It does **not** certify e
 
 These returned HTTP 401 in an unauthenticated request and were independently confirmed to return an authentication-required response:
 
-- GitHub Copilot MCP: `https://api.githubcopilot.com/mcp/`
-- GitHub Copilot read-only MCP example: `https://api.githubcopilot.com/mcp/readonly`
-- Cloudflare MCP service endpoint: `https://mcp.cloudflare.com/mcp`
-- Context7 MCP OAuth endpoint: `https://mcp.context7.com/mcp/oauth`
+- GitHub Copilot MCP: `
+- GitHub Copilot read-only MCP example: `
+- Cloudflare MCP service endpoint: `
+- Context7 MCP OAuth endpoint: `
 
 They remain in the catalogue as protected endpoints. Their use requires the relevant account authorization and a separate integration/security review.
 
@@ -54,19 +54,19 @@ The active catalogue and source register were updated for 13 links where a stabl
 
 | Resource | Updated destination |
 |---|---|
-| WebPageTest | https://www.webpagetest.org/ |
-| OWASP Top 10 | https://owasp.org/projects/top-ten |
-| Mozilla Observatory | https://developer.mozilla.org/en-US/observatory |
-| Trivy documentation | https://trivy.dev/docs/latest/guide/ |
-| Architecture Decision Records | https://github.com/architecture-decision-record/architecture-decision-record |
-| Spectral | https://stoplight.io/open-source/spectral |
-| OWASP Top 10 for Agentic Applications 2026 | https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ |
-| MDN Web Docs | https://developer.mozilla.org/en-US/ |
-| MCP introduction | https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro |
-| MCP security best practices | https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices |
-| OpenHands | https://www.openhands.dev/ |
-| Promptfoo | https://www.promptfoo.dev/ |
-| Chrome Modern Web Guidance | https://developer.chrome.com/docs/modern-web-guidance |
+| WebPageTest |  |
+| OWASP Top 10 |  |
+| Mozilla Observatory |  |
+| Trivy documentation |  |
+| Architecture Decision Records |  |
+| Spectral |  |
+| OWASP Top 10 for Agentic Applications 2026 |  |
+| MDN Web Docs |  |
+| MCP introduction |  |
+| MCP security best practices |  |
+| OpenHands |  |
+| Promptfoo |  |
+| Chrome Modern Web Guidance |  |
 
 The final audit observed 20 final-URL changes. Many were routine trailing-slash or locale redirects; only the stable canonical changes above were applied. Locale-specific query parameters were not copied into the catalogue.
 
