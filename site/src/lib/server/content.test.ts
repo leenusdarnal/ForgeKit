@@ -78,6 +78,18 @@ describe('loadArticles', () => {
     expect(article.html).toContain('<h2 id="first-section">First section</h2>');
   });
 
+  it('reuses the same parsed article collection across prerender loaders', async () => {
+    const root = await createRepository();
+    await writeFile(join(root, record.sourcePath), '# Sample Guide\\n\\nReusable content.', 'utf8');
+
+    const first = await loadArticles(root, [record]);
+    const second = await loadArticles(root, [record]);
+    const single = await loadArticle('guides', 'sample-guide', root, [record]);
+
+    expect(second).toBe(first);
+    expect(single).toBe(first[0]);
+  });
+
   it('rejects a catalog entry whose source file is missing', async () => {
     const root = await createRepository();
 
