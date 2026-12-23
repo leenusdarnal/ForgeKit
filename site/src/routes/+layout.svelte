@@ -360,12 +360,6 @@
         aria-label="Reading and appearance settings"
         title="Reading settings"
       ><span aria-hidden="true">Aa</span></button>
-      <a
-        href="https://github.com/leenusdarnal/ForgeKit"
-        target="_blank"
-        rel="noreferrer"
-        class="hidden rounded-lg px-3 py-2 text-xs font-semibold text-muted transition hover:bg-paper-raised hover:text-ink sm:inline-flex"
-      >GitHub ↗</a>
       <button
         type="button"
         class="icon-button lg:hidden"
