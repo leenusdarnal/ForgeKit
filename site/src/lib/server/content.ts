@@ -142,6 +142,7 @@ export async function loadArticle(
   records: readonly ContentRecord[] = contentCatalog
 ): Promise<Article | null> {
   assertUniqueContentRoutes(records);
+  if (!records.some((record) => record.section === section && record.slug === slug)) return null;
   const articles = await loadArticles(root, records);
   return articles.find((article) => article.section === section && article.slug === slug) ?? null;
 }
