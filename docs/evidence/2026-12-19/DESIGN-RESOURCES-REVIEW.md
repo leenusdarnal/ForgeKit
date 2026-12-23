@@ -1,7 +1,7 @@
 # Design inspiration, prompts, fonts and React UI — research record
 
 **Review date:** 19 December 2026  
-**Discovery source:** [Ethan's X post](https://x.com/Ethanm876/status/2134056926174732438), published 18 December 2026.  
+**Discovery source:** Ethan's X post, published 18 December 2026.  
 **Purpose:** Verify the four distinct destinations in the post, their actual products, terms, licensing, claims and relevance to ForgeKit.
 
 The post contains six numbered claims/links but only four distinct destinations: RecordMee appears three times, followed by Recent Design, Font In Logo (via t.co), and AffectUI (via t.co). The X post was used for discovery only. Primary product pages, official terms/policy pages and the AffectUI public GitHub repository were inspected. Parallel search/extraction, Firecrawl and Browserless were used as secondary discovery/read tools; claims below are attributed to the actual source pages.
@@ -10,18 +10,18 @@ The post contains six numbered claims/links but only four distinct destinations:
 
 | X post entry | Resolved destination | Finding |
 |---|---|---|
-| RecordMee: premium prompts for 3D websites | [recordmee.com](https://recordmee.com/) | Same RecordMee catalogue as the other two RecordMee entries. |
-| RecordMee: award-winning websites | [recordmee.com](https://recordmee.com/) | No separate product or independently verifiable award-winning-sites collection established from the public page fetched. |
-| RecordMee: 300 skills, better than Lovable | [recordmee.com](https://recordmee.com/) | Paid prompt/skill catalogue; public pages retrieved did not substantiate the 300 count or comparative claim. |
-| Recent Design | [recent.design](https://recent.design/) | Curated design inspiration feed. |
-| Fonts real brands use | [fontinlogo.com](https://www.fontinlogo.com/) | Community-driven font/brand reference database. |
-| 300+ polished React components | [affectui.com](https://www.affectui.com/) | React component and broader UI asset library. |
+| RecordMee: premium prompts for 3D websites | recordmee.com | Same RecordMee catalogue as the other two RecordMee entries. |
+| RecordMee: award-winning websites | recordmee.com | No separate product or independently verifiable award-winning-sites collection established from the public page fetched. |
+| RecordMee: 300 skills, better than Lovable | recordmee.com | Paid prompt/skill catalogue; public pages retrieved did not substantiate the 300 count or comparative claim. |
+| Recent Design | recent.design | Curated design inspiration feed. |
+| Fonts real brands use | fontinlogo.com | Community-driven font/brand reference database. |
+| 300+ polished React components | affectui.com | React component and broader UI asset library. |
 
 ## Resource verification
 
 ### 1. RecordMee
 
-**Pages inspected:** [Home](https://recordmee.com/), [About](https://recordmee.com/about), [License](https://recordmee.com/license), [Terms](https://recordmee.com/terms), [Privacy](https://recordmee.com/privacy), [Refund](https://recordmee.com/refund).
+**Pages inspected:** Home, About, License, Terms, Privacy, Refund.
 
 The homepage calls the product a collection of viral/enterprise AI skills from a "Launchpad research team". It displays cards including:
 - Skill Engineer — agent creation and workflow automation.
@@ -42,7 +42,7 @@ The Privacy Policy says personal information may be shared with hosting/analytic
 
 ### 2. Recent Design
 
-**Pages inspected:** [Home](https://recent.design/) and [Info](https://recent.design/info).
+**Pages inspected:** Home and Info.
 
 Recent describes itself as a curated feed of exceptional design, websites and digital products. Its navigation covers design, launch videos, websites, OG images, app-store screenshots, app icons, tools, skills and jobs. The Info page says the project began in 2023 as a way to collect notable design work posted on X, then expanded in 2026 to Instagram, websites, tools and more. The site presents original creator names and links to source posts/pages for gallery items.
 
@@ -50,7 +50,7 @@ The conventional `/terms` and `/privacy` paths returned 404 during this review; 
 
 ### 3. Font In Logo
 
-**Pages inspected:** [Home](https://www.fontinlogo.com/), [About](https://www.fontinlogo.com/about), [Privacy Policy](https://www.fontinlogo.com/privacy-policy), font and brand indexes.
+**Pages inspected:** Home, About, Privacy Policy, font and brand indexes.
 
 Font In Logo says its idea came from the Azwedo design team's need to identify fonts in well-known logos and that the site grew into a community resource with user submissions. The database distinguishes verified matches, community suggestions, modified fonts, typefaces on which a logo is based and closest-font approximations. These categories are materially different; "closest font" is not the exact brand typeface, and a community suggestion is not a verified match.
 
@@ -58,7 +58,7 @@ The privacy page was updated 1 July 2026. It says the content is public and for 
 
 ### 4. AffectUI
 
-**Pages inspected:** [Official docs](https://www.affectui.com/docs), [components](https://www.affectui.com/components), [pricing](https://www.affectui.com/pricing), [licence](https://www.affectui.com/license), [terms](https://www.affectui.com/terms), [changelog](https://www.affectui.com/changelog), [public GitHub repository](https://github.com/flohoeller/affectui).
+**Pages inspected:** Official docs, components, pricing, licence, terms, changelog, public GitHub repository.
 
 The current official docs describe 307 total items across components, screens, blocks, illustrations and motion; the component index separately lists 183 React components. Therefore "300+ React components" is an imprecise description of the catalogue total. Items are distributed as individual TSX files with styles included, without requiring Tailwind or a separate animation library. The site offers a free agent skill/MCP path for discovery and installation.
 
