@@ -15,7 +15,7 @@ Thanks for improving ForgeKit. Contributions should make the guide more useful w
 - Keep core guidance technology-neutral.
 - Clearly label vendor-specific examples as optional.
 - Prefer practical, testable instructions over generic slogans.
-- Identify the primary publisher, source type, applicable version and retrieval date for consequential claims. Keep project research records with the project; ForgeKit does not maintain a public link directory.
+- Identify the primary publisher, source type, applicable version and retrieval date for consequential claims. Keep detailed research records with the consuming project; ForgeKit core guidance remains self-contained.
 - Do not copy substantial third-party text or skills without permission and license review.
 - Do not add tools, dependencies or integrations unless they solve a documented need.
 - Do not include secrets, personal data or private project material.
@@ -29,7 +29,7 @@ python -m unittest discover -s tests -v
 python scripts/validate_repository.py
 ~~~
 
-The validator checks required files, skill frontmatter, local Markdown destinations and Markdown heading fragments. Review external URLs manually; local validation does not prove that external websites are reachable or current.
+The validator checks required files, skill frontmatter, local Markdown destinations and heading fragments, and rejects HTTP(S) hyperlinks in maintained guidance. Dated evidence is exempt so historical source records retain their original provenance. Research a source at the point of project-specific adoption; a local validation pass does not establish that a third-party source is safe or current.
 
 ## Documentation-site changes
 
@@ -51,7 +51,7 @@ The site CI runs these same unit, Svelte/TypeScript, production-build and Playwr
 
 ## Pull requests
 
-A pull request should explain the problem, summarize the change, link relevant sources or issues, list checks actually run and disclose any limitations. Review the complete diff, including generated or renamed files. Do not mark a check as passed when it was skipped or not run.
+A pull request should explain the problem, summarize the change, identify relevant source names and versions/dates when needed, list checks actually run and disclose any limitations. Avoid introducing outbound hyperlinks into maintained ForgeKit guidance. Review the complete diff, including generated or renamed files. Do not mark a check as passed when it was skipped or not run.
 
 ## Review standard
 
