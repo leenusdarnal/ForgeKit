@@ -440,8 +440,8 @@ def validate_no_external_markdown_links(root: Path = ROOT) -> int:
                     f"{source.relative_to(root)} -> {raw_target}"
                 )
 
-        visible_text = "\\n".join(_without_code(content.splitlines()))
-        bare_url = re.search(r"(?i)\\b(?:https?|ftp)://[^\\s)>]+", visible_text)
+        visible_text = "\n".join(_without_code(content.splitlines()))
+        bare_url = re.search(r"(?i)\b(?:https?|ftp)://[^\s)>]+", visible_text)
         if bare_url:
             raise ValidationError(
                 "bare external URL in Markdown: "
