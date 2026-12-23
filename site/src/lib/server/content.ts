@@ -9,13 +9,14 @@ import { renderMarkdown, type HeadingRecord } from './markdown';
 
 export interface Article extends ContentRecord {
   title: string;
+  markdown: string;
   html: string;
   plainText: string;
   headings: HeadingRecord[];
   readingMinutes: number;
 }
 
-export type ArticlePage = Omit<Article, 'plainText'>;
+export type ArticlePage = Omit<Article, 'plainText' | 'markdown'> & { markdown?: string };
 
 export type ArticleSummary = Pick<
   Article,
@@ -24,7 +25,9 @@ export type ArticleSummary = Pick<
 
 export function toArticlePage(article: Article): ArticlePage {
   const { plainText: _plainText, ...page } = article;
-  return page;
+  if (article.section === 'templates') return page;
+  const { markdown: _markdown, ...compactPage } = page;
+  return compactPage;
 }
 
 export function toArticleSummary(article: Article): ArticleSummary {
@@ -98,6 +101,7 @@ async function loadOne(record: ContentRecord, rootRealPath: string): Promise<Art
   return {
     ...record,
     title,
+    markdown,
     html: rendered.html,
     plainText: rendered.plainText,
     headings: rendered.headings,
