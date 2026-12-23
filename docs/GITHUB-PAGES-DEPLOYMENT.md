@@ -30,7 +30,7 @@ If the automatic deployment needs to be retried, an owner can dispatch `.github/
 5. Review the workflow run. Unit tests, Svelte/TypeScript checks, the production build, and browser/keyboard/accessibility tests must all pass before the deploy job can run.
 6. When deployment succeeds, open the published URL shown by the `github-pages` environment and deployment step.
 
-The public project-site address is https://leenusdarnal.github.io/ForgeKit/.
+The deployed address is shown by the repository's Pages settings and the successful deployment record. Do not copy a project-specific deployment URL into reusable guidance.
 
 ## Workflow and security behavior
 
