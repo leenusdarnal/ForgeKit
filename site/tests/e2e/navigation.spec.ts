@@ -1,5 +1,46 @@
 import { expect, test } from '@playwright/test';
 
+test('all published routes contain no outbound links or remote images', async ({ page }) => {
+  const { contentCatalog } = await import('../../src/lib/content/catalog');
+  const routes = new Set([
+    '/',
+    'get-started/',
+    ...new Set(contentCatalog.map((record) => record.section + '/')),
+    ...contentCatalog.map((record) => record.section + '/' + record.slug + '/')
+  ]);
+
+  for (const route of routes) {
+    await page.goto(route);
+    const outboundLinks = await page.locator('a[href]').evaluateAll((anchors) =>
+      anchors
+        .map((anchor) => {
+          try {
+            return new URL((anchor as HTMLAnchorElement).href, window.location.href);
+          } catch {
+            return null;
+          }
+        })
+        .filter((url) => url !== null && url.origin !== window.location.origin)
+        .map((url) => url?.href)
+    );
+    const remoteImages = await page.locator('img[src]').evaluateAll((images) =>
+      images
+        .map((image) => {
+          try {
+            return new URL((image as HTMLImageElement).src, window.location.href);
+          } catch {
+            return null;
+          }
+        })
+        .filter((url) => url !== null && url.origin !== window.location.origin)
+        .map((url) => url?.href)
+    );
+
+    expect(outboundLinks, route + ' has outbound links').toEqual([]);
+    expect(remoteImages, route + ' requests remote images').toEqual([]);
+  }
+});
+
 test('home page explains the starting tasks and project journey', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'What are you trying to do?' })).toBeVisible();
