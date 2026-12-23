@@ -15,10 +15,10 @@ The reusable engineering practices are maintained directly in the core guides:
 
 ## Historical research
 
-The dated source assessment and resource-review records remain under [the evidence archive](evidence/README.md). They preserve source identities, URLs, decisions and limitations as observed at the time. They are not maintained as current recommendations, and their presence does not imply endorsement or permission to install, copy, execute, connect or redistribute third-party material.
+The former source inventories and vendor-by-vendor research records have been removed. Reusable engineering practices were retained in ForgeKit's core guides; individual third-party inputs should be researched only when a real project has a defined adoption need.
 
 ## Project-specific adoption
 
 When a real project needs a third-party dependency, service, standard, protocol or skill, research that specific candidate at the point of decision. Verify the publisher, exact version or revision, license, maintenance, security advisories, permissions, data flows, compatibility, cost and exit path. Record the retrieval date and evidence in the project's own decision record. Use [the resource evaluation template](../templates/resource-evaluation.md) when the decision is material.
 
-ForgeKit's maintained guidance is self-contained; it does not promise that any external destination remains available.
+ForgeKit's maintained guidance is self-contained and does not maintain or depend on a public directory of external destinations.
