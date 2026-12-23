@@ -19,8 +19,8 @@ The first formal release must follow [RELEASE-POLICY.md](../../RELEASE-POLICY.md
 | Area | Result | Evidence / limitation |
 |---|---|---|
 | Main branch | Pass | The reviewed commit is on `main`. |
-| Repository validation | Pass | [Main commit workflow run](https://github.com/leenusdarnal/ForgeKit/actions/runs/50637947555) completed successfully on the exact baseline commit. |
-| Documentation-site CI | Pass | [Main commit workflow run](https://github.com/leenusdarnal/ForgeKit/actions/runs/50637947716) completed successfully on the exact baseline commit. |
+| Repository validation | Pass | Main commit workflow run completed successfully on the exact baseline commit. |
+| Documentation-site CI | Pass | Main commit workflow run completed successfully on the exact baseline commit. |
 | Site test coverage | Pass | Unit tests, Svelte/TypeScript checks, site build, Playwright Chromium installation, browser, keyboard and accessibility tests all completed successfully in the site workflow. |
 | Changelog | Partial | An Unreleased section exists and includes the recent onboarding changes. It has not been converted into a dated version section. |
 | Licensing | Present | Root MIT license is present. This is a presence check, not a new legal review of every historical contribution. |
