@@ -1,12 +1,12 @@
 # Repository file inventory and cleanup audit
 
 **Audit date:** 19 December 2026  
-**Repository:** https://github.com/leenusdarnal/ForgeKit  
+**Repository:**   
 **Audited ref:** `main` at `e484b1d62e3f07a06df5be7b7a01b64c4e9122ec014cba6a3ab95039eec69f31`
 
 ## Executive summary
 
-A recursive Git tree inspection found **186 tracked files across 67 directories**. The repository is organized around the canonical guide, five skills, templates, validation code/tests, a searchable documentation site, and dated evidence. No open pull requests were returned by the GitHub API at the time of inspection. Issues [#21](https://github.com/leenusdarnal/ForgeKit/issues/21) and [#22](https://github.com/leenusdarnal/ForgeKit/issues/22) remain open and represent real-world adoption and controlled skill revalidation, respectively.
+A recursive Git tree inspection found **186 tracked files across 67 directories**. The repository is organized around the canonical guide, five skills, templates, validation code/tests, a searchable documentation site, and dated evidence. No open pull requests were returned by the GitHub API at the time of inspection. Issues #21 and #22 remain open and represent real-world adoption and controlled skill revalidation, respectively.
 
 This audit is deliberately conservative: **no file deletion is recommended from the inventory alone**. A file is not redundant merely because it is old, large, historical, or mirrored for another agent host.
 
