@@ -97,6 +97,7 @@ class RequestUrlClassificationTests(unittest.TestCase):
         url = "https://healthy.example/"
         response = MagicMock()
         response.status = 200
+        response.__enter__.return_value = response
         with patch(
             "scripts.check_external_links.urllib.request.urlopen",
             return_value=response,
