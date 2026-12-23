@@ -1,7 +1,7 @@
 # ForgeKit Repository Audit
 
 **Audit date:** 11 December 2026  
-**Repository:** https://github.com/leenusdarnal/ForgeKit  
+**Repository:**   
 **Baseline:** main at commit `89965ee78452aa920f24ba6dd8e5aad5b23eeef47174b3d8c878228c7747bc1b`
 
 ## Executive summary
@@ -42,9 +42,9 @@ The event object ID exposed by the run was 64 hexadecimal characters. That is co
 The Python validation step was skipped because checkout failed first. Therefore the baseline run does not indicate a Python validator defect.
 
 Evidence:
-- GitHub SHA-256 repositories announcement: https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/
-- actions/checkout changelog: https://github.com/actions/checkout/blob/main/CHANGELOG.md
-- actions/setup-python documentation: https://github.com/actions/setup-python
+- GitHub SHA-256 repositories announcement: 
+- actions/checkout changelog: 
+- actions/setup-python documentation: 
 
 ## Remediation included in this audit change
 
@@ -61,7 +61,7 @@ Evidence:
 ## Verification after remediation
 
 - **Remediation commit:** 812044c761a16fd7b9d24206db15b4711af96255bf8abb079226a710ca204d7b
-- **GitHub Actions:** [Run #45 — success](https://github.com/leenusdarnal/ForgeKit/actions/runs/48840368027)
+- **GitHub Actions:** Run #45 — success
 - Checkout and Python setup completed successfully.
 - Validator unit tests: **9 passed**.
 - Repository validation: **32 local Markdown links, 5 skills and 30 required files validated**.
@@ -82,12 +82,12 @@ GitHub's repository rulesets API confirms that ruleset **Protect main branch** (
 
 The legacy branch-protection endpoint returned HTTP 403 to the connector, but the repository ruleset endpoint and individual ruleset were readable. The active ruleset is therefore directly verified; the legacy endpoint limitation does not prevent confirming the current ruleset configuration.
 
-The temporary enforcement probe PR #9 introduced an intentionally broken local Markdown link. Its exact head `d9cb83697a76826a47e1fbbf995e9d9ad2d7a54b8228297f204899fcf8fa1db0` produced the required check **Validate repository structure, skills and tests** with conclusion `failure` in [Actions run #48850256630](https://github.com/leenusdarnal/ForgeKit/actions/runs/48850256630). PR #9 was closed unmerged. No recorded merge attempt or GitHub merge-rejection response was found, so the probe proves the failing required check was emitted, but is not independent evidence of a rejected merge attempt. The active ruleset configuration is the evidence that this check is required.
+The temporary enforcement probe PR #9 introduced an intentionally broken local Markdown link. Its exact head `d9cb83697a76826a47e1fbbf995e9d9ad2d7a54b8228297f204899fcf8fa1db0` produced the required check **Validate repository structure, skills and tests** with conclusion `failure` in Actions run #48850256630. PR #9 was closed unmerged. No recorded merge attempt or GitHub merge-rejection response was found, so the probe proves the failing required check was emitted, but is not independent evidence of a rejected merge attempt. The active ruleset configuration is the evidence that this check is required.
 
 ## Residual risks and manual actions
 
 1. **Future hosted CI runs:** run #45 on the substantive remediation commit passed all configured checks; run #46 on the audit-document update also passed. Require fresh successful checks for every subsequent commit. Never reuse a prior commit's green result as evidence for a new commit.
-2. **Cross-agent implementation trials (completed 12 December 2026):** GitHub Copilot and ChatGPT completed the same two bounded tasks on PDF Utils and Sikkim Gazette Research Desk. The selected ChatGPT PRs were merged after independent review; the Copilot alternatives were closed without merging. Post-merge CI passed on PDF Utils merge commit `709bcd5886c88b58ce1c140e63a94f18bebd50de` ([run #48931500297](https://github.com/leenusdarnal/pdf-utils/actions/runs/48931500297)) and Gazette Desk merge commit `6b1597afe99aeca6e77d34abb50a071cd3261c1e` ([run #48931506775](https://github.com/leenusdarnal/sikkim-gazette-research-desk/actions/runs/48931506775)). The comparative evidence and limitations are recorded in completed [issue #18](https://github.com/leenusdarnal/ForgeKit/issues/18). This is a result for two specific tasks, not a universal agent ranking; Claude was not part of this implementation trial.
+2. **Cross-agent implementation trials (completed 12 December 2026):** GitHub Copilot and ChatGPT completed the same two bounded tasks on PDF Utils and Sikkim Gazette Research Desk. The selected ChatGPT PRs were merged after independent review; the Copilot alternatives were closed without merging. Post-merge CI passed on PDF Utils merge commit `709bcd5886c88b58ce1c140e63a94f18bebd50de` (run #48931500297) and Gazette Desk merge commit `6b1597afe99aeca6e77d34abb50a071cd3261c1e` (run #48931506775). The comparative evidence and limitations are recorded in completed issue #18. This is a result for two specific tasks, not a universal agent ranking; Claude was not part of this implementation trial.
 3. **External catalogue:** periodically verify link reachability, maintainer activity, licensing, security posture, privacy and pricing. This validator deliberately does not make network requests or claim external-link freshness.
 4. **Scope of source recovery:** the catalogue covers the relevant AI engineering and developer-tool URLs available in the ForgeKit research context, not unrelated links from every other topic or conversation.
 
@@ -115,9 +115,9 @@ A follow-up reconciliation against the current `main` baseline found one materia
 - The Pages workflow still had a `push` trigger, and this mismatch caused a Pages deployment run when PR #99 merged.
 - The obsolete `docs/GITHUB-PAGES-DEPLOYMENT.md` also described automatic publishing and listed path filters that no longer exist in the workflow.
 
-**Observed event:** Pages run [#33](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835823890), event `push`, head `6958eadcb1b194a07e09dd4419a53b12b5e5c207559449c12a2490a1976d1c33`, completed successfully. Its successful conclusion does not change the owner-approved manual-only policy.
+**Observed event:** Pages run #33, event `push`, head `6958eadcb1b194a07e09dd4419a53b12b5e5c207559449c12a2490a1976d1c33`, completed successfully. Its successful conclusion does not change the owner-approved manual-only policy.
 
-**Correction:** PR [#100](https://github.com/leenusdarnal/ForgeKit/pull/100) removed the `push` trigger and retained `workflow_dispatch` only. It merged at `0293d64f765746940c92fa97408dea3612c4a5802b281274c11c66a57bcadc3d`. ForgeKit CI and site CI both passed on the PR head ([ForgeKit CI](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835986114), [site CI](https://github.com/leenusdarnal/ForgeKit/actions/runs/49835986199)); the merge commit's ForgeKit CI also passed ([run #49837844703](https://github.com/leenusdarnal/ForgeKit/actions/runs/49837844703)). The Pages workflow did not run on the PR #100 merge commit.
+**Correction:** PR #100 removed the `push` trigger and retained `workflow_dispatch` only. It merged at `0293d64f765746940c92fa97408dea3612c4a5802b281274c11c66a57bcadc3d`. ForgeKit CI and site CI both passed on the PR head (ForgeKit CI, site CI); the merge commit's ForgeKit CI also passed (run #49837844703). The Pages workflow did not run on the PR #100 merge commit.
 
 The normative deployment instructions are corrected in [GitHub Pages Deployment](../../GITHUB-PAGES-DEPLOYMENT.md). The full scope and remaining limitations are recorded in the [16 December documentation reconciliation](DOCUMENTATION-RECONCILIATION.md).
 
