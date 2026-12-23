@@ -75,7 +75,7 @@ function stripYamlFrontmatter(markdown: string): string {
 function resolveMarkdownHref(href: string, options: RenderMarkdownOptions): string | null {
   const sourcePath = options.sourcePath;
   if (!href) return null;
-  if (href.startsWith('#')) return null;
+  if (href.startsWith('#')) return href;
 
   let target: URL;
   try {
@@ -219,7 +219,7 @@ export function renderMarkdown(markdown: string, options: RenderMarkdownOptions 
       img: ['src', 'alt', 'title'],
       td: ['align'], th: ['align']
     },
-    allowedSchemes: [],
+    allowedSchemes: ['http', 'https', 'mailto', 'tel'],
     allowedSchemesAppliedToAttributes: ['href', 'src'],
     allowProtocolRelative: false,
     disallowedTagsMode: 'completelyDiscard'
