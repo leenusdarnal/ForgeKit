@@ -10,7 +10,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 - Retired external URL monitoring and resource-link audits; replaced network checks with an offline, repository-wide no-outbound-Markdown policy. Preserved stable required CI check names (PRs #168–#169).
 - Retired the external source directory and URL-audit workflows; extracted reusable problem-framing, context-pack hygiene and provenance-verification methods into core guidance, then removed the redundant vendor/source research archive and large URL ledgers.
 - Removed outbound GitHub navigation and made external Markdown links and remote images non-clickable; expanded CI validation to reject external links across every Markdown file, including evidence and tests.
-- Cached parsed Markdown during static prerendering, removed duplicated excerpt text from the lazy search index, and reduced sticky-header compositing work.
+- Cached parsed Markdown during static prerendering, normalized search documents once between keystrokes, precomputed collection search text, removed duplicated excerpt text from the lazy search index, and reduced sticky-header compositing work.
 
 ## v0.1.0 — 2026-12-20
 
