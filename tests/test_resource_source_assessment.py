@@ -18,7 +18,7 @@ class HistoricalSourceAssessmentTests(unittest.TestCase):
 
     def test_source_inventory_and_duplicate_accounting_are_preserved(self) -> None:
         self.assertEqual(len(self.rows), 600)
-        self.assertEqual(len({row["source_url"] for row in self.rows}), 600)
+        self.assertEqual(len({row["source_name"] for row in self.rows}), 600)
         self.assertEqual(sum(int(row["duplicate_occurrences"]) for row in self.rows), 603)
         self.assertEqual(
             sum(int(row["duplicate_occurrences"]) > 1 for row in self.rows),
@@ -36,6 +36,10 @@ class HistoricalSourceAssessmentTests(unittest.TestCase):
         allowed_decisions = {"Adopt", "Adapt", "Monitor", "Reject"}
         self.assertTrue(all(row["relevance_rating"] in allowed_ratings for row in self.rows))
         self.assertTrue(all(row["decision"] in allowed_decisions for row in self.rows))
+        self.assertTrue(all(row["source_name"] for row in self.rows))
+        self.assertTrue(all(not row["source_url_redacted"] for row in self.rows))
+        self.assertTrue(all(not row["original_source_urls_redacted"] for row in self.rows))
+        self.assertTrue(all(not row["live_final_url_redacted"] for row in self.rows))
         self.assertTrue(all(row["relevance_rationale"] for row in self.rows))
         self.assertTrue(all(row["decision_rationale"] for row in self.rows))
 
