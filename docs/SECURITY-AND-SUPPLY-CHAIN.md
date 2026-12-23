@@ -128,6 +128,10 @@ For meaningful production releases, consider:
 - controlled promotion between environments;
 - backup, rollback and incident response procedures.
 
+An SBOM and provenance answer different questions. An **SBOM** inventories components declared or detected in an artifact. **Build provenance** records which builder, workflow, inputs and parameters produced an artifact. **Source provenance** records the source revision and the process by which that source state was created or approved. None substitutes for the others, and none alone proves that the code is safe.
+
+When verifying an attestation, compare its subject digest with the exact artifact being used, verify the signer or workload identity and expected builder, check the source revision and build workflow, and review the declared parameters and dependencies against the release process. A signature proves who attested to particular claims; it does not prove those claims satisfy the project's security requirements. Record missing, unverifiable or unsupported provenance as a limitation rather than silently treating an artifact as trusted.
+
 Use these controls when they reduce a real risk; avoid process overhead that the project cannot operate reliably.
 
 ## 8. Handle vulnerabilities responsibly
