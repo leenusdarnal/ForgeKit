@@ -1,6 +1,6 @@
 # External source catalogue — retired
 
-ForgeKit no longer maintains a public directory of third-party tools, skill repositories, galleries or documentation links. The directory created ongoing link-monitoring and freshness obligations without proving that a source was useful, safe, compatible or suitable for a particular project.
+ForgeKit no longer maintains a public directory of third-party tools, skill repositories, galleries or documentation links. The old source register is retained solely as historical provenance, not as current recommendations. The directory created ongoing link-monitoring and freshness obligations without proving that a source was useful, safe, compatible or suitable for a particular project.
 
 ## What replaces it
 
