@@ -15,8 +15,8 @@ ForgeKit already requires problem framing, goals/non-goals, risks, architecture,
 
 | Source | Pinned snapshot | Identity / licence | Review boundary |
 |---|---|---|---|
-| [GitHub Spec Kit](https://github.com/github/spec-kit) | `ef49c03881f773da55019f50bc41156a6334ec43` | GitHub reports the commit signature verified; root MIT licence | README, SECURITY.md, Python package metadata, spec/plan/tasks/constitution templates, SDD workflow gates and CI workflow |
-| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | `b63cc4fb9a9c57b3685d2189113107eefca8ffcb` | GitHub reports the commit signature verified; root MIT licence | README, SECURITY.md, package metadata and lockfile, workflow/team guidance, proposal/tasks examples and CI workflow |
+| GitHub Spec Kit | `ef49c03881f773da55019f50bc41156a6334ec43` | GitHub reports the commit signature verified; root MIT licence | README, SECURITY.md, Python package metadata, spec/plan/tasks/constitution templates, SDD workflow gates and CI workflow |
+| OpenSpec | `b63cc4fb9a9c57b3685d2189113107eefca8ffcb` | GitHub reports the commit signature verified; root MIT licence | README, SECURITY.md, package metadata and lockfile, workflow/team guidance, proposal/tasks examples and CI workflow |
 
 Commit signature verification is GitHub's commit metadata result; it is not an independent identity audit, package provenance attestation or proof that a published artifact was built from the reviewed source.
 
@@ -97,13 +97,13 @@ This is a selected-source review, not a complete source-code audit, dependency/S
 
 ## Primary sources
 
-- [GitHub Spec Kit repository](https://github.com/github/spec-kit) — pinned at `ef49c03881f773da55019f50bc41156a6334ec43`.
-- [Spec Kit README](https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/README.md)
-- [Spec Kit SECURITY.md](https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/SECURITY.md)
-- [Spec Kit specification template](https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/templates/spec-template.md)
-- [Spec Kit plan template](https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/templates/plan-template.md)
-- [Spec Kit tasks template](https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/templates/tasks-template.md)
-- [OpenSpec repository](https://github.com/Fission-AI/OpenSpec) — pinned at `b63cc4fb9a9c57b3685d2189113107eefca8ffcb`.
-- [OpenSpec SECURITY.md](https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/SECURITY.md)
-- [OpenSpec workflow guide](https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/docs/workflows.md)
-- [OpenSpec team workflow](https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/docs/team-workflow.md)
+- GitHub Spec Kit repository — pinned at `ef49c03881f773da55019f50bc41156a6334ec43`.
+- Spec Kit README
+- Spec Kit SECURITY.md
+- Spec Kit specification template
+- Spec Kit plan template
+- Spec Kit tasks template
+- OpenSpec repository — pinned at `b63cc4fb9a9c57b3685d2189113107eefca8ffcb`.
+- OpenSpec SECURITY.md
+- OpenSpec workflow guide
+- OpenSpec team workflow
