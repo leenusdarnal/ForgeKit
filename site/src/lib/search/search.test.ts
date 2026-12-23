@@ -8,24 +8,30 @@ const index: SearchDocument[] = [
     section: 'guides',
     href: '/guides/project-setup/',
     headings: ['Ask the agent to plan first', 'Release'],
-    bodyText: 'Create the project, write a brief, and ask your agent to plan before implementation.',
-    excerpt: 'Create the project, write a brief...'
+    titleTerms: ['project', 'setup'],
+    headingTerms: ['ask', 'the', 'agent', 'to', 'plan', 'first', 'release'],
+    bodyTerms: ['create', 'the', 'project', 'write', 'a', 'brief', 'and', 'ask', 'your', 'agent', 'to', 'plan', 'before', 'implementation'],
+    excerpt: 'Create the project, write a brief, and ask your agent to plan before implementation.'
   },
   {
     title: 'Quality gates',
     section: 'guides',
     href: '/guides/quality-gates/',
     headings: ['Testing and verification'],
-    bodyText: 'Use tests and review before releasing your project.',
-    excerpt: ''
+    titleTerms: ['quality', 'gates'],
+    headingTerms: ['testing', 'and', 'verification'],
+    bodyTerms: ['use', 'tests', 'and', 'review', 'before', 'releasing', 'your', 'project'],
+    excerpt: 'Use tests and review before releasing your project.'
   },
   {
     title: 'Project brief',
     section: 'templates',
     href: '/templates/project-brief/',
     headings: ['Outcome and constraints'],
-    bodyText: 'Capture the project outcome, users and constraints.',
-    excerpt: ''
+    titleTerms: ['project', 'brief'],
+    headingTerms: ['outcome', 'and', 'constraints'],
+    bodyTerms: ['capture', 'the', 'project', 'outcome', 'users', 'and', 'constraints'],
+    excerpt: 'Capture the project outcome, users and constraints.'
   }
 ];
 
