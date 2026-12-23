@@ -18,7 +18,7 @@ The following capabilities are established and maintained:
 - Technology selection, architecture, security, quality, interface design, release and maintenance guidance.
 - A standard-library repository validator, unit tests and GitHub Actions checks.
 - A searchable, responsive documentation site with keyboard navigation, reader preferences and browser/accessibility coverage.
-- A curated [reference catalogue](REFERENCE-SOURCES.md), with dated source decisions and audit evidence retained separately.
+- Self-contained engineering guidance with dated historical source assessments retained separately for provenance; no external source directory or tool integration is required.
 
 These are maintained capabilities, not a commitment to add more documents or integrations in each area.
 
@@ -34,9 +34,9 @@ These are maintained capabilities, not a commitment to add more documents or int
 
 - [ ] Keep repository validation, skill metadata/mirror parity, site checks and accessibility tests passing on every relevant change.
 - [x] Protect the exact repository-validation and documentation-site check names with regression-tested repository validation.
-- [x] Keep external-link monitoring informational and focus it on maintained guidance; treat authentication and method restrictions as inconclusive rather than confirmed dead links.
+- [x] Retire the external source catalogue and both live URL-audit workflows; keep historical assessment records as evidence, not current recommendations.
 - [x] Require both `Validate repository structure, skills and tests` and `Build and test documentation site` in the active `Protect main branch` ruleset.
-- [ ] Reassess the active reference catalogue at least quarterly and before adopting a source in a real project.
+- [ ] Review project-specific third-party inputs only when a real adoption decision arises; do not maintain a general-purpose resource directory.
 - [ ] Keep dependency and workflow updates focused, reviewed and compatible with supported runtimes.
 
 ### 3. Maintain the released baseline
@@ -51,8 +51,8 @@ The v0.1.0 release record is in the [changelog](../CHANGELOG.md) and [release ch
 
 The following work remains intentionally deferred. Keep its existing protocol, fixtures and evidence so it can be resumed without claiming it is in progress.
 
-- **Independent developer adoption pilot — deferred.** [Issue #21](https://github.com/leenusdarnal/ForgeKit/issues/21) and the [pilot protocol](DEVELOPER-ADOPTION-PILOT.md) require 3–5 independent participants. Do not recruit participants or conduct sessions until the owner asks to resume it.
-- **Controlled five-skill revalidation — deferred.** [Issue #22](https://github.com/leenusdarnal/ForgeKit/issues/22) and the [revalidation protocol](CROSS-AGENT-SKILL-REVALIDATION.md) require the defined two-agent protocol and independent review. Do not run or score the trial until the owner asks to resume it. Claude remains outside the current scope.
+- **Independent developer adoption pilot — deferred.** Issue #21 and the [pilot protocol](DEVELOPER-ADOPTION-PILOT.md) require 3–5 independent participants. Do not recruit participants or conduct sessions until the owner asks to resume it.
+- **Controlled five-skill revalidation — deferred.** Issue #22 and the [revalidation protocol](CROSS-AGENT-SKILL-REVALIDATION.md) require the defined two-agent protocol and independent review. Do not run or score the trial until the owner asks to resume it. Claude remains outside the current scope.
 - **Reader-feedback collection — deferred.** The intake and triage process exist; no independent reader feedback or adoption sessions are claimed.
 - **Scanner/linter evaluation — evidence-only.** Razin, SkillClash and SkillSpector remain unapproved research candidates. Do not install or execute them, change benchmark fixtures, add scanner dependencies or gates, or run a benchmark without the required provenance/security review and the owner's explicit approval.
 - **Third-party skill/runtime integrations — not scheduled.** External directories and tools remain optional references. No third-party skill, CLI, MCP server, sandbox runtime or script is approved for installation or execution.
