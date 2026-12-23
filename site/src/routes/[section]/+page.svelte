@@ -8,6 +8,13 @@
   let selectedStage = $state<JourneyStage | 'All'>('All');
   let sortOrder = $state<'recommended' | 'title' | 'shortest' | 'longest'>('recommended');
 
+  const normalizedSearchText = new Map(
+    data.articles.map((article) => [
+      article,
+      (article.title + ' ' + article.summary + ' ' + article.plainText).toLocaleLowerCase()
+    ])
+  );
+
   const sectionNames: Record<string, string> = {
     guides: 'Guides',
     skills: 'Skills',
@@ -23,8 +30,8 @@
   const filteredArticles = $derived(
     data.articles.filter((article) => {
       const matchesStage = selectedStage === 'All' || article.journeyStage === selectedStage;
-      const searchText = (article.title + ' ' + article.summary + ' ' + article.plainText).toLocaleLowerCase();
-      const matchesQuery = !query.trim() || searchText.includes(query.trim().toLocaleLowerCase());
+      const normalizedQuery = query.trim().toLocaleLowerCase();
+      const matchesQuery = !normalizedQuery || (normalizedSearchText.get(article) ?? '').includes(normalizedQuery);
       return matchesStage && matchesQuery;
     })
   );
