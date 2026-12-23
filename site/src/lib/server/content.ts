@@ -9,11 +9,27 @@ import { renderMarkdown, type HeadingRecord } from './markdown';
 
 export interface Article extends ContentRecord {
   title: string;
-  markdown: string;
   html: string;
   plainText: string;
   headings: HeadingRecord[];
   readingMinutes: number;
+}
+
+export type ArticlePage = Omit<Article, 'plainText'>;
+
+export type ArticleSummary = Pick<
+  Article,
+  'section' | 'slug' | 'title' | 'summary' | 'related' | 'journeyStage' | 'updatedAt' | 'readingMinutes'
+>;
+
+export function toArticlePage(article: Article): ArticlePage {
+  const { plainText: _plainText, ...page } = article;
+  return page;
+}
+
+export function toArticleSummary(article: Article): ArticleSummary {
+  const { section, slug, title, summary, related, journeyStage, updatedAt, readingMinutes } = article;
+  return { section, slug, title, summary, related, journeyStage, updatedAt, readingMinutes };
 }
 
 export interface SearchDocument {
@@ -82,7 +98,6 @@ async function loadOne(record: ContentRecord, rootRealPath: string): Promise<Art
   return {
     ...record,
     title,
-    markdown,
     html: rendered.html,
     plainText: rendered.plainText,
     headings: rendered.headings,
@@ -113,14 +128,34 @@ export function getSectionRouteEntries(records: readonly ContentRecord[] = conte
     .map((section) => ({ section }));
 }
 
+let canonicalArticlesPromise: Promise<Article[]> | undefined;
+
+async function loadArticlesUncached(
+  root: string,
+  records: readonly ContentRecord[]
+): Promise<Article[]> {
+  const rootRealPath = await realpath(root);
+  return Promise.all(records.map((record) => loadOne(record, rootRealPath)));
+}
+
 export async function loadArticles(
   root: string = repositoryRoot,
   records: readonly ContentRecord[] = contentCatalog
 ): Promise<Article[]> {
   assertUniqueContentRoutes(records);
   assertRelatedRoutes(records);
-  const rootRealPath = await realpath(root);
-  return Promise.all(records.map((record) => loadOne(record, rootRealPath)));
+
+  // Static generation calls the same content loader for every route. Cache only
+  // the canonical repository catalogue; custom roots/records in tests stay isolated.
+  if (root !== repositoryRoot || records !== contentCatalog) {
+    return loadArticlesUncached(root, records);
+  }
+
+  canonicalArticlesPromise ??= loadArticlesUncached(root, records).catch((cause: unknown) => {
+    canonicalArticlesPromise = undefined;
+    throw cause;
+  });
+  return canonicalArticlesPromise;
 }
 
 export async function loadArticle(
@@ -130,6 +165,10 @@ export async function loadArticle(
   records: readonly ContentRecord[] = contentCatalog
 ): Promise<Article | null> {
   assertUniqueContentRoutes(records);
+  if (root === repositoryRoot && records === contentCatalog) {
+    const articles = await loadArticles(root, records);
+    return articles.find((article) => article.section === section && article.slug === slug) ?? null;
+  }
   const record = records.find((item) => item.section === section && item.slug === slug);
   if (!record) return null;
   const rootRealPath = await realpath(root);
