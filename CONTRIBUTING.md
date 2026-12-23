@@ -15,7 +15,7 @@ Thanks for improving ForgeKit. Contributions should make the guide more useful w
 - Keep core guidance technology-neutral.
 - Clearly label vendor-specific examples as optional.
 - Prefer practical, testable instructions over generic slogans.
-- Link primary sources and identify secondary/community discovery resources as such.
+- Identify the primary publisher, source type, applicable version and retrieval date for consequential claims. Keep project research records with the project; ForgeKit does not maintain a public link directory.
 - Do not copy substantial third-party text or skills without permission and license review.
 - Do not add tools, dependencies or integrations unless they solve a documented need.
 - Do not include secrets, personal data or private project material.
