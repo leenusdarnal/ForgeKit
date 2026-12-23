@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { renderMarkdown } from './markdown';
 
 describe('renderMarkdown', () => {
-  it('preserves common Markdown structures and safe links', () => {
+  it('preserves common Markdown structures and internal links', () => {
     const result = renderMarkdown(
-      '# Main title\n\n## A section\n\n- One\n- Two\n\n`code` and [safe](https://example.com).'
+      '# Main title\n\n## A section\n\n- One\n- Two\n\n`code` and [safe](#a-section).'
     );
 
     expect(result.html).toContain('<h1');
     expect(result.html).toContain('<ul>');
     expect(result.html).toContain('<code>code</code>');
-    expect(result.html).toContain('href="https://example.com"');
+    expect(result.html).toContain('href="#a-section"');
     expect(result.headings.map((heading) => heading.text)).toEqual(['Main title', 'A section']);
   });
 
@@ -122,15 +122,22 @@ describe('renderMarkdown', () => {
     );
   });
 
-  it('sends unpublished relative Markdown links to their canonical GitHub source', () => {
+  it('renders unpublished relative Markdown links as plain text', () => {
     const result = renderMarkdown(
       '[Internal note](../private/INTERNAL.md)',
       { sourcePath: 'docs/PRODUCT-CHARTER.md', records: [] }
     );
 
     expect(result.html).toContain(
-      'href="https://github.com/leenusdarnal/ForgeKit/blob/main/private/INTERNAL.md"'
+      'Internal note'
     );
+  });
+
+  it('renders outbound Markdown links as text without an anchor', () => {
+    const result = renderMarkdown('[External documentation](https://example.invalid/guide)');
+    expect(result.html).toContain('External documentation');
+    expect(result.html).not.toContain('<a');
+    expect(result.html).not.toContain('example.invalid');
   });
 
   it('creates stable unique anchors for duplicate and Unicode headings', () => {
@@ -161,18 +168,20 @@ describe('renderMarkdown', () => {
       { sourcePath: 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md', basePath: '/ForgeKit' }
     );
 
-    expect(result.html).toContain('<img src="#" alt="Private file" />');
+    expect(result.html).toContain('Private file');
+    expect(result.html).not.toContain('<img');
     expect(result.html).not.toContain('/private/secret.svg');
   });
 
-  it('preserves external image URLs while escaping alternative text', () => {
+  it('does not request external images and preserves their alternative text', () => {
     const result = renderMarkdown(
       '![Diagram & overview](https://example.com/diagram.svg)',
       { sourcePath: 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md' }
     );
 
-    expect(result.html).toContain('src="https://example.com/diagram.svg"');
-    expect(result.html).toContain('alt="Diagram &amp; overview"');
+    expect(result.html).not.toContain('https://example.com/diagram.svg');
+    expect(result.html).not.toContain('<img');
+    expect(result.html).toContain('Diagram &amp; overview');
   });
 
 });
