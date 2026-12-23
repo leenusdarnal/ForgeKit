@@ -9,8 +9,6 @@ const roots: string[] = [];
 const repositoryRoot = resolve(process.cwd(), '..');
 const intentionallyUnpublishedSources = new Set([
   // Internal implementation artifacts and audit records are not public reader guides.
-  'docs/superpowers/plans/2026-12-12-sveltekit-docs-site.md',
-  'docs/superpowers/specs/2026-12-12-sveltekit-docs-site-design.md',
   'docs/REFERENCE-SOURCES.md',
   'docs/evidence/README.md',
   'docs/evidence/2026-12-20/RELEASE-READINESS-BASELINE.md',
@@ -45,7 +43,6 @@ async function listMarkdownFiles(root: string, directory: string): Promise<strin
 const record: ContentRecord = {
   section: 'guides',
   slug: 'sample-guide',
-  sourcePath: 'docs/sample-guide.md',
   summary: 'A sample guide for testing the content loader.',
   related: []
 };
