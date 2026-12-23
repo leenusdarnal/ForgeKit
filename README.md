@@ -34,8 +34,7 @@ All five skills follow the [Skill Usage and Quality Contract](docs/SKILL-USAGE-A
 
 ## References, evidence and project status
 
-- [Reference Sources](docs/REFERENCE-SOURCES.md) — the curated, optional catalogue of standards, workflows and engineering tools. Listing is not endorsement or adoption approval.
-- [Evidence Archive](docs/evidence/README.md) — dated research, audits and verification records. These are historical evidence, not current operating instructions.
+- [Evidence Archive](docs/evidence/README.md) — dated research, source assessments and verification records. Historical source inventories are retained for provenance, not presented as current recommendations.
 - [Roadmap](docs/REPOSITORY-ROADMAP.md) — current priorities, completed baseline, explicit deferrals and release readiness.
 - [Changelog](CHANGELOG.md) and [Release Policy](docs/RELEASE-POLICY.md).
 
@@ -48,7 +47,7 @@ A successful validation run on `main` automatically publishes the documentation 
 ## Repository map
 
 - `AGENTS.md` — instructions for contributors and coding agents working on ForgeKit.
-- `docs/` — canonical engineering guidance, reference catalogue and dated evidence archive.
+- `docs/` — canonical engineering guidance and dated evidence archive.
 - `skills/` — five canonical reusable agent workflows.
 - `templates/` and `examples/` — adaptable project artefacts and a worked lifecycle.
 - `scripts/` and `tests/` — repository validation and regression coverage.

@@ -144,7 +144,7 @@
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand">Explore the toolkit</p>
         <h2 id="library-heading" class="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Everything has a place.</h2>
       </div>
-      <a href="https://github.com/leenusdarnal/ForgeKit" target="_blank" rel="noreferrer" class="text-sm font-semibold text-muted transition hover:text-brand">Browse the source repository ↗</a>
+      <a href={resolve('guides/')} class="text-sm font-semibold text-muted transition hover:text-brand">Explore all guides ↗</a>
     </div>
     <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {#each collections as collection}

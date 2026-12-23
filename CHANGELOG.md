@@ -8,6 +8,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 - Strengthened AI-agent reuse-before-building guidance and test-first regression-debugging expectations (PR #162).
 - Made external-link monitoring evidence-aware, added HTTP classification regression tests, and protected both required CI check names against accidental renaming (PRs #168–#169).
+- Retired the external source directory and URL-audit workflows; preserved dated source assessments while bringing reusable problem-framing, context-pack hygiene and provenance-verification methods into core guidance.
 
 ## v0.1.0 — 2026-12-20
 

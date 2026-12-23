@@ -9,14 +9,9 @@ ForgeKit does not require MCP, a particular AI agent, a specific provider or any
 - Cloud/infrastructure operations: connect the provider only when the project uses it and the task requires account-level access.
 - Issue/task tracking: connect only the system the project team actually uses.
 
-## Example providers
+## Select an integration by capability
 
-These are examples, not ForgeKit requirements:
-- Context7 for library and framework documentation.
-- GitHub MCP for GitHub repository and workflow operations.
-- Cloudflare MCP for Cloudflare accounts and resources.
-
-Use each provider's official setup guide to confirm the current endpoint, authentication, permissions and supported operations. Do not copy endpoints from old tutorials without verification.
+Choose the integration from the project need, not from a vendor list. A project may need current documentation retrieval, repository-host operations, issue tracking or cloud-account administration; it may need none of them. Prefer the platform's built-in capability when it is sufficient. Before connecting anything, verify the provider's current setup instructions, identity, authentication flow, permission scopes, data handling and supported operations in the project context. Do not store reusable endpoints, credentials or vendor-specific setup as universal ForgeKit defaults.
 
 ## Security and permission rules
 

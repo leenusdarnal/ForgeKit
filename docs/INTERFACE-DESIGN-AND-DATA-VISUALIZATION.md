@@ -173,21 +173,12 @@ Before release, verify that every control has an observable outcome, every navig
 - [ ] Components and dependencies were checked for current compatibility, licensing and maintenance.
 - [ ] Tests cover both the expected path and empty, error and reduced-motion states.
 
-## References and further exploration
+## Using the guide in a real project
 
-The following are examples and discovery resources, not required dependencies:
-
-- [Joy of Code: Entry and Exit Transitions With Modern CSS](https://joyofcode.xyz/entry-and-exit-css-transitions) — interruptible transitions, `@starting-style`, discrete-property transitions and the View Transition API.
-- [Joy of Code: The Magic Behind Shiki Magic Move Code Animations](https://joyofcode.xyz/how-shiki-magic-move-works) — token-based code changes and how a renderer can animate enter, move and leave states.
-- [Made with Svelte: UI Components](https://madewithsvelte.com/ui-component) — a category-led way to discover Svelte interface components and libraries.
-- [Made with Svelte: Charts](https://madewithsvelte.com/charts) — a category-led discovery list for chart and visualization tools.
-- [Diagram Design](https://diagramdesign.dev/) — an open-source reference for choosing diagram forms and applying editorial hierarchy, restrained colour and accessible HTML/SVG output. Treat generated diagrams as drafts that still require content and accessibility review.
-- [Svelte motion: prefersReducedMotion](https://svelte.dev/docs/svelte/svelte-motion#prefersReducedMotion) — adapt Svelte transitions to a user's motion preference.
-
-Always verify current documentation, release activity and compatibility before adopting a tool.
+Apply these principles to the project's actual components and constraints. Inspect the existing design tokens, native platform controls, accessibility behavior and installed dependencies before choosing a library. Keep implementation decisions with the project rather than a rotating list of external galleries. Validate the exact browser and assistive-technology support that matters to the project's users.
 
 
-## 8. Design diagrams as explanations
+## 8. Design diagrams as explanations/
 
 A diagram should answer a specific question, not merely turn prose into boxes. Select its form from the relationship the reader needs to understand.
 

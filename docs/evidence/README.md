@@ -2,10 +2,9 @@
 
 This folder contains dated research, audits and verification records. These files explain what was inspected and what was known at the time; they are not current operating instructions. Current guidance lives in docs/, and current priorities live in the [roadmap](../REPOSITORY-ROADMAP.md).
 
-## Current sources of truth
+## Project records
 
-- [Reference catalogue](../REFERENCE-SOURCES.md) — 153 active, optional sources.
-- [Source assessment](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) and [decision register](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) — 600 assessed sources, including 447 evidence-only or rejected records.
+- [Source assessment](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) and [decision register](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) — a dated assessment of 600 candidates. This is historical provenance, not a current recommendation list or live status feed.
 - [Roadmap](../REPOSITORY-ROADMAP.md) — current commitments and deferrals.
 - [Changelog](../../CHANGELOG.md) — user-visible product changes.
 
@@ -16,11 +15,11 @@ This folder contains dated research, audits and verification records. These file
 - [Selected technical reviews](2026-12-19/SELECTED-RESOURCE-TECHNICAL-REVIEW.md); additional focused reviews are grouped under [19 December](2026-12-19/) and [20 December](2026-12-20/).
 - [Starred-repository review](2026-12-20/ONLOOK-AND-STARRED-REPOSITORY-REVIEW.md) and [180-repository triage register](2026-12-20/GITHUB-STARRED-REPOSITORY-TRIAGE.csv).
 
-The source register is the row-level record. The catalogue is the short, active reading list. The dated pruning and link-audit reports preserve earlier snapshots; their historical totals must not be read as today's catalogue count.
+The source register is the row-level historical record. The dated pruning and link-audit reports preserve the decisions and limitations known at the time; they are not maintained as current tool recommendations. Reassess a candidate from primary evidence only when a real project is considering adoption.
 
 ## Archived reference snapshots
 
-The former public resource pages are retained here as dated research records, not as a second live catalogue: [agent and skills](2026-12-14/AGENT-RESOURCE-REVIEW.md), [design](2026-12-14/DESIGN-RESOURCE-REVIEW.md), [MCP](2026-12-14/MCP-RESOURCE-REVIEW.md), [security](2026-12-14/SECURITY-RESOURCE-REVIEW.md), [standards](2026-12-14/STANDARDS-RESOURCE-REVIEW.md) and [animation tooling](2026-12-19/ANIMATION-TOOLING-REVIEW.md). Use the active [reference catalogue](../REFERENCE-SOURCES.md) instead of these snapshots when choosing current sources.
+The former public resource pages are retained here as dated research records, not as a live catalogue: [agent and skills](2026-12-14/AGENT-RESOURCE-REVIEW.md), [design](2026-12-14/DESIGN-RESOURCE-REVIEW.md), [MCP](2026-12-14/MCP-RESOURCE-REVIEW.md), [security](2026-12-14/SECURITY-RESOURCE-REVIEW.md), [standards](2026-12-14/STANDARDS-RESOURCE-REVIEW.md) and [animation tooling](2026-12-19/ANIMATION-TOOLING-REVIEW.md). These snapshots are retained for provenance only; they are not an active reading list.
 
 ## Product and repository reviews
 
@@ -34,7 +33,7 @@ The former public resource pages are retained here as dated research records, no
 ## Skills and agent workflows
 
 - [Cross-agent inspection reports](cross-agent/2026-12-11/) distinguish discovery, reading, loading and applied behavior.
-- [Skill revalidation records](skill-revalidation/) and the [independent review worksheet](skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md) are preliminary evidence, not a completed independent trial. [Issue #22](https://github.com/leenusdarnal/ForgeKit/issues/22) remains deferred.
+- [Skill revalidation records](skill-revalidation/) and the [independent review worksheet](skill-revalidation/INDEPENDENT-REVIEW-WORKSHEET.md) are preliminary evidence, not a completed independent trial. Issue #22 remains deferred.
 - [OMGSkills discovery review](2026-12-16/OMGSKILLS-DISCOVERY-REVIEW.md) records optional discovery only; no third-party skill was installed or executed.
 
 ## Scanner and tooling research

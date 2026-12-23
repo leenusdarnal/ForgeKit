@@ -13,6 +13,19 @@ Before acting:
 
 Do not overwrite user changes or assume an old conversation, plan or summary describes the current repository. Treat the project glossary as the authority for domain terms; surface conflicts and ask the owner when meaning is unclear.
 
+### Build a bounded context set
+
+When an agent needs a repository snapshot or a prompt-sized working set, assemble it deliberately rather than dumping the entire repository:
+
+1. Pin the source revision or record the working-tree state and the purpose of the context set.
+2. Include the smallest files that explain the task: applicable instructions, relevant requirements and decisions, the affected implementation, adjacent interfaces, tests and necessary configuration.
+3. Exclude secrets, credentials, environment files, private user data, generated output, build caches, binaries, vendored dependencies and irrelevant repository history. Apply the project's ignore rules, then inspect the selected file list rather than trusting an automatic packer.
+4. Set a size or token budget and record the source revision, selected-file manifest, exclusions, tool/configuration and intended recipient when the context set is material or shared.
+5. Inspect the generated content itself for unexpected files, secrets and missing context before sending it to an agent or external service.
+6. Rebuild the context set after relevant source changes. A saved bundle is a dated snapshot, not the current repository.
+
+Treat repository configuration, plugins, processors and helper scripts as executable code. Never run them merely to create a context bundle; review them separately and use an isolated, least-privilege environment if execution is necessary.
+
 ## 2. Choose the right workflow
 
 Classify the task as research, a small change, implementation, debugging, refactoring, security review or release work. Select only the relevant skills from `skills/`; use the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md) to understand their triggers and evidence requirements.
