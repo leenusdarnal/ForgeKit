@@ -43,7 +43,7 @@ jobs:
           print(f'- Checked: {report["checked"]}')
           print(f'- Reachable: {report["ok"]}')
           print(f'- Broken: {report["broken"]}')
-          print(f'- Inconclusive (rate-limited, blocked, or transient): {report["inconclusive"]}')
+          print(f'- Inconclusive (authentication/method restrictions, rate limits, blocks or transient failures): {report["inconclusive"]}')
           for item in report["results"]:
               if item["result"] != "ok":
                   print(f'- **{item["result"]}** — {item["url"]} ({item.get("status") or item.get("detail")})')
