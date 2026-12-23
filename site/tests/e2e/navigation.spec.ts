@@ -186,16 +186,6 @@ test('client-side route changes move focus to the new page heading', async ({ pa
 });
 
 
-test('article pages provide a contextual documentation feedback path', async ({ page }) => {
-  await page.goto('guides/quality-gates/');
-  const feedback = page.getByRole('link', { name: 'Give feedback' });
-  await expect(feedback).toBeVisible();
-  await expect(feedback).toHaveAttribute('target', '_blank');
-  await expect(feedback).toHaveAttribute('href', /template=documentation-feedback\.yml/);
-  await expect(feedback).toHaveAttribute('href', /title=Feedback%3A%20Quality%20gates/);
-  await expect(page.getByRole('heading', { name: 'Was this guide useful?' })).toBeVisible();
-});
-
 
 test('feedback triage guide is published with its review principles', async ({ page }) => {
   await page.goto('guides/feedback-triage/');
@@ -322,3 +312,22 @@ test('homepage names the interface design guide without an unexplained acronym',
   );
 });
 
+
+
+test('public pages contain no outbound hyperlinks or remote images', async ({ page }) => {
+  for (const route of ['/', 'get-started/', 'guides/ai-agent-guide/', 'templates/project-brief/', 'examples/end-to-end-project-lifecycle/']) {
+    await page.goto(route);
+    const outboundLinks = await page.locator('a[href]').evaluateAll((links) =>
+      links
+        .map((link) => (link as HTMLAnchorElement).href)
+        .filter((href) => new URL(href).origin !== window.location.origin)
+    );
+    const remoteImages = await page.locator('img[src]').evaluateAll((images) =>
+      images
+        .map((image) => (image as HTMLImageElement).src)
+        .filter((src) => new URL(src, window.location.href).origin !== window.location.origin)
+    );
+    expect(outboundLinks, 'outbound anchors on ' + route).toEqual([]);
+    expect(remoteImages, 'remote images on ' + route).toEqual([]);
+  }
+});
