@@ -8,12 +8,12 @@ The immutable source snapshots checked were:
 
 | Candidate | Source ref | Current metadata |
 |---|---|---|
-| [Razin](https://github.com/theinfosecguy/razin) | `main` commit `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113` | `pyproject.toml` declares 1.6.0; MIT; Python >=3.12; runtime dependencies PyYAML and Rich. |
-| [SkillClash](https://github.com/iamtatenda/skillclash) | `main` commit `8070301f4b575e36e2b567d5a508db765053247b` | `package.json` declares 0.1.0; MIT; Node >=20; no declared runtime dependencies. GitHub release v0.1.0 exists. |
+| Razin | `main` commit `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113` | `pyproject.toml` declares 1.6.0; MIT; Python >=3.12; runtime dependencies PyYAML and Rich. |
+| SkillClash | `main` commit `8070301f4b575e36e2b567d5a508db765053247b` | `package.json` declares 0.1.0; MIT; Node >=20; no declared runtime dependencies. GitHub release v0.1.0 exists. |
 
 File-level source evidence:
-- Razin: [pyproject.toml](https://github.com/theinfosecguy/razin/blob/main/pyproject.toml), [scanner package analysis](https://github.com/theinfosecguy/razin/blob/main/src/razin/scanner/package_analysis.py), [detector documentation](https://github.com/theinfosecguy/razin/blob/main/docs/detectors.md), [CI workflow](https://github.com/theinfosecguy/razin/blob/main/.github/workflows/ci.yml), [release workflow](https://github.com/theinfosecguy/razin/blob/main/.github/workflows/release-pypi.yml), [security policy](https://github.com/theinfosecguy/razin/blob/main/SECURITY.md).
-- SkillClash: [package manifest](https://github.com/iamtatenda/skillclash/blob/main/package.json), [CLI](https://github.com/iamtatenda/skillclash/blob/main/src/index.js), [security detector](https://github.com/iamtatenda/skillclash/blob/main/src/detect/security.js), [token estimator](https://github.com/iamtatenda/skillclash/blob/main/src/utils/tokens.js), [similarity implementation](https://github.com/iamtatenda/skillclash/blob/main/src/utils/similarity.js), [composite Action](https://github.com/iamtatenda/skillclash/blob/main/action.yml).
+- Razin: pyproject.toml, scanner package analysis, detector documentation, CI workflow, release workflow, security policy.
+- SkillClash: package manifest, CLI, security detector, token estimator, similarity implementation, composite Action.
 
 ## 1. Razin 1.6.0 — retain as first benchmark candidate, not an approved dependency
 
@@ -29,7 +29,7 @@ File-level source evidence:
 ### Material supply-chain and documentation discrepancies
 
 - PyPI's current JSON confirms 1.6.0, but the GitHub README still says PyPI provides 1.5.0 and instructs users to install from the checkout to use 1.6.0.
-- GitHub's Releases API still identifies v1.3.1 as the latest GitHub release, while the project manifest and PyPI package are at 1.6.0. No Git tag refs for v1.5.0 or v1.6.0 were found. However, GitHub Actions run [#43001399092](https://github.com/theinfosecguy/razin/actions/runs/43001399092) is a successful `workflow_dispatch` release run on 11 November 2026 with head SHA `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113`, matching the inspected `main` commit and the 1.6.0 source manifest. This ties the published version to a specific source snapshot more strongly than the GitHub Releases page suggests.
+- GitHub's Releases API still identifies v1.3.1 as the latest GitHub release, while the project manifest and PyPI package are at 1.6.0. No Git tag refs for v1.5.0 or v1.6.0 were found. However, GitHub Actions run #43001399092 is a successful `workflow_dispatch` release run on 11 November 2026 with head SHA `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113`, matching the inspected `main` commit and the 1.6.0 source manifest. This ties the published version to a specific source snapshot more strongly than the GitHub Releases page suggests.
 - The PyPI JSON response's per-file `provenance` values were null; direct rendered-page verification was blocked by the registry's request challenge/rate limit. The successful GitHub release workflow run is source/run evidence, but it is not a substitute for independently verifying the PyPI attestation. **The PyPI provenance attestation remains unverified in this pass.** The wheel and sdist hashes above are available for later verification.
 - The release workflow uses version-tag references for third-party GitHub Actions rather than immutable commit pins. This is a supply-chain hardening opportunity, not evidence of malicious behavior.
 - Only the latest released version is supported by the published security policy; older versions receive no backports.
@@ -125,7 +125,7 @@ The ten-fixture corpus remains immutable. No scanner has been installed, execute
 
 This addendum supersedes the earlier Razin 1.6.0 registry/provenance uncertainty above. The previous public-page observation was stale or incomplete; it must not be used to claim that 1.6.0 is absent from PyPI.
 
-A fresh read of the canonical PyPI JSON API (https://pypi.org/pypi/razin/json) returned info.version: 1.6.0 and two non-yanked 1.6.0 files, both uploaded on 11 November 2026:
+A fresh read of the canonical PyPI JSON API () returned info.version: 1.6.0 and two non-yanked 1.6.0 files, both uploaded on 11 November 2026:
 
 | File | SHA-256 | Size |
 |---|---|---:|
@@ -133,8 +133,8 @@ A fresh read of the canonical PyPI JSON API (https://pypi.org/pypi/razin/json) r
 | razin-1.6.0.tar.gz | d19b1568ca623cf6cd7fd02982edc988f82f62aea7ec689574a8c45bc0e48b1c | 384,667 bytes |
 
 The PyPI Integrity API returned a provenance object for each exact file:
-- https://pypi.org/integrity/razin/1.6.0/razin-1.6.0-py3-none-any.whl/provenance
-- https://pypi.org/integrity/razin/1.6.0/razin-1.6.0.tar.gz/provenance
+- 
+- 
 
 The decoded in-toto statements identify the matching filename and SHA-256 digest. Both attestations use the PyPI Publish predicate and carry Sigstore verification material whose certificate claims:
 - Trusted Publisher repository: theinfosecguy/razin
@@ -175,7 +175,7 @@ The ten synthetic fixtures remain unchanged. No scanner is approved as a depende
 
 A follow-up read of the public GitHub API independently confirmed the referenced publisher workflow run and source commit:
 
-- GitHub Actions run [43001399092](https://github.com/theinfosecguy/razin/actions/runs/43001399092) exists, is named **Release to PyPI**, was triggered by `workflow_dispatch`, and completed with conclusion `success`.
+- GitHub Actions run 43001399092 exists, is named **Release to PyPI**, was triggered by `workflow_dispatch`, and completed with conclusion `success`.
 - The run's `head_sha` is `2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113`, matching the source commit named in both PyPI attestation certificates.
 - GitHub's commit API reports that exact source commit's GPG signature as verified (`reason: valid`).
 
@@ -185,8 +185,8 @@ This is an independent consistency check of the workflow-run and source-commit c
 
 The available read-only fetch interfaces returned the PyPI JSON and Integrity API payloads but did not provide the wheel or sdist as raw downloadable bytes. The artifact URLs exposed by the canonical JSON API are:
 
-- Wheel: https://files.pythonhosted.org/packages/6f/8f/65d58f7b5d95b94dc7edea9e005f94c3f6eb85e06155e0de5add954c98dc/razin-1.6.0-py3-none-any.whl
-- sdist: https://files.pythonhosted.org/packages/09/ea/121e680ee29bf751b67750d5c10cbd218003adaf9962bde1b5522f7d4329/razin-1.6.0.tar.gz
+- Wheel: 
+- sdist: 
 
 No raw artifact bytes were obtained in this review, so the published SHA-256 values have **not** been independently recomputed. The Sigstore bundles and transparency proofs also remain unverified by a cryptographic verifier. Do not mark either artifact as locally hash-verified or cryptographically verified. The next safe step is a download-only retrieval into disposable staging, followed by SHA-256 and Sigstore verification without installing or executing package code.
 
@@ -197,7 +197,7 @@ This follow-up records additional verification attempts against the pinned Razin
 
 #### Rekor v1 index interpretation
 
-The wheel's PyPI transparency entry reports an outer logIndex of 3807700462, while the nested inclusion proof reports logIndex 3685796200 and a checkpoint tree size of 3685796215. This is **not a mismatch or evidence of a malformed bundle**. Sigstore's Rekor client guidance explains that Rekor v1 used both a global index and a shard-specific index; the top-level value is global and the nested inclusion-proof value is shard-specific. See [Sigstore's Rekor client migration guidance](https://github.com/sigstore/rekor-tiles/blob/main/CLIENTS.md#L306-L315). This interpretation removes the apparent index discrepancy; it does not itself verify the inclusion proof or signed checkpoint.
+The wheel's PyPI transparency entry reports an outer logIndex of 3807700462, while the nested inclusion proof reports logIndex 3685796200 and a checkpoint tree size of 3685796215. This is **not a mismatch or evidence of a malformed bundle**. Sigstore's Rekor client guidance explains that Rekor v1 used both a global index and a shard-specific index; the top-level value is global and the nested inclusion-proof value is shard-specific. See Sigstore's Rekor client migration guidance. This interpretation removes the apparent index discrepancy; it does not itself verify the inclusion proof or signed checkpoint.
 
 #### Exact artifact retrieval attempt
 
@@ -206,7 +206,7 @@ The exact wheel and sdist URLs recorded above were attempted as download-only re
 - no archive was extracted or inspected;
 - the Sigstore envelope signatures, Fulcio certificate chain and Rekor checkpoint/inclusion proofs have not been cryptographically verified.
 
-No trusted Sigstore verifier (cosign or sigstore) was already available in the local environment. No verifier or package was installed. The Sigstore Trust Root is the trust basis for verifying Fulcio certificates and Rekor entries; see [Sigstore's security model](https://docs.sigstore.dev/about/security/). A complete verification must use a current, trusted TUF root and verify both the publisher identity and transparency-log evidence, not merely decode the statement or compare the attested digest text.
+No trusted Sigstore verifier (cosign or sigstore) was already available in the local environment. No verifier or package was installed. The Sigstore Trust Root is the trust basis for verifying Fulcio certificates and Rekor entries; see Sigstore's security model. A complete verification must use a current, trusted TUF root and verify both the publisher identity and transparency-log evidence, not merely decode the statement or compare the attested digest text.
 
 #### Pinned source-build review
 
@@ -217,7 +217,7 @@ However, the release workflow does not use that lockfile for its build toolchain
 - .github/workflows/release-pypi.yml installs build and twine using pip install --upgrade build twine, then invokes python -m build.
 - The workflow does not resolve or install a locked build dependency set from uv.lock; the isolated build environment can resolve a different Hatchling version as the index changes.
 
-Pinned source references: [pyproject.toml at the attested commit](https://github.com/theinfosecguy/razin/blob/2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113/pyproject.toml), [uv.lock at the attested commit](https://github.com/theinfosecguy/razin/blob/2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113/uv.lock), and [release workflow at the attested commit](https://github.com/theinfosecguy/razin/blob/2e1c6479ad73a783a5ce4c63fc7a8dd76ccfe113/.github/workflows/release-pypi.yml).
+Pinned source references: pyproject.toml at the attested commit, uv.lock at the attested commit, and release workflow at the attested commit.
 
 **Conclusion:** the lockfile is useful evidence for application dependencies, but it does not make the published build reproducible. A source-build fallback must additionally pin and hash the build frontend/backend and every build dependency, establish an offline wheelhouse, and preserve the exact build environment and output hashes. Do not represent the current upstream workflow as a reproducible source build.
 
@@ -240,9 +240,9 @@ This follow-up supersedes the earlier conclusion that no source-build route had 
 
 #### Build and publish runs
 
-- GitHub Actions run [49613117873](https://github.com/NVIDIA/SkillSpector/actions/runs/49613117873) checked out merge commit 507556b..., passed the release-source and peer-approval check, completed the locked build and distribution checks, verified 15 bundled runtime assets, and passed the installed-distribution regression gate. It uploaded the resulting `release-distributions-1` artifact (ID 16916005589) and created the v2.14.0 GitHub Release.
+- GitHub Actions run 49613117873 checked out merge commit 507556b..., passed the release-source and peer-approval check, completed the locked build and distribution checks, verified 15 bundled runtime assets, and passed the installed-distribution regression gate. It uploaded the resulting `release-distributions-1` artifact (ID 16916005589) and created the v2.14.0 GitHub Release.
 - The publish-index job in that PR-close run failed. Its detailed log was not available from the retained Actions-log endpoint, so the cause is not inferred.
-- The subsequent [workflow_dispatch run 49613865309](https://github.com/NVIDIA/SkillSpector/actions/runs/49613865309) completed successfully. Its logs show the v2.14.0 tag and peer approval were rechecked; the exact wheel and sdist SHA-256 values were supplied; the GitHub release assets were downloaded and their actual bytes verified against those pins; the tag was checked against the approved source commit; and installed-distribution regression checks passed. The Publish to Python package index job then downloaded the qualified artifact, rechecked `SHA256SUMS`, and successfully uploaded both files to PyPI using Trusted Publishing.
+- The subsequent workflow_dispatch run 49613865309 completed successfully. Its logs show the v2.14.0 tag and peer approval were rechecked; the exact wheel and sdist SHA-256 values were supplied; the GitHub release assets were downloaded and their actual bytes verified against those pins; the tag was checked against the approved source commit; and installed-distribution regression checks passed. The Publish to Python package index job then downloaded the qualified artifact, rechecked `SHA256SUMS`, and successfully uploaded both files to PyPI using Trusted Publishing.
 - GitHub's release metadata reports these same SHA-256 digests for its two v2.14.0 assets:
   - Wheel `skillspector-2.14.0-py3-none-any.whl`: `c3e5b68d1094562676cfaf2b12c15935cac06f7b9e9916498cec6b61419109af`, 1,405,274 bytes.
   - sdist `skillspector-2.14.0.tar.gz`: `5485cd90f3ffac49a696134611a3e7b031e6af78dde01ac54fd226b5f7a482b8`, 1,294,124 bytes.
