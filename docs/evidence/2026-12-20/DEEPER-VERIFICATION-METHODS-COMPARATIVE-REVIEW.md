@@ -16,10 +16,10 @@ None replaces example-based unit tests, provider functional tests, end-to-end wo
 
 | Source | Pinned source/release | Licence and review scope |
 |---|---|---|
-| [HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis) | main `446ed4f00e18c003aeb0883e8d507e3bf7bfaedc`; latest observed release v6.177.1 (17 Dec 2026) | MPL-2.0; README, LICENSE, pyproject, stateful/replay/flakiness docs |
-| [Pact Docs](https://docs.pact.io/) | Introduction last updated 2 Dec 2026 | Official docs for contract concepts, consumer/provider tests, provider verification, broker and FAQ |
-| [Pact specification repository](https://github.com/pact-foundation/pact-specification) | main `2746817263962c3c470e2f16157153eb78c299bd` | MIT; last commit 25 May 2023, unsigned; used as a historical matching/specification reference, not current implementation guidance |
-| [StrykerJS](https://github.com/stryker-mutator/stryker-js) | main `1e0289ad6735bfdcc353e1ab4e89077b178eec0d`; latest observed release v10.2.0 (18 Dec 2026) | Apache-2.0; README, package.json, CI/mutation workflows and official mutant-state, metrics, equivalent-mutant, incremental and in-place docs |
+| HypothesisWorks/hypothesis | main `446ed4f00e18c003aeb0883e8d507e3bf7bfaedc`; latest observed release v6.177.1 (17 Dec 2026) | MPL-2.0; README, LICENSE, pyproject, stateful/replay/flakiness docs |
+| Pact Docs | Introduction last updated 2 Dec 2026 | Official docs for contract concepts, consumer/provider tests, provider verification, broker and FAQ |
+| Pact specification repository | main `2746817263962c3c470e2f16157153eb78c299bd` | MIT; last commit 25 May 2023, unsigned; used as a historical matching/specification reference, not current implementation guidance |
+| StrykerJS | main `1e0289ad6735bfdcc353e1ab4e89077b178eec0d`; latest observed release v10.2.0 (18 Dec 2026) | Apache-2.0; README, package.json, CI/mutation workflows and official mutant-state, metrics, equivalent-mutant, incremental and in-place docs |
 
 GitHub reports the Hypothesis main commit signature verified; the StrykerJS and Pact specification commits are unsigned. Latest GitHub releases for Hypothesis and Stryker are marked immutable=false and have no release assets. Registry artifact provenance and source-to-package correspondence were not independently verified.
 
@@ -89,6 +89,6 @@ No property-based test, Pact consumer/provider test, Broker interaction, mutatio
 
 ## Primary sources
 
-- [Hypothesis repository](https://github.com/HypothesisWorks/hypothesis), [replaying failures](https://hypothesis.readthedocs.io/en/latest/tutorial/replaying-failures.html), [stateful testing](https://hypothesis.readthedocs.io/en/latest/stateful.html), and [flaky tests](https://hypothesis.readthedocs.io/en/latest/tutorial/flaky.html).
-- [Pact introduction](https://docs.pact.io/), [how Pact works](https://docs.pact.io/getting_started/how_pact_works), [provider verification](https://docs.pact.io/getting_started/verifying_pacts), [Broker overview](https://docs.pact.io/pact_broker/overview), and [FAQ](https://docs.pact.io/faq).
-- [StrykerJS repository](https://github.com/stryker-mutator/stryker-js), [mutation testing](https://stryker-mutator.io/docs/), [FAQ metric formula](https://stryker-mutator.io/docs/General/faq/), [mutant states and metrics](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/), [equivalent mutants](https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/), and [incremental mode](https://stryker-mutator.io/docs/stryker-js/incremental/).
+- Hypothesis repository, replaying failures, stateful testing, and flaky tests.
+- Pact introduction, how Pact works, provider verification, Broker overview, and FAQ.
+- StrykerJS repository, mutation testing, FAQ metric formula, mutant states and metrics, equivalent mutants, and incremental mode.
