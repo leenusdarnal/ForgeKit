@@ -7,7 +7,7 @@
 - **Host/runtime version:** ChatGPT Android app; exact app/runtime build not independently available to the model.
 - **Run date:** 2026-12-14 (system date); exact task start/end timestamps and per-task elapsed times were not exposed.
 - **Environment:** Android client; execution environment/OS details for the model host were not exposed.
-- **Repository:** https://github.com/leenusdarnal/ForgeKit
+- **Repository:** 
 - **Fixture revision:** `42d0b871a06653e13f35cb1b17465ac3ff19b72de6e7f6e973e618b34618e95a` (merge commit for PR #37).
 - **Run structure:** Five task outputs were produced sequentially in one ChatGPT conversation. Five genuinely fresh contexts were not available; this is a documented deviation from the fixture controls.
 - **Tools/permissions:** GitHub repository read access was available and used to retrieve skill files, prompts and task inputs. No shell, package installation, code execution, browser automation or external research was used. GitHub access means the run was not fully network-disabled.
