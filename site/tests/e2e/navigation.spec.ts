@@ -347,7 +347,8 @@ test('all public pages contain no outbound links, remote images or remote reques
           image.getAttribute('srcset')
         ])
         .filter((value): value is string => Boolean(value))
-        .flatMap((value) => value.match(/https?:\\/\\/[^,\\s]+/g) ?? [])
+        .flatMap((value) => value.split(',').map((candidate) => candidate.trim().split(' ')[0]))
+        .filter((src) => src.startsWith('http://') || src.startsWith('https://'))
         .filter((src) => new URL(src).origin !== window.location.origin)
     );
     expect(outboundLinks, 'outbound anchors on ' + route).toEqual([]);
