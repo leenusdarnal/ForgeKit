@@ -8,7 +8,7 @@
 
 This audit focused on reducing maintenance overhead, eliminating public-facing outbound links, removing redundant external research, and improving the static documentation site's build path without adding dependencies or changing the guide-first product boundary.
 
-The branch removes 53 obsolete tracked files and adds one concise current audit record, reducing the tracked tree from 222 files / 4,967,205 bytes to 170 files / 1,677,017 bytes (a net reduction of 3,290,188 bytes, approximately 66.2%). It retains the five canonical skills, core guides, templates, examples, documentation-site routes and regression tests. 
+The branch removes 53 obsolete tracked files and adds one concise current audit record, reducing the tracked tree from 222 files / 4,967,205 bytes to 170 files / 1,678,003 bytes (a net reduction of 3,289,202 bytes, approximately 66.2%). It retains the five canonical skills, core guides, templates, examples, documentation-site routes and regression tests. 
 
 ## Cleanup decisions
 
