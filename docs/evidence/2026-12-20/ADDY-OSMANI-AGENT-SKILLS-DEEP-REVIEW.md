@@ -2,7 +2,7 @@
 
 ## Scope and evidence boundary
 
-**Source:** [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at immutable commit 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41 (19 December 2026). Repository metadata reports active, MIT, 125,830 stars, 446 tree entries, 26 SKILL.md files and plugin version 0.6.20.
+**Source:** addyosmani/agent-skills at immutable commit 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41 (19 December 2026). Repository metadata reports active, MIT, 125,830 stars, 446 tree entries, 26 SKILL.md files and plugin version 0.6.20.
 
 This review inspected repository/plugin metadata, selected workflow skills, the evaluation runner and docs, validation scripts, and representative hook implementations. No plugin, skill, package, hook, script, CLI, browser integration or eval was installed or executed. The review is not a full audit of all 446 entries.
 
