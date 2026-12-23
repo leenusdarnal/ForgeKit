@@ -1,7 +1,7 @@
 # UI design skills and reference services — research record
 
 **Review date:** 19 December 2026  
-**Discovery source:** [Max's X post](https://x.com/maxinspo/status/2133952791538250229), published 18 December 2026.  
+**Discovery source:** Max's X post, published 18 December 2026.  
 **Purpose:** Distinguish the eight linked Agent Skills, component libraries and hosted MCP services; verify licensing, maintenance, agent compatibility, privacy and safe-use constraints for ForgeKit.
 
 The X post is a discovery source, not an endorsement or evidence of quality. Parallel, TinyFish, Firecrawl and Browserless were used for discovery/extraction. Final claims were checked against upstream GitHub metadata/files and official product documentation. A separate Exa request was rejected due to an invalid request schema; no findings from that failed call were used.
@@ -10,14 +10,14 @@ The X post is a discovery source, not an endorsement or evidence of quality. Par
 
 | Post label | Canonical source | Actual category |
 |---|---|---|
-| AffectUI | [flohoeller/affectui](https://github.com/flohoeller/affectui) | React component library/registry for agent and app UI; not a general portable skill. |
-| Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Agent skill collection plus CLI, detector, hooks and optional paid service features. |
-| Taste Skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Agent Skill collection with local design/browser scripts. |
-| Make Interfaces Feel Better | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | Focused Agent Skill. |
-| ThinkUI | [thinkui.xyz](https://thinkui.xyz) and [Dionisselami/thinkui](https://github.com/Dionisselami/thinkui) | Two plain-text Agent Skills plus proprietary hosted MCP reference service. |
-| Vercel Web Interface Guidelines | [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Living guideline source; installable Agent Skill is in separate [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills). |
-| Anti UI Slop | [uizze.com](https://uizze.com) and [uizze/uizze](https://github.com/uizze/uizze) | One of Uizze's skills; not a separate product. |
-| Emil Design Engineering | [emilkowalski/skills](https://github.com/emilkowalski/skills) | One skill in a 22-skill design/engineering collection. |
+| AffectUI | flohoeller/affectui | React component library/registry for agent and app UI; not a general portable skill. |
+| Impeccable | pbakaus/impeccable | Agent skill collection plus CLI, detector, hooks and optional paid service features. |
+| Taste Skill | Leonxlnx/taste-skill | Agent Skill collection with local design/browser scripts. |
+| Make Interfaces Feel Better | jakubkrehel/make-interfaces-feel-better | Focused Agent Skill. |
+| ThinkUI | thinkui.xyz and Dionisselami/thinkui | Two plain-text Agent Skills plus proprietary hosted MCP reference service. |
+| Vercel Web Interface Guidelines | vercel-labs/web-interface-guidelines | Living guideline source; installable Agent Skill is in separate vercel-labs/agent-skills. |
+| Anti UI Slop | uizze.com and uizze/uizze | One of Uizze's skills; not a separate product. |
+| Emil Design Engineering | emilkowalski/skills | One skill in a 22-skill design/engineering collection. |
 
 ## Repository metadata snapshot
 
@@ -25,16 +25,16 @@ GitHub repository metadata was read on 19 December 2026 (UTC). `pushed_at` is an
 
 | Repository | GitHub licence metadata | Last push | Latest stable release endpoint |
 |---|---|---:|---|
-| [flohoeller/affectui](https://github.com/flohoeller/affectui) | MIT | 2026-12-18 | No latest stable release returned |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | 2026-12-19 | Separate skill/CLI tags; latest extension tag `ext-v1.5.6` (2026-12-18) is not the skill version |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 2026-12-19 | `v2.6.0` (2026-12-17) |
-| [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | MIT | 2026-12-18 | No latest stable release returned |
-| [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | MIT | 2026-10-05 | No latest stable release returned |
-| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | README declares MIT; API did not expose parsed licence metadata | 2026-12-11 | Per-skill releases; latest release not enumerated in this snapshot |
-| [uizze/uizze](https://github.com/uizze/uizze) | Root MIT; individual skills use Apache-2.0 and third-party notices | 2026-12-17 | `v1.3.1` (2026-10-03) |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | 2026-12-17 | No latest stable release returned |
-| [Dionisselami/thinkui](https://github.com/Dionisselami/thinkui) | No parsed licence metadata returned; repo describes documentation/distribution metadata for a proprietary hosted service | 2026-11-19 | No latest stable release returned |
-| [Dionisselami/thinkui-anti-slop](https://github.com/Dionisselami/thinkui-anti-slop) | MIT | 2026-11-19 | No latest stable release returned |
+| flohoeller/affectui | MIT | 2026-12-18 | No latest stable release returned |
+| pbakaus/impeccable | Apache-2.0 | 2026-12-19 | Separate skill/CLI tags; latest extension tag `ext-v1.5.6` (2026-12-18) is not the skill version |
+| Leonxlnx/taste-skill | MIT | 2026-12-19 | `v2.6.0` (2026-12-17) |
+| jakubkrehel/make-interfaces-feel-better | MIT | 2026-12-18 | No latest stable release returned |
+| vercel-labs/web-interface-guidelines | MIT | 2026-10-05 | No latest stable release returned |
+| vercel-labs/agent-skills | README declares MIT; API did not expose parsed licence metadata | 2026-12-11 | Per-skill releases; latest release not enumerated in this snapshot |
+| uizze/uizze | Root MIT; individual skills use Apache-2.0 and third-party notices | 2026-12-17 | `v1.3.1` (2026-10-03) |
+| emilkowalski/skills | MIT | 2026-12-17 | No latest stable release returned |
+| Dionisselami/thinkui | No parsed licence metadata returned; repo describes documentation/distribution metadata for a proprietary hosted service | 2026-11-19 | No latest stable release returned |
+| Dionisselami/thinkui-anti-slop | MIT | 2026-11-19 | No latest stable release returned |
 
 ## Per-resource verification
 
@@ -72,7 +72,7 @@ The site says 428 of 1,565 screenshots are permissively licensed and the rest st
 
 The linked repository is a living, non-exhaustive guideline source with an MIT LICENSE and `AGENTS.md`. Its rules cover keyboard/focus behavior, touch targets, forms, motion, responsive layout, content and performance. The README says some guidance is React/Next-specific and the Vercel-specific section reflects Vercel's product/brand choices.
 
-The installable Agent Skill is in [`vercel-labs/agent-skills/skills/web-design-guidelines`](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines). Its `SKILL.md` declares version `1.1.0` and tells the agent to use bundled `references/command.md` rather than fetching rules from the network during each review. The bundled source is pinned to upstream commit `434b7f91364665f2f733b310ec54809bf8f37937`, with SHA-256 `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`. Updating requires reviewing the upstream change, updating the source SHA/checksum and rebuilding the skill artifact. The skill repository README declares MIT, but GitHub's API did not expose parsed licence metadata. The 100+ rule claim is not proof of WCAG conformance.
+The installable Agent Skill is in `vercel-labs/agent-skills/skills/web-design-guidelines`. Its `SKILL.md` declares version `1.1.0` and tells the agent to use bundled `references/command.md` rather than fetching rules from the network during each review. The bundled source is pinned to upstream commit `434b7f91364665f2f733b310ec54809bf8f37937`, with SHA-256 `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`. Updating requires reviewing the upstream change, updating the source SHA/checksum and rebuilding the skill artifact. The skill repository README declares MIT, but GitHub's API did not expose parsed licence metadata. The 100+ rule claim is not proof of WCAG conformance.
 
 ### Uizze / Anti UI Slop
 
