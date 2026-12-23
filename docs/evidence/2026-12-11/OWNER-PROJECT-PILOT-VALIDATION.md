@@ -11,17 +11,17 @@ The cohort below is ranked by the committer timestamp of the latest commit on ea
 
 | Rank | Repository | Default branch | Latest HEAD | Commit date (UTC) | Matching Actions evidence |
 |---:|---|---|---|---|---|
-| 1 | [GuitarLab](https://github.com/leenusdarnal/guitarlab) | `main` | [`c6d6979`](https://github.com/leenusdarnal/guitarlab/commit/c6d69797133ca49c9dad6ceb30376968e9668c00) | 2026-12-11 17:26:11 | [GuitarLab CI — success](https://github.com/leenusdarnal/guitarlab/actions/runs/48836225429) |
-| 2 | [Sikkim Gazette Research Desk](https://github.com/leenusdarnal/sikkim-gazette-research-desk) | `main` | [`ae93905`](https://github.com/leenusdarnal/sikkim-gazette-research-desk/commit/ae9390598b687b7aad6900f2a675a6964d4aa9b8) | 2026-12-09 12:45:42 | [CI — success](https://github.com/leenusdarnal/sikkim-gazette-research-desk/actions/runs/48304963808) |
-| 3 | [PDF Utils](https://github.com/leenusdarnal/pdf-utils) | `main` | [`5eb1dc0`](https://github.com/leenusdarnal/pdf-utils/commit/5eb1dc0bd90ae6a41af3adce4a3cad479a07fa7d) | 2026-12-07 20:40:16 | [CI — success](https://github.com/leenusdarnal/pdf-utils/actions/runs/47914074234); [Pages deployment — success](https://github.com/leenusdarnal/pdf-utils/actions/runs/47914073717) |
-| 4 | [StillLex](https://github.com/leenusdarnal/stilllex) | `main` | [`bca7c9b`](https://github.com/leenusdarnal/stilllex/commit/bca7c9b7c5a2119951f27b0ea8af1c5d2bf16e96) | 2026-12-01 14:14:12 | [CI — success](https://github.com/leenusdarnal/stilllex/actions/runs/46665072433) |
-| 5 | [WatchMovie](https://github.com/leenusdarnal/WatchMovie) | `main` | [`dd39bab`](https://github.com/leenusdarnal/WatchMovie/commit/dd39babc140046a130a52bfda3a322a261df229f) | 2026-11-30 14:35:03 | [Documentation validation — success](https://github.com/leenusdarnal/WatchMovie/actions/runs/46440583014) |
+| 1 | GuitarLab | `main` | `c6d6979` | 2026-12-11 17:26:11 | GuitarLab CI — success |
+| 2 | Sikkim Gazette Research Desk | `main` | `ae93905` | 2026-12-09 12:45:42 | CI — success |
+| 3 | PDF Utils | `main` | `5eb1dc0` | 2026-12-07 20:40:16 | CI — success; Pages deployment — success |
+| 4 | StillLex | `main` | `bca7c9b` | 2026-12-01 14:14:12 | CI — success |
+| 5 | WatchMovie | `main` | `dd39bab` | 2026-11-30 14:35:03 | Documentation validation — success |
 
 All listed Actions runs reported the same HEAD SHA shown in the table and completed successfully. This means the observed run(s) succeeded; it does not prove that every possible workflow, manual gate, production acceptance step or runtime behavior was exercised. WatchMovie's only matching workflow is documentation validation, not an application build or test workflow.
 
 ## Pilot 1 — GuitarLab
 
-- Repository: https://github.com/leenusdarnal/guitarlab
+- Repository: 
 - Product: local-first guitar learning and practice application with curriculum, learner progress, practice planning and interactive music tools.
 - Documented stack: SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4, Cloudflare Workers/D1, Drizzle, Zod, Vitest and Playwright.
 - Evidence reviewed: README, package scripts/dependencies, CI workflow, product/engineering quality tracker and exact-HEAD Actions run.
@@ -40,7 +40,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 2 — Sikkim Gazette Research Desk
 
-- Repository: https://github.com/leenusdarnal/sikkim-gazette-research-desk
+- Repository: 
 - Product: SvelteKit research interface for discovering Sikkim Government Gazette records.
 - Documented stack: SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4, Vercel, Neon PostgreSQL and Drizzle.
 - Evidence reviewed: README, package scripts/dependencies, CI workflow, operations runbook reference and exact-HEAD Actions run.
@@ -59,7 +59,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 3 — PDF Utils
 
-- Repository: https://github.com/leenusdarnal/pdf-utils
+- Repository: 
 - Product: privacy-first browser PDF toolkit.
 - Documented stack: SvelteKit, TypeScript, Vite, Vitest and Playwright; static GitHub Pages deployment.
 - Evidence reviewed: README, package scripts/dependencies, CI/deployment workflow inventory and exact-HEAD CI plus deployment runs.
@@ -79,7 +79,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 4 — StillLex
 
-- Repository: https://github.com/leenusdarnal/stilllex
+- Repository: 
 - Product: private-team legal and regulatory knowledge repository for Sikkim liquor-regulatory material.
 - Documented stack: SvelteKit 3, Svelte 5, TypeScript, Vite, Tailwind CSS 4, Cloudflare Workers and D1/SQLite FTS5.
 - Evidence reviewed: README, package scripts/dependencies, CI workflow and exact-HEAD Actions run.
@@ -99,7 +99,7 @@ All listed Actions runs reported the same HEAD SHA shown in the table and comple
 
 ## Pilot 5 — WatchMovie
 
-- Repository: https://github.com/leenusdarnal/WatchMovie
+- Repository: 
 - Product status: documentation and architecture stage; no implemented application was evidenced in the inspected repository snapshot.
 - Evidence reviewed: README, architecture, implementation roadmap, documentation-validation workflow and exact-HEAD Actions run.
 
@@ -131,7 +131,7 @@ These findings support ForgeKit's existing language-, framework-, platform- and 
 
 ## Exclusion record
 
-[awesome-free-ai-apis](https://github.com/leenusdarnal/awesome-free-ai-apis) was excluded because GitHub reports `fork: true` and identifies `RitOnchain/awesome-free-ai-apis` as its parent/source. A fork remains excluded even when it contains owner-authored commits. No changes were made to the fork or its upstream.
+awesome-free-ai-apis was excluded because GitHub reports `fork: true` and identifies `RitOnchain/awesome-free-ai-apis` as its parent/source. A fork remains excluded even when it contains owner-authored commits. No changes were made to the fork or its upstream.
 
 ## Limitations and follow-up
 
