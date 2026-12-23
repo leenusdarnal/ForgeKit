@@ -6,11 +6,13 @@ ForgeKit helps people and agents move from a clear project outcome to a well-sco
 
 ## Start here
 
-1. Read the [Product Charter](docs/PRODUCT-CHARTER.md) for ForgeKit's purpose, boundaries and decision principles.
-2. Follow the [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) for the shortest practical path through repository inspection, agent setup, planning and a verified first slice.
-3. Use the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) when you need the full lifecycle and rationale.
-4. Select only the relevant [agent skills](#the-five-core-skills) and adapt the [project templates](templates/) as needed.
-5. Apply the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md) and [Quality Gates](docs/QUALITY-GATES.md) before claiming completion or releasing.
+1. **Agents:** read the [AI Agent Guide](docs/AI-AGENT-GUIDE.md) for the operating loop, skill chooser, safety rules and definition of done.
+2. **New work:** follow the [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) to inspect, scope and verify a first slice.
+3. **Boundaries:** read the [Product Charter](docs/PRODUCT-CHARTER.md) when you need ForgeKit's purpose and decision principles.
+4. **Apply only what fits:** choose from the [five core skills](#the-five-core-skills) and adapt the [project templates](templates/) as needed.
+5. **Before completion:** apply the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md) and [Quality Gates](docs/QUALITY-GATES.md).
+
+Use the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) only when the full lifecycle rationale is needed.
 
 ## Core guidance
 
