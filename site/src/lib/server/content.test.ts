@@ -93,13 +93,13 @@ describe('loadArticles', () => {
   it('reloads edited Markdown during development instead of using the prerender cache', async () => {
     const root = await createRepository();
     const source = join(root, record.sourcePath);
-    await writeFile(source, '# Sample Guide\n\nOriginal content.', 'utf8');
+    await writeFile(source, 'Original content.', 'utf8');
     const previousNodeEnv = process.env.NODE_ENV;
     process.env.NODE_ENV = 'development';
 
     try {
       const first = await loadArticles(root, [record]);
-      await writeFile(source, '# Sample Guide\n\nUpdated content.', 'utf8');
+      await writeFile(source, 'Updated content.', 'utf8');
       const second = await loadArticles(root, [record]);
 
       expect(second).not.toBe(first);
