@@ -431,6 +431,40 @@ def validate_internal_markdown_links(root: Path = ROOT) -> int:
     return checked
 
 
+def validate_no_external_markdown_links(root: Path = ROOT) -> int:
+    """Keep maintained ForgeKit guidance self-contained.
+
+    Dated evidence and internal implementation plans are excluded deliberately:
+    historical source URLs are provenance, not current recommendations.
+    """
+    root = root.resolve()
+    sources = list(root.glob("*.md"))
+    for directory in ("docs", "skills", "templates", "examples"):
+        folder = root / directory
+        if not folder.is_dir():
+            continue
+        for source in folder.rglob("*.md"):
+            relative = source.relative_to(root)
+            if relative.parts[:2] in {
+                ("docs", "evidence"),
+                ("docs", "superpowers"),
+            }:
+                continue
+            sources.append(source)
+
+    checked = 0
+    for source in sorted(set(sources)):
+        for raw_target in _markdown_destinations(source.read_text(encoding="utf-8")):
+            parsed = urlsplit(raw_target.strip("<>"))
+            if parsed.scheme.lower() in {"http", "https"} or parsed.netloc:
+                raise ValidationError(
+                    "external HTTP(S) link in maintained guidance: "
+                    f"{source.relative_to(root)} -> {raw_target}"
+                )
+        checked += 1
+    return checked
+
+
 def validate_agent_skill_references(root: Path = ROOT) -> int:
     """Ensure skill paths explicitly listed in AGENTS.md resolve to files."""
     agents_file = root / "AGENTS.md"
@@ -756,12 +790,14 @@ def main() -> int:
         validate_required_ci_job_name()
         validate_required_site_ci_job_name()
         validate_workflow_security()
+        external_linked_docs = validate_no_external_markdown_links()
         link_count = validate_internal_markdown_links()
     except ValidationError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
 
     print(f"Validated {link_count} local Markdown and HTML links.")
+    print(f"Validated {external_linked_docs} maintained Markdown files contain no external HTTP(S) links.")
     print(
         f"Validated {skill_count} canonical skills, {skill_mirror_count} native skill mirrors, "
         f"{skill_reference_count} AGENTS.md skill references, "
