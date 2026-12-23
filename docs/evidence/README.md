@@ -2,7 +2,7 @@
 
 This folder contains dated research, audits and verification records. These files explain what was inspected and what was known at the time; they are not current operating instructions. Current guidance lives in docs/, and current priorities live in the [roadmap](../REPOSITORY-ROADMAP.md).
 
-## Current sources of truth
+## Project records
 
 - [Source assessment](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.md) and [decision register](2026-12-19/RESOURCE-SOURCE-ASSESSMENT.csv) — a dated assessment of 600 candidates. This is historical provenance, not a current recommendation list or live status feed.
 - [Roadmap](../REPOSITORY-ROADMAP.md) — current commitments and deferrals.
@@ -19,7 +19,7 @@ The source register is the row-level historical record. The dated pruning and li
 
 ## Archived reference snapshots
 
-The former public resource pages are retained here as dated research records, not as a second live catalogue: [agent and skills](2026-12-14/AGENT-RESOURCE-REVIEW.md), [design](2026-12-14/DESIGN-RESOURCE-REVIEW.md), [MCP](2026-12-14/MCP-RESOURCE-REVIEW.md), [security](2026-12-14/SECURITY-RESOURCE-REVIEW.md), [standards](2026-12-14/STANDARDS-RESOURCE-REVIEW.md) and [animation tooling](2026-12-19/ANIMATION-TOOLING-REVIEW.md). These snapshots are retained for provenance only; they are not an active reading list.
+The former public resource pages are retained here as dated research records, not as a live catalogue: [agent and skills](2026-12-14/AGENT-RESOURCE-REVIEW.md), [design](2026-12-14/DESIGN-RESOURCE-REVIEW.md), [MCP](2026-12-14/MCP-RESOURCE-REVIEW.md), [security](2026-12-14/SECURITY-RESOURCE-REVIEW.md), [standards](2026-12-14/STANDARDS-RESOURCE-REVIEW.md) and [animation tooling](2026-12-19/ANIMATION-TOOLING-REVIEW.md). These snapshots are retained for provenance only; they are not an active reading list.
 
 ## Product and repository reviews
 
