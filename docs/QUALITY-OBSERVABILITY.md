@@ -4,12 +4,12 @@ ForgeKit keeps network-dependent and measurement-sensitive quality signals outsi
 
 ## External links
 
-The **External link monitoring** workflow runs weekly and can be started manually from Actions. It scans unique HTTP(S) destinations in repository Markdown, uses bounded concurrency and timeouts, retries transient failures, and writes a JSON report plus a job summary.
+The **External link monitoring** workflow runs weekly and can be started manually from Actions. It checks unique HTTP(S) destinations in maintained Markdown guidance and the active reference catalogue. It deliberately excludes `docs/evidence/**`: dated evidence preserves historical source observations and provenance, so old URLs in those records are not current recommendations or live availability commitments. Internal links in the evidence archive remain covered by repository validation.
 
-- A definitive client error (except 403, 408, 425 and 429) is reported as broken.
-- 403/408/425/429, server errors, timeouts and connection failures are inconclusive, not silently treated as healthy.
+- A definitive not-found or other confirmed client-error response is reported as broken.
+- 401/403/405/408/425/429 responses, server errors, timeouts and connection failures are inconclusive. Authentication and method restrictions do not establish that a destination is dead.
 - HEAD requests fall back to GET when a server does not support HEAD.
-- The checker defaults to a 250-URL safety cap for direct/manual CLI use. The scheduled workflow explicitly raises the cap to 1,000 URLs, uses the maximum supported concurrency of 16, and has a 30-minute job limit so the canonical resource catalogue can be covered. If the repository exceeds 1,000 unique destinations, the scan fails closed and must be deliberately reviewed before raising the limit.
+- The checker defaults to a 250-URL safety cap for direct/manual CLI use. The scheduled workflow explicitly raises the cap to 1,000 URLs, uses the maximum supported concurrency of 16, and has a 30-minute job limit. If maintained documentation exceeds 1,000 unique destinations, the scan fails closed and must be deliberately reviewed before raising the limit.
 - Each generated JSON report is retained as a downloadable Actions artifact for 30 days, including when the check exits unsuccessfully after writing its report.
 - This is a monitoring signal, not proof that every destination is permanently available.
 
