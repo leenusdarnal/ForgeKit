@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check public HTTP(S) links in repository Markdown without making PR CI network-dependent."""
+"""Check current public HTTP(S) links without making PR CI network-dependent."""
 from __future__ import annotations
 
 import argparse
@@ -18,13 +18,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from validate_repository import _markdown_destinations  # noqa: E402
 
 USER_AGENT = "ForgeKit-Link-Monitor/1.0 (+https://github.com/leenusdarnal/ForgeKit)"
-INCONCLUSIVE = {403, 408, 425, 429}
+# These responses indicate access or method restrictions, not a confirmed dead URL.
+INCONCLUSIVE = {401, 403, 405, 408, 425, 429}
 
 
 def collect_urls(root: Path, limit: int) -> list[str]:
     found: set[str] = set()
     for source in sorted(root.rglob("*.md")):
         if any(part in {".git", "node_modules", ".venv"} for part in source.parts):
+            continue
+        relative = source.relative_to(root)
+        # Dated evidence preserves historical source observations. Its URLs are not
+        # current recommendations and must not make routine monitoring fail.
+        if relative.parts[:2] == ("docs", "evidence"):
             continue
         for target in _markdown_destinations(source.read_text(encoding="utf-8")):
             parsed = urlsplit(target.strip("<>"))
@@ -78,7 +84,7 @@ def main() -> int:
     except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
-    print(f"Checking {len(urls)} unique external URLs (concurrency={args.concurrency}, timeout={args.timeout}s).")
+    print(f"Checking {len(urls)} unique current-documentation URLs (concurrency={args.concurrency}, timeout={args.timeout}s).")
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as pool:
         results = list(pool.map(lambda url: request_url(url, args.timeout, args.retries), urls))
     report = {
