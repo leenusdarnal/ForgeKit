@@ -753,6 +753,8 @@ def main() -> int:
         skill_mirror_count = validate_agent_skill_mirrors()
         skill_reference_count = validate_agent_skill_references()
         action_pin_count = validate_workflow_action_pins()
+        validate_required_ci_job_name()
+        validate_required_site_ci_job_name()
         validate_workflow_security()
         link_count = validate_internal_markdown_links()
     except ValidationError as error:
