@@ -17,10 +17,10 @@ ForgeKit already maintains canonical skills, host-specific mirrors, a compatibil
 
 | Source | Pinned revision | Identity/licence | Reviewed material |
 |---|---|---|---|
-| [agentsmd/agents.md](https://github.com/agentsmd/agents.md) | `d001185d792eb6402a58e4cbef1c228b309ec25d` | GitHub reports signature verified; MIT | README, AGENTS.md example, LICENSE and official site |
-| [agentskills/agentskills](https://github.com/agentskills/agentskills) | `83021e2be457a9b6679148719c1f6074f0ad975e` | GitHub reports signature verified; Apache-2.0 code/spec, CC-BY-4.0 docs | README, specification, governance, licences, skills-ref README, package metadata, parser and validator |
-| [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol) | `4f01812225e7f3862d9ebf19de6b8e173e253102` | GitHub reports signature verified; MIT | README, SECURITY.md, 2026-07-28 security guidance, local-server security and final SEP-2640 |
-| [a2aproject/A2A](https://github.com/a2aproject/A2A) | `bdd9c9edfaeb11c33714fee059bd73c65ddda4d9` | GitHub reports signature verified; Apache-2.0 | README, LICENSE, SECURITY.md, protocol specification, Agent Card and authentication/in-task authorization sections |
+| agentsmd/agents.md | `d001185d792eb6402a58e4cbef1c228b309ec25d` | GitHub reports signature verified; MIT | README, AGENTS.md example, LICENSE and official site |
+| agentskills/agentskills | `83021e2be457a9b6679148719c1f6074f0ad975e` | GitHub reports signature verified; Apache-2.0 code/spec, CC-BY-4.0 docs | README, specification, governance, licences, skills-ref README, package metadata, parser and validator |
+| modelcontextprotocol/modelcontextprotocol | `4f01812225e7f3862d9ebf19de6b8e173e253102` | GitHub reports signature verified; MIT | README, SECURITY.md, 2026-07-28 security guidance, local-server security and final SEP-2640 |
+| a2aproject/A2A | `bdd9c9edfaeb11c33714fee059bd73c65ddda4d9` | GitHub reports signature verified; Apache-2.0 | README, LICENSE, SECURITY.md, protocol specification, Agent Card and authentication/in-task authorization sections |
 
 GitHub's signature-verification metadata is not an independent identity audit or proof that published packages/binaries were built from the reviewed commits. This was a source-level review, not a full dependency, artifact-provenance, implementation or runtime audit.
 
@@ -81,7 +81,7 @@ No host compatibility trial, MCP server connection, A2A request, SDK build, skil
 
 ## Primary sources
 
-- [AGENTS.md format](https://agents.md) and [agentsmd/agents.md](https://github.com/agentsmd/agents.md).
-- [Agent Skills specification](https://agentskills.io/specification), [official repository](https://github.com/agentskills/agentskills), [governance](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/GOVERNANCE.md), and [skills-ref README](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref/README.md).
-- [MCP security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), [local server security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security), [SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension), and [Skills Over MCP working group](https://modelcontextprotocol.io/community/working-groups/skills-over-mcp).
-- [A2A protocol specification](https://a2a-protocol.org/v1.0.1/specification), [A2A repository](https://github.com/a2aproject/A2A), and [A2A SECURITY.md](https://github.com/a2aproject/A2A/blob/bdd9c9edfaeb11c33714fee059bd73c65ddda4d9/SECURITY.md).
+- AGENTS.md format and agentsmd/agents.md.
+- Agent Skills specification, official repository, governance, and skills-ref README.
+- MCP security best practices, local server security, SEP-2640, and Skills Over MCP working group.
+- A2A protocol specification, A2A repository, and A2A SECURITY.md.
