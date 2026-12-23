@@ -8,7 +8,7 @@
 - Both required commands passed locally: 9 unit tests, then the validator (46 local Markdown links, 5 skills, 35 required files).
 - **The five repository skills were NOT LOADED.** They were read as files. This session's skill mechanism offers only skills that the host registers, and none of the ForgeKit skills is registered there. Only the headers and bodies of the files were read.
 - No Critical, High or Medium defect was found. Five low-severity items are listed in section 8: one latent validator defect, one factual error in the ChatGPT report, and three documentation or coverage gaps.
-- The original Claude session's GitHub write path was denied (HTTP 403). The maintainer subsequently uploaded this report as PR #14, which was merged on 11 December 2026. The final PR-head commit `0d02ddeed1c86cdb22f18a95403265a02cef25e669b70e39b4dd1ad9057cb84c` passed the required GitHub CI check in [run #48857808194](https://github.com/leenusdarnal/ForgeKit/actions/runs/48857808194). The report was linked to its originating tracking issue, #13, after delivery; issue #13 remains open for maintainer disposition.
+- The original Claude session's GitHub write path was denied (HTTP 403). The maintainer subsequently uploaded this report as PR #14, which was merged on 11 December 2026. The final PR-head commit `0d02ddeed1c86cdb22f18a95403265a02cef25e669b70e39b4dd1ad9057cb84c` passed the required GitHub CI check in run #48857808194. The report was linked to its originating tracking issue, #13, after delivery; issue #13 remains open for maintainer disposition.
 - Copilot's and ChatGPT's reports are broadly accurate on every claim I could re-check. The main exception is the ChatGPT report's date label.
 
 ## 2. Repository and commit inspected
@@ -72,7 +72,7 @@ Other checks that ran: `.github/workflows/ci.yml` pins `actions/checkout@3d3c42e
 
 ## 7. CI run URL, commit SHA and final status
 
-**Original-session limitation:** the Claude session that drafted this report could not create the GitHub branch: `POST /git/refs` returned `403 Resource not accessible by integration`. The maintainer later uploaded the report on branch `docs/claude-cross-agent-validation` as PR #14. GitHub confirms PR #14 was merged on 11 December 2026. Its final PR-head commit `0d02ddeed1c86cdb22f18a95403265a02cef25e669b70e39b4dd1ad9057cb84c` passed the required check, **Validate repository structure, skills and tests**, in [run #48857808194](https://github.com/leenusdarnal/ForgeKit/actions/runs/48857808194).
+**Original-session limitation:** the Claude session that drafted this report could not create the GitHub branch: `POST /git/refs` returned `403 Resource not accessible by integration`. The maintainer later uploaded the report on branch `docs/claude-cross-agent-validation` as PR #14. GitHub confirms PR #14 was merged on 11 December 2026. Its final PR-head commit `0d02ddeed1c86cdb22f18a95403265a02cef25e669b70e39b4dd1ad9057cb84c` passed the required check, **Validate repository structure, skills and tests**, in run #48857808194.
 
 The original PR description asked that the PR remain open and unmerged; the later merge means that acceptance condition was not preserved. The originating tracking issue #13 remains open for maintainer disposition.
 
@@ -80,9 +80,9 @@ Hosted CI results that were actually inspected (completed check runs via the con
 
 | PR | Head commit | Run | Conclusion |
 |---|---|---|---|
-| #11 (Copilot report) | `46356752580a1620a9ae0315fe8c1b926bf2752ce46d6f2a2f39faaebbe76f8c` | https://github.com/leenusdarnal/ForgeKit/actions/runs/48852125179 | success |
-| #12 (ChatGPT report) | `03a0f41961ba3729a104e8895fdc499c160ec08722e403cb9c406005f30931b2` | https://github.com/leenusdarnal/ForgeKit/actions/runs/48853373153 | success |
-| #14 (Claude report; pre-update head) | `fad4723c9c82ccc428eebd744b7d588a17498c814d89ac80b9ca45e5aad9c25a` | https://github.com/leenusdarnal/ForgeKit/actions/runs/48856278512 | success |
+| #11 (Copilot report) | `46356752580a1620a9ae0315fe8c1b926bf2752ce46d6f2a2f39faaebbe76f8c` |  | success |
+| #12 (ChatGPT report) | `03a0f41961ba3729a104e8895fdc499c160ec08722e403cb9c406005f30931b2` |  | success |
+| #14 (Claude report; pre-update head) | `fad4723c9c82ccc428eebd744b7d588a17498c814d89ac80b9ca45e5aad9c25a` |  | success |
 
 **Not verified:** the push-triggered runs on `main` for `dae581e`, `9f3b53a` and `c0ec155`. The unauthenticated REST query was rate-limited, and the connector exposes check runs only per pull request.
 
@@ -139,7 +139,7 @@ Reports are honest about skills not being loaded. Neither earlier report contain
 
 ## 10. Limitations and unverified claims
 
-- The original Claude session's GitHub write operation returned HTTP 403. The maintainer subsequently uploaded this report on `docs/claude-cross-agent-validation` as PR #14, which GitHub confirms was merged on 11 December 2026. Its final PR-head commit `0d02ddeed1c86cdb22f18a95403265a02cef25e669b70e39b4dd1ad9057cb84c` passed hosted CI run #75: https://github.com/leenusdarnal/ForgeKit/actions/runs/48857808194. The originating tracking issue #13 remains open; its acceptance criterion that the PR remain unmerged was not preserved after the later merge.
+- The original Claude session's GitHub write operation returned HTTP 403. The maintainer subsequently uploaded this report on `docs/claude-cross-agent-validation` as PR #14, which GitHub confirms was merged on 11 December 2026. Its final PR-head commit `0d02ddeed1c86cdb22f18a95403265a02cef25e669b70e39b4dd1ad9057cb84c` passed hosted CI run #75:  The originating tracking issue #13 remains open; its acceptance criterion that the PR remain unmerged was not preserved after the later merge.
 - The report was committed on a local branch of a sandbox clone that is discarded with the session. The file and a patch were provided to the person directly.
 - Skills were read, not activated (section 4).
 - Several long documents were scanned, not read (section 3). External URLs were not fetched and are not verified; the validator does not check them either.
@@ -155,12 +155,12 @@ This section records GitHub state verified after the original Claude inspection;
 - The repository rulesets API reports **Protect main branch** (ID `29303294`) as active for `refs/heads/main`.
 - The ruleset requires pull requests and the GitHub Actions check **Validate repository structure, skills and tests** (GitHub Actions integration ID `15368`). It blocks branch deletion and non-fast-forward updates, has no bypass actors, and reports `current_user_can_bypass: never`.
 - The legacy branch-protection endpoint returned HTTP 403 to the connector, but the rulesets API and individual ruleset were readable, so the active ruleset configuration was verified directly.
-- PR #9's deliberately broken-link commit `d9cb83697a76826a47e1fbbf995e9d9ad2d7a54b8228297f204899fcf8fa1db0` emitted the required check with conclusion `failure` in [Actions run #48850256630](https://github.com/leenusdarnal/ForgeKit/actions/runs/48850256630). The PR was closed unmerged; no recorded merge attempt was found. This verifies the failing check signal, not a rejected merge attempt.
-- PR #16 was merged on 11 December 2026. At the time this post-report status update was checked, `main` pointed to `1af87dce024ec2b4f79837993847353d6dfeb87877d63a7eed71b715066d1b8c`. The subsequent merge of [PR #17](https://github.com/leenusdarnal/ForgeKit/pull/17) advanced `main` to `89cf5fe765e896ba6a75c7228f953af084f71d97f8ede4ff6290a595b3de249c` on 12 December 2026; hosted CI passed on that commit in [run #48931871665](https://github.com/leenusdarnal/ForgeKit/actions/runs/48931871665).
+- PR #9's deliberately broken-link commit `d9cb83697a76826a47e1fbbf995e9d9ad2d7a54b8228297f204899fcf8fa1db0` emitted the required check with conclusion `failure` in Actions run #48850256630. The PR was closed unmerged; no recorded merge attempt was found. This verifies the failing check signal, not a rejected merge attempt.
+- PR #16 was merged on 11 December 2026. At the time this post-report status update was checked, `main` pointed to `1af87dce024ec2b4f79837993847353d6dfeb87877d63a7eed71b715066d1b8c`. The subsequent merge of PR #17 advanced `main` to `89cf5fe765e896ba6a75c7228f953af084f71d97f8ede4ff6290a595b3de249c` on 12 December 2026; hosted CI passed on that commit in run #48931871665.
 - Issue #13 remains open because the original requirement that PR #14 remain open and unmerged was not preserved after the subsequent merge.
 
 The separate requirement for cross-agent implementation trials on at least two real projects remains outstanding.
 
 ## 12. Final assessment
 
-ForgeKit's validation passes, its CI is configured with sensible least-privilege and pinned dependencies, and the three agent reports are consistent with the repository and GitHub metadata after the ChatGPT report date correction. Nothing found blocks use of the repository. The findings in this report have since been addressed or incorporated into follow-up work: F-1 and F-5 are covered by PR #15; F-2 is corrected in the ChatGPT report; F-3 is addressed by README navigation and required-file validation; and F-4 is reflected in the refreshed audit residual-risk wording. PR #14's final head passed required CI run [#48857808194](https://github.com/leenusdarnal/ForgeKit/actions/runs/48857808194).
+ForgeKit's validation passes, its CI is configured with sensible least-privilege and pinned dependencies, and the three agent reports are consistent with the repository and GitHub metadata after the ChatGPT report date correction. Nothing found blocks use of the repository. The findings in this report have since been addressed or incorporated into follow-up work: F-1 and F-5 are covered by PR #15; F-2 is corrected in the ChatGPT report; F-3 is addressed by README navigation and required-file validation; and F-4 is reflected in the refreshed audit residual-risk wording. PR #14's final head passed required CI run #48857808194.
