@@ -9,7 +9,7 @@ This folder contains a small set of dated project audits, release records and co
 - [Documentation reconciliation](2026-12-16/DOCUMENTATION-RECONCILIATION.md).
 - [Lighthouse repeat-run review](2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md).
 - [Repository audit baseline](2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md).
-- [Repository file inventory and cleanup audit](2026-12-19/REPOSITORY-FILE-INVENTORY-AND-CLEANUP-AUDIT.md).
+- [Repository pruning and performance audit](2026-12-23/REPOSITORY-PRUNING-AND-PERFORMANCE-AUDIT.md) — current file-size reduction, external-link policy and site performance changes.
 - [Release-readiness baseline](2026-12-20/RELEASE-READINESS-BASELINE.md), [security and dependency review](2026-12-20/SECURITY-DEPENDENCY-REVIEW-v0.1.0.md), [release checklist](2026-12-20/RELEASE-CHECKLIST-v0.1.0.md) and [changelog draft](2026-12-20/CHANGELOG-v0.1.0-DRAFT.md).
 
 ## Deferred validation records
