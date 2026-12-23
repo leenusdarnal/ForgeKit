@@ -26,7 +26,6 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/cross-agent/2026-12-11/CROSS-AGENT-CLAUDE-REPORT.md',
   'docs/evidence/2026-12-16/DOCUMENTATION-RECONCILIATION.md',
   'docs/evidence/2026-12-16/LIGHTHOUSE-REPEAT-RUN-REVIEW.md',
-  'docs/evidence/2026-12-19/REPOSITORY-FILE-INVENTORY-AND-CLEANUP-AUDIT.md',
   'docs/evidence/2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md',
   'docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md',
 ]);
