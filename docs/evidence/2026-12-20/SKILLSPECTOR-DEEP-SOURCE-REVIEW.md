@@ -2,7 +2,7 @@
 
 ## Scope and evidence boundary
 
-**Source:** [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) at immutable commit c41a67a6e4a1832d0af964e4880f3f930863f602 (18 December 2026). Repository metadata: active, Apache-2.0, 745 tree entries, current pyproject.toml package version 2.14.0, Python >=3.12,<3.16.
+**Source:** NVIDIA/SkillSpector at immutable commit c41a67a6e4a1832d0af964e4880f3f930863f602 (18 December 2026). Repository metadata: active, Apache-2.0, 745 tree entries, current pyproject.toml package version 2.14.0, Python >=3.12,<3.16.
 
 This is a source-level architecture, dependency, trust-boundary and selected-test review. No package was installed; no scanner, Docker image, script, CI workflow, MCP server, LLM provider, URL fetch, or fixture was executed. No independent security certification or accuracy benchmark is claimed.
 
