@@ -4,13 +4,13 @@ import { renderMarkdown } from './markdown';
 describe('renderMarkdown', () => {
   it('preserves common Markdown structures and safe links', () => {
     const result = renderMarkdown(
-      '# Main title\n\n## A section\n\n- One\n- Two\n\n`code` and [safe](https://example.com).'
+      '# Main title\n\n## A section\n\n- One\n- Two\n\n`code` and [safe](#a-section).'
     );
 
     expect(result.html).toContain('<h1');
     expect(result.html).toContain('<ul>');
     expect(result.html).toContain('<code>code</code>');
-    expect(result.html).toContain('href="https://example.com"');
+    expect(result.html).toContain('href="#a-section"');
     expect(result.headings.map((heading) => heading.text)).toEqual(['Main title', 'A section']);
   });
 
@@ -122,15 +122,15 @@ describe('renderMarkdown', () => {
     );
   });
 
-  it('sends unpublished relative Markdown links to their canonical GitHub source', () => {
+  it('renders unpublished internal Markdown links as plain text', () => {
     const result = renderMarkdown(
       '[Internal note](../private/INTERNAL.md)',
       { sourcePath: 'docs/PRODUCT-CHARTER.md', records: [] }
     );
 
-    expect(result.html).toContain(
-      'href="https://github.com/leenusdarnal/ForgeKit/blob/main/private/INTERNAL.md"'
-    );
+    expect(result.html).toContain('Internal note');
+    expect(result.html).not.toContain('<a');
+    expect(result.html).not.toContain('github.com');
   });
 
   it('creates stable unique anchors for duplicate and Unicode headings', () => {
@@ -165,14 +165,17 @@ describe('renderMarkdown', () => {
     expect(result.html).not.toContain('/private/secret.svg');
   });
 
-  it('preserves external image URLs while escaping alternative text', () => {
+  it('renders external links and remote images as non-clickable text', () => {
     const result = renderMarkdown(
-      '![Diagram & overview](https://example.com/diagram.svg)',
+      '[External guide](https://example.invalid/guide) and ![Diagram & overview](https://example.invalid/diagram.svg)',
       { sourcePath: 'docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md' }
     );
 
-    expect(result.html).toContain('src="https://example.com/diagram.svg"');
-    expect(result.html).toContain('alt="Diagram &amp; overview"');
+    expect(result.html).toContain('External guide');
+    expect(result.html).toContain('Diagram &amp; overview');
+    expect(result.html).not.toContain('<a');
+    expect(result.html).not.toContain('<img');
+    expect(result.html).not.toContain('example.invalid');
   });
 
 });
