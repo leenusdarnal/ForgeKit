@@ -154,7 +154,7 @@ describe('project starter paths', () => {
     expect(starter).toContain('For an existing project, ask the agent to inspect:');
     expect(workflow).toContain('For a new project, copy and complete the [Project Brief]');
     expect(workflow).toContain('For an existing project, use its current documentation and instructions as the baseline');
-    expect(kickoff).toContain('For a new project, read the approved project brief');
+    expect(kickoff).toContain('For a new project, summarize the problem, intended users, desired outcomes and non-goals from the approved brief.');
     expect(kickoff).toContain('preserve working behavior, conventions, architecture and project rules');
     expect(kickoff).toContain('do not create or rewrite a brief merely to satisfy this workflow');
   });
