@@ -213,7 +213,7 @@
       </div>
       <div class="workbench-output">
         <div class="workbench-output-head"><h3>Generated project brief</h3><span>Markdown draft</span></div>
-        <pre>{briefOutput}</pre>
+        <pre tabindex="0" role="region" aria-label="Generated project brief; scroll to inspect the full draft">{briefOutput}</pre>
         <div class="workbench-actions">
           <button type="button" onclick={() => copyOutput(briefOutput, 'Project brief')}>Copy brief</button>
           <button type="button" class="secondary" onclick={() => downloadOutput(briefOutput, 'project-brief.md')}>Download .md</button>
@@ -226,7 +226,7 @@
     <div class="workbench-heading">
       <p class="workbench-kicker">02 / Specify</p>
       <h2 id="requirements-heading">Requirements and acceptance criteria</h2>
-      <p>Enter one requirement per line. Use <code>REQ-01 | Requirement | Acceptance criterion | TASK-01,TASK-02</code>. You may omit the requirement ID; ForgeKit assigns one. Keep explicit IDs when editing so references remain stable.</p>
+      <p>Enter one requirement per line. Use <code>REQ-01 | Requirement | Acceptance criterion | TASK-01,TASK-02</code>. You may omit the requirement ID; ForgeKit assigns one. Auto-assigned IDs are sequential and may change when lines are inserted, removed or reordered. Use explicit IDs to preserve references.</p>
     </div>
     <div class="workbench-grid">
       <label class="workbench-field">Requirement definitions<textarea bind:value={requirements} rows="9" maxlength="12000" placeholder="REQ-01 | Users can search | Given a query, when submitted, then matching results appear | TASK-01&#10;REQ-02 | Users can export | The export contains all selected records | TASK-02"></textarea></label>
@@ -239,7 +239,7 @@
           <div class="workbench-warnings"><strong>Review these drafts:</strong><ul>{#each requirementResult.warnings as warning}<li>{warning}</li>{/each}</ul></div>
         {/if}
         {#if requirementsOutput}
-          <pre>{requirementsOutput}</pre>
+          <pre tabindex="0" role="region" aria-label="Generated requirements specification; scroll to inspect the full draft">{requirementsOutput}</pre>
         {:else}
           <p class="workbench-empty">Add requirements to generate a traceable draft.</p>
         {/if}
@@ -328,7 +328,7 @@
     </div>
     <div class="workbench-output">
       <div class="workbench-output-head"><h3>Agent instruction</h3><span>Markdown prompt</span></div>
-      <pre>{agentOutput}</pre>
+      <pre tabindex="0" role="region" aria-label="Generated coding-agent task; scroll to inspect the full prompt">{agentOutput}</pre>
       <div class="workbench-actions">
         <button type="button" onclick={() => copyOutput(agentOutput, 'Agent task')}>Copy agent task</button>
         <button type="button" class="secondary" onclick={() => downloadOutput(agentOutput, 'agent-task.md')}>Download .md</button>
@@ -359,7 +359,7 @@
       </div>
       <div class="workbench-output">
         <div class="workbench-output-head"><h3>Release checklist</h3><span>Markdown</span></div>
-        <pre>{qualityOutput}</pre>
+        <pre tabindex="0" role="region" aria-label="Generated release checklist; scroll to inspect all evidence references">{qualityOutput}</pre>
         <div class="workbench-actions">
           <button type="button" onclick={() => copyOutput(qualityOutput, 'Release checklist')}>Copy checklist</button>
           <button type="button" class="secondary" onclick={() => downloadOutput(qualityOutput, 'release-checklist.md')}>Download .md</button>
@@ -388,7 +388,7 @@
   .workbench-fields textarea,.workbench-field textarea{resize:vertical}
   .workbench-fields input:focus-visible,.workbench-fields textarea:focus-visible,.workbench-field textarea:focus-visible,.gate-item input:focus-visible,.gate-evidence input:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
   .workbench-output{min-width:0;border:1px solid var(--color-line);background:var(--color-paper-raised);padding:1rem}
-  .workbench-output-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid var(--color-line);padding-bottom:.75rem}
+  .workbench-output pre:focus-visible,.architecture-preview:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}\n  .workbench-output-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid var(--color-line);padding-bottom:.75rem}
   .workbench-output-head h3{color:var(--color-ink);font-size:.9rem;font-weight:700}
   .workbench-output-head span{color:var(--color-muted);font-size:.72rem}
   .workbench-output pre{max-height:28rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:.9rem 0;color:var(--color-ink);font:.78rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -399,7 +399,7 @@
   .workbench-actions button:disabled{cursor:not-allowed;opacity:.45}
   .file-action:hover{background:var(--color-brand-soft)}
   .workbench-actions button:focus-visible,.file-action:focus-visible,.workbench-nav:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
-  .workbench-nav{min-height:2.75rem;display:inline-flex;align-items:center;border:1px solid var(--color-line);border-radius:999px;padding:.35rem .8rem;color:var(--color-muted);font-weight:600;transition:color .15s,border-color .15s}
+  .workbench-nav{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--color-line);border-radius:999px;padding:.45rem .8rem;color:var(--color-muted);font-weight:600;transition:color .15s,border-color .15s}
   .workbench-nav:hover{border-color:var(--color-brand);color:var(--color-brand)}
   .workbench-empty{padding:2rem .5rem;color:var(--color-muted);font-size:.85rem}
   .workbench-status{position:sticky;bottom:.5rem;width:fit-content;max-width:100%;margin:1rem auto 0;color:var(--color-brand);font-size:.8rem}
