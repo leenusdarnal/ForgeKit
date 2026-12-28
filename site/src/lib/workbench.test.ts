@@ -47,6 +47,14 @@ describe('engineering workbench generators', () => {
     expect(spec).toContain('TASK-01, TASK-02');
   });
 
+
+  it('warns when a requirement ID prefix is malformed while preserving the requirement as a draft', () => {
+    const parsed = parseRequirements('REQ-BAD | Users can search | Results appear');
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.records[0]).toMatchObject({ id: 'REQ-01', statement: 'REQ-BAD', acceptanceCriteria: 'Users can search' });
+    expect(parsed.warnings).toContain('"REQ-BAD" does not look like a valid requirement ID. Use REQ-01 (with digits) or omit the ID to have ForgeKit assign one.');
+  });
+
   it('does not invent acceptance criteria and reports unknown task references', () => {
     const parsed = parseRequirements('Users can search | | TASK-99');
     expect(parsed.warnings[0]).toContain('REQ-01 needs a testable acceptance criterion');
