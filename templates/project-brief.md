@@ -19,6 +19,17 @@ What problem are we solving? Describe the situation without prescribing a soluti
 - Assumptions that still need validation:
 - Proposed outcome measure (not a pre-approved solution):
 
+## Existing project context (complete when adopting or changing an existing product)
+
+- Current product purpose and supported user journeys:
+- Existing behavior, workflows or interfaces that must be preserved:
+- Relevant architecture, integrations and operational constraints:
+- Known defects, workarounds or migration boundaries:
+- Existing documentation, design system and project instructions:
+- Evidence source and last-verified date for important current-state claims:
+
+Skip this section for a genuinely new project. Do not duplicate the repository inventory here; link to the kickoff inspection report or existing project documentation.
+
 ## Intended users
 Who experiences the problem? Include their needs, context and accessibility considerations.
 
