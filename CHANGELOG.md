@@ -4,6 +4,10 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ## Unreleased
 
+### Added
+
+- Expanded the design guidance into a practical playbook with experience-direction framing, anti-generic design guardrails and a repeatable visual critique loop; connected it to optional project-brief and UI kickoff guidance.
+
 ### Changed
 
 - Strengthened AI-agent reuse-before-building guidance and test-first regression-debugging expectations (PR #162).

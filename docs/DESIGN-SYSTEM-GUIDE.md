@@ -1,4 +1,4 @@
-# Design System and Interface Quality Guide
+# ForgeKit Design Playbook
 
 This guide turns practical interface-design principles into decisions and checks that an AI agent can apply while planning, implementing and reviewing a user interface. It complements the [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md), which covers information architecture, interaction patterns, motion and charts.
 
@@ -31,6 +31,20 @@ A product can combine these intents, but name the dominant one for the screen be
 Then define the primary action and the information needed to complete it. Organize the screen around that task, not around internal service boundaries, database entities or the component tree.
 
 Do not invent user research. Label assumptions and validate high-impact assumptions before committing to a costly design.
+
+### Set an experience direction
+
+A task statement explains what the screen must help someone do; an experience direction explains how the product should feel while doing it. Define only enough direction to make consistent decisions:
+
+- **Personality:** choose a few useful descriptors grounded in the audience and product purpose (for example, calm and precise, exploratory and expressive, or operational and information-dense).
+- **Design principles:** state two or three observable rules that translate that personality into interface decisions.
+- **Existing authority:** identify the brand guidance, design system, platform conventions or established screens that must be preserved.
+- **References:** when examples are supplied, record what to learn from each—such as hierarchy, density, navigation or interaction—and what should not be copied.
+- **Anti-goals:** name patterns that would make this product harder to use, less credible or less distinctive.
+
+Keep this direction specific enough to guide a real choice, but do not turn adjectives into a rigid visual theme. A product can be restrained without being generic, expressive without being noisy, and consistent without making every screen identical. Do not introduce gradients, cards, dashboards, sidebars, oversized hero areas, rounded containers or decorative metrics by habit; use them only when they serve the task and content.
+
+For substantial interface work, record a short direction statement, for example: "A focused operations workspace: dense but scannable information, direct language, restrained colour reserved for status, and actions placed beside the records they affect." For a small change, infer direction from the existing product and proceed without extra paperwork.
 
 ## 2. Establish visual hierarchy
 
@@ -240,17 +254,32 @@ See the [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DAT
 
 For a screen or user journey, follow this sequence:
 
-1. **Understand:** inspect requirements, existing screens, components, tokens and user constraints.
-2. **Describe:** write the user task, primary action, supporting information and key states.
-3. **Structure:** sketch the information order and interaction flow before visual polish.
+1. **Understand:** inspect requirements, existing screens, components, tokens, platform conventions and user constraints.
+2. **Describe:** write the user task, primary action, supporting information and key states; define an experience direction when the scope warrants it.
+3. **Structure:** organize real content and the interaction flow before choosing decorative treatments or polishing components.
 4. **Systematize:** reuse existing tokens and components; define missing roles only when needed.
 5. **Prioritize:** establish hierarchy through grouping, spacing, typography and contrast.
 6. **Complete states:** design empty, loading, error, success, disabled and permission states that apply.
 7. **Adapt:** test narrow and wide content, touch, keyboard, zoom and localization.
-8. **Verify:** inspect the actual implementation with realistic content and run functional and accessibility checks.
-9. **Reconcile:** remove one-off styling, duplicate tokens and unused components introduced during the task.
+8. **Verify:** run the implementation and inspect the actual interface with realistic content; check functional behavior and accessibility separately.
+9. **Critique:** compare the result with the task, direction and acceptance criteria; fix the highest-impact usability or hierarchy issue, then review again.
+10. **Reconcile:** remove one-off styling, duplicate tokens and unused components introduced during the task.
 
-For a small change, this can be a short checklist. Do not create design paperwork that is disproportionate to the risk.
+### Run a useful visual critique
+
+Do not review a screen with the vague question "Does it look good?" Review it against the intended task:
+
+1. Open the actual route or flow with realistic content and the state being changed.
+2. Identify the first thing a user notices. Is it the correct information or action?
+3. Scan the page at normal speed. Can the user understand grouping, sequence, status and next action without reading every detail?
+4. Check whether decoration, repeated containers, competing actions or excessive metadata obscure the task.
+5. Test a narrow content width and a wider layout, plus the relevant empty, loading, error and populated states.
+6. Check keyboard focus and operation, text resizing/zoom, contrast and reduced motion where applicable.
+7. Record each material finding as an observed issue, a source-level concern, an assumption or an unverified area. Fix the highest-impact issue first and repeat the same review.
+
+A screenshot can document a particular route, viewport and state; it cannot prove unshown states or accessibility. A code inspection can identify likely problems; it cannot substitute for observing rendered behavior. If the application cannot be run or a required state cannot be reached, report that coverage as not verified.
+
+For a small change, use this as a short checklist. Do not create design paperwork, mockups or screenshot automation disproportionate to the risk.
 
 ## 13. Visual and interaction quality checklist
 

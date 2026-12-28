@@ -21,7 +21,7 @@ Use the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) only when the ful
 - [Architecture](docs/ARCHITECTURE.md) and [Stack Selection](docs/STACK-SELECTION.md) — make technology decisions from requirements.
 - [Security and Supply Chain](docs/SECURITY-AND-SUPPLY-CHAIN.md) — manage trust boundaries, dependencies and permissions.
 - [Quality Gates](docs/QUALITY-GATES.md) and [Quality Observability](docs/QUALITY-OBSERVABILITY.md) — verify changes and monitor the project.
-- [Interface Design](docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) and [Design System Guide](docs/DESIGN-SYSTEM-GUIDE.md) — create usable, accessible interfaces.
+- [Design Playbook](docs/DESIGN-SYSTEM-GUIDE.md) and [Interface Design Guide](docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) — define experience direction, build usable interfaces and review interaction and visual quality.
 - [Maintenance and Retirement](docs/MAINTENANCE-AND-RETIREMENT.md) — keep, hand over, archive or retire software responsibly.
 
 ## The five core skills
