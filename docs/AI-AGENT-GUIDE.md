@@ -16,15 +16,7 @@ Use this as the operating reference for an AI coding agent. It is language-, fra
 
 ### Choose only the skill that fits
 
-| Need | Skill |
-|---|---|
-| Verify unfamiliar facts, versions or constraints | [Research and Documentation](../skills/research-and-documentation/SKILL.md) |
-| Define requirements and a delivery plan | [Spec-Driven Development](../skills/spec-driven-development/SKILL.md) |
-| Find a root cause and prove a fix | [Debug and Verify](../skills/debug-and-verify/SKILL.md) |
-| Review production quality and release risk | [Production Code Review](../skills/production-code-review/SKILL.md) |
-| Analyze threats and trust boundaries | [Threat Modeling](../skills/threat-modeling/SKILL.md) |
-
-Canonical skill files live in `skills/`. Read the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md) before applying a skill. Finding or reading a skill is not proof that it was invoked or applied.
+Use the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md) as the single source for skill triggers, selection and evidence. It explains how to distinguish discovery, reading, native loading, invocation and manual application. Select only a skill whose trigger matches the task; do not load every skill by default. The [AI Agent Compatibility guide](AI-AGENT-COMPATIBILITY.md) identifies documented host-specific discovery paths and their limits.
 
 ### Non-negotiable rules
 
@@ -75,6 +67,7 @@ Do not read every guide or load every skill by default. Add a skill only when it
 For substantial work, define the outcome, non-goals, acceptance criteria, risks and verification before implementation. Use the [Project Starter Guide](PROJECT-STARTER-GUIDE.md) for the full lifecycle and the [First Project Workflow](FIRST-PROJECT-WORKFLOW.md) for a short kickoff.
 
 For UI work, inspect the project's existing screens, tokens, shared components and any project-owned design specification before changing visual conventions. Follow the concise [Agent Design Guide](AGENT-DESIGN-GUIDE.md) for the operational sequence, evidence labels, authority rules and verification expectations. The [Project Design Specification Standard](DESIGN-SPECIFICATION-STANDARD.md) is the sole normative contract; the optional [DESIGN.md template](../templates/DESIGN.md) is used only when substantial work needs a project-owned specification. The human-facing [Project Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md) explains review and approval, but is not required to perform the agent workflow. Use the [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) for visual reasoning and the [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and accessibility.
+
 ## 3. Research with evidence
 
 For unfamiliar or changing facts:

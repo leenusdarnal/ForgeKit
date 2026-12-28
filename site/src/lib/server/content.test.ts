@@ -163,6 +163,25 @@ describe('project starter paths', () => {
   });
 });
 
+describe('agent skill discovery guidance', () => {
+  it('keeps skill selection canonical and distinguishes host discovery from application', async () => {
+    const [agentGuide, contract, compatibility] = await Promise.all([
+      readFile(join(repositoryRoot, 'docs/AI-AGENT-GUIDE.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/SKILL-USAGE-AND-QUALITY.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/AI-AGENT-COMPATIBILITY.md'), 'utf8')
+    ]);
+
+    expect(agentGuide).toContain('[Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md) as the single source');
+    expect(agentGuide).toContain('[AI Agent Compatibility guide](AI-AGENT-COMPATIBILITY.md)');
+    expect(agentGuide).not.toContain('| Verify unfamiliar facts, versions or constraints |');
+    expect(contract).toContain('Discovered');
+    expect(contract).toContain('Loaded');
+    expect(contract).toContain('Invoked');
+    expect(contract).toContain('Applied');
+    expect(compatibility).toContain('Do not assume that one filename or skill directory is automatically recognized by every agent.');
+  });
+});
+
 describe('repository design-guide discovery', () => {
   it('links the agent and human guides from their intended first-use paths', async () => {
     const [instructions, agentGuide, firstWorkflow, kickoffPrompt] = await Promise.all([
