@@ -8,7 +8,6 @@
       description: 'Turn an idea into a brief, a plan and a clear first milestone.',
       href: 'get-started/',
       action: 'Follow the starter path',
-      accent: 'from-brand/10 to-brand/0'
     },
     {
       number: '02',
@@ -16,7 +15,6 @@
       description: 'Review quality, architecture, reliability and the work still to do.',
       href: 'guides/quality-gates/',
       action: 'Review your project',
-      accent: 'from-emerald-500/10 to-emerald-500/0'
     },
     {
       number: '03',
@@ -24,7 +22,6 @@
       description: 'Give your agent the context, boundaries and verification steps it needs.',
       href: 'guides/ai-agent-guide/',
       action: 'Prepare your agent',
-      accent: 'from-violet-500/10 to-violet-500/0'
     }
   ];
 
@@ -76,7 +73,7 @@
       </p>
     </div>
 
-    <aside class="rounded-2xl border border-line bg-paper-raised p-6 shadow-sm motion-enter">
+    <aside class="motion-enter border-l-2 border-brand/25 pl-5 sm:pl-6">
       <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">Agent quick reference</p>
       <p class="mt-3 text-xl font-semibold tracking-tight text-ink">One clear engineering loop.</p>
       <p class="mt-3 text-sm leading-6 text-muted">Inspect → Plan → Implement → Verify → Report. Use the smallest relevant skill, least privilege and evidence for every completion claim.</p>
@@ -94,13 +91,11 @@
     </div>
 
     <div class="mt-7 grid gap-4 lg:grid-cols-3">
-      {#each pathways as path, index}
+      {#each pathways as path}
         <a
           href={resolve(path.href)}
-          class="pathway-card group relative isolate overflow-hidden rounded-2xl border border-line bg-paper-raised p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/5"
-          style={'--card-delay:' + (index * 65) + 'ms'}
+          class="pathway-card group rounded-xl border border-line bg-paper-raised p-5 transition-colors duration-200 hover:border-brand/40 hover:bg-paper sm:p-6"
         >
-          <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br {path.accent} opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
           <div class="flex items-center justify-between">
             <span class="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-xs font-bold text-brand">{path.number}</span>
             <span aria-hidden="true" class="text-lg text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-brand">↗</span>
@@ -120,17 +115,16 @@
       <p class="mt-4 text-sm leading-7 text-muted">Move through the whole lifecycle. Each stage links to the guide that helps you take the next practical step.</p>
     </div>
 
-    <ol class="journey-track mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      {#each journey as step, index}
-        <li class="journey-step">
-          <a href={resolve(step.href)} class="journey-link group block h-full rounded-2xl border border-line bg-paper-raised p-5 transition duration-200 hover:-translate-y-1 hover:border-brand/40 hover:shadow-md">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold tracking-[0.16em] text-muted">{step.number} / 05</span>
-              <span class="journey-node" aria-hidden="true">{index + 1}</span>
-            </div>
-            <h3 class="mt-5 text-lg font-semibold tracking-tight text-ink transition group-hover:text-brand">{step.label}</h3>
-            <p class="mt-2 text-xs leading-5 text-muted">{step.detail}</p>
-            <span class="mt-5 inline-flex text-xs font-semibold text-brand">Explore stage →</span>
+    <ol class="journey-track mt-8 grid divide-y divide-line border-y border-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5">
+      {#each journey as step}
+        <li class="journey-step min-w-0">
+          <a href={resolve(step.href)} class="journey-link group flex h-full gap-4 py-4 transition-colors hover:bg-paper-raised sm:flex-col sm:gap-3 sm:px-4 sm:py-5 lg:border-r lg:border-line lg:first:pl-0 lg:last:border-r-0">
+            <span class="shrink-0 pt-0.5 text-xs font-bold tabular-nums tracking-wide text-muted">{step.number}</span>
+            <span class="min-w-0">
+              <span class="block text-base font-semibold tracking-tight text-ink transition group-hover:text-brand">{step.label}</span>
+              <span class="mt-1 block text-sm leading-6 text-muted">{step.detail}</span>
+              <span class="mt-3 inline-flex text-xs font-semibold text-brand">Explore guide →</span>
+            </span>
           </a>
         </li>
       {/each}
@@ -146,24 +140,25 @@
       </div>
       <a href={resolve('guides/')} class="text-sm font-semibold text-muted transition hover:text-brand">Explore all guides ↗</a>
     </div>
-    <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-7 grid gap-x-8 sm:grid-cols-2">
       {#each collections as collection}
-        <a href={resolve(collection.href)} class="group rounded-2xl border border-line bg-paper-raised p-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-md">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-brand">{collection.count}</p>
-          <h3 class="mt-3 text-lg font-semibold text-ink transition group-hover:text-brand">{collection.title}</h3>
-          <p class="mt-2 text-xs leading-6 text-muted">{collection.description}</p>
-          <span class="mt-5 inline-flex text-xs font-semibold text-muted transition group-hover:text-brand">Explore →</span>
+        <a href={resolve(collection.href)} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
+          <span class="text-[10px] font-bold uppercase tracking-wide text-muted">{collection.count}</span>
+          <span class="mt-1 flex items-center justify-between gap-3 text-base font-semibold text-ink transition group-hover:text-brand">
+            {collection.title}<span aria-hidden="true">→</span>
+          </span>
+          <span class="mt-1 text-sm leading-6 text-muted">{collection.description}</span>
         </a>
       {/each}
     </div>
   </section>
 
-  <section class="mt-20 grid gap-5 rounded-3xl border border-line bg-paper-raised p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+  <section class="mt-20 flex flex-col gap-5 border-y border-line py-8 sm:flex-row sm:items-center sm:justify-between">
     <div class="max-w-3xl">
       <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand">Design and visualization</p>
       <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Make complex information easier to understand.</h2>
       <p class="mt-3 text-sm leading-7 text-muted">Use clear interface patterns, purposeful motion and the right chart for the question. The guide includes practical review checklists for accessibility and data integrity.</p>
     </div>
-    <a href={resolve('guides/interface-design-and-data-visualization/')} class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand/90">Read the interface design guide <span aria-hidden="true">→</span></a>
+    <a href={resolve('guides/interface-design-and-data-visualization/')} class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand/90">Read the interface design guide <span aria-hidden="true">→</span></a>
   </section>
 </main>
