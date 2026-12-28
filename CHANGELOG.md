@@ -10,6 +10,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 - Added an optional project-owned DESIGN.md template and a technology-neutral specification standard covering evidence confidence, primitive/semantic/component token layers, component contracts, responsive behavior, themes, motion, asset provenance and maintenance. Added agent-workflow links and a three-context desk validation record.
 - Added a pre-implementation lessons checklist and explicitly kept the Round 1 research, Round 2 validation and checklist evidence out of the published documentation catalogue.
 - Added distinct concise agent-facing and explanatory human-facing design specification guides, linked them from their respective entry points, and expanded browser, responsive and accessibility coverage for the published material.
+- Added optional project-level typography-role and surface/elevation relationship maps to the DESIGN.md template, with regression coverage and explicit links to the existing Design Playbook to keep decision capture separate from general design instruction.
 - Expanded the design guidance into a practical playbook with experience-direction framing, anti-generic design guardrails and a repeatable visual critique loop; connected it to optional project-brief and UI kickoff guidance.
 
 ### Changed
