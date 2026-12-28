@@ -169,7 +169,7 @@
 <svelte:head>
   <title>Engineering Workbench · ForgeKit</title>
   <meta name="description" content="Create a project brief, traceable requirements, a component relationship diagram, dependency-aware work waves, an agent task and an evidence-backed release checklist. Runs in your browser." />
-  <link rel="canonical" href="https://leenusdarnal.github.io/ForgeKit/visuals/" />
+  <link rel="canonical" href="https://leenusdarnal.github.io/ForgeKit/workbench/" />
 </svelte:head>
 
 <main id="main-content" class="mx-auto w-full max-w-6xl px-6 pb-24 pt-10 sm:px-10 sm:pt-14">

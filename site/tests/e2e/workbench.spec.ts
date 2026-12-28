@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('engineering workbench generates traceable project artifacts', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('visuals/');
+  await page.goto('workbench/');
 
   await expect(page.getByRole('heading', { name: 'Engineering Workbench' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Workbench tools' }).getByRole('link')).toHaveCount(6);
@@ -74,7 +74,7 @@ test('engineering workbench generates traceable project artifacts', async ({ pag
 });
 
 test('project file export and import preserve the draft without overwriting on invalid input', async ({ page }) => {
-  await page.goto('visuals/');
+  await page.goto('workbench/');
   await page.getByLabel('Project name').fill('Portable Draft');
   await page.getByLabel('Problem to solve').fill('Keep this project portable.');
 
@@ -108,7 +108,7 @@ test('project file export and import preserve the draft without overwriting on i
 });
 
 test('architecture SVG escapes user-provided markup and reports invalid relationships', async ({ page }) => {
-  await page.goto('visuals/#architecture');
+  await page.goto('workbench/#architecture');
   await page.getByLabel('Components — use id | label (up to 8)').fill('web | <script>alert(1)</script>\napi | API');
   await page.getByLabel('Relationships — use source -> target | description').fill('web -> api | Calls service');
   const svg = page.locator('#architecture svg');
