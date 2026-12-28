@@ -37,7 +37,7 @@ The audit covered the README, Product Charter, repository roadmap, First Project
 
 ## Design reference assessment
 
-The supplied [VoltAgent awesome-design-md collection](https://github.com/voltagent/awesome-design-md) demonstrates a useful separation: agent instructions describe how to work, while a project-specific design file describes the visual language to preserve. Its reusable structure covers atmosphere, semantic colour, typography, component styling, layout, elevation, responsive behavior and design guardrails.
+The supplied VoltAgent's awesome-design-md collection (the supplied design reference) demonstrates a useful separation: agent instructions describe how to work, while a project-specific design file describes the visual language to preserve. Its reusable structure covers atmosphere, semantic colour, typography, component styling, layout, elevation, responsive behavior and design guardrails.
 
 ForgeKit should adapt that concept selectively, not copy the collection or any brand-specific design file. A project-owned `DESIGN.md` should remain optional and justified by meaningful, repeated UI decisions; existing design tokens or equivalent documentation remain authoritative. ForgeKit's core must not prescribe one visual identity or require a new file for every project.
 
