@@ -6,6 +6,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Added
 
+- Added a lightweight, evidence-backed known-failures guide; wired it into contributor instructions, README navigation and the documentation catalogue, with a verified lesson from PR #196.
 - Strengthened the project starter across PRs #187, #190, #192 and #195: evidence-led problem framing, traceable sources and limitations, affected-user context, explicit new/existing/unclear paths, preservation of working behavior and instructions, and proportionate artifact selection.
 - Added three practical component-state contracts (asynchronous retry, clipboard feedback and CSV parsing) with triggers, success/failure recovery, accessibility behavior and explicit verification criteria; documented that these are guidance examples, not tested implementations.
 - Added an adoption baseline assessment and acceptance matrix; clarified how project-local instructions remain canonical and how agents should verify instruction discovery in the selected host before claiming it.
