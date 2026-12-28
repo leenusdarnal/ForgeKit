@@ -133,11 +133,11 @@ test('collection resources can be sorted without losing the active project-stage
   const sort = page.getByRole('combobox', { name: 'Sort resources' });
   const resources = page.locator('main [data-resource-list] > li > a');
   await expect(sort).toHaveValue('recommended');
-  const recommendedTitles = await resources.locator('span.min-w-0 > span > h2').allTextContents();
+  const recommendedTitles = await resources.locator('div.min-w-0 > div > h2').allTextContents();
   expect(recommendedTitles.length).toBeGreaterThan(1);
 
   await sort.selectOption('title');
-  const titleSorted = await resources.locator('span.min-w-0 > span > h2').allTextContents();
+  const titleSorted = await resources.locator('div.min-w-0 > div > h2').allTextContents();
   expect(titleSorted).toEqual(
     [...titleSorted].sort((left, right) =>
       left.localeCompare(right, 'en', { sensitivity: 'base', numeric: true })
@@ -170,7 +170,7 @@ test('collection resources can be sorted without losing the active project-stage
   );
 
   await sort.selectOption('recommended');
-  await expect(resources.locator('span.min-w-0 > span > h2')).toHaveText(recommendedTitles);
+  await expect(resources.locator('div.min-w-0 > div > h2')).toHaveText(recommendedTitles);
 
   await page.getByRole('button', { name: 'Understand', exact: true }).click();
   const filteredCount = await resources.count();
@@ -189,7 +189,7 @@ test('collection resources are semantic, scannable rows with touch-sized links',
   expect(await rows.count()).toBeGreaterThan(1);
   const firstRow = await rows.first().boundingBox();
   expect(firstRow?.height).toBeGreaterThanOrEqual(44);
-  await expect(rows.first().locator('span.min-w-0 > span > h2')).toBeVisible();
+  await expect(rows.first().locator('div.min-w-0 > div > h2')).toBeVisible();
 });
 
 test('skill pages omit YAML metadata and duplicate source titles', async ({ page }) => {
