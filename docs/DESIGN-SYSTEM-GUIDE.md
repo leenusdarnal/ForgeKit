@@ -281,6 +281,18 @@ A screenshot can document a particular route, viewport and state; it cannot prov
 
 For a small change, use this as a short checklist. Do not create design paperwork, mockups or screenshot automation disproportionate to the risk.
 
+### Three compact design examples
+
+These examples show how to reason about common product surfaces. They are decision patterns, not layouts to copy.
+
+| Surface | Weak default | Stronger direction | Why it works |
+|---|---|---|---|
+| **Data-dense operations** | A grid of equal-weight metric cards above a wide table, with status communicated only by colour. | Put the operational question and urgent exceptions first; group records by the user's workflow; keep exact values in a readable table; place actions beside the records they affect; pair status colour with text or an icon. | Users can scan what needs attention, inspect the underlying facts and act without navigating between unrelated panels. |
+| **Form or workflow** | One long form with generic labels, unexplained required fields and a single error banner at the top. | Order fields by the decisions users must make; group related inputs; explain prerequisites before they block progress; show specific validation beside the affected field; preserve valid input after recoverable errors; make progress and the next action clear. | The interface reduces uncertainty and makes correction and recovery part of the normal path. |
+| **Reading or reference** | Repeated cards around every paragraph, narrow content, oversized sticky controls and unrelated calls to action. | Give the document a clear heading structure and readable line length; provide a table of contents for long material; keep copyable commands close to their explanation; preserve source/context; make reading preferences optional. | The content remains the main experience while navigation and tools support rather than interrupt comprehension. |
+
+For each example, adapt information density, language, controls and visual treatment to the actual users, content, device and existing design system. A stronger direction is not automatically a requirement to add a table, workflow stepper or reading control; use the simplest pattern that solves the real problem.
+
 ## 13. Visual and interaction quality checklist
 
 Use the applicable items during review. Mark items not applicable with a reason rather than silently skipping them.
