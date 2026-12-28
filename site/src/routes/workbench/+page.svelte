@@ -644,6 +644,41 @@
     font-size: .78rem;
     font-weight: 650;
   }
+  .adoption-mode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .75rem;
+  }
+  .adoption-mode button {
+    min-height: 44px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-paper-raised);
+    padding: .55rem 1rem;
+    color: var(--color-muted);
+    font-size: .875rem;
+    font-weight: 650;
+  }
+  .adoption-mode button.active {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+  .adoption-mode button:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .adoption-mode-note,
+  .adoption-safety {
+    margin: .5rem 0 1.25rem;
+    color: var(--color-muted);
+    font-size: .85rem;
+    line-height: 1.6;
+  }
+  .adoption-grid {
+    margin-top: 1rem;
+  }
   .workbench-presets {
     display: flex;
     flex-wrap: wrap;
