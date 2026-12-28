@@ -144,7 +144,7 @@ test('ForgeKit adoption prompt supports new and existing projects without losing
   await expect(prompt).toContainText('Do not rewrite existing instructions');
 
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download .md' }).filter({ has: page.locator(':scope') }).last().click();
+  await page.locator('#adopt-forgekit').getByRole('button', { name: 'Download .md' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe('forgekit-adoption-prompt.md');
 });
