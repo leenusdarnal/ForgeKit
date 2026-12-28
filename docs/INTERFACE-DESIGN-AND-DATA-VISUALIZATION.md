@@ -2,7 +2,7 @@
 
 This guide helps teams design interfaces that make a task easier to understand and complete. It covers information architecture, interaction feedback, motion, reading controls, component discovery and data visualization.
 
-It is technology-neutral. Frameworks, component libraries and chart packages are implementation choices, not design requirements. For practical agent instructions on visual hierarchy, spacing, typography, semantic colour, surfaces, responsive behavior and a reusable visual QA checklist, see the [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md).
+It is technology-neutral. Frameworks, component libraries and chart packages are implementation choices, not design requirements. For practical agent guidance on experience direction, visual hierarchy, typography, colour, responsive behavior and visual critique, see the [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md).
 
 ## 1. Start with the task
 
@@ -178,7 +178,7 @@ Before release, verify that every control has an observable outcome, every navig
 Apply these principles to the project's actual components and constraints. Inspect the existing design tokens, native platform controls, accessibility behavior and installed dependencies before choosing a library. Keep implementation decisions with the project rather than a rotating list of external galleries. Validate the exact browser and assistive-technology support that matters to the project's users.
 
 
-## 8. Design diagrams as explanations/
+## 9. Design diagrams as explanations
 
 A diagram should answer a specific question, not merely turn prose into boxes. Select its form from the relationship the reader needs to understand.
 

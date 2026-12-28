@@ -50,7 +50,7 @@ Do not add meaningless tests simply to increase coverage. Tests should prove beh
 
 ## 4. Interface and visual quality
 
-For changes that affect a user interface, apply the [Design System and Interface Quality Guide](DESIGN-SYSTEM-GUIDE.md) and verify the relevant criteria:
+For changes that affect a user interface, apply the [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) and verify the relevant criteria:
 
 - The interface is organized around a stated user task and has a clear visual hierarchy.
 - Existing design tokens and components are reused; new tokens and variants have a documented purpose.
