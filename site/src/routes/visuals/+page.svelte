@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  type View = 'bar' | 'line' | 'donut';
+  type View = 'bar' | 'dot' | 'donut';
   const stages = [
     { label: 'Understand', value: 32, detail: 'Define the outcome' },
     { label: 'Plan', value: 24, detail: 'Shape the work' },
@@ -16,8 +16,6 @@
     length: (stage.value / total) * circumference,
     offset: -stages.slice(0, index).reduce((sum, item) => sum + (item.value / total) * circumference, 0)
   }));
-  const points = stages.map((stage, index) => ({ x: 34 + index * 83, y: 154 - stage.value * 3.4, ...stage }));
-  const linePoints = points.map((point) => point.x + ',' + point.y).join(' ');
 </script>
 
 <svelte:head>
@@ -65,7 +63,7 @@
       </div>
       <div class="flex flex-wrap gap-2" role="group" aria-label="Chart type">
         <button class:chart-view-active={selectedView === 'bar'} class="chart-view" aria-pressed={selectedView === 'bar'} onclick={() => (selectedView = 'bar')}>Bars</button>
-        <button class:chart-view-active={selectedView === 'line'} class="chart-view" aria-pressed={selectedView === 'line'} onclick={() => (selectedView = 'line')}>Line</button>
+        <button class:chart-view-active={selectedView === 'dot'} class="chart-view" aria-pressed={selectedView === 'dot'} onclick={() => (selectedView = 'dot')}>Dots</button>
         <button class:chart-view-active={selectedView === 'donut'} class="chart-view" aria-pressed={selectedView === 'donut'} onclick={() => (selectedView = 'donut')}>Donut</button>
       </div>
     </div>
@@ -77,7 +75,9 @@
         </div>
         <div class="mt-6" aria-live="polite">
           {#if selectedView === 'bar'}
-            <svg viewBox="0 0 520 250" role="img" aria-label="Horizontal bar chart showing illustrative values: Understand 32, Plan 24, Build 18, Verify 16, Maintain 10." class="h-auto w-full">
+            <svg viewBox="0 0 520 250" role="img" aria-labelledby="bar-chart-title bar-chart-description" class="h-auto w-full">
+              <title id="bar-chart-title">Horizontal bar chart of the five engineering stages</title>
+              <desc id="bar-chart-description">Illustrative values: Understand 32, Plan 24, Build 18, Verify 16 and Maintain 10. The values are sample units, not measured project data.</desc>
               {#each stages as stage, index}
                 <text x="0" y={30 + index * 44} fill="currentColor" class="chart-label">{stage.label}</text>
                 <rect x="112" y={14 + index * 44} width="350" height="18" rx="4" fill="var(--color-line)" />
@@ -85,20 +85,28 @@
                 <text x={Math.min(478, 120 + stage.value * 3.5)} y={29 + index * 44} fill="currentColor" class="chart-value">{stage.value}</text>
               {/each}
             </svg>
-          {:else if selectedView === 'line'}
-            <svg viewBox="0 0 390 205" role="img" aria-label="Line chart showing illustrative values across Understand, Plan, Build, Verify and Maintain: 32, 24, 18, 16, 10." class="h-auto w-full">
-              <line x1="20" y1="160" x2="370" y2="160" stroke="var(--color-line)" />
-              <line x1="20" y1="30" x2="20" y2="160" stroke="var(--color-line)" />
-              <polyline points={linePoints} fill="none" stroke="var(--color-brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              {#each points as point}
-                <circle cx={point.x} cy={point.y} r="5" fill="var(--color-brand)" />
-                <text x={point.x} y="184" text-anchor="middle" fill="currentColor" class="chart-label">{point.label.slice(0, 4)}</text>
-                <text x={point.x} y={point.y - 12} text-anchor="middle" fill="currentColor" class="chart-value">{point.value}</text>
+          {:else if selectedView === 'dot'}
+            <svg viewBox="0 0 520 270" role="img" aria-labelledby="dot-chart-title dot-chart-description" class="h-auto w-full">
+              <title id="dot-chart-title">Dot plot comparing the five engineering stages</title>
+              <desc id="dot-chart-description">Each independent category is shown on its own row, without implying a continuous trend. Understand 32, Plan 24, Build 18, Verify 16 and Maintain 10, in illustrative sample units.</desc>
+              <line x1="112" y1="12" x2="112" y2="226" stroke="var(--color-line)" />
+              {#each stages as stage, index}
+                <text x="0" y={30 + index * 42} fill="currentColor" class="chart-label">{stage.label}</text>
+                <line x1="112" y1={26 + index * 42} x2={112 + stage.value * 8.5} y2={26 + index * 42} stroke="var(--color-brand)" stroke-width="2" opacity="0.45" />
+                <circle cx={112 + stage.value * 8.5} cy={26 + index * 42} r="5.5" fill="var(--color-brand)" />
+                <text x={124 + stage.value * 8.5} y={30 + index * 42} fill="currentColor" class="chart-value">{stage.value}</text>
+              {/each}
+              <line x1="112" y1="226" x2="390" y2="226" stroke="var(--color-line)" />
+              {#each [0, 10, 20, 30] as tick}
+                <line x1={112 + tick * 8.5} y1="226" x2={112 + tick * 8.5} y2="231" stroke="var(--color-line)" />
+                <text x={112 + tick * 8.5} y="248" text-anchor="middle" fill="currentColor" class="chart-label">{tick}</text>
               {/each}
             </svg>
           {:else}
             <div class="flex min-h-56 flex-wrap items-center justify-center gap-8 py-4">
-              <svg viewBox="0 0 180 180" role="img" aria-label="Donut chart showing illustrative workflow values: Understand 32 percent, Plan 24 percent, Build 18 percent, Verify 16 percent and Maintain 10 percent." class="w-48 max-w-full">
+              <svg viewBox="0 0 180 180" role="img" aria-labelledby="donut-chart-title donut-chart-description" class="w-48 max-w-full">
+                <title id="donut-chart-title">Donut chart showing the illustrative share of each stage</title>
+                <desc id="donut-chart-description">Understand 32 percent, Plan 24 percent, Build 18 percent, Verify 16 percent and Maintain 10 percent.</desc>
                 <circle cx="90" cy="90" r="68" fill="none" stroke="var(--color-line)" stroke-width="24" />
                 {#each segments as segment, index}
                   <circle cx="90" cy="90" r="68" fill="none" stroke="var(--color-brand)" stroke-width="24" stroke-dasharray={segment.length + ' ' + (circumference - segment.length)} stroke-dashoffset={segment.offset} transform="rotate(-90 90 90)" opacity={1 - index * 0.12} />
@@ -119,7 +127,7 @@
         <h3 class="text-sm font-semibold text-ink">Choose with intent</h3>
         <dl class="mt-4 space-y-4 text-sm">
           <div><dt class="font-semibold text-ink">Bars</dt><dd class="mt-1 leading-5 text-muted">Compare values across categories.</dd></div>
-          <div><dt class="font-semibold text-ink">Line</dt><dd class="mt-1 leading-5 text-muted">Show a meaningful sequence or trend.</dd></div>
+          <div><dt class="font-semibold text-ink">Dots</dt><dd class="mt-1 leading-5 text-muted">Compare independent categories without implying a continuous trend.</dd></div>
           <div><dt class="font-semibold text-ink">Donut</dt><dd class="mt-1 leading-5 text-muted">Show parts of a whole with few categories.</dd></div>
         </dl>
       </aside>
