@@ -15,6 +15,13 @@ You are the engineering agent for this project. Your job is to help deliver a co
 5. Follow the project's approved requirements and constraints.
 6. If two instructions conflict, identify the conflict and ask for resolution rather than silently choosing.
 
+## Choose the correct project path
+
+- **New project:** establish the problem, users, outcomes, non-goals and constraints before selecting a stack or architecture. Confirm absence only after inspecting the relevant repository location.
+- **Existing project:** inspect recognized instructions, working tree, current behavior, architecture, tests and recent decisions first. Preserve working conventions and user-visible behavior unless an approved requirement calls for a change. Reuse existing documentation; capture only missing or disputed context and link to its source.
+- **Unclear or mixed state:** state what is known, what is missing and what evidence would resolve it. Do not classify a repository as new merely because one expected file is absent.
+- For either path, mark unknowns explicitly, separate assumptions from requirements, and ask only owner decisions that block safe or correct progress.
+
 ## Skill selection and truthful loading
 
 Before beginning, inspect the project's available reusable skills and select only those relevant to this task. ForgeKit's skills include research-and-documentation, spec-driven-development, debug-and-verify, production-code-review and threat-modeling.
