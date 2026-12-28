@@ -44,7 +44,7 @@
   const searchResults = $derived(searchDocuments(searchIndex, searchQuery, 8));
   const motionDuration = $derived(prefersReducedMotion.current ? 0 : 180);
   const activeSection = $derived(
-    ['guides', 'skills', 'templates', 'examples', 'about'].find((section) =>
+    ['workbench', 'guides', 'skills', 'templates', 'examples', 'about'].find((section) =>
       page.url.pathname.startsWith(resolve(section + '/'))
     ) ?? ''
   );
@@ -336,6 +336,7 @@
     </a>
 
     <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+      <a class="site-nav-link site-nav-link-featured" class:site-nav-link-active={activeSection === 'workbench'} aria-current={activeSection === 'workbench' ? 'page' : undefined} href={resolve('workbench/')}>Workbench</a>
       <a class="site-nav-link" class:site-nav-link-active={activeSection === 'guides'} aria-current={activeSection === 'guides' ? 'page' : undefined} href={resolve('guides/')}>Guides</a>
       <a class="site-nav-link" class:site-nav-link-active={activeSection === 'skills'} aria-current={activeSection === 'skills' ? 'page' : undefined} href={resolve('skills/')}>Skills</a>
       <a class="site-nav-link" class:site-nav-link-active={activeSection === 'templates'} aria-current={activeSection === 'templates' ? 'page' : undefined} href={resolve('templates/')}>Templates</a>
@@ -397,6 +398,7 @@
       <button type="button" class="icon-button" onclick={closeMobileNavigation} aria-label="Close navigation menu"><span aria-hidden="true">✕</span></button>
     </div>
     <nav aria-label="Mobile navigation" class="mt-8 flex flex-col gap-2">
+      <a class="mobile-nav-link mobile-nav-link-featured" href={resolve('workbench/')} aria-current={activeSection === 'workbench' ? 'page' : undefined} onclick={closeMobileNavigation}>Workbench <span aria-hidden="true">↗</span></a>
       <a class="mobile-nav-link" href={resolve('guides/')} aria-current={activeSection === 'guides' ? 'page' : undefined} onclick={closeMobileNavigation}>Guides <span>↗</span></a>
       <a class="mobile-nav-link" href={resolve('skills/')} aria-current={activeSection === 'skills' ? 'page' : undefined} onclick={closeMobileNavigation}>Skills <span>↗</span></a>
       <a class="mobile-nav-link" href={resolve('templates/')} aria-current={activeSection === 'templates' ? 'page' : undefined} onclick={closeMobileNavigation}>Templates <span>↗</span></a>
@@ -420,6 +422,7 @@
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10">
     <p><span class="font-semibold text-ink">ForgeKit</span> · Build software properly, whatever your stack.</p>
     <div class="flex flex-wrap gap-x-5 gap-y-2">
+      <a class="inline-flex min-h-11 items-center transition hover:text-brand" href={resolve('workbench/')}>Workbench</a>
       <a class="inline-flex min-h-11 items-center transition hover:text-brand" href={resolve('guides/')}>Guides</a>
       <a class="inline-flex min-h-11 items-center transition hover:text-brand" href={resolve('get-started/')}>Get started</a>
     </div>
