@@ -341,15 +341,15 @@ export function buildArchitectureSvg(componentSource: string, relationshipSource
   const rowGap = 74;
   const margin = 42;
   const width = Math.max(300, margin * 2 + result.layers.length * nodeWidth + Math.max(0, result.layers.length - 1) * columnGap);
-  const rowCount = Math.max(...result.layers.map((layer) => layer.length));
   const height = margin * 2 + rowCount * nodeHeight + Math.max(0, rowCount - 1) * rowGap;
 
   const positions = new Map<string, { x: number; y: number }>();
+  const rowCount = Math.max(...result.layers.map((layer) => layer.length));
   result.layers.forEach((layer, layerIndex) => {
     layer.forEach((node, rowIndex) => {
       positions.set(node.id, {
         x: margin + layerIndex * (nodeWidth + columnGap),
-        y: margin + rowIndex * (nodeHeight + rowGap)
+        y: margin + (rowIndex + (rowCount - result.layers[layerIndex].length) / 2) * (nodeHeight + rowGap)
       });
     });
   });
