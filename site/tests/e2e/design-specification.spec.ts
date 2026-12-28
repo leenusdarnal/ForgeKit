@@ -49,7 +49,7 @@ test('the optional design template captures typography and surface decisions wit
 
   const template = page.getByRole('article');
   await expect(template.getByRole('heading', { name: 'Typography roles' })).toBeVisible();
-  const typographyMap = template.getByRole('table').filter({ hasText: 'Typeface / fallback and licence source' });
+  const typographyMap = template.getByRole('table').filter({ hasText: 'Typeface token or family; fallback / licence source' });
   await expect(typographyMap).toBeVisible();
   await expect(typographyMap.getByRole('columnheader', { name: 'Size / weight' })).toBeVisible();
   await expect(typographyMap.getByRole('columnheader', { name: 'Line height / letter spacing' })).toBeVisible();
