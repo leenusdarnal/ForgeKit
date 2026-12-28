@@ -18,6 +18,7 @@ ForgeKit helps people and agents move from a clear project outcome to a well-sco
 |---|---|
 | Starting a new project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) — clarify the outcome, inspect the repository and prepare a bounded first slice. |
 | Adopting ForgeKit in an existing project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md#choose-the-smallest-reading-set) — preserve working project rules and add only the missing context. |
+| Planning a project or preparing a ForgeKit adoption | [Engineering Workbench](site/README.md#engineering-workbench) — assemble a project brief, requirements, architecture, implementation plan, agent tasks and release checklist.
 | Fixing a bug | [Debug and Verify](skills/debug-and-verify/SKILL.md) — reproduce, isolate the root cause, make a narrow fix and prove it. |
 | Changing a user interface | [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md) — inspect the existing design system, make proportionate decisions and verify the result. |
 
@@ -51,6 +52,10 @@ All five skills follow the [Skill Usage and Quality Contract](docs/SKILL-USAGE-A
 - [Evidence Archive](docs/evidence/README.md) — dated project audits, release records and controlled validation notes. Retired vendor/source inventories and URL ledgers have been removed; reusable methods live in the core guides.
 - [Roadmap](docs/REPOSITORY-ROADMAP.md) — current priorities, completed baseline, explicit deferrals and release readiness.
 - [Changelog](CHANGELOG.md) and [Release Policy](docs/RELEASE-POLICY.md).
+
+## Engineering Workbench
+
+The optional [Engineering Workbench](site/README.md#engineering-workbench) provides a guided workspace for project briefs, requirements, architecture, implementation planning, agent tasks, ForgeKit adoption and release preparation. It complements rather than replaces the canonical Markdown guides and templates.
 
 ## Documentation website
 
