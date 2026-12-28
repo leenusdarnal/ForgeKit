@@ -296,7 +296,7 @@ test('visual explorer switches chart forms while retaining accessible source val
 
   const chartGroup = page.getByRole('group', { name: 'Chart type' });
   await expect(chartGroup.getByRole('button', { name: 'Bars' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('img', { name: /Horizontal bar chart showing illustrative values/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Horizontal bar chart of the five engineering stages/ })).toBeVisible();
 
   await chartGroup.getByRole('button', { name: 'Dots' }).click();
   await expect(chartGroup.getByRole('button', { name: 'Dots' })).toHaveAttribute('aria-pressed', 'true');
@@ -305,7 +305,7 @@ test('visual explorer switches chart forms while retaining accessible source val
 
   await chartGroup.getByRole('button', { name: 'Donut' }).click();
   await expect(chartGroup.getByRole('button', { name: 'Donut' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('img', { name: /Donut chart showing illustrative workflow values/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Donut chart showing the illustrative share of each stage/ })).toBeVisible();
 
   const sourceTable = page.getByRole('table', { name: 'Illustrative values used by all three chart views' });
   await expect(sourceTable).toBeVisible();
