@@ -47,6 +47,10 @@ Treat the document's lifecycle status as a real decision: **Draft** means it is 
 
 When two approved project sources conflict, record the exact disagreement and ask the responsible owner to resolve it. Do not silently let a design preference override product requirements, legal obligations, accessibility needs or platform behavior.
 
+## Worked examples
+
+The [design specification workflow exercises](../examples/design-specification-workflow-exercises.md) show how to keep a specification proportionate for an operational dashboard, a documentation website and a small utility. They are model-assisted desk exercises: use them to understand the decision process, not as validated user research, independent agent trials or universal visual templates.
+
 ## Maintain it with the product
 
 Update the specification when an approved decision changes or repeated implementation reveals that a rule is inaccurate. Remove obsolete tokens and variants. Record intentional deviations and why they were necessary. Keep the document short enough that a contributor can check it before changing the interface.
