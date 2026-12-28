@@ -40,9 +40,9 @@ Document only tokens that are used. Link to the actual token source when one exi
 
 ### Semantic roles
 
-| Role | Meaning | Light value/reference | Dark value/reference | Notes |
+| Role | Meaning | Value / source reference | Theme or scope | Notes |
 |---|---|---|---|---|
-| Canvas | Main page background | | | |
+| Canvas | Main page background | | [global / light / dark / other] | |
 | Surface | Raised or grouped content | | | |
 | Text | Primary readable content | | | |
 | Text muted | Secondary content | | | |
@@ -50,6 +50,8 @@ Document only tokens that are used. Link to the actual token source when one exi
 | Action | Primary interactive action | | | |
 | Focus | Visible keyboard focus | | | |
 | Status | Success / warning / danger / info | | | |
+
+If the product supports multiple themes, add the mappings that exist. Do not create empty light/dark columns or invent a theme the product does not support.
 
 ### Component token references
 
