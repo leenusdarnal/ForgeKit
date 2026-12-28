@@ -7,7 +7,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 ### Added
 
 - Added three practical component-state contracts (asynchronous retry, clipboard feedback and CSV parsing) with triggers, success/failure recovery, accessibility behavior and explicit verification criteria; documented that these are guidance examples, not tested implementations.
-
+- Added an adoption baseline assessment and acceptance matrix; clarified how project-local instructions remain canonical and how agents should verify instruction discovery in the selected host before claiming it.
 - Strengthened the project kickoff prompt with a source-backed repository inspection ledger, explicit evidence/assumption boundaries and proportionate template selection; added an optional existing-project context section to the brief.
 - Continued the Refactoring UI design work from PR #183 in the dedicated Design Playbook Part 2 follow-up (typography, colour perception, familiar controls, nonlinear design scales, layered shadows, image composition and reference-learning guidance).
 - Added an optional project-owned DESIGN.md template and a technology-neutral specification standard covering evidence confidence, primitive/semantic/component token layers, component contracts, responsive behavior, themes, motion, asset provenance and maintenance. Added agent-workflow links and a three-context desk validation record.
