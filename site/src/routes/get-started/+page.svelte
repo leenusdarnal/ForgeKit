@@ -17,10 +17,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ForgeKit" />
   <meta property="og:title" content="Get started · ForgeKit" />
-  <meta property="og:description" content="A practical five-step path for starting a project with ForgeKit." />
+  <meta property="og:description" content="Choose a focused path for a new project, an existing repository, a bug fix or a user-interface change." />
   <meta property="og:url" content={'https://leenusdarnal.github.io/ForgeKit/get-started/'} />
   <meta name="twitter:title" content="Get started · ForgeKit" />
-  <meta name="twitter:description" content="A practical five-step path for starting a project with ForgeKit." />
+  <meta name="twitter:description" content="Choose a focused path for a new project, an existing repository, a bug fix or a user-interface change." />
 </svelte:head>
 
 <main class="mx-auto w-full max-w-5xl px-6 py-14 sm:px-10">
@@ -34,7 +34,7 @@
   <section aria-labelledby="choose-path" class="mt-10">
     <div class="max-w-2xl">
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Choose your starting point</p>
-      <h2 id="choose-path" class="mt-2 text-2xl font-semibold tracking-tight text-ink">Start with the work in front of you.</h2>
+      <h2 id="choose-path" class="mt-2 text-2xl font-semibold tracking-tight text-ink">Pick the path that fits.</h2>
       <p class="mt-2 text-sm leading-6 text-muted">You do not need the full project setup path for every task. Choose the closest match and follow only the relevant guidance.</p>
     </div>
     <div class="mt-5 grid gap-3 sm:grid-cols-2">
