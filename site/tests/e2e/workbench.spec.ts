@@ -148,3 +148,56 @@ test('ForgeKit adoption prompt supports new and existing projects without losing
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe('forgekit-adoption-prompt.md');
 });
+
+
+test('starter presets populate useful artifacts without imposing a technology stack', async ({ page }) => {
+  await page.goto('workbench/');
+  await expect(page.locator('.draft-save-status')).toContainText('No saved draft yet.');
+  await page.getByLabel('Start from a preset').selectOption('api-service');
+  await page.getByRole('button', { name: 'Apply preset' }).click();
+
+  await expect(page.getByLabel('Project name').first()).toHaveValue('API service starter');
+  await expect(page.getByLabel('Preferred stack (optional)')).toHaveValue('');
+  await expect(page.getByLabel('Requirement definitions')).toContainText('REQ-01');
+  await expect(page.getByLabel('Task definitions')).toContainText('TASK-05');
+  await expect(page.locator('#architecture .architecture-source')).toContainText('Validates and routes');
+
+  await page.getByLabel('Start from a preset').selectOption('documentation-site');
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await page.getByRole('button', { name: 'Apply preset' }).click();
+  await expect(page.getByLabel('Project name').first()).toHaveValue('API service starter');
+});
+
+test('Workbench drafts autosave locally, restore across visits and can be cleared', async ({ page }) => {
+  await page.goto('workbench/');
+  await expect(page.locator('.draft-save-status')).toContainText('No saved draft yet.');
+
+  await page.getByLabel('Project name').first().fill('Persistent Draft');
+  await page.getByLabel('Project context').fill('A local-only project context.');
+  await page.getByRole('button', { name: 'New project' }).click();
+  await page.getByLabel('Project name').last().fill('Adoption Draft');
+
+  await expect(page.locator('.draft-save-status')).toContainText('Saved in this browser.');
+  const saved = await page.evaluate(() => {
+    const value = localStorage.getItem('forgekit-workbench-draft');
+    return value ? JSON.parse(value) : null;
+  });
+  expect(saved?.brief?.name).toBe('Persistent Draft');
+  expect(saved?.adoption?.mode).toBe('new');
+  expect(saved?.adoption?.projectName).toBe('Adoption Draft');
+
+  await page.reload();
+  await expect(page.locator('.draft-save-status')).toContainText(/Restored|Saved/);
+  await expect(page.getByLabel('Project name').first()).toHaveValue('Persistent Draft');
+  await expect(page.getByLabel('Project context')).toHaveValue('A local-only project context.');
+  await expect(page.getByLabel('Project name').last()).toHaveValue('Adoption Draft');
+  const prompt = page.getByRole('region', { name: 'Generated ForgeKit adoption prompt; scroll to inspect the full prompt' });
+  await expect(prompt).toContainText('NEW project');
+
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.getByRole('button', { name: 'Clear draft' }).click();
+  await expect(page.getByLabel('Project name').first()).toHaveValue('');
+  await expect(page.getByLabel('Project name').last()).toHaveValue('');
+  await expect(page.locator('.draft-save-status')).toContainText('Saved draft cleared');
+  expect(await page.evaluate(() => localStorage.getItem('forgekit-workbench-draft'))).toBeNull();
+});
