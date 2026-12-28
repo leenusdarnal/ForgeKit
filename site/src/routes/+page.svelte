@@ -101,8 +101,8 @@
               <span class="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-xs font-bold text-brand">{path.number}</span>
               <span aria-hidden="true" class="text-lg text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-brand">↗</span>
             </span>
-            <span class="mt-6 block text-xl font-semibold tracking-tight text-ink">{path.title}</span>
-            <span class="mt-3 block min-h-12 text-sm leading-6 text-muted">{path.description}</span>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight text-ink">{path.title}</h3>
+            <p class="mt-3 min-h-12 text-sm leading-6 text-muted">{path.description}</p>
             <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand">{path.action} <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></span>
           </a>
         </li>
