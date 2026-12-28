@@ -56,7 +56,7 @@ Apply this section only when the task changes a user-facing interface. Do not cr
 - Critique the result against the task and acceptance criteria. Fix the most consequential issue, then repeat the review. Record what was observed and what could not be verified.
 - Do not impose a fashionable aesthetic, add cards or decoration by default, or require mockups and screenshot automation for a small change.
 
-Use ForgeKit's [Design Playbook](../docs/DESIGN-SYSTEM-GUIDE.md) for the decision process and [Interface Design Guide](../docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and diagrams.
+Use ForgeKit's [Design Playbook](../docs/DESIGN-SYSTEM-GUIDE.md) for the decision process and [Interface Design Guide](../docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and diagrams. If substantial interface work has no adequate project-owned design specification, consider the optional [DESIGN.md template](DESIGN.md) and follow the [Project Design Specification Standard](../docs/DESIGN-SPECIFICATION-STANDARD.md). Keep it proportionate; reuse an existing equivalent instead of creating a duplicate.
 
 ## Phase 3: Plan
 
