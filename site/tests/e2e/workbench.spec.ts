@@ -7,7 +7,7 @@ test('engineering workbench generates traceable project artifacts', async ({ pag
   await expect(page.getByRole('heading', { name: 'Engineering Workbench' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Workbench tools' }).getByRole('link')).toHaveCount(7);
 
-  await page.getByLabel('Project name').fill('Field Notes');
+  await page.getByLabel('Project name').first().fill('Field Notes');
   await page.getByLabel('Problem to solve').fill('Teams lose project context.');
   await page.getByLabel('Intended users').fill('Small engineering teams.');
   await page.getByLabel('Desired outcome').fill('Create a reusable project brief.');
@@ -75,7 +75,7 @@ test('engineering workbench generates traceable project artifacts', async ({ pag
 
 test('project file export and import preserve the draft without overwriting on invalid input', async ({ page }) => {
   await page.goto('workbench/');
-  await page.getByLabel('Project name').fill('Portable Draft');
+  await page.getByLabel('Project name').first().fill('Portable Draft');
   await page.getByLabel('Problem to solve').fill('Keep this project portable.');
 
   const downloadPromise = page.waitForEvent('download');
@@ -89,13 +89,13 @@ test('project file export and import preserve the draft without overwriting on i
   expect(project.format).toBe('forgekit-workbench');
   expect(project.version).toBe(1);
 
-  await page.getByLabel('Project name').fill('Changed Draft');
+  await page.getByLabel('Project name').first().fill('Changed Draft');
   await page.locator('input[type="file"]').setInputFiles({
     name: 'project.json',
     mimeType: 'application/json',
     buffer: Buffer.from(projectText)
   });
-  await expect(page.getByLabel('Project name')).toHaveValue('Portable Draft');
+  await expect(page.getByLabel('Project name').first()).toHaveValue('Portable Draft');
   await expect(page.getByRole('status').filter({ hasText: 'Project draft imported' })).toBeVisible();
 
   await page.locator('input[type="file"]').setInputFiles({
