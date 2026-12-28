@@ -73,9 +73,11 @@ The [ForgeKit Design Playbook](../docs/DESIGN-SYSTEM-GUIDE.md#6-use-surfaces-bor
 
 ## 4. Typography and content
 
-Use this optional role map when exact typographic decisions need to be shared across screens or contributors. Keep the role set small; omit roles the product does not use. Record project-approved values, not a universal scale.
+### Typography roles
 
-| Role | Typeface / fallback and licence source | Size / weight | Line height / letter spacing | Use and content constraints | Evidence / source |
+Use this optional role map when exact typographic decisions need to be shared across screens or contributors. Keep the role set small; omit roles the product does not use. Record project-approved values, not a universal scale. When a typeface is already defined as a primitive token, reference that token instead of repeating its value; record the family, fallback and licence source here only when they are not defined elsewhere.
+
+| Role | Typeface token or family; fallback / licence source | Size / weight | Line height / letter spacing | Usage / exceptions | Evidence / source |
 |---|---|---|---|---|---|
 | [Display / title] | [Family, fallback, licence] | [e.g. 48px / 600] | [e.g. 1.1 / -0.02em] | [Where used; wrapping] | [Observed / Verified / Inferred / Assumed / Unknown; source] |
 | [Heading] | | | | | |
