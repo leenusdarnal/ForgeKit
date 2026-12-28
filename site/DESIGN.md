@@ -1,6 +1,6 @@
 # ForgeKit documentation site — design specification
 
-> Project-owned visual and interaction contract for the SvelteKit documentation site. Drafted from the current implementation; keep it aligned with the code and tests. The repository-wide design specification standard in `docs/DESIGN-SPECIFICATION-STANDARD.md` remains normative.
+> Draft project-specific design record for the SvelteKit documentation site, written from the current implementation. Maintainer approval is pending: treat observed implementation details as evidence, not unapproved preferences as binding requirements. The repository-wide design specification standard in `docs/DESIGN-SPECIFICATION-STANDARD.md` remains normative.
 
 ## Status and ownership
 
