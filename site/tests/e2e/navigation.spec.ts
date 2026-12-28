@@ -9,9 +9,11 @@ test('home page explains the starting tasks and project journey', async ({ page 
   const taskPaths = page.getByRole('list', { name: 'What are you trying to do?' });
   await expect(taskPaths.getByRole('listitem')).toHaveCount(3);
   await expect(taskPaths.getByRole('heading', { level: 3 })).toHaveCount(3);
+  const journey = page.locator('main ol');
+  await expect(journey.getByRole('heading', { level: 3 })).toHaveCount(5);
   const collections = page.getByRole('list', { name: 'Documentation collections' });
   await expect(collections.getByRole('listitem')).toHaveCount(4);
-  await expect(collections.getByRole('link')).toHaveCount(4);
+  await expect(collections.getByRole('heading', { level: 3 })).toHaveCount(4);
   await expect(page.getByRole('link', { name: /Start a project/ }).first()).toHaveAttribute(
     'href',
     '/ForgeKit/get-started/'
@@ -131,11 +133,11 @@ test('collection resources can be sorted without losing the active project-stage
   const sort = page.getByRole('combobox', { name: 'Sort resources' });
   const resources = page.locator('main [data-resource-list] > li > a');
   await expect(sort).toHaveValue('recommended');
-  const recommendedTitles = await resources.locator('span.min-w-0 > span > span:first-child').allTextContents();
+  const recommendedTitles = await resources.locator('span.min-w-0 > span > h2').allTextContents();
   expect(recommendedTitles.length).toBeGreaterThan(1);
 
   await sort.selectOption('title');
-  const titleSorted = await resources.locator('span.min-w-0 > span > span:first-child').allTextContents();
+  const titleSorted = await resources.locator('span.min-w-0 > span > h2').allTextContents();
   expect(titleSorted).toEqual(
     [...titleSorted].sort((left, right) =>
       left.localeCompare(right, 'en', { sensitivity: 'base', numeric: true })
@@ -168,7 +170,7 @@ test('collection resources can be sorted without losing the active project-stage
   );
 
   await sort.selectOption('recommended');
-  await expect(resources.locator('span.min-w-0 > span > span:first-child')).toHaveText(recommendedTitles);
+  await expect(resources.locator('span.min-w-0 > span > h2')).toHaveText(recommendedTitles);
 
   await page.getByRole('button', { name: 'Understand', exact: true }).click();
   const filteredCount = await resources.count();
@@ -187,7 +189,7 @@ test('collection resources are semantic, scannable rows with touch-sized links',
   expect(await rows.count()).toBeGreaterThan(1);
   const firstRow = await rows.first().boundingBox();
   expect(firstRow?.height).toBeGreaterThanOrEqual(44);
-  await expect(rows.first().locator('span.min-w-0 > span > span:first-child')).toBeVisible();
+  await expect(rows.first().locator('span.min-w-0 > span > h2')).toBeVisible();
 });
 
 test('skill pages omit YAML metadata and duplicate source titles', async ({ page }) => {
