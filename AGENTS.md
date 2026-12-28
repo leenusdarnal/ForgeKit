@@ -25,6 +25,10 @@ Follow docs/MAKE-NO-MISTAKES.md for every task. Treat it as a mandatory engineer
 - Avoid unnecessary tools, dependencies, services and complexity.
 - Do not maintain a general external resource catalogue. Internalize reusable engineering methods into core guidance and evaluate individual third-party inputs only when a real project needs them.
 
+## Documentation site UI
+
+For interface changes inside `site/`, read [`site/DESIGN.md`](site/DESIGN.md) before changing visual or interaction conventions. It records observed site-specific tokens, components, responsive behavior and verification expectations; the repository-wide design standard remains normative.
+
 ## Quality and verification
 
 - Do not disable, bypass or weaken checks to get a green CI result.
