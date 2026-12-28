@@ -25,6 +25,19 @@ Follow docs/MAKE-NO-MISTAKES.md for every task. Treat it as a mandatory engineer
 - Avoid unnecessary tools, dependencies, services and complexity.
 - Do not maintain a general external resource catalogue. Internalize reusable engineering methods into core guidance and evaluate individual third-party inputs only when a real project needs them.
 
+## Route the task before reading broadly
+
+Use the smallest applicable reading set; do not load every guide or skill.
+
+| Task | Minimum ForgeKit path |
+|---|---|
+| New project | `docs/FIRST-PROJECT-WORKFLOW.md`, then the project brief and agent-instructions templates as needed. |
+| Existing project adopting ForgeKit | `docs/FIRST-PROJECT-WORKFLOW.md#choose-the-smallest-reading-set`; inspect and preserve existing project rules before adding anything. |
+| Bug fix | Reproduction, affected code and tests, then `skills/debug-and-verify/SKILL.md`. Skip project kickoff unless the defect exposes missing project context. |
+| User-interface change | Existing screens, tokens and components, then `docs/AGENT-DESIGN-GUIDE.md`. Use the design specification only when the scope justifies it. |
+
+The [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) is the canonical task-selection matrix. The full [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) is for substantial lifecycle work, not a prerequisite for a bug fix or small change.
+
 ## UI and design tasks
 
 For any task that creates or changes a user-facing interface, read the concise [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md) before making design decisions. It points to the single normative standard and optional project template; do not create duplicate design documentation.
