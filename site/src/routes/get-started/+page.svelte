@@ -31,6 +31,36 @@
     <p class="mt-5 text-lg leading-8 text-muted">Start with the essentials. Each step links to a canonical guide or template, so you can move at your own pace without choosing a prescribed technology stack.</p>
   </header>
 
+  <section aria-labelledby="choose-path" class="mt-10">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Choose your starting point</p>
+      <h2 id="choose-path" class="mt-2 text-2xl font-semibold tracking-tight text-ink">Start with the work in front of you.</h2>
+      <p class="mt-2 text-sm leading-6 text-muted">You do not need the full project setup path for every task. Choose the closest match and follow only the relevant guidance.</p>
+    </div>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+      <a href={resolve('guides/first-project-workflow/')} class="group rounded-2xl border border-line bg-white/85 p-5 transition hover:border-brand/40 hover:shadow-sm">
+        <h3 class="font-semibold text-ink">Start a new project</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">Define the outcome, set constraints and prepare a small first milestone.</p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-brand">First Project Workflow →</span>
+      </a>
+      <a href={resolve('guides/first-project-workflow/#choose-the-smallest-reading-set')} class="group rounded-2xl border border-line bg-white/85 p-5 transition hover:border-brand/40 hover:shadow-sm">
+        <h3 class="font-semibold text-ink">Improve an existing project</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">Understand the current repository and preserve working decisions before changing anything.</p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Existing-project path →</span>
+      </a>
+      <a href={resolve('skills/debug-and-verify/')} class="group rounded-2xl border border-line bg-white/85 p-5 transition hover:border-brand/40 hover:shadow-sm">
+        <h3 class="font-semibold text-ink">Fix a bug</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">Reproduce the problem, find its root cause and verify a focused correction.</p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Debug and Verify →</span>
+      </a>
+      <a href={resolve('guides/agent-design-guide/')} class="group rounded-2xl border border-line bg-white/85 p-5 transition hover:border-brand/40 hover:shadow-sm">
+        <h3 class="font-semibold text-ink">Change a user interface</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">Work with the existing design system and verify interaction, responsiveness and accessibility.</p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Agent Design Guide →</span>
+      </a>
+    </div>
+  </section>
+
   <ol class="mt-12 space-y-4">
     {#each steps as step}
       <li class="group relative grid gap-4 rounded-2xl border border-line bg-white/85 p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-md sm:grid-cols-[3rem_minmax(0,1fr)]">
