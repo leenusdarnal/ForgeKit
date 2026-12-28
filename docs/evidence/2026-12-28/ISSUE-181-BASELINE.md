@@ -3,7 +3,7 @@
 **Date:** 28 December 2026  
 **Repository:** `leenusdarnal/ForgeKit`  
 **Baseline branch:** `main`  
-**Baseline commit:** [`beeefcb`](https://github.com/leenusdarnal/ForgeKit/commit/beeefcb3349506c6de33624fb88b0365042e92c38bf9c0edbfc7a95c51963e89) — `fix: avoid opacity animation reducing text contrast (#175)`
+**Baseline commit:** `beeefcb` — `fix: avoid opacity animation reducing text contrast (#175)`
 
 ## Verification baseline
 
