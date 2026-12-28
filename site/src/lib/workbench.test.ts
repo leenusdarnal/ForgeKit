@@ -141,11 +141,14 @@ describe('project bundle portability', () => {
   });
 
   it('rejects unsupported versions and malformed project data', () => {
-    expect(parseProjectBundle({ format: 'forgekit-workbench', version: 2 }).error).toContain('unsupported version');
-    expect(parseProjectBundle({ format: 'other', version: 1 }).error).toContain('not a ForgeKit');
-    expect(parseProjectBundle({
+    const unsupported = parseProjectBundle({ format: 'forgekit-workbench', version: 2 });
+    const wrongFormat = parseProjectBundle({ format: 'other', version: 1 });
+    expect(unsupported.ok ? '' : unsupported.error).toContain('unsupported version');
+    expect(wrongFormat.ok ? '' : wrongFormat.error).toContain('not a ForgeKit');
+    const invalid = parseProjectBundle({
       format: 'forgekit-workbench', version: 1, brief, requirements: '', taskLines: '',
       architectureComponents: '', architectureRelationships: '', gates: []
-    }).error).toContain('eight release checklist');
+    });
+    expect(invalid.ok ? '' : invalid.error).toContain('eight release checklist');
   });
 });
