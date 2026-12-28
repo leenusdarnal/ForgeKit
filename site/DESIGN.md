@@ -76,6 +76,7 @@ The user can adjust reading width, type size and line spacing through the readin
 ### Home, onboarding and collections
 
 - Keep the three task-first home pathways prominent; these are the primary entry points and may use restrained, consistent surfaces.
+- Represent repeated navigation choices and resource directories as semantic lists; retain heading levels for link titles and use ordered lists only for genuinely ordered sequences.
 - Present the project lifecycle as a linked sequence with clear numbering, not five competing cards.
 - Present the Guides, Agent skills, Templates and Examples directory as a compact set of links with concise descriptions.
 - On the getting-started page, show task choices and workflow steps as grouped lists with separators; reserve a filled brand action for the single primary next step.
