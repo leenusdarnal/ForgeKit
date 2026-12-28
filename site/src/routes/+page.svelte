@@ -170,7 +170,7 @@
       <h2 class="text-lg font-semibold tracking-tight text-ink">Need interface guidance?</h2>
       <p class="mt-1 text-sm leading-6 text-muted">Use the practical guide to make interface and data-visualization decisions clear, accessible and consistent.</p>
     </div>
-    <a href={resolve('guides/interface-design-and-data-visualization/')} class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Read the interface design guide <span aria-hidden="true">→</span></a>
+    <a href={resolve('guides/interface-design-and-data-visualization/')} class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Read the interface design guide <span aria-hidden="true">→</span></a>
   </section>
 
 </main>

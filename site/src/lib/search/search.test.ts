@@ -18,6 +18,13 @@ const index: SearchDocument[] = [
     bodyText: 'Use tests and review before releasing your project.'
   },
   {
+    title: 'Engineering Workbench',
+    section: 'workbench',
+    href: '/workbench/',
+    headings: ['Project brief generator', 'Requirements and acceptance criteria', 'Component relationship visualizer', 'Dependency-aware implementation planner', 'Coding-agent task generator', 'ForgeKit adoption', 'Release checklist'],
+    bodyText: 'Create project briefs, requirements, acceptance criteria, architecture diagrams, dependency-aware implementation plans, coding-agent tasks, project adoption prompts and release verification checklists.'
+  },
+  {
     title: 'Project brief',
     section: 'templates',
     href: '/templates/project-brief/',
@@ -31,8 +38,16 @@ describe('searchDocuments', () => {
     expect(searchDocuments(index, 'PROJECT').map((item) => item.title)).toEqual([
       'Project brief',
       'Project setup',
+      'Engineering Workbench',
       'Quality gates'
     ]);
+  });
+
+
+  it('finds the Engineering Workbench by its name and its core tasks', () => {
+    expect(searchDocuments(index, 'workbench')[0]).toMatchObject({ title: 'Engineering Workbench', href: '/workbench/' });
+    expect(searchDocuments(index, 'architecture diagrams')[0]?.title).toBe('Engineering Workbench');
+    expect(searchDocuments(index, 'release checklist')[0]?.title).toBe('Engineering Workbench');
   });
 
   it('ranks title matches ahead of body-only matches', () => {
@@ -50,8 +65,8 @@ describe('searchDocuments', () => {
   });
 
   it('returns the most relevant matching heading as search context', () => {
-    const result = searchDocuments(index, 'agent plan')[0];
-    expect(result.matchedHeading).toBe('Ask the agent to plan first');
+    const result = searchDocuments(index, 'agent plan').find((item) => item.title === 'Project setup');
+    expect(result?.matchedHeading).toBe('Ask the agent to plan first');
   });
 
   it('highlights case-insensitive query terms while preserving unmatched text', () => {
