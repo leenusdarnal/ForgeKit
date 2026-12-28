@@ -2,6 +2,8 @@
 
 The SvelteKit site is a presentation and discovery layer over ForgeKit's canonical Markdown. The source of truth remains in the repository's `docs/`, `skills/`, `templates/` and `examples/` directories.
 
+The site's project-specific visual and interaction contract is [`DESIGN.md`](DESIGN.md). It records the current implementation's observed decisions; the repository-wide [design specification standard](../docs/DESIGN-SPECIFICATION-STANDARD.md) remains the normative method.
+
 ## Experience
 
 - Task-first entry points for starting a project, improving an existing project or working with an AI agent.
