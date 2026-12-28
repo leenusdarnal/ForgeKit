@@ -123,7 +123,7 @@
           <a href={resolve(step.href)} class="journey-link group flex h-full gap-4 py-4 transition-colors hover:bg-paper-raised sm:flex-col sm:gap-3 sm:px-4 sm:py-5 lg:border-r lg:border-line lg:first:pl-0 lg:last:border-r-0">
             <span class="shrink-0 pt-0.5 text-xs font-bold tabular-nums tracking-wide text-muted">{step.number}</span>
             <span class="min-w-0">
-              <span class="block text-base font-semibold tracking-tight text-ink transition group-hover:text-brand">{step.label}</span>
+              <h3 class="text-base font-semibold tracking-tight text-ink transition group-hover:text-brand">{step.label}</h3>
               <span class="mt-1 block text-sm leading-6 text-muted">{step.detail}</span>
               <span class="mt-3 inline-flex text-xs font-semibold text-brand">Explore guide →</span>
             </span>
@@ -147,9 +147,9 @@
         <li class="min-w-0">
           <a href={resolve(collection.href)} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
             <span class="text-[10px] font-bold uppercase tracking-wide text-muted">{collection.count}</span>
-            <span class="mt-1 flex items-center justify-between gap-3 text-base font-semibold text-ink transition group-hover:text-brand">
+            <h3 class="mt-1 flex items-center justify-between gap-3 text-base font-semibold text-ink transition group-hover:text-brand">
               {collection.title}<span aria-hidden="true">→</span>
-            </span>
+            </h3>
             <span class="mt-1 text-sm leading-6 text-muted">{collection.description}</span>
           </a>
         </li>
