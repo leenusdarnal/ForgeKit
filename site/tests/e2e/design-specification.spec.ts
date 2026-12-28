@@ -12,7 +12,7 @@ test('agent and human design guides are separately discoverable and share one st
   const agentGuide = page.getByRole('article');
   await expect(page.locator('main h1')).toHaveText('Agent design guide');
   await expect(agentGuide.getByRole('heading', { name: 'Workflow' })).toBeVisible();
-  await expect(agentGuide.getByRole('link', { name: 'Project Design Specification Standard' })).toHaveAttribute(
+  await expect(agentGuide.getByRole('link', { name: 'Project Design Specification Standard' }).first()).toHaveAttribute(
     'href',
     '/ForgeKit/guides/design-specification-standard/'
   );
@@ -30,7 +30,7 @@ test('agent and human design guides are separately discoverable and share one st
   await expect(page.locator('main h1')).toHaveText('Working with a project design specification');
   await expect(humanGuide.getByRole('heading', { name: 'When it helps — and when it does not' })).toBeVisible();
   await expect(humanGuide.getByRole('heading', { name: 'Review and approve decisions' })).toBeVisible();
-  await expect(humanGuide.getByRole('link', { name: 'Project Design Specification Standard' })).toHaveAttribute(
+  await expect(humanGuide.getByRole('link', { name: 'Project Design Specification Standard' }).first()).toHaveAttribute(
     'href',
     '/ForgeKit/guides/design-specification-standard/'
   );
