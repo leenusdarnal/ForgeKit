@@ -135,6 +135,7 @@ test('ForgeKit adoption prompt supports new and existing projects without losing
   await expect(prompt).toContainText('Django and PostgreSQL');
 
   await page.getByRole('button', { name: 'New project' }).click();
+  await expect(page.locator('.draft-save-status')).toContainText('Saving draft…');
   await expect(prompt).toContainText('NEW project');
   await expect(prompt).toContainText('Establish a concise project instruction source');
   await expect(page.locator('.adoption-mode-note')).toContainText('lightweight foundation');
