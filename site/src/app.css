@@ -25,7 +25,21 @@
   --reader-content-width: 70ch;
   --color-brand: #174f9f;
   --color-brand-soft: #dcecff;
-  --color-muted: #596473;
+  --color-muted: #475569;
+  --surface-page: var(--color-paper);
+  --surface-raised: var(--color-paper-raised);
+  --surface-subtle: color-mix(in oklab, var(--color-paper), var(--color-brand-soft) 24%);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-muted);
+  --border-subtle: var(--color-line);
+  --focus-ring: var(--color-brand);
+  --selection-bg: color-mix(in oklab, var(--color-brand), white 78%);
+  --overlay-scrim: rgb(15 23 42 / 44%);
+  --type-body: clamp(1rem, 0rem + 1vw, 1.0625rem);
+  --type-page-title: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);
+  --type-section-title: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  --space-content: clamp(1rem, 0.7rem + 1vw, 1.5rem);
+  --space-section: clamp(2.5rem, 1.8rem + 2.2vw, 4rem);
 }
 
 html[data-theme="dark"] {
@@ -33,8 +47,11 @@ html[data-theme="dark"] {
   --color-paper: oklch(18% 0.018 257);
   --color-paper-raised: oklch(22% 0.02 257);
   --color-ink: oklch(94% 0.008 257);
-  --color-muted: oklch(71% 0.02 257);
+  --color-muted: #cbd5e1;
   --color-line: oklch(34% 0.018 257);
+  --surface-subtle: color-mix(in oklab, var(--color-paper-raised), var(--color-brand-soft) 32%);
+  --selection-bg: color-mix(in oklab, var(--color-brand), transparent 62%);
+  --overlay-scrim: rgb(0 0 0 / 62%);
   --color-brand: oklch(75% 0.14 260);
   --color-brand-soft: oklch(31% 0.055 260);
 }
@@ -52,25 +69,11 @@ body {
     radial-gradient(ellipse at 12% -10%, color-mix(in oklab, var(--color-brand-soft), transparent 28%), transparent 42rem),
     var(--color-paper);
   color: var(--color-ink);
+  font-size: var(--type-body);
+  line-height: 1.55;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
-
-html[data-theme="light"] .text-brand,
-html:not([data-theme="dark"]) .text-brand {
-  color: #174f9f;
-}
-
-html[data-theme="light"] .text-muted,
-html:not([data-theme="dark"]) .text-muted {
-  color: #596473;
-}
-
-html[data-theme="light"] {
-  --color-brand: #174f9f;
-  --color-brand-soft: #dcecff;
-  --color-muted: #596473;
-}
 
 html[data-theme="dark"] body {
   background:
@@ -88,11 +91,12 @@ html[data-theme="dark"] .bg-ink {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-brand), white 78%);
+  background: var(--selection-bg);
+  color: var(--text-primary);
 }
 
 :focus-visible {
-  outline: 3px solid color-mix(in oklab, var(--color-brand), white 25%);
+  outline: 3px solid color-mix(in oklab, var(--focus-ring), var(--surface-page) 12%);
   outline-offset: 3px;
 }
 
@@ -518,9 +522,7 @@ html[data-theme="dark"] .bg-ink {
 }
 
 
-/* ForgeKit CI contrast correction */
-html:not([data-theme="dark"]) .text-muted { color: #475569; }
-html[data-theme="dark"] .text-muted { color: #cbd5e1; }
+/* Code controls use a tested neutral surface on the dark code canvas. */
 .article-content .code-copy-button,
 .article-content .code-wrap-button { background: #334155; color: #f8fafc; }
 .article-content .code-copy-button:hover,
@@ -548,11 +550,6 @@ html[data-theme="dark"] .text-muted { color: #cbd5e1; }
 html[data-theme="dark"] .search-match {
   background: color-mix(in oklab, var(--color-brand), transparent 68%);
   color: #fff;
-}
-
-/* Keep small brand labels above WCAG AA contrast on light surfaces. */
-html:not([data-theme="dark"]) .text-brand {
-  color: #174f9f !important;
 }
 
 
@@ -679,19 +676,6 @@ html:not([data-theme="dark"]) .text-brand {
 
 
 /* Shared reading typography and spacing rhythm. Keep roles semantic and fluid. */
-:root {
-  --type-body: clamp(1rem, 0.0rem + 1vw, 1.0625rem);
-  --type-page-title: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);
-  --type-section-title: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
-  --space-content: clamp(1rem, 0.7rem + 1vw, 1.5rem);
-  --space-section: clamp(2.5rem, 1.8rem + 2.2vw, 4rem);
-}
-
-body {
-  font-size: var(--type-body);
-  line-height: 1.55;
-}
-
 main :is(h1, h2, h3, h4) {
   text-wrap: balance;
 }
@@ -748,38 +732,7 @@ main :is(h1, h2, h3, h4, p) {
 }
 
 
-/* Theme-aware semantic tokens keep controls and content surfaces coherent. */
-:root {
-  --surface-page: var(--color-paper);
-  --surface-raised: var(--color-paper-raised);
-  --surface-subtle: color-mix(in oklab, var(--color-paper), var(--color-brand-soft) 24%);
-  --text-primary: var(--color-ink);
-  --text-secondary: var(--color-muted);
-  --border-subtle: var(--color-line);
-  --focus-ring: var(--color-brand);
-  --selection-bg: color-mix(in oklab, var(--color-brand), white 78%);
-  --overlay-scrim: rgb(15 23 42 / 44%);
-}
-
-html[data-theme="dark"] {
-  --surface-subtle: color-mix(in oklab, var(--color-paper-raised), var(--color-brand-soft) 32%);
-  --selection-bg: color-mix(in oklab, var(--color-brand), transparent 62%);
-  --overlay-scrim: rgb(0 0 0 / 62%);
-}
-
-::selection {
-  background: var(--selection-bg);
-  color: var(--text-primary);
-}
-
-:focus-visible {
-  outline-color: color-mix(in oklab, var(--focus-ring), var(--surface-page) 12%);
-}
-
-.site-dialog::backdrop {
-  background: var(--overlay-scrim);
-}
-
+/* Theme-aware control details use the semantic tokens defined with the theme palette. */
 .site-dialog[open]::backdrop {
   background: var(--overlay-scrim);
 }
