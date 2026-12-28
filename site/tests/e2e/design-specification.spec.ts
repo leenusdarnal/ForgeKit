@@ -5,7 +5,7 @@ test('agent and human design guides are separately discoverable and share one st
   await page.goto('guides/ai-agent-guide/');
 
   const aiGuide = page.getByRole('article');
-  const agentGuideLink = aiGuide.getByRole('link', { name: 'Agent Design Guide' });
+  const agentGuideLink = aiGuide.getByRole('link', { name: 'Agent Design Guide' }).first();
   await expect(agentGuideLink).toHaveAttribute('href', '/ForgeKit/guides/agent-design-guide/');
   await agentGuideLink.click();
 
