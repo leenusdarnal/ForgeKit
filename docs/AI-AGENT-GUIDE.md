@@ -95,7 +95,7 @@ Never invent APIs, compatibility, tool output, benchmark results or test evidenc
 - Add or identify regression coverage for behavior changes.
 - Preserve compatibility unless a breaking change is intended and approved.
 - Update documentation when behavior changes.
-- For UI work, follow the [Design System Guide](DESIGN-SYSTEM-GUIDE.md) and [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md); verify realistic content, responsive layouts, keyboard use and accessibility.
+- For UI work, follow the [Agent Design Guide](AGENT-DESIGN-GUIDE.md) for the operational sequence, then use the [Design Playbook](DESIGN-SYSTEM-GUIDE.md) and [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for design principles and interaction patterns; verify realistic content, responsive layouts, keyboard use and accessibility.
 
 For substantial work: inspect baseline → agree approach → define bounded slices → implement → review the full diff → verify and report. A trivial change needs no formal specification. Use parallel agents or worktrees only when they reduce interference or improve verification.
 
