@@ -30,9 +30,10 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md',
   'docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md',
   'docs/evidence/2026-12-28/ISSUE-181-BASELINE.md',
+  'docs/evidence/2026-12-28/ADOPTION-BASELINE.md',
   'docs/evidence/2026-12-28/AWESOME-DESIGN-MD-ROUND-1-RESEARCH.md',
   'docs/evidence/2026-12-28/DESIGN-SPECIFICATION-ROUND-2-VALIDATION.md',
-  'docs/evidence/2026-12-28/PRE-IMPLEMENTATION-LESSONS-CHECKLIST.md',
+  'docs/evidence/2026-12-28/PRE-IMPLEMENTATION-LESSONS-CHECKLIST.md'
 ]);
 
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {
@@ -69,7 +70,7 @@ describe('loadArticles', () => {
     const root = await createRepository();
     await writeFile(
       join(root, record.sourcePath),
-      '---\nname: sample-guide\ndescription: A sample guide with enough detail for loader regression coverage.\n---\n\n# Sample Guide\n\n## First section\n\nA short article with useful content.',
+      '---\\nname: sample-guide\\ndescription: A sample guide with enough detail for loader regression coverage.\\n---\\n\\n# Sample Guide\\n\\n## First section\\n\\nA short article with useful content.',
       'utf8'
     );
 
@@ -85,7 +86,7 @@ describe('loadArticles', () => {
 
   it('reuses the same parsed article collection across prerender loaders', async () => {
     const root = await createRepository();
-    await writeFile(join(root, record.sourcePath), '# Sample Guide\n\nReusable content.', 'utf8');
+    await writeFile(join(root, record.sourcePath), '# Sample Guide\\n\\nReusable content.', 'utf8');
 
     const first = await loadArticles(root, [record]);
     const second = await loadArticles(root, [record]);
@@ -131,7 +132,7 @@ describe('loadArticles', () => {
   it('rejects a symlink that resolves outside the repository', async () => {
     const root = await createRepository();
     const outside = join(root, '..', 'outside-forgekit.md');
-    await writeFile(outside, '# Outside\n', 'utf8');
+    await writeFile(outside, '# Outside\\n', 'utf8');
     await symlink(outside, join(root, record.sourcePath));
 
     await expect(loadArticles(root, [record])).rejects.toThrow(/outside|escape|repository/i);
