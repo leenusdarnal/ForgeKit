@@ -388,7 +388,8 @@
   .workbench-fields textarea,.workbench-field textarea{resize:vertical}
   .workbench-fields input:focus-visible,.workbench-fields textarea:focus-visible,.workbench-field textarea:focus-visible,.gate-item input:focus-visible,.gate-evidence input:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
   .workbench-output{min-width:0;border:1px solid var(--color-line);background:var(--color-paper-raised);padding:1rem}
-  .workbench-output pre:focus-visible,.architecture-preview:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}\n  .workbench-output-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid var(--color-line);padding-bottom:.75rem}
+  .workbench-output pre:focus-visible,.architecture-preview:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+  .workbench-output-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid var(--color-line);padding-bottom:.75rem}
   .workbench-output-head h3{color:var(--color-ink);font-size:.9rem;font-weight:700}
   .workbench-output-head span{color:var(--color-muted);font-size:.72rem}
   .workbench-output pre{max-height:28rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:.9rem 0;color:var(--color-ink);font:.78rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
