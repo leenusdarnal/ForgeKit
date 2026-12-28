@@ -927,7 +927,14 @@
     opacity: .45;
   }
   :global(html[data-theme="dark"]) .workbench-actions button:not(.secondary) {
-    color: #172033;
+    background-color: #93c5fd;
+    border-color: #93c5fd;
+    color: #172033 !important;
+  }
+  :global(html[data-theme="dark"]) .workbench-actions button:not(.secondary):hover {
+    background-color: #bfdbfe;
+    border-color: #bfdbfe;
+    color: #172033 !important;
   }
   .file-action:hover {
     background: var(--color-brand-soft);
