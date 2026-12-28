@@ -1,5 +1,7 @@
 # Project Brief
 
+Use this brief proportionately. For a new project, establish the problem, users, outcomes and constraints before choosing a solution. When working in an existing project, first inspect its current instructions and product; complete only missing, disputed or decision-relevant context. Link to existing evidence instead of copying repository inventories or rewriting approved decisions. Mark unknown information as `TBD` and identify how it will be verified.
+
 ## Status
 Draft / In review / Approved
 
