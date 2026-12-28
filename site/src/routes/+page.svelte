@@ -6,15 +6,15 @@
       number: '01',
       title: 'Start a project',
       description: 'Turn an idea into a brief, a plan and a clear first milestone.',
-      href: 'get-started/',
-      action: 'Follow the starter path',
+      href: 'workbench/#project-brief',
+      action: 'Open the project brief',
     },
     {
       number: '02',
       title: 'Improve an existing project',
       description: 'Review quality, architecture, reliability and the work still to do.',
-      href: 'guides/quality-gates/',
-      action: 'Review your project',
+      href: 'workbench/#adopt-forgekit',
+      action: 'Prepare project adoption',
     },
     {
       number: '03',
@@ -26,10 +26,10 @@
   ];
 
   const journey = [
-    { number: '01', label: 'Understand', detail: 'Define the outcome', href: 'guides/product-charter/' },
-    { number: '02', label: 'Plan', detail: 'Shape the work', href: 'guides/first-project-workflow/' },
-    { number: '03', label: 'Build', detail: 'Work with your agent', href: 'guides/ai-agent-guide/' },
-    { number: '04', label: 'Verify', detail: 'Prove it works', href: 'guides/quality-gates/' },
+    { number: '01', label: 'Understand', detail: 'Define the outcome', href: 'workbench/#project-brief' },
+    { number: '02', label: 'Plan', detail: 'Shape the work', href: 'workbench/#implementation-plan' },
+    { number: '03', label: 'Build', detail: 'Prepare your agent', href: 'workbench/#agent-task' },
+    { number: '04', label: 'Verify', detail: 'Record release evidence', href: 'workbench/#release-readiness' },
     { number: '05', label: 'Maintain', detail: 'Keep it dependable', href: 'guides/maintenance-and-retirement/' }
   ];
 
@@ -71,6 +71,14 @@
       <p class="mt-5 max-w-2xl text-base leading-7 text-muted sm:mt-6 sm:text-lg sm:leading-8">
         ForgeKit helps you move from idea to a well-scoped, tested and maintainable project—with an AI coding agent as a disciplined engineering partner.
       </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={resolve('workbench/')} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+          Open Engineering Workbench <span aria-hidden="true">→</span>
+        </a>
+        <a href={resolve('guides/')} class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-paper-raised px-5 py-3 text-sm font-semibold text-ink transition hover:border-brand/40 hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+          Browse guides
+        </a>
+      </div>
     </div>
 
     <aside class="motion-enter border-l-2 border-brand/25 pl-5 sm:pl-6">
@@ -157,12 +165,4 @@
     </ul>
   </section>
 
-  <section class="mt-20 flex flex-col gap-5 border-y border-line py-8 sm:flex-row sm:items-center sm:justify-between">
-    <div class="max-w-3xl">
-      <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand">Design and visualization</p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Make complex information easier to understand.</h2>
-      <p class="mt-3 text-sm leading-7 text-muted">Use clear interface patterns, purposeful motion and the right chart for the question. The guide includes practical review checklists for accessibility and data integrity.</p>
-    </div>
-    <div class="flex min-w-0 flex-wrap items-center gap-4"><a href={resolve('workbench/')} class="text-sm font-semibold text-brand hover:underline">Open Engineering Workbench ↗</a><a href={resolve('guides/interface-design-and-data-visualization/')} class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand/90">Read the interface design guide <span aria-hidden="true">→</span></a></div>
-  </section>
 </main>
