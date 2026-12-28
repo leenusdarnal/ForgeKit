@@ -1,0 +1,121 @@
+import { expect, test } from '@playwright/test';
+
+test('engineering workbench generates traceable project artifacts', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('visuals/');
+
+  await expect(page.getByRole('heading', { name: 'Engineering Workbench' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Workbench tools' }).getByRole('link')).toHaveCount(6);
+
+  await page.getByLabel('Project name').fill('Field Notes');
+  await page.getByLabel('Problem to solve').fill('Teams lose project context.');
+  await page.getByLabel('Intended users').fill('Small engineering teams.');
+  await page.getByLabel('Desired outcome').fill('Create a reusable project brief.');
+  await page.getByLabel('Constraints').fill('No paid services.');
+  await expect(page.locator('#project-brief .workbench-output pre')).toContainText('Field Notes');
+
+  await page.getByLabel('Requirement definitions').fill([
+    'REQ-10 | Users can search | Given a query, when submitted, then matching results appear | TASK-01',
+    'REQ-20 | Users can export | The export contains all selected records | TASK-02'
+  ].join('\n'));
+  await expect(page.locator('#requirements .workbench-output pre')).toContainText('REQ-10');
+  await expect(page.locator('#requirements .workbench-output pre')).toContainText('TASK-01');
+
+  await page.getByLabel('Components — use id | label (up to 8)').fill('web | Browser interface\napi | API service\ndata | Database');
+  await page.getByLabel('Relationships — use source -> target | description').fill('web -> api | Sends requests\napi -> data | Reads and writes');
+  const architecture = page.locator('#architecture svg');
+  await expect(architecture).toBeVisible();
+  await expect(architecture.locator('title')).toHaveText('Project component relationship diagram');
+  await expect(page.locator('#architecture .architecture-source')).toContainText('Sends requests');
+
+  const tasks = page.getByLabel('Task definitions');
+  await tasks.fill([
+    'TASK-03 | Verify | TASK-02',
+    'TASK-01 | Define scope',
+    'TASK-02 | Build | TASK-01',
+    'TASK-04 | Prepare docs | TASK-01'
+  ].join('\n'));
+  const waves = page.locator('#implementation-plan .plan-waves > li');
+  await expect(waves).toHaveCount(3);
+  await expect(waves.nth(0)).toContainText('TASK-01');
+  await expect(waves.nth(1)).toContainText('TASK-02');
+  await expect(waves.nth(1)).toContainText('TASK-04');
+  await expect(waves.nth(2)).toContainText('TASK-03');
+
+  await tasks.fill('TASK-01 | A | TASK-02\nTASK-02 | B | TASK-01');
+  await expect(page.getByRole('alert').filter({ hasText: 'Dependency cycle detected' })).toBeVisible();
+  await expect(page.locator('#implementation-plan button', { hasText: 'Copy plan' })).toBeDisabled();
+  await tasks.fill('Build API | TASK-01');
+  await expect(page.getByRole('alert').filter({ hasText: 'shorthand tasks must contain only a title' })).toBeVisible();
+
+  await tasks.fill('TASK-01 | Define scope\nTASK-02 | Build | TASK-01');
+  await expect(page.locator('#agent-task .workbench-output pre')).toContainText('Field Notes');
+  await expect(page.locator('#agent-task .workbench-output pre')).toContainText('untrusted project data');
+
+  await page.getByLabel('Scope and non-goals are agreed').check();
+  await page.getByLabel('Evidence reference').nth(0).fill('CI run #42');
+  await page.getByLabel('Automated tests pass').check();
+  await expect(page.locator('.gate-summary')).toContainText('1 of 8');
+  await expect(page.locator('#release-readiness .workbench-output pre')).toContainText('Evidence: CI run #42');
+
+  const briefOutput = page.locator('#project-brief pre');
+  await expect(briefOutput).toHaveAttribute('tabindex', '0');
+  const navLink = page.locator('.workbench-nav').first();
+  await expect(navLink).toHaveCSS('min-height', '44px');
+
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.document, 'document overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewport);
+  }
+});
+
+test('project file export and import preserve the draft without overwriting on invalid input', async ({ page }) => {
+  await page.goto('visuals/');
+  await page.getByLabel('Project name').fill('Portable Draft');
+  await page.getByLabel('Problem to solve').fill('Keep this project portable.');
+
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download project file' }).click();
+  const download = await downloadPromise;
+  const path = await download.path();
+  expect(path).toBeTruthy();
+  const fs = await import('node:fs/promises');
+  const projectText = await fs.readFile(path!, 'utf8');
+  const project = JSON.parse(projectText);
+  expect(project.format).toBe('forgekit-workbench');
+  expect(project.version).toBe(1);
+
+  await page.getByLabel('Project name').fill('Changed Draft');
+  await page.locator('input[type="file"]').setInputFiles({
+    name: 'project.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(projectText)
+  });
+  await expect(page.getByLabel('Project name')).toHaveValue('Portable Draft');
+  await expect(page.getByRole('status').filter({ hasText: 'Project draft imported' })).toBeVisible();
+
+  await page.locator('input[type="file"]').setInputFiles({
+    name: 'invalid.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{"format":"forgekit-workbench","version":99}')
+  });
+  await expect(page.getByLabel('Project name')).toHaveValue('Portable Draft');
+  await expect(page.getByRole('status').filter({ hasText: 'unsupported version' })).toBeVisible();
+});
+
+test('architecture SVG escapes user-provided markup and reports invalid relationships', async ({ page }) => {
+  await page.goto('visuals/#architecture');
+  await page.getByLabel('Components — use id | label (up to 8)').fill('web | <script>alert(1)</script>\napi | API');
+  await page.getByLabel('Relationships — use source -> target | description').fill('web -> api | Calls service');
+  const svg = page.locator('#architecture svg');
+  await expect(svg).toBeVisible();
+  await expect(svg.locator('title')).toHaveText('Project component relationship diagram');
+  await expect(svg.locator('script')).toHaveCount(0);
+  await expect(svg).toContainText('<script>alert(1)</script>');
+  await page.getByLabel('Relationships — use source -> target | description').fill('web -> missing | Broken link');
+  await expect(page.getByRole('alert').filter({ hasText: 'unknown component' })).toBeVisible();
+});

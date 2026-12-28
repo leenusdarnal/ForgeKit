@@ -163,6 +163,6 @@
       <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Make complex information easier to understand.</h2>
       <p class="mt-3 text-sm leading-7 text-muted">Use clear interface patterns, purposeful motion and the right chart for the question. The guide includes practical review checklists for accessibility and data integrity.</p>
     </div>
-    <div class="flex min-w-0 flex-wrap items-center gap-4"><a href={resolve('visuals/')} class="text-sm font-semibold text-brand hover:underline">Explore interactive visuals ↗</a><a href={resolve('guides/interface-design-and-data-visualization/')} class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand/90">Read the interface design guide <span aria-hidden="true">→</span></a></div>
+    <div class="flex min-w-0 flex-wrap items-center gap-4"><a href={resolve('visuals/')} class="text-sm font-semibold text-brand hover:underline">Open Engineering Workbench ↗</a><a href={resolve('guides/interface-design-and-data-visualization/')} class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand/90">Read the interface design guide <span aria-hidden="true">→</span></a></div>
   </section>
 </main>
