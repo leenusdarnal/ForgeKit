@@ -4,7 +4,7 @@ test('get-started routes new projects, existing projects, bug fixes and UI chang
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('get-started/');
 
-  const section = page.getByRole('region', { name: 'Start with the work in front of you.' });
+  const section = page.getByRole('region', { name: 'Pick the path that fits.' });
   await expect(section).toBeVisible();
 
   const paths = [
