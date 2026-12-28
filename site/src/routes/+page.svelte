@@ -6,7 +6,7 @@
       number: '01',
       title: 'Start a project',
       description: 'Turn an idea into a brief, a plan and a clear first milestone.',
-      href: 'workbench/#project-brief',
+      href: 'workbench/',
       action: 'Open the project brief',
     },
     {
