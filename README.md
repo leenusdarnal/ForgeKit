@@ -10,7 +10,7 @@ ForgeKit helps people and agents move from a clear project outcome to a well-sco
 2. **New work:** follow the [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) to inspect, scope and verify a first slice.
 3. **Boundaries:** read the [Product Charter](docs/PRODUCT-CHARTER.md) when you need ForgeKit's purpose and decision principles.
 4. **Apply only what fits:** choose from the [five core skills](#the-five-core-skills) and adapt the [project templates](templates/) as needed.
-5. **Before completion:** apply the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md) and [Quality Gates](docs/QUALITY-GATES.md).
+5. **Before completion:** apply the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md), consult [Known Failures and Engineering Lessons](docs/KNOWN-FAILURES.md), and use [Quality Gates](docs/QUALITY-GATES.md).
 
 ### Choose your task
 
@@ -32,6 +32,7 @@ Use the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) only when the ful
 - [Architecture](docs/ARCHITECTURE.md) and [Stack Selection](docs/STACK-SELECTION.md) — make technology decisions from requirements.
 - [Security and Supply Chain](docs/SECURITY-AND-SUPPLY-CHAIN.md) — manage trust boundaries, dependencies and permissions.
 - [Quality Gates](docs/QUALITY-GATES.md) and [Quality Observability](docs/QUALITY-OBSERVABILITY.md) — verify changes and monitor the project.
+- [Known Failures and Engineering Lessons](docs/KNOWN-FAILURES.md) — consult verified recurring pitfalls before work and preserve reusable lessons after fixes.
 - [Design Playbook](docs/DESIGN-SYSTEM-GUIDE.md), [Project Design Specification Guide](docs/DESIGN-SPECIFICATION-GUIDE.md) and [Interface Design Guide](docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) — choose project-appropriate design decisions, document approved interface conventions and review interaction and visual quality.
 - [Maintenance and Retirement](docs/MAINTENANCE-AND-RETIREMENT.md) — keep, hand over, archive or retire software responsibly.
 
