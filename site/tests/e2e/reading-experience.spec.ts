@@ -337,9 +337,8 @@ test('visual explorer switches chart forms while retaining accessible source val
     ['Maintain ↗', '/guides/maintenance-and-retirement/']
   ];
   for (const [label, destination] of workflowLinks) {
-    await expect(page.getByRole('link', { name: label })).toHaveAttribute('href', new RegExp(destination.replaceAll('/', '\\/') + '
-});
-));
+    const href = await page.getByRole('link', { name: label }).getAttribute('href');
+    expect(href).toContain(destination);
   }
 
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
