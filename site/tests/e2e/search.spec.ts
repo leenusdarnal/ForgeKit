@@ -71,7 +71,7 @@ test('global search discovers the Engineering Workbench and its core tools', asy
   const option = dialog.getByRole('option').filter({ hasText: 'Engineering Workbench' }).first();
   await expect(option).toBeVisible();
   await search.press('Enter');
-  await expect(page).toHaveURL(/\\/workbench\\/$/);
+  await expect(page).toHaveURL(/\/workbench\/$/);
   await expect(page.getByRole('heading', { name: 'Engineering Workbench' })).toBeVisible();
 
   await page.goto('/');
