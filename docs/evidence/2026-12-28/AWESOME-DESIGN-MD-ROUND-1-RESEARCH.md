@@ -18,7 +18,7 @@ The collection README currently advertises 134 design analyses. The repository t
 
 ## 1. Source and inspection method
 
-Primary source: [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
+Primary source: VoltAgent/awesome-design-md
 
 Reviewed:
 - Repository metadata, default branch, root README, contributing guidance and root license.
@@ -138,9 +138,9 @@ Therefore ForgeKit should require source/revision/date notes for extracted refer
 ## 6. Licensing and provenance — mandatory boundary
 
 Sources:
-- [Repository root license](https://github.com/VoltAgent/awesome-design-md/blob/main/LICENSE)
-- [getdesign.md DESIGN.md license](https://getdesign.md/license)
-- [getdesign.md Terms of Service](https://getdesign.md/terms)
+- Repository root license
+- getdesign.md DESIGN.md license
+- getdesign.md Terms of Service
 
 The repository root contains an MIT license. However, individual DESIGN.md files can include front matter identifying getdesign.md as author and the separate getdesign.md license. That license says its analyses and preview HTML may be used and modified in projects, but may not be resold, redistributed, sublicensed or publicly republished, including as part of a public repository, collection, template pack or dataset. It also requires attribution metadata to remain in copies shared with others and prohibits confusing brand imitation. Proprietary fonts, logos and brand assets remain subject to their owners' rights.
 
