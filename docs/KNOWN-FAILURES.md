@@ -19,7 +19,7 @@ After fixing a meaningful failure, search for an existing lesson. Update it when
 - **Observed:** PR #196 initially failed the documentation-site unit test `canonical repository catalogue > maps every public Markdown source exactly once and declares internal exclusions` after `docs/KNOWN-FAILURES.md` was added.
 - **Root cause:** The site publishes an explicit content catalogue. The new Markdown file existed in the repository but had no corresponding record in `site/src/lib/content/catalog.ts`.
 - **Prevention:** When adding a public Markdown page, add its catalogue record with a unique section/slug, source path, summary and relevant related routes. Check whether any intentional-unpublished-source test needs updating only when the page is deliberately not public.
-- **Verification:** Adding the catalogue record made the catalogue test pass. On the PR revision that added the catalogue record, repository validation, all site unit tests, Svelte/TypeScript checks, the Pages build, and browser, keyboard and accessibility tests passed. See [initial failing site run](https://github.com/leenusdarnal/ForgeKit/actions/runs/52267036503) and [passing site run](https://github.com/leenusdarnal/ForgeKit/actions/runs/52267186798).
+- **Verification:** Adding the catalogue record made the catalogue test pass. On the PR revision that added the catalogue record, repository validation, all site unit tests, Svelte/TypeScript checks, the Pages build, and browser, keyboard and accessibility tests passed. Evidence: initial failing site run 52267036503; passing site run 52267186798.
 - **Reviewed:** 2026-12-28
 
 ## What belongs here
@@ -38,7 +38,7 @@ Do not add routine typos, speculative diagnoses, transient third-party outages, 
 Every active lesson should answer five questions:
 
 1. **When does it apply?** Give a concrete trigger or scope.
-2. **What actually happened?** Link a PR, commit, test or workflow when available.
+2. **What actually happened?** Identify a PR, commit, test or workflow when available.
 3. **Why did it happen?** State the established cause; use `unknown` if it is not established.
 4. **What prevents recurrence?** Give a specific action, not a warning such as "be careful".
 5. **How was the fix verified?** Name the check and report its actual result.
