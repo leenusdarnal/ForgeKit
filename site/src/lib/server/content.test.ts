@@ -139,11 +139,21 @@ describe('loadArticles', () => {
   });
 });
 
-describe('repository agent entrypoints', () => {
-  it('links the operational design guide from root contributor instructions', async () => {
-    const instructions = await readFile(join(repositoryRoot, 'AGENTS.md'), 'utf8');
+describe('repository design-guide discovery', () => {
+  it('links the agent and human guides from their intended first-use paths', async () => {
+    const [instructions, agentGuide, firstWorkflow, kickoffPrompt] = await Promise.all([
+      readFile(join(repositoryRoot, 'AGENTS.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/AI-AGENT-GUIDE.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/FIRST-PROJECT-WORKFLOW.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'templates/project-kickoff-prompt.md'), 'utf8')
+    ]);
 
     expect(instructions).toContain('[Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md)');
+    expect(agentGuide).toContain('[Agent Design Guide](AGENT-DESIGN-GUIDE.md)');
+    expect(firstWorkflow).toContain('[Agent Design Guide](AGENT-DESIGN-GUIDE.md)');
+    expect(firstWorkflow).toContain('[human-facing Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md)');
+    expect(kickoffPrompt).toContain('[Agent Design Guide](../docs/AGENT-DESIGN-GUIDE.md)');
+    expect(kickoffPrompt).toContain('[Project Design Specification Guide](../docs/DESIGN-SPECIFICATION-GUIDE.md)');
   });
 });
 
