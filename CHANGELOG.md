@@ -6,6 +6,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Added
 
+- Clarified proportionate project-brief completion and separated new-project kickoff from existing-project adoption, with regression coverage for preservation of current rules and evidence.
 - Added three practical component-state contracts (asynchronous retry, clipboard feedback and CSV parsing) with triggers, success/failure recovery, accessibility behavior and explicit verification criteria; documented that these are guidance examples, not tested implementations.
 - Added an adoption baseline assessment and acceptance matrix; clarified how project-local instructions remain canonical and how agents should verify instruction discovery in the selected host before claiming it.
 - Strengthened the project kickoff prompt with a source-backed repository inspection ledger, explicit evidence/assumption boundaries and proportionate template selection; added an optional existing-project context section to the brief.
