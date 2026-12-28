@@ -296,16 +296,21 @@ test('visual explorer switches chart forms while retaining accessible source val
 
   const chartGroup = page.getByRole('group', { name: 'Chart type' });
   await expect(chartGroup.getByRole('button', { name: 'Bars' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('img', { name: /Horizontal bar chart of the five engineering stages/ })).toBeVisible();
+  const barChart = page.getByRole('img', { name: /Horizontal bar chart of the five engineering stages/ });
+  await expect(barChart).toBeVisible();
+  await expect(barChart).toHaveAccessibleDescription(/Understand 32, Plan 24, Build 18, Verify 16 and Maintain 10/);
 
   await chartGroup.getByRole('button', { name: 'Dots' }).click();
   await expect(chartGroup.getByRole('button', { name: 'Dots' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('img', { name: /Dot plot comparing the five engineering stages/ })).toBeVisible();
-  await expect(page.getByRole('img', { name: /Dot plot comparing the five engineering stages/ })).toContainText('Understand');
+  const dotChart = page.getByRole('img', { name: /Dot plot comparing the five engineering stages/ });
+  await expect(dotChart).toBeVisible();
+  await expect(dotChart).toHaveAccessibleDescription(/Understand 32, Plan 24, Build 18, Verify 16 and Maintain 10/);
 
   await chartGroup.getByRole('button', { name: 'Donut' }).click();
   await expect(chartGroup.getByRole('button', { name: 'Donut' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('img', { name: /Donut chart showing the illustrative share of each stage/ })).toBeVisible();
+  const donutChart = page.getByRole('img', { name: /Donut chart showing the illustrative share of each stage/ });
+  await expect(donutChart).toBeVisible();
+  await expect(donutChart).toHaveAccessibleDescription(/Understand 32 percent, Plan 24 percent, Build 18 percent, Verify 16 percent and Maintain 10 percent/);
 
   const sourceTable = page.getByRole('table', { name: 'Illustrative values used by all three chart views' });
   await expect(sourceTable).toBeVisible();
@@ -323,6 +328,9 @@ test('visual explorer switches chart forms while retaining accessible source val
     await expect(sourceRows.nth(index).getByRole('cell')).toHaveText(value);
   }
   await expect(page.getByText('This is illustrative data, not ForgeKit telemetry.')).toBeVisible();
-  const dimensions = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
-  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+    expect(dimensions.document, 'document overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewport);
+  }
 });
