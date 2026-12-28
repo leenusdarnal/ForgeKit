@@ -140,6 +140,26 @@ describe('loadArticles', () => {
   });
 });
 
+describe('project starter paths', () => {
+  it('distinguishes new-project briefing from existing-project context preservation', async () => {
+    const [brief, starter, workflow, kickoff] = await Promise.all([
+      readFile(join(repositoryRoot, 'templates/project-brief.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/PROJECT-STARTER-GUIDE.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/FIRST-PROJECT-WORKFLOW.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'templates/project-kickoff-prompt.md'), 'utf8')
+    ]);
+
+    expect(brief).toContain('Existing project context (complete when adopting or changing an existing product)');
+    expect(brief).toContain('Skip this section for a genuinely new project.');
+    expect(starter).toContain('For an existing project, ask the agent to inspect:');
+    expect(workflow).toContain('For a new project, copy and complete the [Project Brief]');
+    expect(workflow).toContain('For an existing project, use its current documentation and instructions as the baseline');
+    expect(kickoff).toContain('For a new project, read the approved project brief');
+    expect(kickoff).toContain('preserve working behavior, conventions, architecture and project rules');
+    expect(kickoff).toContain('do not create or rewrite a brief merely to satisfy this workflow');
+  });
+});
+
 describe('repository design-guide discovery', () => {
   it('links the agent and human guides from their intended first-use paths', async () => {
     const [instructions, agentGuide, firstWorkflow, kickoffPrompt] = await Promise.all([
