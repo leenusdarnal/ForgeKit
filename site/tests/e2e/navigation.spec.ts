@@ -16,7 +16,7 @@ test('home page explains the starting tasks and project journey', async ({ page 
   await expect(collections.getByRole('heading', { level: 3 })).toHaveCount(4);
   await expect(page.getByRole('link', { name: /Start a project/ }).first()).toHaveAttribute(
     'href',
-    '/ForgeKit/workbench/#project-brief'
+    '/ForgeKit/workbench/'
   );
   await expect(page.getByRole('link', { name: 'Read the interface design guide' })).toHaveAttribute(
     'href',
