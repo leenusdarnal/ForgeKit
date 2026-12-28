@@ -36,7 +36,7 @@ Document only tokens that are used. Link to the actual token source when one exi
 
 | Token | Value and unit | Scope / theme | Status / source |
 |---|---|---|---|
-| [e.g. font family] | [value] | [global / light / dark] | [verified / assumed] |
+| [e.g. font family] | [value] | [global / light / dark] | [Observed / Verified / Inferred / Assumed / Unknown; source] |
 
 ### Semantic roles
 
