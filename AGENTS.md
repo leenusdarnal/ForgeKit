@@ -31,7 +31,7 @@ For any task that creates or changes a user-facing interface, read the concise [
 
 ## Documentation site UI
 
-For interface changes inside `site/`, read [`site/DESIGN.md`](site/DESIGN.md) before changing visual or interaction conventions. It records observed site-specific tokens, components, responsive behavior and verification expectations; the repository-wide design standard remains normative.
+For interface changes inside `site/`, read [`site/DESIGN.md`](site/DESIGN.md) as a draft evidence record before changing visual or interaction conventions. Its observed implementation details are useful context, but its unapproved decisions are not approved requirements; resolve material design choices with the owner. The repository-wide design specification standard remains normative.
 
 ## Quality and verification
 
