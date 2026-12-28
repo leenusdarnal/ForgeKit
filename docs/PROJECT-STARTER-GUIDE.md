@@ -36,7 +36,9 @@ For a new repository, inspect its current contents and settings. For an existing
 
 The agent must summarize what exists before recommending substantial changes. Never assume the repository is empty or that a remembered technology stack is still in use.
 
-**Exit gate:** The current state and any existing constraints are documented.
+Use a compact inspection record rather than a second inventory document. For each material finding, identify the inspected path or command, the observed fact, why it affects the task and any limitation. Cover the README and recognized instructions, manifests/lockfiles, relevant source and entry points, tests/scripts, CI/deployment, architecture/specifications, and working-tree changes. Record command results only when commands actually ran. Distinguish a confirmed absence from inaccessible or uninspected information; label facts, assumptions, inferences and unknowns separately. Identify existing behavior, conventions, data boundaries and operational constraints that must be preserved. Keep this record in the kickoff response or issue/PR when useful; do not create another mandatory template.
+
+**Exit gate:** The current state, evidence sources, preservation constraints and material unknowns are clear enough to make project-specific recommendations.
 
 ### Stage 3 — Select the technology approach
 
@@ -107,9 +109,9 @@ Break work into small vertical slices that each produce a verifiable outcome. Fo
 
 Prioritize risks and essential user journeys before optional polish. Maintain a visible list of completed, in-progress, blocked and deferred work.
 
-Use templates/project-plan.md and templates/feature-spec.md.
+Choose templates by need, not habit. Use a project brief for a new project or materially unclear scope; a feature specification for complex behavior or edge cases; a project plan for multiple slices or dependencies; a decision record for consequential trade-offs; and a glossary only for ambiguous domain language. A verification report is useful for a durable handoff, while routine changes can report checks directly in their PR. Skip artifacts that add no decision value. See the [template selection guide](FIRST-PROJECT-WORKFLOW.md#template-selection-guide) for the concise chooser.
 
-**Exit gate:** The next implementation slice is clear, bounded and testable.
+**Exit gate:** The next implementation slice is clear, bounded and testable, with only the artifacts needed to explain and verify it.
 
 ### Stage 8 — Implement incrementally
 
@@ -170,15 +172,19 @@ After release, schedule risk-proportionate maintenance reviews. Reassess depende
 
 ## The agent's first task
 
-For a new project, do not ask the agent to immediately build the whole application. Give it the project brief and ask it to:
-1. inspect the repository and available context;
-2. restate the problem and success criteria;
-3. list confirmed facts, assumptions and unanswered questions;
-4. identify major risks and unknowns;
-5. research technology choices where needed;
-6. propose a minimal architecture and explain trade-offs;
-7. produce a phased plan with acceptance criteria and verification steps;
-8. wait for approval before consequential implementation.
+For a new project or an existing project adopting ForgeKit, do not ask the agent to immediately build the whole application. Give it the available brief and repository instructions, then require it to:
+1. inspect the actual repository, working tree and relevant project configuration;
+2. provide a concise evidence ledger with source paths, observed facts and inspection limitations;
+3. restate the problem, users, outcomes, non-goals and success measures;
+4. identify existing behavior and constraints to preserve;
+5. separate confirmed facts, assumptions, inferences and unanswered questions;
+6. identify major risks and owner decisions;
+7. research only material technology or domain uncertainties;
+8. propose a project-specific, minimal architecture and bounded first slice with acceptance criteria and verification;
+9. select only the templates that add decision value;
+10. wait for approval before consequential implementation.
+
+For a small bug fix or isolated change, skip project kickoff and follow the task-specific workflow instead.
 
 ## Worked example
 
