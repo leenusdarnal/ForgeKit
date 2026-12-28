@@ -2,11 +2,11 @@
   import { resolve } from '$app/paths';
 
   const steps = [
-    { number: '01', title: 'Understand the outcome', text: 'Clarify the problem, users, constraints and what success means.', href: '/guides/product-charter/', link: 'Read the Product Charter' },
-    { number: '02', title: 'Set up the project', text: 'Establish repository context and complete the project brief.', href: '/guides/first-project-workflow/', link: 'Follow the first-project workflow' },
-    { number: '03', title: 'Give your agent context', text: 'Adapt agent instructions and choose the skills relevant to the work.', href: '/guides/ai-agent-guide/', link: 'Prepare your AI agent' },
-    { number: '04', title: 'Plan before building', text: 'Write a project-specific plan with testable acceptance criteria.', href: '/templates/project-plan/', link: 'Use the project plan template' },
-    { number: '05', title: 'Verify and prepare release', text: 'Require evidence, review risks and prepare for responsible release.', href: '/guides/quality-gates/', link: 'Apply the quality gates' }
+    { number: '01', title: 'Understand the outcome', text: 'Clarify the problem, users, constraints and what success means.', href: 'guides/product-charter/', link: 'Read the Product Charter' },
+    { number: '02', title: 'Set up the project', text: 'Establish repository context and complete the project brief.', href: 'guides/first-project-workflow/', link: 'Follow the first-project workflow' },
+    { number: '03', title: 'Give your agent context', text: 'Adapt agent instructions and choose the skills relevant to the work.', href: 'guides/ai-agent-guide/', link: 'Prepare your AI agent' },
+    { number: '04', title: 'Plan before building', text: 'Write a project-specific plan with testable acceptance criteria.', href: 'templates/project-plan/', link: 'Use the project plan template' },
+    { number: '05', title: 'Verify and prepare release', text: 'Require evidence, review risks and prepare for responsible release.', href: 'guides/quality-gates/', link: 'Apply the quality gates' }
   ];
 </script>
 
@@ -76,7 +76,7 @@
         <div>
           <h2 class="text-xl font-semibold tracking-tight text-ink">{step.title}</h2>
           <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">{step.text}</p>
-          <a href={resolve(step.href.replace(/^\//, ''))} class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">{step.link} <span aria-hidden="true">→</span></a>
+          <a href={resolve(step.href)} class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">{step.link} <span aria-hidden="true">→</span></a>
         </div>
       </li>
     {/each}
