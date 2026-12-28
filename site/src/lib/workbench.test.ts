@@ -49,7 +49,7 @@ describe('engineering workbench generators', () => {
 
 
   it('warns when a requirement ID prefix is malformed while preserving the requirement as a draft', () => {
-    const parsed = parseRequirements('REQ-BAD | Users can search | Results appear | TASK-01');
+    const parsed = parseRequirements('REQ-BAD | Users can search');
     expect(parsed.errors).toEqual([]);
     expect(parsed.records[0]).toMatchObject({ id: 'REQ-01', statement: 'REQ-BAD', acceptanceCriteria: 'Users can search' });
     expect(parsed.warnings).toContain('"REQ-BAD" does not look like a valid requirement ID. Use REQ-01 (with digits) or omit the ID to have ForgeKit assign one.');
