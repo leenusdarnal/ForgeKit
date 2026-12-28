@@ -328,9 +328,27 @@ test('visual explorer switches chart forms while retaining accessible source val
     await expect(sourceRows.nth(index).getByRole('cell')).toHaveText(value);
   }
   await expect(page.getByText('This is illustrative data, not ForgeKit telemetry.')).toBeVisible();
+
+  const workflowLinks = [
+    ['Understand ↗', '/guides/product-charter/'],
+    ['Plan ↗', '/guides/first-project-workflow/'],
+    ['Build ↗', '/guides/ai-agent-guide/'],
+    ['Verify ↗', '/guides/quality-gates/'],
+    ['Maintain ↗', '/guides/maintenance-and-retirement/']
+  ];
+  for (const [label, destination] of workflowLinks) {
+    await expect(page.getByRole('link', { name: label })).toHaveAttribute('href', new RegExp(destination.replaceAll('/', '\\/') + '
+});
+));
+  }
+
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
-    const dimensions = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
-    expect(dimensions.document, 'document overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewport);
+    for (const view of ['Bars', 'Dots', 'Donut']) {
+      await chartGroup.getByRole('button', { name: view }).click();
+      await expect(chartGroup.getByRole('button', { name: view })).toHaveAttribute('aria-pressed', 'true');
+      const dimensions = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+      expect(dimensions.document, view + ' chart document overflow at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewport);
+    }
   }
 });
