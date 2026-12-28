@@ -45,6 +45,8 @@ Use three conceptual layers where they add value. A project does not need a form
 
 Prefer semantic roles in component implementation. Change a primitive centrally rather than scattering overrides. Define tokens only when they have real consumers or a clear reuse benefit. Do not create aliases that merely rename the same value without expressing a meaningful role.
 
+Where surface layers or overlays materially affect hierarchy, record their relationships, semantic token references, separation treatment and relative elevation. Reference existing token names instead of repeating values; explicitly record a flat or no-shadow treatment when appropriate. The optional template provides a compact map. The Design Playbook remains the source for general guidance on choosing surfaces, borders and depth.
+
 Document values in the project's existing format (CSS custom properties, theme configuration, design-token JSON, native platform resources or prose). Do not require a particular syntax, framework or naming convention. Include units and theme scope where ambiguity is possible. Avoid prescribing universal colour palettes, type scales, spacing values, radii, elevations or breakpoints.
 
 ## 5. Component contract
@@ -73,7 +75,7 @@ Document light, dark, high-contrast or other themes only when the product suppor
 
 Specify motion only when it communicates feedback or a meaningful state change. Record trigger, essential timing/easing if known, interruption behavior and reduced-motion alternative. A static reference does not prove animation timing.
 
-Document typography by role, including licensed font source and fallback, language coverage, line-height and content constraints where they affect the product. Do not assume a reference font is licensed for reuse.
+Document typography by role, including licensed font source and fallback, language coverage, size, weight, line-height and content constraints where they affect the product; include letter spacing only where it serves a defined role. Use a compact role table when these values need to be shared precisely. Record the project's selected values rather than prescribing a universal scale. The Design Playbook explains how to choose and critique the hierarchy; the specification records the resulting project decisions. Do not assume a reference font is licensed for reuse.
 
 For meaningful imagery, describe its role, aspect ratio, crop/focal point, fallback, alternative text and asset provenance. Do not copy third-party logos, illustrations, photography, fonts or preview source without permission.
 
