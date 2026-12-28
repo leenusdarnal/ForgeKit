@@ -6,6 +6,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Added
 
+- Continued the Refactoring UI design work from PR #183 in the dedicated Design Playbook Part 2 follow-up (typography, colour perception, familiar controls and reference-learning guidance).
 - Expanded the design guidance into a practical playbook with experience-direction framing, anti-generic design guardrails and a repeatable visual critique loop; connected it to optional project-brief and UI kickoff guidance.
 
 ### Changed
