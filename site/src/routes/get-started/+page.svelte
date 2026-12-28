@@ -37,28 +37,36 @@
       <h2 id="choose-path" class="mt-2 text-2xl font-semibold tracking-tight text-ink">Pick the path that fits.</h2>
       <p class="mt-2 text-sm leading-6 text-muted">You do not need the full project setup path for every task. Choose the closest match and follow only the relevant guidance.</p>
     </div>
-    <div class="mt-5 grid gap-x-8 sm:grid-cols-2">
-      <a href={resolve('guides/first-project-workflow/')} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
-        <h3 class="font-semibold text-ink">Start a new project</h3>
-        <p class="mt-2 text-sm leading-6 text-muted">Define the outcome, set constraints and prepare a small first milestone.</p>
-        <span class="mt-4 inline-flex text-sm font-semibold text-brand">First Project Workflow →</span>
-      </a>
-      <a href={resolve('guides/first-project-workflow/#choose-the-smallest-reading-set')} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
-        <h3 class="font-semibold text-ink">Improve an existing project</h3>
-        <p class="mt-2 text-sm leading-6 text-muted">Understand the current repository and preserve working decisions before changing anything.</p>
-        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Existing-project path →</span>
-      </a>
-      <a href={resolve('skills/debug-and-verify/')} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
-        <h3 class="font-semibold text-ink">Fix a bug</h3>
-        <p class="mt-2 text-sm leading-6 text-muted">Reproduce the problem, find its root cause and verify a focused correction.</p>
-        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Debug and Verify →</span>
-      </a>
-      <a href={resolve('guides/agent-design-guide/')} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
-        <h3 class="font-semibold text-ink">Change a user interface</h3>
-        <p class="mt-2 text-sm leading-6 text-muted">Work with the existing design system and verify interaction, responsiveness and accessibility.</p>
-        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Agent Design Guide →</span>
-      </a>
-    </div>
+    <ul aria-labelledby="choose-path" class="mt-5 grid list-none gap-x-8 p-0 sm:grid-cols-2">
+      <li class="min-w-0">
+        <a href={resolve('guides/first-project-workflow/')} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
+          <span class="font-semibold text-ink">Start a new project</span>
+          <span class="mt-2 text-sm leading-6 text-muted">Define the outcome, set constraints and prepare a small first milestone.</span>
+          <span class="mt-4 inline-flex text-sm font-semibold text-brand">First Project Workflow →</span>
+        </a>
+      </li>
+      <li class="min-w-0">
+        <a href={resolve('guides/first-project-workflow/#choose-the-smallest-reading-set')} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
+          <span class="font-semibold text-ink">Improve an existing project</span>
+          <span class="mt-2 text-sm leading-6 text-muted">Understand the current repository and preserve working decisions before changing anything.</span>
+          <span class="mt-4 inline-flex text-sm font-semibold text-brand">Existing-project path →</span>
+        </a>
+      </li>
+      <li class="min-w-0">
+        <a href={resolve('skills/debug-and-verify/')} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
+          <span class="font-semibold text-ink">Fix a bug</span>
+          <span class="mt-2 text-sm leading-6 text-muted">Reproduce the problem, find its root cause and verify a focused correction.</span>
+          <span class="mt-4 inline-flex text-sm font-semibold text-brand">Debug and Verify →</span>
+        </a>
+      </li>
+      <li class="min-w-0">
+        <a href={resolve('guides/agent-design-guide/')} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
+          <span class="font-semibold text-ink">Change a user interface</span>
+          <span class="mt-2 text-sm leading-6 text-muted">Work with the existing design system and verify interaction, responsiveness and accessibility.</span>
+          <span class="mt-4 inline-flex text-sm font-semibold text-brand">Agent Design Guide →</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
   <ol class="mt-12 divide-y divide-line border-y border-line">
