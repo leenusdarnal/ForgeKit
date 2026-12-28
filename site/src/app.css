@@ -214,6 +214,18 @@ html[data-theme="dark"] .bg-ink {
   transform: translateY(-1px);
 }
 
+/* Keep the appearance-settings glyph legible against the raised dark surface. */
+html[data-theme="dark"] .icon-button {
+  border-color: #64748b;
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .icon-button:hover {
+  border-color: #93c5fd;
+  background-color: #26364d;
+  color: #ffffff;
+}
+
 .mobile-nav-link {
   display: flex;
   align-items: center;
