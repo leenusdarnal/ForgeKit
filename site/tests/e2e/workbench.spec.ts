@@ -11,7 +11,7 @@ test('engineering workbench generates traceable project artifacts', async ({ pag
   await page.getByLabel('Problem to solve').fill('Teams lose project context.');
   await page.getByLabel('Intended users').fill('Small engineering teams.');
   await page.getByLabel('Desired outcome').fill('Create a reusable project brief.');
-  await page.getByLabel('Constraints').fill('No paid services.');
+  await page.getByLabel('Constraints').first().fill('No paid services.');
   await expect(page.locator('#project-brief .workbench-output pre')).toContainText('Field Notes');
 
   await page.getByLabel('Requirement definitions').fill([
@@ -103,7 +103,7 @@ test('project file export and import preserve the draft without overwriting on i
     mimeType: 'application/json',
     buffer: Buffer.from('{"format":"forgekit-workbench","version":99}')
   });
-  await expect(page.getByLabel('Project name')).toHaveValue('Portable Draft');
+  await expect(page.getByLabel('Project name').first()).toHaveValue('Portable Draft');
   await expect(page.getByRole('status').filter({ hasText: 'unsupported version' })).toBeVisible();
 });
 
