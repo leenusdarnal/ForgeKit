@@ -22,6 +22,18 @@ What problem are we solving? Describe the situation without prescribing a soluti
 ## Intended users
 Who experiences the problem? Include their needs, context and accessibility considerations.
 
+## Optional experience direction (complete only when the project includes a meaningful interface)
+
+- Primary user task and dominant surface intent (persuade, operate, read or experience):
+- Product personality in a few audience-relevant words:
+- Two or three observable design principles:
+- Existing brand, design system, platform or product patterns to preserve:
+- Reference examples and the specific qualities to learn from (not copy):
+- Anti-goals or patterns that would harm usability or product identity:
+- Supported viewport, input and accessibility contexts:
+
+Skip this section for projects where interface design is not relevant. Do not invent a visual direction before understanding the users and product constraints.
+
 ## Desired outcomes
 Give each outcome a stable ID (for example, OUT-01) so later specifications, plans and verification reports can refer to it.
 

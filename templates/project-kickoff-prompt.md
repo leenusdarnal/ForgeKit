@@ -43,6 +43,21 @@ Do not modify files yet.
 - Record important decisions and explain their trade-offs.
 - Never invent capabilities, test results, sources or compatibility.
 
+## Conditional workflow: interface and experience design
+
+Apply this section only when the task changes a user-facing interface. Do not create a separate design process for backend-only or documentation-only work.
+
+- Inspect the current application, representative routes, shared components, design tokens, responsive rules and existing product guidance before changing visual conventions.
+- State the user task, dominant surface intent and primary action. For substantial work, define a concise experience direction from the project brief or ask only for a decision that materially blocks the work.
+- Identify the actual content, hierarchy, navigation and interaction states before choosing visual treatments.
+- Reuse the existing system where it works. Explain any proposed new token, component, pattern or dependency and why the current option is insufficient.
+- Implement a complete, representative user path rather than a disconnected polished screen. Include empty, loading, error, success, disabled and permission states where relevant.
+- Run the application and inspect the rendered result at meaningful content widths and relevant states. Check keyboard operation, visible focus, zoom/text resizing, contrast and reduced motion as applicable.
+- Critique the result against the task and acceptance criteria. Fix the most consequential issue, then repeat the review. Record what was observed and what could not be verified.
+- Do not impose a fashionable aesthetic, add cards or decoration by default, or require mockups and screenshot automation for a small change.
+
+Use ForgeKit's [Design Playbook](../docs/DESIGN-SYSTEM-GUIDE.md) for the decision process and [Interface Design Guide](../docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and diagrams.
+
 ## Phase 3: Plan
 
 Prepare a project-specific plan containing:

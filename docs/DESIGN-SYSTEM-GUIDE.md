@@ -1,4 +1,4 @@
-# Design System and Interface Quality Guide
+# ForgeKit Design Playbook
 
 This guide turns practical interface-design principles into decisions and checks that an AI agent can apply while planning, implementing and reviewing a user interface. It complements the [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md), which covers information architecture, interaction patterns, motion and charts.
 
@@ -32,6 +32,20 @@ Then define the primary action and the information needed to complete it. Organi
 
 Do not invent user research. Label assumptions and validate high-impact assumptions before committing to a costly design.
 
+### Set an experience direction
+
+A task statement explains what the screen must help someone do; an experience direction explains how the product should feel while doing it. Define only enough direction to make consistent decisions:
+
+- **Personality:** choose a few useful descriptors grounded in the audience and product purpose (for example, calm and precise, exploratory and expressive, or operational and information-dense).
+- **Design principles:** state two or three observable rules that translate that personality into interface decisions.
+- **Existing authority:** identify the brand guidance, design system, platform conventions or established screens that must be preserved.
+- **References:** when examples are supplied, record what to learn from each—such as hierarchy, density, navigation or interaction—and what should not be copied.
+- **Anti-goals:** name patterns that would make this product harder to use, less credible or less distinctive.
+
+Keep this direction specific enough to guide a real choice, but do not turn adjectives into a rigid visual theme. A product can be restrained without being generic, expressive without being noisy, and consistent without making every screen identical. Do not introduce gradients, cards, dashboards, sidebars, oversized hero areas, rounded containers or decorative metrics by habit; use them only when they serve the task and content.
+
+For substantial interface work, record a short direction statement, for example: "A focused operations workspace: dense but scannable information, direct language, restrained colour reserved for status, and actions placed beside the records they affect." For a small change, infer direction from the existing product and proceed without extra paperwork.
+
 ## 2. Establish visual hierarchy
 
 A screen should communicate importance before the user reads every word.
@@ -46,7 +60,8 @@ Create hierarchy with a small number of coordinated differences: position, spaci
 Practical rules:
 - Give each screen one clear primary action unless the task genuinely has multiple equal outcomes.
 - Use headings that describe the content or action that follows.
-- Keep labels close to the controls or values they explain.
+- Keep labels close to the controls or values they explain. Omit a repeated visible label only when context makes the meaning unmistakable; preserve an accessible name for every control.
+- Keep semantic heading order correct independently of visual size. A heading's HTML level describes document structure, not the font size it must use.
 - Group related content and separate unrelated content.
 - Use muted styling for secondary information only when contrast remains sufficient.
 - Do not use colour, size or position as the only way to communicate status or meaning.
@@ -73,6 +88,8 @@ Rules:
 - Do not compress touch controls below the platform's usable target guidance.
 - Test the scale with real content, narrow screens and dense data before standardizing it.
 - Avoid using one spacing token for every relationship; hierarchy requires meaningful differences.
+- Do not rely on a rigid grid when content has a clearer natural structure. Use columns where they improve comparison or alignment, and let content determine when regions stack, wrap or scroll.
+- Avoid ambiguous spacing: keep related elements consistently closer to one another than to unrelated groups.
 
 ## 4. Define typography by role
 
@@ -95,6 +112,9 @@ Rules:
 - Use line height that supports the font size and language.
 - Avoid relying on very light weights or tiny text for hierarchy.
 - Use tabular numerals when columns of numbers need to align.
+- Align mixed-size text and inline controls by their visual baseline when that makes a row easier to scan; do not center-align everything by habit.
+- Set line height in proportion to the type role and font metrics. Larger display text often needs tighter leading than body copy; dense labels and long-form text need different treatment.
+- Style links according to context. Use a clear affordance, but do not make every link compete with primary actions through the same bright accent treatment.
 - Preserve text resizing and browser zoom; do not lock users into fixed text dimensions.
 - Test translated strings, long headings and user-generated content for wrapping and overflow.
 
@@ -116,6 +136,7 @@ Rules:
 - Check text and non-text contrast against the actual background in every supported theme.
 - Never communicate success, danger, selection or chart series by colour alone.
 - Pair status colours with text, icons or patterns where useful.
+- On coloured surfaces, choose text colours from that surface's tested palette. Do not assume neutral grey or reduced opacity will remain legible or look intentionally secondary.
 - Ensure focus indicators remain visible and distinct from hover styling.
 - Check disabled controls carefully; disabled styling must not make important explanatory text unreadable.
 - Test light, dark and high-contrast contexts when supported.
@@ -140,6 +161,7 @@ Avoid:
 - Using shadows as a substitute for clear layout.
 - Applying elevation to elements that do not float or overlap.
 - Removing every border when boundaries are needed for usability.
+- Before adding a border, check whether spacing, alignment, a surface change or a subtle shadow communicates the relationship more clearly.
 
 Check surfaces in both light and dark themes. A shadow that works on a light page may disappear or become muddy on a dark one.
 
@@ -236,23 +258,138 @@ Motion should communicate a state change, spatial relationship or feedback. It m
 
 See the [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for detailed interaction and accessibility patterns.
 
-## 12. Use a practical design workflow
+## 12. Design and build in thin, useful slices
+
+For a new product or a substantial feature, do not begin by designing the complete application shell. Start with one representative user task and the smallest useful end-to-end feature. Let the real feature reveal which navigation, shared layout and reusable components are actually needed.
+
+Use progressive fidelity:
+
+1. **Structure first:** arrange real content, controls and the task sequence with the simplest practical layout. A sketch or low-fidelity wireframe can help when the structure is uncertain, but it is optional.
+2. **Prove the task:** implement a small, usable path with real behavior before polishing every visual detail. Do not design controls or states that the agreed scope cannot support.
+3. **Refine deliberately:** once the structure works, apply the product's typography, colour, spacing, surfaces, imagery and motion systems. Grayscale exploration can help isolate hierarchy, but it is a technique—not a required phase.
+4. **Learn from the running product:** inspect realistic content and edge states in the actual interface. Adjust the design when implementation exposes constraints that were hard to predict in the abstract.
+5. **Repeat:** complete and verify one coherent slice before moving to the next feature. Revisit the shared shell when multiple real features provide evidence that it needs to change.
+
+Do not over-design future features, build speculative navigation, or block a shippable core task on optional polish. A mockup is a decision aid, not a deliverable by default; keep it disposable once the working interface answers the design question.
+
+### Constrain low-level choices without freezing the design
+
+Reuse the project's existing tokens and component variants. When repeated decisions create inconsistency or slow the work, define a small set of options for the relevant property—such as type roles, spacing, colour tones, radii, borders or elevation. Compare a few meaningfully different options against the actual content, choose the one that best serves the task, and record the decision in the existing system.
+
+Do not introduce a token for every isolated value, copy a sample scale as a universal standard, or add a design-system layer to a one-off screen. A system should reduce repeated decisions while preserving room for product-specific exceptions.
+
+### Refine hierarchy by removing noise
+
+When a screen feels crowded, first identify what can be de-emphasized or removed. Reduce the contrast, weight or prominence of secondary information before enlarging every heading or adding more accent colour. Keep important values legible and accessible; muted does not mean low-contrast or disabled-looking.
+
+Use visible labels when they improve comprehension, especially for unfamiliar controls, but do not repeat information that is already obvious from context. Keep semantic document structure correct independently of visual styling: heading levels and accessible names must reflect meaning, not the desired font size.
+
+## 12A. Refine hierarchy, content and responsive layout
+
+### Balance emphasis across an entire screen
+
+Do not assume that semantic importance automatically determines visual prominence. A destructive action may be high consequence but still secondary to the user's current task; make it discoverable without letting it dominate unrelated work. If confirmation is required, make the final destructive choice clear at the point where the user commits.
+
+Use size, weight, contrast, position and grouping together. A heavier icon or filled control can overpower adjacent text; reduce its contrast or visual weight when it is not the focal point. Conversely, a slightly stronger weight can make a subtle boundary or label legible without resorting to harsh contrast. Check the combined composition, not each token in isolation.
+
+### Present data with meaningful hierarchy
+
+Do not default to repeating identical label-and-value pairs. Where the value and context are unambiguous, present the value directly or combine the qualifier with it. Keep labels when they disambiguate similar values, support scanning, satisfy accessibility, or match the user's known lookup strategy. In technical and comparison views, labels may be the primary scan target; do not hide them merely to make a screen look minimal.
+
+Use the same judgement for links: links embedded in prose need an unmistakable affordance, while dense application interfaces may use quieter link treatments when context and interaction conventions remain clear. Never make a link indistinguishable from ordinary text.
+
+### Size content for its purpose
+
+Use the width the content needs, not all available space by default. Keep reading columns comfortable, forms focused, tables wide enough for meaningful comparison, and operational workspaces dense when simultaneous visibility is important. A page can combine a constrained reading column with wider media or data regions.
+
+Prefer intrinsic sizing, content-aware fixed or maximum widths, and flexible remaining space over blindly assigning every region a percentage. A sidebar, control or dialog often needs a stable usable width while the main region absorbs available space. Let components shrink only when necessary, and define sensible minimums, maximums and overflow behavior.
+
+Do not scale every dimension proportionally across breakpoints. Re-evaluate type, spacing, control size and component relationships at each meaningful width. Large display elements often need to contract more aggressively than already-small interface text. Preserve readable text, usable targets and complete information rather than forcing a desktop composition onto a phone.
+
+### Make spacing communicate grouping
+
+When spacing alone expresses relationships, keep the gap inside a group visibly smaller than the gap between groups. Apply this to form labels and controls, list items, headings and paragraphs, and horizontally arranged metadata. If users could associate a label with the wrong field or a heading with the wrong section, correct the grouping before adding decorative separators.
+
+## 12B. Build colour and depth as coherent systems
+
+### Design a useful palette
+
+A product palette needs more than a brand colour. Identify the neutral surface and text range, primary/action colours, and semantic or data-category colours the product actually needs. Provide enough tonal variation for foregrounds, backgrounds, borders, focus and states, but do not create shades that have no real use.
+
+Choose and review shades in context. Perceived brightness and saturation vary by hue, so mathematically adjusting lightness or opacity does not guarantee a balanced or accessible result. Coloured surfaces need foreground colours selected and tested for those surfaces; avoid fading text with opacity when it makes content look disabled or washed out.
+
+Centralize recurring values in the existing token system. Prefer explicit, reviewed semantic tokens over generating arbitrary shades at each call site. Keep status, chart and selection meaning available through labels, symbols, patterns or shape as well as colour.
+
+### Use depth only to explain relationships
+
+Treat elevation as a small, consistent hierarchy for elements that genuinely float above other content—such as menus, popovers, dialogs and drag interactions. Use shadows, borders, surface contrast and overlap to communicate that hierarchy; do not add shadows to every container.
+
+If shadows are used, keep their direction and intensity consistent with one implied light source and the product's elevation levels. A tighter shadow can indicate a small lift; a broader, softer shadow can indicate a higher floating layer. Interaction may adjust elevation when it clarifies pressing, dragging or opening, but motion and shadow must not be the only state cue.
+
+Flat interfaces can still communicate depth through tonal surface changes and deliberate layering. Overlap is useful only when the foreground/background relationship remains clear, content is not obscured, and responsive layouts have a safe fallback. Check light and dark themes independently.
+
+## 12C. Treat imagery and finishing details as functional design
+
+### Use images at their intended role and size
+
+Use real, appropriately licensed imagery when photography materially helps the task or product identity. Do not rely on placeholder imagery as proof of a finished visual design. Choose a crop and aspect ratio that fit the content, and provide a useful fallback and alternative text when the image conveys information.
+
+Keep text readable over images at every crop and responsive size. If contrast varies across the image, change the composition, crop, overlay or text placement, or use a stable surface behind the text. Do not assume one text colour will remain legible over arbitrary imagery.
+
+Treat user-provided images as untrusted and unpredictable content: constrain their display area, preserve a sensible aspect ratio or intentional crop, prevent background bleed where needed, and avoid letting one unusual image distort the surrounding layout. Never enlarge a small raster image or icon beyond a quality-appropriate size; do not shrink detailed screenshots until their text becomes unreadable. Create simplified or purpose-sized assets when a small display cannot preserve the original detail.
+
+### Polish existing patterns before adding decoration
+
+Improve native controls and familiar patterns in ways that reinforce the product's existing direction: clear selected states, purposeful icons, concise status treatments, considered focus styles and useful empty-state illustrations can add clarity without adding new interface concepts.
+
+Accent borders, background treatments, patterns, gradients and illustrations are optional expressive tools—not default requirements. Use them sparingly to reinforce grouping, hierarchy or identity. Keep decorative contrast subordinate to content, and remove decoration that does not improve comprehension or recognition.
+
+Do not redesign a familiar component solely to make it unusual. Explore alternatives only when the current pattern fails the task, and preserve expected keyboard, pointer, touch and assistive-technology behavior.
+
+## 13. Use a practical design workflow
 
 For a screen or user journey, follow this sequence:
 
-1. **Understand:** inspect requirements, existing screens, components, tokens and user constraints.
-2. **Describe:** write the user task, primary action, supporting information and key states.
-3. **Structure:** sketch the information order and interaction flow before visual polish.
+1. **Understand:** inspect requirements, existing screens, components, tokens, platform conventions and user constraints.
+2. **Describe:** write the user task, primary action, supporting information and key states; define an experience direction when the scope warrants it.
+3. **Structure:** organize real content and the interaction flow before choosing decorative treatments or polishing components.
 4. **Systematize:** reuse existing tokens and components; define missing roles only when needed.
 5. **Prioritize:** establish hierarchy through grouping, spacing, typography and contrast.
 6. **Complete states:** design empty, loading, error, success, disabled and permission states that apply.
 7. **Adapt:** test narrow and wide content, touch, keyboard, zoom and localization.
-8. **Verify:** inspect the actual implementation with realistic content and run functional and accessibility checks.
-9. **Reconcile:** remove one-off styling, duplicate tokens and unused components introduced during the task.
+8. **Verify:** run the implementation and inspect the actual interface with realistic content; check functional behavior and accessibility separately.
+9. **Critique:** compare the result with the task, direction and acceptance criteria; fix the highest-impact usability or hierarchy issue, then review again.
+10. **Reconcile:** remove one-off styling, duplicate tokens and unused components introduced during the task.
 
-For a small change, this can be a short checklist. Do not create design paperwork that is disproportionate to the risk.
+### Run a useful visual critique
 
-## 13. Visual and interaction quality checklist
+Do not review a screen with the vague question "Does it look good?" Review it against the intended task:
+
+1. Open the actual route or flow with realistic content and the state being changed.
+2. Identify the first thing a user notices. Is it the correct information or action?
+3. Scan the page at normal speed. Can the user understand grouping, sequence, status and next action without reading every detail?
+4. Check whether decoration, repeated containers, competing actions or excessive metadata obscure the task.
+5. Test a narrow content width and a wider layout, plus the relevant empty, loading, error and populated states.
+6. Check keyboard focus and operation, text resizing/zoom, contrast and reduced motion where applicable.
+7. Record each material finding as an observed issue, a source-level concern, an assumption or an unverified area. Fix the highest-impact issue first and repeat the same review.
+
+A screenshot can document a particular route, viewport and state; it cannot prove unshown states or accessibility. A code inspection can identify likely problems; it cannot substitute for observing rendered behavior. If the application cannot be run or a required state cannot be reached, report that coverage as not verified.
+
+For a small change, use this as a short checklist. Do not create design paperwork, mockups or screenshot automation disproportionate to the risk.
+
+### Three compact design examples
+
+These examples show how to reason about common product surfaces. They are decision patterns, not layouts to copy.
+
+| Surface | Weak default | Stronger direction | Why it works |
+|---|---|---|---|
+| **Data-dense operations** | A grid of equal-weight metric cards above a wide table, with status communicated only by colour. | Put the operational question and urgent exceptions first; group records by the user's workflow; keep exact values in a readable table; place actions beside the records they affect; pair status colour with text or an icon. | Users can scan what needs attention, inspect the underlying facts and act without navigating between unrelated panels. |
+| **Form or workflow** | One long form with generic labels, unexplained required fields and a single error banner at the top. | Order fields by the decisions users must make; group related inputs; explain prerequisites before they block progress; show specific validation beside the affected field; preserve valid input after recoverable errors; make progress and the next action clear. | The interface reduces uncertainty and makes correction and recovery part of the normal path. |
+| **Reading or reference** | Repeated cards around every paragraph, narrow content, oversized sticky controls and unrelated calls to action. | Give the document a clear heading structure and readable line length; provide a table of contents for long material; keep copyable commands close to their explanation; preserve source/context; make reading preferences optional. | The content remains the main experience while navigation and tools support rather than interrupt comprehension. |
+
+For each example, adapt information density, language, controls and visual treatment to the actual users, content, device and existing design system. A stronger direction is not automatically a requirement to add a table, workflow stepper or reading control; use the simplest pattern that solves the real problem.
+
+## 14. Visual and interaction quality checklist
 
 Use the applicable items during review. Mark items not applicable with a reason rather than silently skipping them.
 
@@ -291,7 +428,7 @@ Use the applicable items during review. Mark items not applicable with a reason 
 - [ ] Screenshots or other evidence are captured for material UI changes when the project supports it.
 - [ ] The final diff contains no accidental one-off styles, duplicate tokens or unrelated redesign.
 
-## 14. Agent handoff checklist
+## 15. Agent handoff checklist
 
 When an AI agent completes interface work, its report should state:
 
@@ -304,7 +441,7 @@ When an AI agent completes interface work, its report should state:
 
 Never claim a visual or accessibility audit was completed when only source code was inspected. Distinguish code-level checks from browser-based and assistive-technology verification.
 
-## 15. Relationship to other ForgeKit guidance
+## 16. Relationship to other ForgeKit guidance
 
 - [Interface Design and Data Visualization](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) — information architecture, component selection, motion, charts and interaction accessibility.
 - [AI Agent Guide](AI-AGENT-GUIDE.md) — how agents inspect, plan, implement and report work.
@@ -314,7 +451,7 @@ Never claim a visual or accessibility audit was completed when only source code 
 This guide is original ForgeKit guidance informed by general interface-design principles. It does not reproduce a third-party book or require any specific design product, framework or library.
 
 
-## 16. Diagram visual language
+## 17. Diagram visual language
 
 Treat diagrams as designed communication, not as an exception to the interface system. Reuse the product's typography, spacing rhythm, semantic colours and contrast rules, while allowing the diagram's structure to be determined by its subject.
 
@@ -332,5 +469,5 @@ For diagrams and technical illustrations:
 
 Review the rendered artifact at its actual display size. A diagram that looks polished when zoomed in may be unusable in an article, on a phone or when exported.
 
-See [the diagram selection and accessibility guidance](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md#8-design-diagrams-as-explanations) for diagram forms, editorial rules and a review checklist.
+See [the diagram selection and accessibility guidance](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md#9-design-diagrams-as-explanations) for diagram forms, editorial rules and a review checklist.
 
