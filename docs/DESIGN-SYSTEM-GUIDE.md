@@ -60,7 +60,8 @@ Create hierarchy with a small number of coordinated differences: position, spaci
 Practical rules:
 - Give each screen one clear primary action unless the task genuinely has multiple equal outcomes.
 - Use headings that describe the content or action that follows.
-- Keep labels close to the controls or values they explain.
+- Keep labels close to the controls or values they explain. Omit a repeated visible label only when context makes the meaning unmistakable; preserve an accessible name for every control.
+- Keep semantic heading order correct independently of visual size. A heading's HTML level describes document structure, not the font size it must use.
 - Group related content and separate unrelated content.
 - Use muted styling for secondary information only when contrast remains sufficient.
 - Do not use colour, size or position as the only way to communicate status or meaning.
@@ -87,6 +88,8 @@ Rules:
 - Do not compress touch controls below the platform's usable target guidance.
 - Test the scale with real content, narrow screens and dense data before standardizing it.
 - Avoid using one spacing token for every relationship; hierarchy requires meaningful differences.
+- Do not rely on a rigid grid when content has a clearer natural structure. Use columns where they improve comparison or alignment, and let content determine when regions stack, wrap or scroll.
+- Avoid ambiguous spacing: keep related elements consistently closer to one another than to unrelated groups.
 
 ## 4. Define typography by role
 
@@ -109,6 +112,9 @@ Rules:
 - Use line height that supports the font size and language.
 - Avoid relying on very light weights or tiny text for hierarchy.
 - Use tabular numerals when columns of numbers need to align.
+- Align mixed-size text and inline controls by their visual baseline when that makes a row easier to scan; do not center-align everything by habit.
+- Set line height in proportion to the type role and font metrics. Larger display text often needs tighter leading than body copy; dense labels and long-form text need different treatment.
+- Style links according to context. Use a clear affordance, but do not make every link compete with primary actions through the same bright accent treatment.
 - Preserve text resizing and browser zoom; do not lock users into fixed text dimensions.
 - Test translated strings, long headings and user-generated content for wrapping and overflow.
 
@@ -130,6 +136,7 @@ Rules:
 - Check text and non-text contrast against the actual background in every supported theme.
 - Never communicate success, danger, selection or chart series by colour alone.
 - Pair status colours with text, icons or patterns where useful.
+- On coloured surfaces, choose text colours from that surface's tested palette. Do not assume neutral grey or reduced opacity will remain legible or look intentionally secondary.
 - Ensure focus indicators remain visible and distinct from hover styling.
 - Check disabled controls carefully; disabled styling must not make important explanatory text unreadable.
 - Test light, dark and high-contrast contexts when supported.
@@ -154,6 +161,7 @@ Avoid:
 - Using shadows as a substitute for clear layout.
 - Applying elevation to elements that do not float or overlap.
 - Removing every border when boundaries are needed for usability.
+- Before adding a border, check whether spacing, alignment, a surface change or a subtle shadow communicates the relationship more clearly.
 
 Check surfaces in both light and dark themes. A shadow that works on a light page may disappear or become muddy on a dark one.
 
