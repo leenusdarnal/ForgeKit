@@ -448,6 +448,9 @@ Never claim a visual or accessibility audit was completed when only source code 
 
 - [Interface Design and Data Visualization](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) — information architecture, component selection, motion, charts and interaction accessibility.
 - [AI Agent Guide](AI-AGENT-GUIDE.md) — how agents inspect, plan, implement and report work.
+- [Agent Design Guide](AGENT-DESIGN-GUIDE.md) — concise operational steps for interface tasks.
+- [Project Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md) — how people create, review and maintain a project design specification.
+- [Project Design Specification Standard](DESIGN-SPECIFICATION-STANDARD.md) — the single normative contract shared by both audiences.
 - [Quality Gates](QUALITY-GATES.md) — project-wide verification and release criteria.
 - [Make No Mistakes Standard](MAKE-NO-MISTAKES.md) — evidence, safe changes and honest completion reporting.
 
