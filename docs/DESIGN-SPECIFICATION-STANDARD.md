@@ -1,6 +1,6 @@
 # Project design specification standard
 
-This standard defines how a project-owned `DESIGN.md` records the visual and interaction decisions an implementation agent must preserve. It complements, and does not replace, the [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) and [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md).
+This standard defines how a project-owned `DESIGN.md` records the visual and interaction decisions a team must preserve. It is the single normative contract. The [Project Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md) explains how people create, review and maintain one; the [Agent Design Guide](AGENT-DESIGN-GUIDE.md) gives agents the concise operational workflow. Both defer to this standard. The [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) and [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) provide the broader design method.
 
 A project may use `DESIGN.md`, another filename, or an existing design-system source. The filename is a convention, not a requirement. Do not create a second source of truth.
 
