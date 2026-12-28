@@ -380,7 +380,7 @@
   <link rel="canonical" href="https://leenusdarnal.github.io/ForgeKit/workbench/" />
 </svelte:head>
 
-<main id="main-content" class="mx-auto w-full max-w-6xl px-6 pb-24 pt-10 sm:px-10 sm:pt-14">
+<main class="mx-auto w-full max-w-6xl px-6 pb-24 pt-10 sm:px-10 sm:pt-14">
   <header class="max-w-3xl">
     <a href={resolve('/')} class="text-sm font-semibold text-brand transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">← ForgeKit home</a>
     <p class="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-brand">ForgeKit tools</p>
@@ -435,7 +435,8 @@
       </div>
       <div class="workbench-output">
         <div class="workbench-output-head"><h3>Generated project brief</h3><span>Markdown draft</span></div>
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->\n        <pre tabindex="0" role="region" aria-label="Generated project brief; scroll to inspect the full draft">{briefOutput}</pre>
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" role="region" aria-label="Generated project brief; scroll to inspect the full draft">{briefOutput}</pre>
         <div class="workbench-actions">
           <button type="button" onclick={() => copyOutput(briefOutput, 'Project brief')}>Copy brief</button>
           <button type="button" class="secondary" onclick={() => downloadOutput(briefOutput, 'project-brief.md')}>Download .md</button>
