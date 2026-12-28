@@ -163,7 +163,7 @@ describe('project starter paths', () => {
   });
 });
 
-describe('repository design-guide discovery', () => {
+describe('agent skill discovery guidance', () => {\n  it('keeps skill selection canonical and distinguishes host discovery from application', async () => {\n    const [agentGuide, contract, compatibility] = await Promise.all([\n      readFile(join(repositoryRoot, 'docs/AI-AGENT-GUIDE.md'), 'utf8'),\n      readFile(join(repositoryRoot, 'docs/SKILL-USAGE-AND-QUALITY.md'), 'utf8'),\n      readFile(join(repositoryRoot, 'docs/AI-AGENT-COMPATIBILITY.md'), 'utf8')\n    ]);\n\n    expect(agentGuide).toContain('[Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md) as the single source');\n    expect(agentGuide).toContain('[AI Agent Compatibility guide](AI-AGENT-COMPATIBILITY.md)');\n    expect(agentGuide).not.toContain('| Verify unfamiliar facts, versions or constraints |');\n    expect(contract).toContain('Discovered');\n    expect(contract).toContain('Loaded');\n    expect(contract).toContain('Invoked');\n    expect(contract).toContain('Applied');\n    expect(compatibility).toContain('Do not assume that one filename or skill directory is automatically recognized by every agent.');\n  });\n});\n\ndescribe('repository design-guide discovery', () => {
   it('links the agent and human guides from their intended first-use paths', async () => {
     const [instructions, agentGuide, firstWorkflow, kickoffPrompt] = await Promise.all([
       readFile(join(repositoryRoot, 'AGENTS.md'), 'utf8'),
