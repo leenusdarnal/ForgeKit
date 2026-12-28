@@ -5,10 +5,46 @@ test('home page explains the starting tasks and project journey', async ({ page 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'What are you trying to do?' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'From first question to long-term quality.' })).toBeVisible();
+
+  const taskPaths = page.getByRole('list', { name: 'What are you trying to do?' });
+  await expect(taskPaths.getByRole('listitem')).toHaveCount(3);
+  await expect(taskPaths.getByRole('heading', { level: 3 })).toHaveCount(3);
+  const journey = page.locator('main ol');
+  await expect(journey.getByRole('heading', { level: 3 })).toHaveCount(5);
+  const collections = page.getByRole('list', { name: 'Documentation collections' });
+  await expect(collections.getByRole('listitem')).toHaveCount(4);
+  await expect(collections.getByRole('heading', { level: 3 })).toHaveCount(4);
   await expect(page.getByRole('link', { name: /Start a project/ }).first()).toHaveAttribute(
     'href',
     '/ForgeKit/get-started/'
   );
+});
+
+test('getting-started choices are semantic, base-path-aware links and workflow steps remain ordered', async ({ page }) => {
+  await page.goto('get-started/');
+
+  const choices = page.getByRole('list', { name: 'Pick the path that fits.' });
+  await expect(choices.getByRole('listitem')).toHaveCount(4);
+  await expect(choices.getByRole('heading', { level: 3 })).toHaveCount(4);
+  await expect(choices.getByRole('link', { name: /Start a new project/ })).toHaveAttribute(
+    'href',
+    '/ForgeKit/guides/first-project-workflow/'
+  );
+  await expect(choices.getByRole('link', { name: /Change a user interface/ })).toHaveAttribute(
+    'href',
+    '/ForgeKit/guides/agent-design-guide/'
+  );
+
+  const workflow = page.locator('main > ol');
+  await expect(workflow.getByRole('listitem')).toHaveCount(5);
+
+  const localPaths = await page.locator('main a[href]').evaluateAll((links) =>
+    links.map((link) => new URL((link as HTMLAnchorElement).href).pathname)
+  );
+  expect(localPaths.length).toBeGreaterThan(10);
+  for (const path of localPaths) {
+    expect(path, 'local navigation must retain the GitHub Pages base path').toMatch(/^\/ForgeKit(?:\/|$)/);
+  }
 });
 
 test('mobile navigation opens, navigates and closes', async ({ page }) => {
@@ -52,7 +88,7 @@ test('mobile navigation isolates the background and identifies the current secti
   await expect(page.locator('#main-content')).not.toHaveAttribute('inert', '');
 });
 
-test('collection search and project-stage filters refine the resource cards', async ({ page }) => {
+test('collection search and project-stage filters refine the resource list', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('guides/');
   await expect(page.getByRole('heading', { name: 'Guides' })).toBeVisible();
@@ -95,13 +131,13 @@ test('collection resources can be sorted without losing the active project-stage
   await page.goto('guides/');
 
   const sort = page.getByRole('combobox', { name: 'Sort resources' });
-  const cards = page.locator('main .grid > a');
+  const resources = page.locator('main [data-resource-list] > li > a');
   await expect(sort).toHaveValue('recommended');
-  const recommendedTitles = await cards.locator('h2').allTextContents();
+  const recommendedTitles = await resources.locator('div.min-w-0 > div > h2').allTextContents();
   expect(recommendedTitles.length).toBeGreaterThan(1);
 
   await sort.selectOption('title');
-  const titleSorted = await cards.locator('h2').allTextContents();
+  const titleSorted = await resources.locator('div.min-w-0 > div > h2').allTextContents();
   expect(titleSorted).toEqual(
     [...titleSorted].sort((left, right) =>
       left.localeCompare(right, 'en', { sensitivity: 'base', numeric: true })
@@ -109,7 +145,7 @@ test('collection resources can be sorted without losing the active project-stage
   );
 
   await sort.selectOption('shortest');
-  const shortestDurations = await cards.evaluateAll((items) =>
+  const shortestDurations = await resources.evaluateAll((items) =>
     items.map((item) => {
       const label = Array.from(item.querySelectorAll('span'))
         .map((span) => span.textContent?.trim() ?? '')
@@ -121,7 +157,7 @@ test('collection resources can be sorted without losing the active project-stage
   expect(shortestDurations).toEqual([...shortestDurations].sort((left, right) => left - right));
 
   await sort.selectOption('longest');
-  const longestDurations = await cards.evaluateAll((items) =>
+  const longestDurations = await resources.evaluateAll((items) =>
     items.map((item) => {
       const label = Array.from(item.querySelectorAll('span'))
         .map((span) => span.textContent?.trim() ?? '')
@@ -134,13 +170,26 @@ test('collection resources can be sorted without losing the active project-stage
   );
 
   await sort.selectOption('recommended');
-  await expect(cards.locator('h2')).toHaveText(recommendedTitles);
+  await expect(resources.locator('div.min-w-0 > div > h2')).toHaveText(recommendedTitles);
 
   await page.getByRole('button', { name: 'Understand', exact: true }).click();
-  const filteredCount = await cards.count();
+  const filteredCount = await resources.count();
   await sort.selectOption('longest');
   await expect(page.getByRole('button', { name: 'Understand', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards).toHaveCount(filteredCount);
+  await expect(resources).toHaveCount(filteredCount);
+});
+
+test('collection resources are semantic, scannable rows with touch-sized links', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('guides/');
+
+  const list = page.locator('[data-resource-list]');
+  await expect(list).toBeVisible();
+  const rows = list.locator(':scope > li > a');
+  expect(await rows.count()).toBeGreaterThan(1);
+  const firstRow = await rows.first().boundingBox();
+  expect(firstRow?.height).toBeGreaterThanOrEqual(44);
+  await expect(rows.first().locator('div.min-w-0 > div > h2')).toBeVisible();
 });
 
 test('skill pages omit YAML metadata and duplicate source titles', async ({ page }) => {
@@ -223,7 +272,7 @@ test('each route exposes exactly one main landmark and the skip link focuses its
 
 
 test('home, collection and article layouts stay within common viewport widths', async ({ page }) => {
-  const routes = ['/', 'guides/', 'guides/interface-design-and-data-visualization/'];
+  const routes = ['/', 'get-started/', 'guides/', 'guides/interface-design-and-data-visualization/'];
   const widths = [320, 360, 390, 768, 1024, 1440];
 
   for (const route of routes) {

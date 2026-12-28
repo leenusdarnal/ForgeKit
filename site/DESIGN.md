@@ -19,7 +19,9 @@ The site is a focused technical reading and discovery interface. It should make 
 - Use restrained brand colour for links, focus, current location and meaningful emphasis.
 - Keep article content primary; keep navigation, metadata and related links secondary.
 - Preserve task-first entry points and the Understand → Plan → Build → Verify → Maintain journey.
-- Avoid turning the library into a promotional dashboard or adding decorative metrics and unnecessary card surfaces.
+- Use distinct surfaces only for the primary task choices and controls that need a clear boundary; present the lifecycle, resource directory and supporting navigation as compact lists.
+- Keep collection filters in a compact toolbar and resource results in a scan-friendly list rather than a grid of equal-weight promotional cards.
+- Avoid decorative metrics, repeated shadows and unnecessary card surfaces.
 
 **Evidence:** The home page presents task-first pathways and a project journey; article pages use a reading column, table of contents, related reading and previous/next navigation. These are observed in the current route components.
 
@@ -49,7 +51,7 @@ The following values are observed in `site/src/app.css`. Change the source token
 | Page surface | `oklch(98.4% 0.004 255)` | `oklch(18% 0.018 257)` | Site canvas |
 | Raised surface | `#fff` | `oklch(22% 0.02 257)` | Cards, dialogs, elevated content |
 | Primary text | `oklch(22% 0.025 257)` | `oklch(94% 0.008 257)` | Main content |
-| Muted text | `#596473` | `oklch(71% 0.02 257)` | Supporting content |
+| Muted text | `#475569` | `#cbd5e1` | Supporting content |
 | Border | `oklch(90% 0.012 257)` | `oklch(34% 0.018 257)` | Dividers and component boundaries |
 | Brand/action | `#174f9f` | `oklch(75% 0.14 260)` | Links, selected and primary actions |
 | Soft brand surface | `#dcecff` | `oklch(31% 0.055 260)` | Selected and supporting emphasis |
@@ -70,6 +72,16 @@ The user can adjust reading width, type size and line spacing through the readin
 - Keep the skip-to-content link available.
 - The mobile drawer is modal, identifies itself as “Explore ForgeKit”, isolates the background while open and closes on Escape or navigation.
 - Preserve visible keyboard focus and a minimum 44px control target.
+
+### Home, onboarding and collections
+
+- Keep the three task-first home pathways prominent; these are the primary entry points and may use restrained, consistent surfaces.
+- Represent repeated navigation choices and resource directories as semantic lists; retain heading levels for link titles and use ordered lists only for genuinely ordered sequences.
+- Present the project lifecycle as a linked sequence with clear numbering, not five competing cards.
+- Present the Guides, Agent skills, Templates and Examples directory as a compact set of links with concise descriptions.
+- On the getting-started page, show task choices and workflow steps as grouped lists with separators; reserve a filled brand action for the single primary next step.
+- On collection pages, keep search, stage filters, result count and sort controls together in a compact toolbar. Display resources as semantic list items with title, summary and secondary stage/read-time metadata.
+- Preserve 44px touch targets for filter and clear controls; resource rows must remain fully keyboard-focusable and free of page-level horizontal overflow.
 
 ### Search and reading preferences
 

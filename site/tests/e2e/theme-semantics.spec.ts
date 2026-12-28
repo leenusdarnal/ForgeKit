@@ -48,3 +48,32 @@ test('theme refinements preserve visible keyboard focus and forced-colors afford
   await page.keyboard.press('Tab');
   await expect(page.locator(':focus-visible').first()).toBeVisible();
 });
+
+
+test('muted and brand utility text follow the active theme tokens', async ({ page }) => {
+  await page.goto('/');
+  const readColors = () => page.evaluate(() => {
+    const muted = document.createElement('span');
+    muted.className = 'text-muted';
+    const brand = document.createElement('span');
+    brand.className = 'text-brand';
+    document.body.append(muted, brand);
+    const result = {
+      muted: getComputedStyle(muted).color,
+      brand: getComputedStyle(brand).color
+    };
+    muted.remove();
+    brand.remove();
+    return result;
+  });
+
+  const light = await readColors();
+  expect(light.muted).not.toBe('');
+  expect(light.brand).not.toBe('');
+
+  await page.getByRole('button', { name: 'Reading and appearance settings' }).click();
+  await page.getByRole('dialog', { name: 'Reading preferences' }).getByRole('combobox').nth(0).selectOption('dark');
+  await expect.poll(async () => (await readColors()).muted).not.toBe(light.muted);
+  const dark = await readColors();
+  expect(dark.brand).not.toBe(light.brand);
+});

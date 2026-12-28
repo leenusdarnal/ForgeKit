@@ -71,7 +71,7 @@
   <meta name="twitter:description" content="Browse the ForgeKit {sectionNames[data.section] ?? data.section} collection." />
 </svelte:head>
 
-<main class="mx-auto w-full max-w-6xl px-6 py-14 sm:px-10">
+<main class="mx-auto w-full max-w-6xl px-6 py-12 sm:px-10 sm:py-14">
   <div class="mb-10 max-w-2xl motion-enter">
     <a href={resolve('')} class="text-sm font-medium text-muted transition hover:text-brand">ForgeKit / Home</a>
     <p class="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-brand">Explore the library</p>
@@ -83,9 +83,9 @@
     </p>
   </div>
 
-  <section aria-label="Filter the collection" class="mb-7 rounded-2xl border border-line bg-paper-raised p-4 sm:p-5">
+  <section aria-label="Filter the collection" class="mb-8 border-y border-line py-5">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <label class="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-line bg-paper px-3.5 py-3">
+      <label class="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg border border-line bg-paper px-3.5 py-2.5">
         <span aria-hidden="true" class="text-lg text-brand">⌕</span>
         <span class="sr-only">Search this collection</span>
         <input
@@ -144,7 +144,7 @@
       </fieldset>
     {/if}
 
-    <div class="mt-4 flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
       <label class="flex min-h-11 items-center gap-2 text-xs font-medium text-muted">
         <span>Sort by</span>
         <select
@@ -162,31 +162,35 @@
   </section>
 
   {#if sortedArticles.length > 0}
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul data-resource-list class="divide-y divide-line border-y border-line">
       {#each sortedArticles as article}
-        <a
-          href={resolve(article.section + '/' + article.slug + '/')}
-          class="group rounded-2xl border border-line bg-paper-raised p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/5"
-        >
-          <div class="mb-5 flex items-center justify-between">
-            <span class="rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-brand">{article.section}</span>
-            <span aria-hidden="true" class="text-lg text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-brand">↗</span>
-          </div>
-          <h2 class="text-lg font-semibold tracking-tight text-ink transition group-hover:text-brand">{article.title}</h2>
-          <p class="mt-3 text-sm leading-6 text-muted">{article.summary}</p>
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-2">
-            {#if article.journeyStage}
-              <span class="rounded-full border border-line px-2.5 py-1 text-[10px] font-semibold text-muted">{article.journeyStage}</span>
-            {:else}
-              <span></span>
-            {/if}
-            <span class="text-xs font-medium text-muted">{article.readingMinutes} min read</span>
-          </div>
-        </a>
+        <li>
+          <a
+            href={resolve(article.section + '/' + article.slug + '/')}
+            class="group grid gap-2 py-5 transition-colors hover:bg-paper-raised sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6"
+          >
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h2 class="text-base font-semibold tracking-tight text-ink transition group-hover:text-brand">{article.title}</h2>
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-muted">{article.section}</span>
+              </div>
+              <p class="mt-1 text-sm leading-6 text-muted">{article.summary}</p>
+            </div>
+            <span class="flex items-center justify-between gap-4 text-xs font-medium text-muted sm:justify-end">
+              <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {#if article.journeyStage}
+                  <span>{article.journeyStage}</span>
+                {/if}
+                <span class="tabular-nums">{article.readingMinutes} min read</span>
+              </span>
+              <span aria-hidden="true" class="text-base transition-transform group-hover:translate-x-1 group-hover:text-brand">→</span>
+            </span>
+          </a>
+        </li>
       {/each}
-    </div>
+    </ul>
   {:else}
-    <div class="rounded-2xl border border-dashed border-line bg-paper-raised px-6 py-14 text-center">
+    <div class="border-y border-dashed border-line px-6 py-14 text-center">
       <p class="text-base font-semibold text-ink">
         {#if query.trim()}
           No resources match “{query.trim()}”.
