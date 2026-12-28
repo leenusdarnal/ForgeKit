@@ -75,36 +75,36 @@
         </div>
         <div class="mt-6" aria-live="polite">
           {#if selectedView === 'bar'}
-            <svg viewBox="0 0 520 250" role="img" aria-labelledby="bar-chart-title bar-chart-description" class="h-auto w-full">
+            <svg viewBox="0 0 390 250" role="img" aria-labelledby="bar-chart-title" aria-describedby="bar-chart-description" class="h-auto w-full">
               <title id="bar-chart-title">Horizontal bar chart of the five engineering stages</title>
               <desc id="bar-chart-description">Illustrative values: Understand 32, Plan 24, Build 18, Verify 16 and Maintain 10. The values are sample units, not measured project data.</desc>
               {#each stages as stage, index}
                 <text x="0" y={30 + index * 44} fill="currentColor" class="chart-label">{stage.label}</text>
-                <rect x="112" y={14 + index * 44} width="350" height="18" rx="4" fill="var(--color-line)" />
-                <rect x="112" y={14 + index * 44} width={stage.value * 3.5} height="18" rx="4" fill="var(--color-brand)" opacity={1 - index * 0.12} />
-                <text x={Math.min(478, 120 + stage.value * 3.5)} y={29 + index * 44} fill="currentColor" class="chart-value">{stage.value}</text>
+                <rect x="96" y={14 + index * 44} width="240" height="18" rx="4" fill="var(--color-line)" />
+                <rect x="96" y={14 + index * 44} width={stage.value * 7.5} height="18" rx="4" fill="var(--color-brand)" opacity={1 - index * 0.12} />
+                <text x={Math.min(350, 104 + stage.value * 7.5)} y={29 + index * 44} fill="currentColor" class="chart-value">{stage.value}</text>
               {/each}
             </svg>
           {:else if selectedView === 'dot'}
-            <svg viewBox="0 0 520 270" role="img" aria-labelledby="dot-chart-title dot-chart-description" class="h-auto w-full">
+            <svg viewBox="0 0 390 270" role="img" aria-labelledby="dot-chart-title" aria-describedby="dot-chart-description" class="h-auto w-full">
               <title id="dot-chart-title">Dot plot comparing the five engineering stages</title>
               <desc id="dot-chart-description">Each independent category is shown on its own row, without implying a continuous trend. Understand 32, Plan 24, Build 18, Verify 16 and Maintain 10, in illustrative sample units.</desc>
-              <line x1="112" y1="12" x2="112" y2="226" stroke="var(--color-line)" />
+              <line x1="96" y1="12" x2="96" y2="226" stroke="var(--color-line)" />
               {#each stages as stage, index}
                 <text x="0" y={30 + index * 42} fill="currentColor" class="chart-label">{stage.label}</text>
-                <line x1="112" y1={26 + index * 42} x2={112 + stage.value * 8.5} y2={26 + index * 42} stroke="var(--color-brand)" stroke-width="2" opacity="0.45" />
-                <circle cx={112 + stage.value * 8.5} cy={26 + index * 42} r="5.5" fill="var(--color-brand)" />
-                <text x={124 + stage.value * 8.5} y={30 + index * 42} fill="currentColor" class="chart-value">{stage.value}</text>
+                <line x1="96" y1={26 + index * 42} x2={96 + stage.value * 6} y2={26 + index * 42} stroke="var(--color-brand)" stroke-width="2" opacity="0.45" />
+                <circle cx={96 + stage.value * 6} cy={26 + index * 42} r="5.5" fill="var(--color-brand)" />
+                <text x={108 + stage.value * 6} y={30 + index * 42} fill="currentColor" class="chart-value">{stage.value}</text>
               {/each}
-              <line x1="112" y1="226" x2="390" y2="226" stroke="var(--color-line)" />
+              <line x1="96" y1="226" x2="300" y2="226" stroke="var(--color-line)" />
               {#each [0, 10, 20, 30] as tick}
-                <line x1={112 + tick * 8.5} y1="226" x2={112 + tick * 8.5} y2="231" stroke="var(--color-line)" />
-                <text x={112 + tick * 8.5} y="248" text-anchor="middle" fill="currentColor" class="chart-label">{tick}</text>
+                <line x1={96 + tick * 6} y1="226" x2={96 + tick * 6} y2="231" stroke="var(--color-line)" />
+                <text x={96 + tick * 6} y="248" text-anchor="middle" fill="currentColor" class="chart-label">{tick}</text>
               {/each}
             </svg>
           {:else}
             <div class="flex min-h-56 flex-wrap items-center justify-center gap-8 py-4">
-              <svg viewBox="0 0 180 180" role="img" aria-labelledby="donut-chart-title donut-chart-description" class="w-48 max-w-full">
+              <svg viewBox="0 0 180 180" role="img" aria-labelledby="donut-chart-title" aria-describedby="donut-chart-description" class="w-48 max-w-full">
                 <title id="donut-chart-title">Donut chart showing the illustrative share of each stage</title>
                 <desc id="donut-chart-description">Understand 32 percent, Plan 24 percent, Build 18 percent, Verify 16 percent and Maintain 10 percent.</desc>
                 <circle cx="90" cy="90" r="68" fill="none" stroke="var(--color-line)" stroke-width="24" />
