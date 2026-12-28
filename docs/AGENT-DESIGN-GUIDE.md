@@ -21,5 +21,6 @@ This is the short operational entrypoint for agents. The [Project Design Specifi
 - [Optional DESIGN.md template](../templates/DESIGN.md) — use only when a project-owned specification is justified.
 - [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) — visual hierarchy, composition and critique.
 - [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) — interaction, accessibility, charts and information design.
+- [Worked design specification exercises](../examples/design-specification-workflow-exercises.md) — illustrative outputs for three product contexts, not independent agent validation.
 
 Do not copy ForgeKit's site-specific styles into another project. The goal is a coherent interface that fits the actual product, not a prescribed ForgeKit aesthetic.
