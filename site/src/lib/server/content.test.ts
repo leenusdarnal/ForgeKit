@@ -139,7 +139,15 @@ describe('loadArticles', () => {
   });
 });
 
-describe('repository agent entrypoints', () => {\n  it('links the operational design guide from root contributor instructions', async () => {\n    const instructions = await readFile(join(repositoryRoot, 'AGENTS.md'), 'utf8');\n\n    expect(instructions).toContain('[Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md)');\n  });\n});\n\ndescribe('canonical repository catalogue', () => {
+describe('repository agent entrypoints', () => {
+  it('links the operational design guide from root contributor instructions', async () => {
+    const instructions = await readFile(join(repositoryRoot, 'AGENTS.md'), 'utf8');
+
+    expect(instructions).toContain('[Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md)');
+  });
+});
+
+describe('canonical repository catalogue', () => {
   it('loads the expected published Markdown from the repository root', async () => {
     const articles = await loadArticles();
 
