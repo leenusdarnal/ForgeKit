@@ -4,6 +4,10 @@ The SvelteKit site is a presentation and discovery layer over ForgeKit's canonic
 
 The site's project-specific visual and interaction contract is [`DESIGN.md`](DESIGN.md). It records the current implementation's observed decisions; the repository-wide [design specification standard](../docs/DESIGN-SPECIFICATION-STANDARD.md) remains the normative method.
 
+## Engineering Workbench
+
+The [Engineering Workbench](/ForgeKit/workbench/) is an optional interactive workspace for shaping a project brief, structuring requirements, outlining architecture, planning implementation, preparing agent tasks, assessing ForgeKit adoption and assembling a release checklist. Drafts are saved locally in the current browser; the Workbench does not replace repository Markdown as the source of truth.
+
 ## Experience
 
 - Task-first entry points for starting a project, improving an existing project or working with an AI agent.
