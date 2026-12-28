@@ -59,3 +59,23 @@ test('search offers a retry after a failed index request', async ({ page }) => {
   await dialog.getByRole('combobox').fill('quality gates');
   await expect(dialog.getByRole('option').first()).toContainText('Quality gates');
 });
+
+test('global search discovers the Engineering Workbench and its core tools', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => document.documentElement.dataset.forgekitReady === 'true');
+  await page.getByRole('button', { name: /Search ForgeKit/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Search the ForgeKit library' });
+  const search = dialog.getByRole('combobox');
+  await expect(search).toBeFocused();
+  await search.fill('Workbench');
+  const option = dialog.getByRole('option').filter({ hasText: 'Engineering Workbench' }).first();
+  await expect(option).toBeVisible();
+  await search.press('Enter');
+  await expect(page).toHaveURL(/\\/workbench\\/$/);
+  await expect(page.getByRole('heading', { name: 'Engineering Workbench' })).toBeVisible();
+
+  await page.goto('/');
+  await page.getByRole('button', { name: /Search ForgeKit/ }).click();
+  await page.getByRole('combobox').fill('architecture diagrams');
+  await expect(page.getByRole('option').filter({ hasText: 'Engineering Workbench' }).first()).toBeVisible();
+});
