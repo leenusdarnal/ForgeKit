@@ -346,6 +346,42 @@ Accent borders, background treatments, patterns, gradients and illustrations are
 
 Do not redesign a familiar component solely to make it unusual. Explore alternatives only when the current pattern fails the task, and preserve expected keyboard, pointer, touch and assistive-technology behavior.
 
+## 12D. Refine typography, colour and familiar patterns
+
+### Tune typography for the actual reading task
+
+Use a small, intentional type scale, but choose the steps for the product rather than applying a mathematical ratio automatically. Interface text often needs useful intermediate sizes; long-form editorial content may benefit from a different scale. Avoid letting nested relative sizing create accidental sizes outside the intended roles.
+
+Choose typefaces for legibility at their actual display sizes, language coverage, available weights, rendering, performance and licensing. A system font is often the most robust choice. Do not choose a display face for dense small text merely because it looks distinctive.
+
+Set line length and line height together. Long lines generally need more leading to help readers find the next line; short lines can tolerate less. Small text often needs more generous leading than large display text. Check the actual font metrics and translated content rather than applying one ratio to every role.
+
+Align text for reading, not decoration. Follow the language's writing direction. Long-form copy is normally easier to read when aligned to the start edge; centered text is best reserved for short headings or compact independent messages. Align numeric columns consistently—often to the end edge or decimal position—so values can be compared. When mixed type sizes share a row, use baseline alignment when it improves scanning.
+
+Trust the typeface's built-in letter spacing by default. Adjust it only with a visible reason: a modest tightening may suit a large headline in a face designed for body text, while uppercase labels may need more spacing to remain distinguishable. Do not apply tracking changes indiscriminately, especially to small body text or scripts whose shaping and spacing behavior differs.
+
+### Tune colour by perception, not formulas alone
+
+A useful palette usually needs coordinated neutral, primary and semantic/accent roles—not merely a single brand colour or a handful of unrelated swatches. Add only the shades required for actual text, surfaces, borders, actions, focus and states. Choose the lightest and darkest endpoints for their real use cases, then fill intermediate steps by comparing them in context.
+
+Colour spaces such as HSL can help describe and adjust hue, saturation and lightness, but equal numeric changes do not look equally bright across hues. A lightness adjustment can wash out a colour; perceived brightness varies by hue, and neutrals can carry a subtle warm or cool bias. Inspect the resulting palette visually in the interface, including adjacent shades and both supported themes. Do not turn any particular hue rotation, saturation curve or shade count into a universal formula.
+
+When a coloured background makes text difficult to distinguish, consider changing the foreground/background relationship rather than making every element more saturated or more prominent. A light tinted surface with a darker foreground can preserve the colour cue without making the whole panel visually dominant. Validate the actual contrast and hierarchy for each pair.
+
+### Reduce borders and improve familiar controls
+
+Before drawing a border around every region, test whether spacing, alignment or adjacent surface tones already make the grouping clear. Keep borders where they define an input, table boundary, focus target or other necessary edge. Remove redundant borders when a second surface or shadow already provides the same separation. Do not remove boundaries that users need to distinguish controls or interpret dense data.
+
+Improve familiar defaults where the task benefits: give selected controls a clear product-consistent state, make links recognizable in their context, and use icons only when they clarify the content or action. A specific, meaningful icon can improve scanning; arbitrary icons added to every list item create noise. Keep visible labels and accessible names even when a custom checkbox, radio group or selectable card changes the visual treatment.
+
+Treat accent borders, tinted sections, subtle patterns, gradients and small illustrations as optional ways to reinforce a real hierarchy or product identity. Keep their contrast subordinate to content and check readability over the finished background. An empty state may use an illustration when it helps explain the feature or encourage the first useful action, but useful copy and a clear next step matter more than decoration.
+
+Do not assume a familiar component must have only one visual arrangement. A menu can group related choices, a table can combine related content, and a choice group can use selectable cards when that makes the options easier to compare. Change the pattern only when it improves comprehension or task completion; retain expected keyboard, focus, touch and assistive-technology behavior.
+
+### Learn from strong interfaces without copying them
+
+When a design feels unusually clear or polished, identify the specific decision that produced the effect—such as a surprising alignment, a compact action placement, a distinctive hierarchy or a restrained state treatment. Record the principle and test whether it fits the current product. Reconstructing a small reference pattern can be a useful learning exercise, but do not copy a complete interface, brand identity or proprietary assets. Respect licensing and the product's established direction.
+
 ## 13. Use a practical design workflow
 
 For a screen or user journey, follow this sequence:
