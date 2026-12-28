@@ -1,6 +1,8 @@
 # Design specification
 
 > Optional project-owned visual and interaction contract. Keep only sections relevant to this product. Replace prompts with verified decisions; label assumptions and unknowns. Do not duplicate an existing design-system source.
+>
+> The [Project Design Specification Standard](../docs/DESIGN-SPECIFICATION-STANDARD.md) defines what to record. The [ForgeKit Design Playbook](../docs/DESIGN-SYSTEM-GUIDE.md) explains how to make visual decisions. This template records project decisions; it does not repeat the Playbook's general design advice.
 
 ## Status and ownership
 
@@ -53,6 +55,16 @@ Document only tokens that are used. Link to the actual token source when one exi
 
 If the product supports multiple themes, add the mappings that exist. Do not create empty light/dark columns or invent a theme the product does not support.
 
+### Surface and elevation relationships
+
+Use this optional map only when distinct surface layers or overlays affect hierarchy. Reference the semantic tokens above; do not repeat their raw values. Record a flat or no-shadow treatment when that is intentional.
+
+| Layer / role | Semantic token reference(s) | Relationship / purpose | Separation treatment | Order / elevation | Theme / evidence |
+|---|---|---|---|---|---|
+| [e.g. floating dialog] | [e.g. surface-overlay, border-subtle] | [What it sits above and why] | [Spacing / tonal contrast / border / shadow / overlap / none] | [Relative order or existing elevation token] | [Theme; evidence label and source] |
+
+The [ForgeKit Design Playbook](../docs/DESIGN-SYSTEM-GUIDE.md#6-use-surfaces-borders-and-depth-with-restraint) explains how to choose grouping, borders, surfaces and shadows. This table records the product's chosen relationships, not a second set of design rules.
+
 ### Component token references
 
 | Component / variant | Semantic roles used | Notes |
@@ -61,10 +73,20 @@ If the product supports multiple themes, add the mappings that exist. Do not cre
 
 ## 4. Typography and content
 
-- Font families and licensed source:
-- Fallback and language coverage:
-- Type roles: display, heading, body, label, metadata, code, numeric:
-- Line length and line-height guidance:
+Use this optional role map when exact typographic decisions need to be shared across screens or contributors. Keep the role set small; omit roles the product does not use. Record project-approved values, not a universal scale.
+
+| Role | Typeface / fallback and licence source | Size / weight | Line height / letter spacing | Use and content constraints | Evidence / source |
+|---|---|---|---|---|---|
+| [Display / title] | [Family, fallback, licence] | [e.g. 48px / 600] | [e.g. 1.1 / -0.02em] | [Where used; wrapping] | [Observed / Verified / Inferred / Assumed / Unknown; source] |
+| [Heading] | | | | | |
+| [Body] | | | | | |
+| [Label / UI] | | | | | |
+| [Code] | | | | | |
+| [Numeric] | | | | | |
+
+The [ForgeKit Design Playbook](../docs/DESIGN-SYSTEM-GUIDE.md#4-define-typography-by-role) explains how to establish hierarchy and assess readability. This table captures the project's selected roles and values; do not copy the Playbook's general advice into this specification.
+
+- Long-form line length and language/script considerations:
 - Numeric alignment, wrapping and truncation:
 - Localization or user-generated-content constraints:
 
