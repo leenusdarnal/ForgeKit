@@ -58,6 +58,17 @@ Apply this section only when the task changes a user-facing interface. Do not cr
 
 Use ForgeKit's [Design Playbook](../docs/DESIGN-SYSTEM-GUIDE.md) for the decision process and [Interface Design Guide](../docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and diagrams. If substantial interface work has no adequate project-owned design specification, consider the optional [DESIGN.md template](DESIGN.md) and follow the [Project Design Specification Standard](../docs/DESIGN-SPECIFICATION-STANDARD.md). Keep it proportionate; reuse an existing equivalent instead of creating a duplicate.
 
+When a project design specification is useful, do this before implementation:
+
+1. Name the existing canonical design source, or state that none was found after inspecting the repository.
+2. Decide whether this task justifies creating/updating `DESIGN.md`; explain briefly why. Do not create it for backend-only work or a minor isolated UI fix.
+3. Populate only relevant template sections. For every material decision, record its evidence label (Observed, Verified, Inferred, Assumed or Unknown) and local source or owner decision.
+4. Reuse existing tokens and components. Do not invent exact values, themes, component states, responsive breakpoints or asset rights. Mark missing information Unknown and continue only where safe.
+5. Check that the specification does not conflict with approved requirements, repository instructions or accessibility obligations. Surface conflicts for owner resolution.
+6. Define the representative routes, states, viewport widths and keyboard/accessibility checks that will verify the implementation.
+
+Use the standard as the normative source; the template is an optional prompt, not a mandatory checklist. The [workflow exercise examples](../examples/design-specification-workflow-exercises.md) show proportionate outputs for three product contexts.
+
 ## Phase 3: Plan
 
 Prepare a project-specific plan containing:
