@@ -124,6 +124,9 @@ export function parseRequirements(source: string, knownTaskIds: string[] = []): 
   const records = cleanLines(source).map((line, index): RequirementRecord => {
     const parts = line.split('|').map((part) => part.trim());
     const explicitId = /^REQ-\d+$/i.test(parts[0] ?? '');
+    if (/^REQ-/i.test(parts[0] ?? '') && !explicitId) {
+      warnings.push('"' + parts[0] + '" does not look like a valid requirement ID. Use REQ-01 (with digits) or omit the ID to have ForgeKit assign one.');
+    }
     const id = explicitId ? parts[0].toUpperCase() : 'REQ-' + String(index + 1).padStart(2, '0');
     const statement = explicitId ? (parts[1] ?? '') : (parts[0] ?? '');
     const acceptanceCriteria = explicitId ? (parts[2] ?? '') : (parts[1] ?? '');
