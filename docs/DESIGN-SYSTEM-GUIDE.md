@@ -361,5 +361,5 @@ For diagrams and technical illustrations:
 
 Review the rendered artifact at its actual display size. A diagram that looks polished when zoomed in may be unusable in an article, on a phone or when exported.
 
-See [the diagram selection and accessibility guidance](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md#8-design-diagrams-as-explanations) for diagram forms, editorial rules and a review checklist.
+See [the diagram selection and accessibility guidance](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md#9-design-diagrams-as-explanations) for diagram forms, editorial rules and a review checklist.
 
