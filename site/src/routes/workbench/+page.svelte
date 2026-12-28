@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import { buildAdoptionPrompt, type AdoptionMode } from '../../lib/adoption';
   import {
     buildAgentTask,
     buildArchitectureSvg,
@@ -38,6 +39,12 @@
     'web -> api | Sends requests',
     'api -> data | Reads and writes'
   ].join('\n'));
+  let adoptionMode = $state<AdoptionMode>('existing');
+  let adoptionProjectName = $state('');
+  let adoptionStack = $state('');
+  let adoptionContext = $state('');
+  let adoptionConstraints = $state('');
+  let adoptionAgent = $state('');
   let copied = $state('');
   let bundleMessage = $state('');
   let bundleInput: HTMLInputElement;
@@ -65,6 +72,7 @@
   const architectureResult = $derived(parseArchitectureGraph(architectureComponents, architectureRelationships));
   const architectureSvg = $derived(buildArchitectureSvg(architectureComponents, architectureRelationships));
   const agentOutput = $derived(buildAgentTask(briefInput, requirementsOutput, planOutput));
+  const adoptionOutput = $derived(buildAdoptionPrompt({ mode: adoptionMode, projectName: adoptionProjectName, stack: adoptionStack, context: adoptionContext, constraints: adoptionConstraints, agent: adoptionAgent }));
   const checkedCount = $derived(gates.filter((gate) => gate.checked).length);
   const evidenceCount = $derived(gates.filter((gate) => gate.checked && gate.evidence.trim()).length);
   const qualityOutput = $derived([
@@ -193,7 +201,8 @@
     <a class="workbench-nav" href="#architecture">03 Architecture</a>
     <a class="workbench-nav" href="#implementation-plan">04 Plan</a>
     <a class="workbench-nav" href="#agent-task">05 Agent task</a>
-    <a class="workbench-nav" href="#release-readiness">06 Release checks</a>
+    <a class="workbench-nav" href="#adopt-forgekit">06 Adopt ForgeKit</a>
+    <a class="workbench-nav" href="#release-readiness">07 Release checks</a>
   </nav>
 
   <section id="project-brief" class="workbench-section" aria-labelledby="brief-heading">
@@ -336,9 +345,40 @@
     </div>
   </section>
 
+  <section id="adopt-forgekit" class="workbench-section" aria-labelledby="adoption-heading">
+    <div class="workbench-heading">
+      <p class="workbench-kicker">06 / Adopt</p>
+      <h2 id="adoption-heading">Adopt ForgeKit in a project</h2>
+      <p>Generate a copy-ready instruction for an AI coding agent to adopt ForgeKit practices in a new or existing repository. The prompt is generated locally; no repository data is uploaded.</p>
+    </div>
+    <div class="adoption-mode" role="group" aria-label="Project type">
+      <button type="button" class:active={adoptionMode === 'new'} aria-pressed={adoptionMode === 'new'} onclick={() => adoptionMode = 'new'}>New project</button>
+      <button type="button" class:active={adoptionMode === 'existing'} aria-pressed={adoptionMode === 'existing'} onclick={() => adoptionMode = 'existing'}>Existing project</button>
+    </div>
+    <p class="adoption-mode-note">{adoptionMode === 'new' ? 'Build a lightweight foundation: define the outcome, establish project instructions, select relevant skills and prepare a bounded first delivery slice.' : 'Preserve the current project: inspect existing rules and architecture, identify genuine gaps and add only the ForgeKit practices that fit.'}</p>
+    <div class="workbench-grid adoption-grid">
+      <div class="workbench-fields">
+        <label>Project name<input bind:value={adoptionProjectName} maxlength="160" placeholder="Project or repository name" /></label>
+        <label>Current or intended technology stack<input bind:value={adoptionStack} maxlength="500" placeholder="e.g. SvelteKit, TypeScript; or undecided" /></label>
+        <label>Project context<textarea bind:value={adoptionContext} rows="4" maxlength="4000" placeholder="What does the project do? What stage is it at? What should the agent know?"></textarea></label>
+        <label>Constraints<textarea bind:value={adoptionConstraints} rows="3" maxlength="3000" placeholder="Budget, hosting, security, privacy, compatibility, deployment boundaries…"></textarea></label>
+        <label>Preferred AI agent (optional)<input bind:value={adoptionAgent} maxlength="120" placeholder="e.g. Codex, Claude Code, GitHub Copilot" /></label>
+      </div>
+      <div class="workbench-output">
+        <div class="workbench-output-head"><h3>ForgeKit adoption prompt</h3><span>{adoptionMode === 'new' ? 'New project' : 'Existing project'} · Markdown</span></div>
+        <pre tabindex="0" role="region" aria-label="Generated ForgeKit adoption prompt; scroll to inspect the full prompt">{adoptionOutput}</pre>
+        <div class="workbench-actions">
+          <button type="button" onclick={() => copyOutput(adoptionOutput, 'ForgeKit adoption prompt')}>Copy adoption prompt</button>
+          <button type="button" class="secondary" onclick={() => downloadOutput(adoptionOutput, 'forgekit-adoption-prompt.md')}>Download .md</button>
+        </div>
+      </div>
+    </div>
+    <p class="adoption-safety">The generated prompt instructs the agent to inspect first, preserve existing project value, avoid unnecessary changes and request approval before destructive actions, commits or deployment.</p>
+  </section>
+
   <section id="release-readiness" class="workbench-section" aria-labelledby="release-heading">
     <div class="workbench-heading">
-      <p class="workbench-kicker">06 / Verify</p>
+      <p class="workbench-kicker">07 / Verify</p>
       <h2 id="release-heading">Evidence-backed release checklist</h2>
       <p>Record a reference for each completed check. ForgeKit does not open or verify evidence links; this checklist is a self-assessment, not an automatic release approval.</p>
     </div>
@@ -376,7 +416,7 @@
 </main>
 
 <style>
-  .workbench-section{margin-top:4.5rem;border-top:1px solid var(--color-line);padding-top:2.25rem;scroll-margin-top:2rem}
+  .adoption-mode{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}\n  .adoption-mode button{min-height:44px;border:1px solid var(--color-line);border-radius:999px;padding:.55rem 1rem;color:var(--color-muted);font-size:.875rem;font-weight:650}\n  .adoption-mode button.active{border-color:var(--color-brand);background:var(--color-brand-soft);color:var(--color-brand)}\n  .adoption-mode button:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}\n  .adoption-mode-note,.adoption-safety{margin:.5rem 0 1.25rem;color:var(--color-muted);font-size:.85rem;line-height:1.6}\n  .adoption-grid{margin-top:1rem}\n  .workbench-section{margin-top:4.5rem;border-top:1px solid var(--color-line);padding-top:2.25rem;scroll-margin-top:2rem}
   .workbench-heading{max-width:48rem;margin-bottom:1.5rem}
   .workbench-heading h2{margin-top:.5rem;color:var(--color-ink);font-size:clamp(1.5rem,3vw,2rem);font-weight:650;letter-spacing:-.025em}
   .workbench-heading p:not(.workbench-kicker){margin-top:.65rem;color:var(--color-muted);font-size:.925rem;line-height:1.65}
