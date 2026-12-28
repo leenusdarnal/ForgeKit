@@ -276,7 +276,7 @@ When a screen feels crowded, first identify what can be de-emphasized or removed
 
 Use visible labels when they improve comprehension, especially for unfamiliar controls, but do not repeat information that is already obvious from context. Keep semantic document structure correct independently of visual styling: heading levels and accessible names must reflect meaning, not the desired font size.
 
-## 12. Use a practical design workflow
+## 13. Use a practical design workflow
 
 For a screen or user journey, follow this sequence:
 
@@ -319,7 +319,7 @@ These examples show how to reason about common product surfaces. They are decisi
 
 For each example, adapt information density, language, controls and visual treatment to the actual users, content, device and existing design system. A stronger direction is not automatically a requirement to add a table, workflow stepper or reading control; use the simplest pattern that solves the real problem.
 
-## 13. Visual and interaction quality checklist
+## 14. Visual and interaction quality checklist
 
 Use the applicable items during review. Mark items not applicable with a reason rather than silently skipping them.
 
@@ -358,7 +358,7 @@ Use the applicable items during review. Mark items not applicable with a reason 
 - [ ] Screenshots or other evidence are captured for material UI changes when the project supports it.
 - [ ] The final diff contains no accidental one-off styles, duplicate tokens or unrelated redesign.
 
-## 14. Agent handoff checklist
+## 15. Agent handoff checklist
 
 When an AI agent completes interface work, its report should state:
 
@@ -371,7 +371,7 @@ When an AI agent completes interface work, its report should state:
 
 Never claim a visual or accessibility audit was completed when only source code was inspected. Distinguish code-level checks from browser-based and assistive-technology verification.
 
-## 15. Relationship to other ForgeKit guidance
+## 16. Relationship to other ForgeKit guidance
 
 - [Interface Design and Data Visualization](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) — information architecture, component selection, motion, charts and interaction accessibility.
 - [AI Agent Guide](AI-AGENT-GUIDE.md) — how agents inspect, plan, implement and report work.
@@ -381,7 +381,7 @@ Never claim a visual or accessibility audit was completed when only source code 
 This guide is original ForgeKit guidance informed by general interface-design principles. It does not reproduce a third-party book or require any specific design product, framework or library.
 
 
-## 16. Diagram visual language
+## 17. Diagram visual language
 
 Treat diagrams as designed communication, not as an exception to the interface system. Reuse the product's typography, spacing rhythm, semantic colours and contrast rules, while allowing the diagram's structure to be determined by its subject.
 
