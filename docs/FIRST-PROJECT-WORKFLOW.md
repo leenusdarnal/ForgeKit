@@ -26,7 +26,7 @@ The time is a planning aid, not a service-level promise. Actual effort depends o
 - For a new repository, choose its owner, visibility, licence, default branch and initial access controls; record consequential choices in the project brief or README.
 - Create or inspect the repository.
 - Read its README, instructions, source tree, dependency manifests, tests, scripts, CI and recent changes.
-- Copy and complete [Project Brief](../templates/project-brief.md).
+- For a new project, copy and complete the [Project Brief](../templates/project-brief.md). For an existing project, use its current documentation and instructions as the baseline; update or create a brief only when scope, ownership or important context is missing or disputed. Record that delta without duplicating the repository inspection.
 - Record confirmed facts separately from assumptions and open questions. For a third-party dependency, hosted service, agent skill, API or MCP integration that may actually be adopted, use the optional [Resource Evaluation Record](../templates/resource-evaluation.md) to check its exact source, licence, maintenance, permissions, data flow and cost.
 - Before accepting a proposed solution, describe the current task or workaround, who experiences it, how often it occurs, the consequence or severity, what evidence supports it, and the baseline or observable outcome that would demonstrate improvement. Label assumptions and hypotheses; do not turn a suggested feature into a requirement before the problem is understood.
 
