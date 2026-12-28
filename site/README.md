@@ -6,7 +6,7 @@ The site's project-specific visual and interaction contract is [`DESIGN.md`](DES
 
 ## Engineering Workbench
 
-The [Engineering Workbench](/ForgeKit/workbench/) is an optional interactive workspace for shaping a project brief, structuring requirements, outlining architecture, planning implementation, preparing agent tasks, assessing ForgeKit adoption and assembling a release checklist. Drafts are saved locally in the current browser; the Workbench does not replace repository Markdown as the source of truth.
+The Engineering Workbench (published at `/workbench/`) is an optional interactive workspace for shaping a project brief, structuring requirements, outlining architecture, planning implementation, preparing agent tasks, assessing ForgeKit adoption and assembling a release checklist. Drafts are saved locally in the current browser; the Workbench does not replace repository Markdown as the source of truth.
 
 ## Experience
 
