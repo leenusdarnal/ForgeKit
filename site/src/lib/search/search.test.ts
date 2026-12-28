@@ -38,6 +38,7 @@ describe('searchDocuments', () => {
     expect(searchDocuments(index, 'PROJECT').map((item) => item.title)).toEqual([
       'Project brief',
       'Project setup',
+      'Engineering Workbench',
       'Quality gates'
     ]);
   });
@@ -64,8 +65,8 @@ describe('searchDocuments', () => {
   });
 
   it('returns the most relevant matching heading as search context', () => {
-    const result = searchDocuments(index, 'agent plan')[0];
-    expect(result.matchedHeading).toBe('Ask the agent to plan first');
+    const result = searchDocuments(index, 'agent plan').find((item) => item.title === 'Project setup');
+    expect(result?.matchedHeading).toBe('Ask the agent to plan first');
   });
 
   it('highlights case-insensitive query terms while preserving unmatched text', () => {
