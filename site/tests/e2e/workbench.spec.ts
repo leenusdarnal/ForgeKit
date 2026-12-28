@@ -5,7 +5,7 @@ test('engineering workbench generates traceable project artifacts', async ({ pag
   await page.goto('workbench/');
 
   await expect(page.getByRole('heading', { name: 'Engineering Workbench' })).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'Workbench tools' }).getByRole('link')).toHaveCount(6);
+  await expect(page.getByRole('navigation', { name: 'Workbench tools' }).getByRole('link')).toHaveCount(7);
 
   await page.getByLabel('Project name').fill('Field Notes');
   await page.getByLabel('Problem to solve').fill('Teams lose project context.');
@@ -118,4 +118,33 @@ test('architecture SVG escapes user-provided markup and reports invalid relation
   await expect(svg).toContainText('<script>alert(1)</script>');
   await page.getByLabel('Relationships — use source -> target | description').fill('web -> missing | Broken link');
   await expect(page.getByRole('alert').filter({ hasText: 'unknown component' })).toBeVisible();
+});
+
+test('ForgeKit adoption prompt supports new and existing projects without losing context', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('workbench/#adopt-forgekit');
+
+  await expect(page.getByRole('heading', { name: 'Adopt ForgeKit in a project' })).toBeVisible();
+  const prompt = page.getByRole('region', { name: 'Generated ForgeKit adoption prompt; scroll to inspect the full prompt' });
+  await expect(prompt).toContainText('EXISTING project');
+  await expect(prompt).toContainText('Preserve working project instructions');
+
+  await page.getByLabel('Project name').last().fill('Legacy Portal');
+  await page.getByLabel('Current or intended technology stack').fill('Django and PostgreSQL');
+  await expect(prompt).toContainText('Legacy Portal');
+  await expect(prompt).toContainText('Django and PostgreSQL');
+
+  await page.getByRole('button', { name: 'New project' }).click();
+  await expect(prompt).toContainText('NEW project');
+  await expect(prompt).toContainText('Establish a concise project instruction source');
+  await expect(page.locator('.adoption-mode-note')).toContainText('lightweight foundation');
+
+  await page.getByRole('button', { name: 'Existing project' }).click();
+  await expect(prompt).toContainText('EXISTING project');
+  await expect(prompt).toContainText('Do not rewrite existing instructions');
+
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download .md' }).filter({ has: page.locator(':scope') }).last().click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('forgekit-adoption-prompt.md');
 });
