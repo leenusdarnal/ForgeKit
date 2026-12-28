@@ -162,7 +162,7 @@ export function buildSearchIndex(articles: readonly Article[]): SearchDocument[]
   documents.push({
     title: 'Engineering Workbench', section: 'workbench', href: '/workbench/',
     headings: ['Project brief generator', 'Requirements and acceptance criteria', 'Component relationship visualizer', 'Dependency-aware implementation planner', 'Coding-agent task generator', 'Adopt ForgeKit in a new or existing project', 'Evidence-backed release checklist'],
-    bodyText: 'Create a project brief, define requirements, acceptance criteria and task traceability, visualize architecture components and relationships, plan implementation tasks and dependencies in parallel work waves, prepare coding-agent instructions, adopt ForgeKit in a new or existing project, and record release verification evidence. Start from web application, API service or documentation site presets. Drafts are saved locally in this browser.'
+    bodyText: 'Create a project brief, define requirements, acceptance criteria and task traceability, create architecture diagrams to visualize components and their relationships, plan implementation tasks and dependencies in parallel work waves, prepare coding-agent instructions, adopt ForgeKit in a new or existing project, and record release verification evidence. Start from web application, API service or documentation site presets. Drafts are saved locally in this browser.'
   });
   return documents;
 }
