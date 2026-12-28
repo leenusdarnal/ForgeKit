@@ -60,18 +60,18 @@
   <meta name="twitter:description" content="A practical, technology-neutral guide to starting, building, verifying and maintaining software with AI agents." />
 </svelte:head>
 
-<main class="mx-auto w-full max-w-7xl px-6 pb-24 pt-14 sm:px-10 sm:pt-20">
-  <section class="grid items-end gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.7fr)]">
+<main class="mx-auto w-full max-w-7xl px-6 pb-24 pt-10 sm:px-10 sm:pt-20">
+  <section class="grid items-end gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.7fr)]">
     <div class="motion-enter max-w-3xl">
       <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-paper-raised px-3 py-1.5 text-xs font-semibold tracking-wide text-brand shadow-sm">
         <span class="size-1.5 rounded-full bg-brand"></span>
         A practical guide for AI-assisted engineering
       </p>
-      <h1 class="max-w-3xl text-5xl font-semibold tracking-tight text-ink sm:text-6xl lg:text-7xl">
+      <h1 class="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-7xl">
         Build software properly.
         <span class="text-brand">Whatever your stack.</span>
       </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">
+      <p class="mt-5 max-w-2xl text-base leading-7 text-muted sm:mt-6 sm:text-lg sm:leading-8">
         ForgeKit helps you move from idea to a well-scoped, tested and maintainable project—with an AI coding agent as a disciplined engineering partner.
       </p>
     </div>
