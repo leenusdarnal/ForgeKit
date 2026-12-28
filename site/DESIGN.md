@@ -100,6 +100,16 @@ The user can adjust reading width, type size and line spacing through the readin
 - Code blocks may scroll horizontally or wrap when the user activates line wrapping; copying must preserve the original code text.
 - Copy success and failure must be announced to assistive technology.
 
+### Data visualizations and diagrams
+
+- Prefer responsive, lightweight native SVG for charts, workflow diagrams and architecture illustrations when a visual is clearer than prose alone. Keep simple navigation and ordered tasks as semantic HTML rather than converting everything into graphics.
+- Use a meaningful `viewBox` and fluid sizing; avoid fixed pixel dimensions that force page-level overflow. Keep labels legible at narrow widths.
+- Give each informative SVG a `<title>` and `<desc>`, connected through `aria-labelledby`. Do not rely on color alone; pair color with labels, shape or position.
+- Provide the exact underlying values in an adjacent semantic HTML table or equivalent text. Chart tests must verify representative labels and values, not merely the presence of the SVG or table.
+- Match the chart to the data: use bars or dot plots for independent categories, line charts only for ordered continuous sequences or meaningful trends, and donut charts only for a small number of parts that make up one whole. Do not connect unrelated categories to imply continuity.
+- Mark sample values clearly as illustrative and never present them as live project telemetry. Use current theme tokens for SVG strokes, fills and text.
+- Keep simple visualizations dependency-free. Consider Layer Cake for repeated custom scales and coordinate systems, LayerChart for a broader family of reusable charts, or Svelte Flow for genuinely interactive node graphs. Add one only when the required functionality justifies its bundle, accessibility and maintenance cost.
+
 ## 5. Responsive behavior
 
 - The site layout must work from 320 CSS pixels upward; test 320, 360, 390, 768, 1024 and 1440 CSS-pixel widths.
