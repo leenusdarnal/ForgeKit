@@ -6,6 +6,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Added
 
+- Strengthened the project kickoff prompt with a source-backed repository inspection ledger, explicit evidence/assumption boundaries and proportionate template selection; added an optional existing-project context section to the brief.
 - Continued the Refactoring UI design work from PR #183 in the dedicated Design Playbook Part 2 follow-up (typography, colour perception, familiar controls, nonlinear design scales, layered shadows, image composition and reference-learning guidance).
 - Added an optional project-owned DESIGN.md template and a technology-neutral specification standard covering evidence confidence, primitive/semantic/component token layers, component contracts, responsive behavior, themes, motion, asset provenance and maintenance. Added agent-workflow links and a three-context desk validation record.
 - Added a pre-implementation lessons checklist and explicitly kept the Round 1 research, Round 2 validation and checklist evidence out of the published documentation catalogue.
