@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -30,6 +30,9 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md',
   'docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md',
   'docs/evidence/2026-12-28/ISSUE-181-BASELINE.md',
+  'docs/evidence/2026-12-28/AWESOME-DESIGN-MD-ROUND-1-RESEARCH.md',
+  'docs/evidence/2026-12-28/DESIGN-SPECIFICATION-ROUND-2-VALIDATION.md',
+  'docs/evidence/2026-12-28/PRE-IMPLEMENTATION-LESSONS-CHECKLIST.md',
 ]);
 
 async function listMarkdownFiles(root: string, directory: string): Promise<string[]> {
@@ -133,6 +136,24 @@ describe('loadArticles', () => {
 
     await expect(loadArticles(root, [record])).rejects.toThrow(/outside|escape|repository/i);
     await rm(outside, { force: true });
+  });
+});
+
+describe('repository design-guide discovery', () => {
+  it('links the agent and human guides from their intended first-use paths', async () => {
+    const [instructions, agentGuide, firstWorkflow, kickoffPrompt] = await Promise.all([
+      readFile(join(repositoryRoot, 'AGENTS.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/AI-AGENT-GUIDE.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/FIRST-PROJECT-WORKFLOW.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'templates/project-kickoff-prompt.md'), 'utf8')
+    ]);
+
+    expect(instructions).toContain('[Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md)');
+    expect(agentGuide).toContain('[Agent Design Guide](AGENT-DESIGN-GUIDE.md)');
+    expect(firstWorkflow).toContain('[Agent Design Guide](AGENT-DESIGN-GUIDE.md)');
+    expect(firstWorkflow).toContain('[human-facing Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md)');
+    expect(kickoffPrompt).toContain('[Agent Design Guide](../docs/AGENT-DESIGN-GUIDE.md)');
+    expect(kickoffPrompt).toContain('[Project Design Specification Guide](../docs/DESIGN-SPECIFICATION-GUIDE.md)');
   });
 });
 

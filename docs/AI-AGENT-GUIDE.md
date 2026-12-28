@@ -67,8 +67,7 @@ Classify the task as research, a small change, implementation, debugging, refact
 
 For substantial work, define the outcome, non-goals, acceptance criteria, risks and verification before implementation. Use the [Project Starter Guide](PROJECT-STARTER-GUIDE.md) for the full lifecycle and the [First Project Workflow](FIRST-PROJECT-WORKFLOW.md) for a short kickoff.
 
-For UI work, inspect the project's existing screens, tokens, shared components and any project-owned design specification before changing visual conventions. Use the [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) for task framing, experience direction, visual decisions and critique; use the [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and diagrams. Operational instructions (for example, `AGENTS.md` or the host-recognized equivalent) explain how to work; a design specification (often `DESIGN.md`, when a project chooses to keep one) explains how its interface should look and behave. Do not assume either filename is universally discovered, and do not create duplicate guidance when the project already has an equivalent source of truth. These guides describe a decision process, not a default visual style.
-
+For UI work, inspect the project's existing screens, tokens, shared components and any project-owned design specification before changing visual conventions. Follow the concise [Agent Design Guide](AGENT-DESIGN-GUIDE.md) for the operational sequence, evidence labels, authority rules and verification expectations. The [Project Design Specification Standard](DESIGN-SPECIFICATION-STANDARD.md) is the sole normative contract; the optional [DESIGN.md template](../templates/DESIGN.md) is used only when substantial work needs a project-owned specification. The human-facing [Project Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md) explains review and approval, but is not required to perform the agent workflow. Use the [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) for visual reasoning and the [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and accessibility.
 ## 3. Research with evidence
 
 For unfamiliar or changing facts:
@@ -96,7 +95,7 @@ Never invent APIs, compatibility, tool output, benchmark results or test evidenc
 - Add or identify regression coverage for behavior changes.
 - Preserve compatibility unless a breaking change is intended and approved.
 - Update documentation when behavior changes.
-- For UI work, follow the [Design System Guide](DESIGN-SYSTEM-GUIDE.md) and [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md); verify realistic content, responsive layouts, keyboard use and accessibility.
+- For UI work, follow the [Agent Design Guide](AGENT-DESIGN-GUIDE.md) for the operational sequence, then use the [Design Playbook](DESIGN-SYSTEM-GUIDE.md) and [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for design principles and interaction patterns; verify realistic content, responsive layouts, keyboard use and accessibility.
 
 For substantial work: inspect baseline → agree approach → define bounded slices → implement → review the full diff → verify and report. A trivial change needs no formal specification. Use parallel agents or worktrees only when they reduce interference or improve verification.
 

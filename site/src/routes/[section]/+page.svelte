@@ -8,11 +8,13 @@
   let selectedStage = $state<JourneyStage | 'All'>('All');
   let sortOrder = $state<'recommended' | 'title' | 'shortest' | 'longest'>('recommended');
 
-  const normalizedSearchText = new Map(
-    data.articles.map((article) => [
-      article,
-      (article.title + ' ' + article.summary + ' ' + article.plainText).toLocaleLowerCase()
-    ])
+  const normalizedSearchText = $derived(
+    new Map(
+      data.articles.map((article) => [
+        article,
+        (article.title + ' ' + article.summary + ' ' + article.plainText).toLocaleLowerCase()
+      ])
+    )
   );
 
   const sectionNames: Record<string, string> = {

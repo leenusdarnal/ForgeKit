@@ -90,6 +90,7 @@ Rules:
 - Avoid using one spacing token for every relationship; hierarchy requires meaningful differences.
 - Do not rely on a rigid grid when content has a clearer natural structure. Use columns where they improve comparison or alignment, and let content determine when regions stack, wrap or scroll.
 - Avoid ambiguous spacing: keep related elements consistently closer to one another than to unrelated groups.
+- Do not assume a linear scale or a universal four-pixel rule is automatically useful. Small dimensions often need finer steps; larger layout dimensions can use progressively wider steps. Compare values in real components and retain only recurring, useful choices.
 
 ## 4. Define typography by role
 
@@ -104,7 +105,7 @@ Define roles rather than styling each text instance independently:
 - Labels and controls.
 - Code and technical identifiers.
 
-For each role, define size, weight, line height and (where useful) letter spacing. Keep the number of roles small and document exceptions.
+For each role, define size, weight, line height and (where useful) letter spacing. Keep the number of roles small and document exceptions. Choose type-size steps from actual reading needs rather than a fixed mathematical ratio. Trust the typeface's built-in tracking by default; adjust letter spacing only when it improves a specific role, and account for scripts whose shaping and spacing differ.
 
 Rules:
 - Use body text that remains comfortable at the expected viewing distance and device size.
@@ -130,7 +131,7 @@ Define colours by purpose, not by the component that happens to use them. Typica
 - Focus indicators and selection.
 - Disabled controls, where disabled state is appropriate.
 
-Use a small palette with enough tonal range for hierarchy and states. A brand colour is not automatically suitable for every background or text combination.
+Use a small palette with enough tonal range for hierarchy and states. A brand colour is not automatically suitable for every background or text combination. HSL and similar colour spaces are useful adjustment tools, not perceptual formulas: equal numeric changes do not look equally bright across hues. Compare shades in context, account for warm or cool neutral bias, and test each foreground/background pair.
 
 Rules:
 - Check text and non-text contrast against the actual background in every supported theme.
@@ -163,7 +164,7 @@ Avoid:
 - Removing every border when boundaries are needed for usability.
 - Before adding a border, check whether spacing, alignment, a surface change or a subtle shadow communicates the relationship more clearly.
 
-Check surfaces in both light and dark themes. A shadow that works on a light page may disappear or become muddy on a dark one.
+Check surfaces in both light and dark themes. A shadow that works on a light page may disappear or become muddy on a dark one. If one shadow does not separate an elevated surface clearly, a restrained contact shadow plus a broader ambient shadow can help; use the pair only when it improves the actual hierarchy.
 
 ## 7. Choose components from behavior
 
@@ -206,7 +207,7 @@ Use images only when they add information, recognition or meaningful atmosphere.
 
 Rules:
 - Preserve the subject's aspect ratio unless a deliberate crop is justified.
-- Define crop behavior and focal point for responsive layouts.
+- Define crop behavior and focal point for responsive layouts. Judge the image at its final rendered size and against its surrounding surface; crop a meaningful region from a detailed screenshot rather than shrinking the full page into an unreadable thumbnail.
 - Provide useful alternative text for informative images; use empty alternative text for purely decorative images.
 - Avoid embedding essential text in images.
 - Check licensing, provenance, privacy and user consent before using supplied or sourced imagery.
@@ -271,6 +272,8 @@ Use progressive fidelity:
 5. **Repeat:** complete and verify one coherent slice before moving to the next feature. Revisit the shared shell when multiple real features provide evidence that it needs to change.
 
 Do not over-design future features, build speculative navigation, or block a shippable core task on optional polish. A mockup is a decision aid, not a deliverable by default; keep it disposable once the working interface answers the design question.
+
+When learning from a strong interface, identify the specific decision that makes it clear—such as alignment, action placement or hierarchy—and test whether that principle fits this product. A small pattern reconstruction can be useful for learning; do not copy a complete interface, brand identity or proprietary assets.
 
 ### Constrain low-level choices without freezing the design
 
@@ -445,6 +448,9 @@ Never claim a visual or accessibility audit was completed when only source code 
 
 - [Interface Design and Data Visualization](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) — information architecture, component selection, motion, charts and interaction accessibility.
 - [AI Agent Guide](AI-AGENT-GUIDE.md) — how agents inspect, plan, implement and report work.
+- [Agent Design Guide](AGENT-DESIGN-GUIDE.md) — concise operational steps for interface tasks.
+- [Project Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md) — how people create, review and maintain a project design specification.
+- [Project Design Specification Standard](DESIGN-SPECIFICATION-STANDARD.md) — the single normative contract shared by both audiences.
 - [Quality Gates](QUALITY-GATES.md) — project-wide verification and release criteria.
 - [Make No Mistakes Standard](MAKE-NO-MISTAKES.md) — evidence, safe changes and honest completion reporting.
 
