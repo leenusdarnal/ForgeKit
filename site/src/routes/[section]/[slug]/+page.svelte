@@ -207,9 +207,9 @@
       <section aria-labelledby="related-heading" class="mt-16 border-t border-line pt-10">
         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Continue exploring</p>
         <h2 id="related-heading" class="mt-2 text-2xl font-semibold tracking-tight text-ink">Related reading</h2>
-        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <div class="mt-5 divide-y divide-line border-y border-line">
           {#each data.relatedArticles as related}
-            <a href={resolve(related.section + '/' + related.slug + '/')} class="group rounded-xl border border-line bg-white/80 p-4 transition hover:border-brand/40 hover:shadow-md">
+            <a href={resolve(related.section + '/' + related.slug + '/')} class="group flex flex-col gap-1 py-4 transition-colors hover:bg-paper-raised sm:flex-row sm:items-start sm:justify-between sm:gap-6">
               <span class="text-sm font-semibold text-ink transition group-hover:text-brand">{related.title}</span>
               <span class="mt-1 block text-sm leading-6 text-muted">{related.summary}</span>
             </a>
@@ -221,14 +221,14 @@
     {#if data.previousArticle || data.nextArticle}
       <nav aria-label="Previous and next articles" class="mt-14 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
         {#if data.previousArticle}
-          <a href={resolve(data.previousArticle.section + '/' + data.previousArticle.slug + '/')} class="group rounded-xl border border-line bg-paper-raised p-4 transition hover:border-brand/40 hover:shadow-md">
+          <a href={resolve(data.previousArticle.section + '/' + data.previousArticle.slug + '/')} class="group rounded-lg px-3 py-3 transition-colors hover:bg-paper-raised focus-visible:outline-offset-2">
             <span class="text-[10px] font-bold uppercase tracking-wide text-muted">← Previous</span>
             <span class="mt-2 block text-sm font-semibold text-ink transition group-hover:text-brand">{data.previousArticle.title}</span>
             <span class="mt-1 block text-xs leading-5 text-muted">{data.previousArticle.summary}</span>
           </a>
         {/if}
         {#if data.nextArticle}
-          <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="group rounded-xl border border-line bg-paper-raised p-4 text-left transition hover:border-brand/40 hover:shadow-md sm:col-start-2">
+          <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="group rounded-lg px-3 py-3 text-left transition-colors hover:bg-paper-raised focus-visible:outline-offset-2 sm:col-start-2">
             <span class="text-[10px] font-bold uppercase tracking-wide text-muted">Next →</span>
             <span class="mt-2 block text-sm font-semibold text-ink transition group-hover:text-brand">{data.nextArticle.title}</span>
             <span class="mt-1 block text-xs leading-5 text-muted">{data.nextArticle.summary}</span>
@@ -241,7 +241,7 @@
   <aside class="hidden lg:block">
     <div class="article-sidebar">
       {#if tocHeadings.length > 0}
-        <nav bind:this={desktopToc} aria-label="On this page" class="article-sidebar-toc rounded-2xl border border-line bg-white/75 p-5">
+        <nav bind:this={desktopToc} aria-label="On this page" class="article-sidebar-toc border-l border-line pl-4 py-1">
           <p class="text-xs font-semibold uppercase tracking-wide text-muted">In this guide</p>
           <ol class="mt-4 space-y-2">
             {#each tocHeadings as heading}
@@ -258,24 +258,24 @@
         </nav>
       {/if}
       {#if data.nextArticle}
-        <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="article-sidebar-next block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
-          <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
+        <a href={resolve(data.nextArticle.section + '/' + data.nextArticle.slug + '/')} class="article-sidebar-next block rounded-lg border border-line bg-paper-raised p-4 text-ink transition-colors hover:border-brand/40 hover:bg-paper">
+          <span class="text-xs font-semibold uppercase tracking-wide text-muted">Next step</span>
           <span class="mt-2 block text-lg font-semibold">{data.nextArticle.title}</span>
-          <span class="mt-2 block text-sm leading-6 text-white/70">{data.nextArticle.summary}</span>
+          <span class="mt-2 block text-sm leading-6 text-muted">{data.nextArticle.summary}</span>
           <span class="mt-4 inline-block text-sm font-semibold">Continue reading →</span>
         </a>
       {:else if data.relatedArticles.length > 0}
-        <a href={resolve(data.relatedArticles[0].section + '/' + data.relatedArticles[0].slug + '/')} class="article-sidebar-next block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
-          <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
+        <a href={resolve(data.relatedArticles[0].section + '/' + data.relatedArticles[0].slug + '/')} class="article-sidebar-next block rounded-lg border border-line bg-paper-raised p-4 text-ink transition-colors hover:border-brand/40 hover:bg-paper">
+          <span class="text-xs font-semibold uppercase tracking-wide text-muted">Next step</span>
           <span class="mt-2 block text-lg font-semibold">{data.relatedArticles[0].title}</span>
-          <span class="mt-2 block text-sm leading-6 text-white/70">{data.relatedArticles[0].summary}</span>
+          <span class="mt-2 block text-sm leading-6 text-muted">{data.relatedArticles[0].summary}</span>
           <span class="mt-4 inline-block text-sm font-semibold">Continue reading →</span>
         </a>
       {:else}
-        <a href={resolve('get-started/')} class="article-sidebar-next block rounded-2xl bg-ink p-5 text-white transition hover:-translate-y-0.5 hover:shadow-lg">
-          <span class="text-xs font-semibold uppercase tracking-wide text-white/60">Next step</span>
+        <a href={resolve('get-started/')} class="article-sidebar-next block rounded-lg border border-line bg-paper-raised p-4 text-ink transition-colors hover:border-brand/40 hover:bg-paper">
+          <span class="text-xs font-semibold uppercase tracking-wide text-muted">Next step</span>
           <span class="mt-2 block text-lg font-semibold">Start a project</span>
-          <span class="mt-2 block text-sm leading-6 text-white/70">Follow the quick-start path through ForgeKit.</span>
+          <span class="mt-2 block text-sm leading-6 text-muted">Follow the quick-start path through ForgeKit.</span>
           <span class="mt-4 inline-block text-sm font-semibold">Get started →</span>
         </a>
       {/if}
