@@ -103,6 +103,7 @@ test('mobile navigation dialog passes accessibility checks', async ({ page }) =>
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   const drawer = page.getByRole('dialog', { name: 'Explore ForgeKit' });
   await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole('link', { name: /Workbench/ })).toBeVisible();
   const actions = drawer.locator('.mobile-nav-action');
   await expect(actions).toHaveCount(2);
   for (const action of await actions.all()) {
@@ -117,7 +118,7 @@ test('footer navigation links have 44px touch targets on mobile', async ({ page 
   await page.goto('/');
   const footer = page.locator('footer');
   const links = footer.getByRole('link');
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(3);
   for (const link of await links.all()) {
     const bounds = await link.boundingBox();
     expect(bounds?.height, 'footer links should be at least 44px high').toBeGreaterThanOrEqual(44);
