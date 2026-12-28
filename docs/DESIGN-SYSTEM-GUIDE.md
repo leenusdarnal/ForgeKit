@@ -284,6 +284,68 @@ When a screen feels crowded, first identify what can be de-emphasized or removed
 
 Use visible labels when they improve comprehension, especially for unfamiliar controls, but do not repeat information that is already obvious from context. Keep semantic document structure correct independently of visual styling: heading levels and accessible names must reflect meaning, not the desired font size.
 
+## 12A. Refine hierarchy, content and responsive layout
+
+### Balance emphasis across an entire screen
+
+Do not assume that semantic importance automatically determines visual prominence. A destructive action may be high consequence but still secondary to the user's current task; make it discoverable without letting it dominate unrelated work. If confirmation is required, make the final destructive choice clear at the point where the user commits.
+
+Use size, weight, contrast, position and grouping together. A heavier icon or filled control can overpower adjacent text; reduce its contrast or visual weight when it is not the focal point. Conversely, a slightly stronger weight can make a subtle boundary or label legible without resorting to harsh contrast. Check the combined composition, not each token in isolation.
+
+### Present data with meaningful hierarchy
+
+Do not default to repeating identical label-and-value pairs. Where the value and context are unambiguous, present the value directly or combine the qualifier with it. Keep labels when they disambiguate similar values, support scanning, satisfy accessibility, or match the user's known lookup strategy. In technical and comparison views, labels may be the primary scan target; do not hide them merely to make a screen look minimal.
+
+Use the same judgement for links: links embedded in prose need an unmistakable affordance, while dense application interfaces may use quieter link treatments when context and interaction conventions remain clear. Never make a link indistinguishable from ordinary text.
+
+### Size content for its purpose
+
+Use the width the content needs, not all available space by default. Keep reading columns comfortable, forms focused, tables wide enough for meaningful comparison, and operational workspaces dense when simultaneous visibility is important. A page can combine a constrained reading column with wider media or data regions.
+
+Prefer intrinsic sizing, content-aware fixed or maximum widths, and flexible remaining space over blindly assigning every region a percentage. A sidebar, control or dialog often needs a stable usable width while the main region absorbs available space. Let components shrink only when necessary, and define sensible minimums, maximums and overflow behavior.
+
+Do not scale every dimension proportionally across breakpoints. Re-evaluate type, spacing, control size and component relationships at each meaningful width. Large display elements often need to contract more aggressively than already-small interface text. Preserve readable text, usable targets and complete information rather than forcing a desktop composition onto a phone.
+
+### Make spacing communicate grouping
+
+When spacing alone expresses relationships, keep the gap inside a group visibly smaller than the gap between groups. Apply this to form labels and controls, list items, headings and paragraphs, and horizontally arranged metadata. If users could associate a label with the wrong field or a heading with the wrong section, correct the grouping before adding decorative separators.
+
+## 12B. Build colour and depth as coherent systems
+
+### Design a useful palette
+
+A product palette needs more than a brand colour. Identify the neutral surface and text range, primary/action colours, and semantic or data-category colours the product actually needs. Provide enough tonal variation for foregrounds, backgrounds, borders, focus and states, but do not create shades that have no real use.
+
+Choose and review shades in context. Perceived brightness and saturation vary by hue, so mathematically adjusting lightness or opacity does not guarantee a balanced or accessible result. Coloured surfaces need foreground colours selected and tested for those surfaces; avoid fading text with opacity when it makes content look disabled or washed out.
+
+Centralize recurring values in the existing token system. Prefer explicit, reviewed semantic tokens over generating arbitrary shades at each call site. Keep status, chart and selection meaning available through labels, symbols, patterns or shape as well as colour.
+
+### Use depth only to explain relationships
+
+Treat elevation as a small, consistent hierarchy for elements that genuinely float above other content—such as menus, popovers, dialogs and drag interactions. Use shadows, borders, surface contrast and overlap to communicate that hierarchy; do not add shadows to every container.
+
+If shadows are used, keep their direction and intensity consistent with one implied light source and the product's elevation levels. A tighter shadow can indicate a small lift; a broader, softer shadow can indicate a higher floating layer. Interaction may adjust elevation when it clarifies pressing, dragging or opening, but motion and shadow must not be the only state cue.
+
+Flat interfaces can still communicate depth through tonal surface changes and deliberate layering. Overlap is useful only when the foreground/background relationship remains clear, content is not obscured, and responsive layouts have a safe fallback. Check light and dark themes independently.
+
+## 12C. Treat imagery and finishing details as functional design
+
+### Use images at their intended role and size
+
+Use real, appropriately licensed imagery when photography materially helps the task or product identity. Do not rely on placeholder imagery as proof of a finished visual design. Choose a crop and aspect ratio that fit the content, and provide a useful fallback and alternative text when the image conveys information.
+
+Keep text readable over images at every crop and responsive size. If contrast varies across the image, change the composition, crop, overlay or text placement, or use a stable surface behind the text. Do not assume one text colour will remain legible over arbitrary imagery.
+
+Treat user-provided images as untrusted and unpredictable content: constrain their display area, preserve a sensible aspect ratio or intentional crop, prevent background bleed where needed, and avoid letting one unusual image distort the surrounding layout. Never enlarge a small raster image or icon beyond a quality-appropriate size; do not shrink detailed screenshots until their text becomes unreadable. Create simplified or purpose-sized assets when a small display cannot preserve the original detail.
+
+### Polish existing patterns before adding decoration
+
+Improve native controls and familiar patterns in ways that reinforce the product's existing direction: clear selected states, purposeful icons, concise status treatments, considered focus styles and useful empty-state illustrations can add clarity without adding new interface concepts.
+
+Accent borders, background treatments, patterns, gradients and illustrations are optional expressive tools—not default requirements. Use them sparingly to reinforce grouping, hierarchy or identity. Keep decorative contrast subordinate to content, and remove decoration that does not improve comprehension or recognition.
+
+Do not redesign a familiar component solely to make it unusual. Explore alternatives only when the current pattern fails the task, and preserve expected keyboard, pointer, touch and assistive-technology behavior.
+
 ## 13. Use a practical design workflow
 
 For a screen or user journey, follow this sequence:
