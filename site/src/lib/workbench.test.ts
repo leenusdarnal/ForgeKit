@@ -6,6 +6,7 @@ import {
   buildProjectBrief,
   buildRequirementsSpec,
   createProjectBundle,
+  DEFAULT_ADOPTION_DRAFT,
   parseArchitectureGraph,
   parseImplementationPlan,
   parseProjectBundle,
@@ -140,7 +141,28 @@ describe('project bundle portability', () => {
     const parsed = parseProjectBundle(JSON.parse(createProjectBundle(project)));
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
-    expect(parsed.data).toEqual(project);
+    expect(parsed.data).toEqual({ ...project, adoption: DEFAULT_ADOPTION_DRAFT });
+  });
+
+  it('round-trips adoption settings and keeps older version-one drafts compatible', () => {
+    const adoption = {
+      mode: 'new' as const,
+      projectName: 'Fresh project',
+      stack: 'Undecided',
+      context: 'A small internal tool.',
+      constraints: 'No paid services.',
+      agent: 'Codex'
+    };
+    const withAdoption = parseProjectBundle(JSON.parse(createProjectBundle({ ...project, adoption })));
+    expect(withAdoption.ok).toBe(true);
+    if (withAdoption.ok) expect(withAdoption.data.adoption).toEqual(adoption);
+
+    const legacy = parseProjectBundle(JSON.parse(createProjectBundle(project)));
+    expect(legacy.ok).toBe(true);
+    if (legacy.ok) expect(legacy.data.adoption).toEqual(DEFAULT_ADOPTION_DRAFT);
+
+    const invalid = parseProjectBundle({ ...JSON.parse(createProjectBundle(project)), adoption: { ...adoption, mode: 'unknown' } });
+    expect(invalid.ok ? '' : invalid.error).toContain('adoption settings are invalid');
   });
 
   it('rejects unsupported versions and malformed project data', () => {

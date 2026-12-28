@@ -58,6 +58,24 @@ export interface ReleaseGateState {
   evidence: string;
 }
 
+export interface AdoptionDraftState {
+  mode: 'new' | 'existing';
+  projectName: string;
+  stack: string;
+  context: string;
+  constraints: string;
+  agent: string;
+}
+
+export const DEFAULT_ADOPTION_DRAFT: AdoptionDraftState = {
+  mode: 'existing',
+  projectName: '',
+  stack: '',
+  context: '',
+  constraints: '',
+  agent: ''
+};
+
 export interface WorkbenchState {
   brief: ProjectBriefInput;
   requirements: string;
@@ -65,6 +83,7 @@ export interface WorkbenchState {
   architectureComponents: string;
   architectureRelationships: string;
   gates: ReleaseGateState[];
+  adoption?: AdoptionDraftState;
 }
 
 export type BundleParseResult =
@@ -447,6 +466,24 @@ export function parseProjectBundle(value: unknown): BundleParseResult {
     }
     gates.push({ checked: gate.checked, evidence: gate.evidence });
   }
+
+  let adoption: AdoptionDraftState = { ...DEFAULT_ADOPTION_DRAFT };
+  if (value.adoption !== undefined) {
+    if (!isRecord(value.adoption) || (value.adoption.mode !== 'new' && value.adoption.mode !== 'existing')) {
+      return { ok: false, error: 'ForgeKit adoption settings are invalid.' };
+    }
+    const adoptionLimits = { projectName: 160, stack: 500, context: 4000, constraints: 3000, agent: 120 } as const;
+    const fields = {} as Pick<AdoptionDraftState, keyof typeof adoptionLimits>;
+    for (const key of Object.keys(adoptionLimits) as (keyof typeof adoptionLimits)[]) {
+      const field = value.adoption[key];
+      if (!isBoundedString(field, adoptionLimits[key])) {
+        return { ok: false, error: 'ForgeKit adoption field "' + key + '" is invalid or too long.' };
+      }
+      fields[key] = field;
+    }
+    adoption = { mode: value.adoption.mode, ...fields };
+  }
+
   const requirements = value.requirements as string;
   const taskLines = value.taskLines as string;
   const architectureComponents = value.architectureComponents as string;
@@ -459,7 +496,8 @@ export function parseProjectBundle(value: unknown): BundleParseResult {
       taskLines,
       architectureComponents,
       architectureRelationships,
-      gates
+      gates,
+      adoption
     }
   };
 }

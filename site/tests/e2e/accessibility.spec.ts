@@ -103,6 +103,7 @@ test('mobile navigation dialog passes accessibility checks', async ({ page }) =>
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   const drawer = page.getByRole('dialog', { name: 'Explore ForgeKit' });
   await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole('link', { name: /Workbench/ })).toBeVisible();
   const actions = drawer.locator('.mobile-nav-action');
   await expect(actions).toHaveCount(2);
   for (const action of await actions.all()) {
@@ -117,7 +118,7 @@ test('footer navigation links have 44px touch targets on mobile', async ({ page 
   await page.goto('/');
   const footer = page.locator('footer');
   const links = footer.getByRole('link');
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(3);
   for (const link of await links.all()) {
     const bounds = await link.boundingBox();
     expect(bounds?.height, 'footer links should be at least 44px high').toBeGreaterThanOrEqual(44);
@@ -129,6 +130,7 @@ test('desktop navigation and search controls have 44px touch targets', async ({ 
   await page.goto('/');
 
   const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
+  await expect(navigation.getByRole('link', { name: 'Workbench' })).toBeVisible();
   const links = await navigation.getByRole('link').all();
   expect(links.length).toBeGreaterThan(0);
 
@@ -214,7 +216,7 @@ test('diagram alternatives expose meaningful accessible names', async ({ page })
 test('home, collection and article templates pass axe and viewport bounds at every supported width', async ({ page }) => {
   // Make contrast measurements deterministic and exercise the site's reduced-motion support.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const routes = ['/', 'guides/', 'guides/quality-gates/'];
+  const routes = ['/', 'guides/', 'guides/quality-gates/', 'workbench/'];
   const widths = [320, 360, 390, 768, 1024, 1440];
 
   for (const route of routes) {
@@ -290,3 +292,34 @@ test('long code samples can wrap on narrow screens without changing copied text'
   expect(await code.textContent()).toBe(originalText);
 });
 
+
+
+test('Workbench remains readable and accessible in explicit light and dark themes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('workbench/');
+
+  for (const theme of ['light', 'dark'] as const) {
+    await page.evaluate((selectedTheme) => {
+      localStorage.setItem('forgekit-reader-preferences', JSON.stringify({
+        theme: selectedTheme,
+        contentWidth: 'comfortable',
+        fontSize: 16,
+        lineHeight: 1.7
+      }));
+    }, theme);
+    await page.reload();
+    await page.waitForFunction((expectedTheme) => (
+      document.documentElement.dataset.theme === expectedTheme
+    ), theme);
+
+    const palette = await page.evaluate(() => ({
+      paper: getComputedStyle(document.documentElement).getPropertyValue('--color-paper').trim(),
+      ink: getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim(),
+      scheme: getComputedStyle(document.documentElement).colorScheme
+    }));
+    expect(palette.paper).not.toBe('');
+    expect(palette.ink).not.toBe('');
+    expect(palette.scheme).toBe(theme);
+    await expectNoSeriousAxeViolations(page);
+  }
+});

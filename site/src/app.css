@@ -166,6 +166,29 @@ html[data-theme="dark"] .bg-ink {
   color: var(--color-brand);
 }
 
+.site-nav-link-featured {
+  border: 1px solid color-mix(in oklab, var(--color-brand), var(--color-line) 38%);
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.site-nav-link-featured::after {
+  display: none;
+}
+
+.mobile-nav-link-featured {
+  border-color: color-mix(in oklab, var(--color-brand), var(--color-line) 35%);
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-weight: 750;
+}
+
+.mobile-nav-link-featured:hover {
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
 .site-nav-link-active::after {
   transform: scaleX(1);
 }
@@ -189,6 +212,18 @@ html[data-theme="dark"] .bg-ink {
   border-color: color-mix(in oklab, var(--color-brand), var(--color-line) 45%);
   color: var(--color-brand);
   transform: translateY(-1px);
+}
+
+/* Keep the appearance-settings glyph legible against the raised dark surface. */
+html[data-theme="dark"] .icon-button {
+  border-color: #64748b;
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .icon-button:hover {
+  border-color: #93c5fd;
+  background-color: #26364d;
+  color: #ffffff;
 }
 
 .mobile-nav-link {
