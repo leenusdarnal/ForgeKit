@@ -6,6 +6,8 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Added
 
+- Clarified the new-project versus existing-project starter paths: reuse authoritative project context and working instructions, create or update a brief only for material gaps, and verify the selected agent's actual instruction discovery.
+
 - Added three practical component-state contracts (asynchronous retry, clipboard feedback and CSV parsing) with triggers, success/failure recovery, accessibility behavior and explicit verification criteria; documented that these are guidance examples, not tested implementations.
 - Added an adoption baseline assessment and acceptance matrix; clarified how project-local instructions remain canonical and how agents should verify instruction discovery in the selected host before claiming it.
 - Aligned new-project and existing-project kickoff paths: existing repositories retain their working rules and need only missing or disputed brief context, with focused regression coverage.
