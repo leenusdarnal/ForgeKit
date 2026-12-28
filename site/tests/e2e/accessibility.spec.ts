@@ -292,3 +292,34 @@ test('long code samples can wrap on narrow screens without changing copied text'
   expect(await code.textContent()).toBe(originalText);
 });
 
+
+
+test('Workbench remains readable and accessible in explicit light and dark themes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('workbench/');
+
+  for (const theme of ['light', 'dark'] as const) {
+    await page.evaluate((selectedTheme) => {
+      localStorage.setItem('forgekit-reader-preferences', JSON.stringify({
+        theme: selectedTheme,
+        contentWidth: 'comfortable',
+        fontSize: 16,
+        lineHeight: 1.7
+      }));
+    }, theme);
+    await page.reload();
+    await page.waitForFunction((expectedTheme) => (
+      document.documentElement.dataset.theme === expectedTheme
+    ), theme);
+
+    const palette = await page.evaluate(() => ({
+      paper: getComputedStyle(document.documentElement).getPropertyValue('--color-paper').trim(),
+      ink: getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim(),
+      scheme: getComputedStyle(document.documentElement).colorScheme
+    }));
+    expect(palette.paper).not.toBe('');
+    expect(palette.ink).not.toBe('');
+    expect(palette.scheme).toBe(theme);
+    await expectNoSeriousAxeViolations(page);
+  }
+});
