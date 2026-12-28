@@ -12,8 +12,8 @@ This folder contains a small set of dated project audits, release records and co
 - [Repository pruning and performance audit](2026-12-23/REPOSITORY-PRUNING-AND-PERFORMANCE-AUDIT.md) — current file-size reduction, external-link policy and site performance changes.
 - [Lighthouse deployment snapshot](2026-12-23/LIGHTHOUSE-DEPLOYMENT-SNAPSHOT.md) — fresh mobile and desktop navigation-audit scores and lab metrics.
 - [Release-readiness baseline](2026-12-20/RELEASE-READINESS-BASELINE.md), [security and dependency review](2026-12-20/SECURITY-DEPENDENCY-REVIEW-v0.1.0.md), [release checklist](2026-12-20/RELEASE-CHECKLIST-v0.1.0.md) and [changelog draft](2026-12-20/CHANGELOG-v0.1.0-DRAFT.md).
-
 - [Adoption and implementation baseline](2026-12-28/ADOPTION-BASELINE.md) — snapshot of the #181 starting state, canonical source map, gap decisions and acceptance matrix; later implementation outcomes are tracked in the parent issue and changelog.
+- [Verified implementation baseline and maintenance freeze](2026-12-28/BASELINE-VERIFICATION.md) — exact main commit, post-merge CI and Pages deployment results, skill mirror parity, repository controls, audit scope and maintenance-mode decision.
 
 ## Design specification research and validation
 
