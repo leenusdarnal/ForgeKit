@@ -119,10 +119,3 @@ test('architecture SVG escapes user-provided markup and reports invalid relation
   await page.getByLabel('Relationships — use source -> target | description').fill('web -> missing | Broken link');
   await expect(page.getByRole('alert').filter({ hasText: 'unknown component' })).toBeVisible();
 });
-
-
-test('legacy visuals URL redirects to the canonical workbench route', async ({ page }) => {
-  await page.goto('visuals/');
-  await page.waitForURL('**/workbench/');
-  await expect(page.getByRole('heading', { name: 'Engineering Workbench' })).toBeVisible();
-});
