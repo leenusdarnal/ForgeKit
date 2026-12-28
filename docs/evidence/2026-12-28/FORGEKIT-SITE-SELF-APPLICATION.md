@@ -40,9 +40,9 @@ The live homepage DOM exposed a single primary H1, named primary navigation, ski
 | Read current project design specification and key site source files | Completed | Source review, not a full repository audit |
 | Read live published homepage text and interactive element inventory in a browser | Completed | Homepage only |
 | Inspect homepage heading structure, landmarks, navigation labels and link destinations | Completed | DOM-level inspection; not a full link crawler |
-| Capture desktop and mobile homepage screenshots | Attempted | Screenshot service returned visibly corrupted/striped artifacts; visual pixel critique is not claimed |
+| Capture desktop and mobile homepage screenshots | Completed | Mobile screenshot inspected; desktop screenshot captured but not used for pixel-level claims |
 | Exercise search, theme, reader settings and mobile drawer interactions | Not performed | Requires a controlled interactive browser session |
-| Run local unit, Svelte/TypeScript, build and Playwright suites | Not performed | No local checkout was executed during this review |
+| Run local unit, Svelte/TypeScript, build and Playwright suites | Pending for the follow-up UI adjustment | PR CI is the acceptance gate; the earlier PR check run predates this adjustment |
 | Manual screen-reader / assistive-technology testing | Not performed | No certification is claimed |
 
 Existing CI evidence remains the source for prior automated checks. This review does not represent a fresh CI run.
@@ -55,6 +55,10 @@ Existing CI evidence remains the source for prior automated checks. This review 
 - The home-page information architecture has clear paths for new projects, existing projects and agent-assisted work.
 - Existing search, preferences, article navigation and responsive patterns are worth maintaining; no speculative redesign is warranted.
 - The site-specific design record is approved as the current baseline. Approval does not imply every state or assistive technology has been tested.
+
+### UI improvement implemented
+
+- Mobile homepage capture showed an oversized hero consuming much of the initial viewport before users reached the task-first entry points. The mobile hero now uses a smaller heading scale, tighter top/section spacing and a more compact supporting paragraph. Desktop typography and layout breakpoints remain unchanged. This is a responsive density adjustment, not a redesign; CI browser/accessibility checks are required before acceptance.
 
 ### Follow-up maintenance observation
 
@@ -69,6 +73,6 @@ Existing CI evidence remains the source for prior automated checks. This review 
 
 ## Outcome
 
-ForgeKit has been applied to its own site as a bounded project review. The existing product direction is retained; the site design baseline is approved; no speculative UI change or dependency is introduced. The CSS cascade observation is retained as a concrete maintenance candidate for a separately verified change.
+ForgeKit has been applied to its own site as a bounded project review. The existing product direction is retained. A small mobile-only homepage density improvement is implemented based on the mobile screenshot; no dependency or service is introduced. The CSS cascade observation is retained as a separate maintenance candidate and is not refactored here.
 
 This report partially informs Issue #181 Workstream 7. It does **not** complete the controlled comparison, independent scoring or evidence-based correction requirements, and must not be used to close Issue #181.
