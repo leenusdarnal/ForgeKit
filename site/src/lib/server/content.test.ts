@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -139,7 +139,7 @@ describe('loadArticles', () => {
   });
 });
 
-describe('canonical repository catalogue', () => {
+describe('repository agent entrypoints', () => {\n  it('links the operational design guide from root contributor instructions', async () => {\n    const instructions = await readFile(join(repositoryRoot, 'AGENTS.md'), 'utf8');\n\n    expect(instructions).toContain('[Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md)');\n  });\n});\n\ndescribe('canonical repository catalogue', () => {
   it('loads the expected published Markdown from the repository root', async () => {
     const articles = await loadArticles();
 
