@@ -5,7 +5,10 @@ import {
   buildImplementationPlan,
   buildProjectBrief,
   buildRequirementsSpec,
+  createProjectBundle,
+  parseArchitectureGraph,
   parseImplementationPlan,
+  parseProjectBundle,
   parseRequirements
 } from './workbench';
 
@@ -18,51 +21,124 @@ const brief = {
   stack: 'Existing stack'
 };
 
+const blankGates = Array.from({ length: 8 }, () => ({ checked: false, evidence: '' }));
+
 describe('engineering workbench generators', () => {
-  it('builds a project brief and marks missing fields as TBD', () => {
+  it('builds a project brief and marks missing fields as to be defined', () => {
     const result = buildProjectBrief(brief);
     expect(result).toContain('# Project brief');
     expect(result).toContain('Teams lose project context.');
-    expect(buildProjectBrief({ ...brief, problem: '' })).toContain('TBD');
+    expect(buildProjectBrief({ ...brief, problem: '' })).toContain('To be defined');
   });
 
-  it('turns requirement lines into stable IDs and acceptance criteria', () => {
-    expect(parseRequirements('- Users can search\n2. Results are keyboard accessible')).toEqual([
-      'Users can search',
-      'Results are keyboard accessible'
-    ]);
-    const spec = buildRequirementsSpec('Users can search\nResults are keyboard accessible');
-    expect(spec).toContain('REQ-01');
-    expect(spec).toContain('AC-02');
+  it('creates stable requirement IDs, explicit acceptance criteria and task links', () => {
+    const input = [
+      'REQ-10 | Users can search | Given a query, when submitted, then matching results appear | TASK-01,TASK-02',
+      'REQ-20 | Users can export | The export contains all selected records | TASK-03'
+    ].join('\n');
+    const parsed = parseRequirements(input, ['TASK-01', 'TASK-02', 'TASK-03']);
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.warnings).toEqual([]);
+    expect(parsed.records.map((record) => record.id)).toEqual(['REQ-10', 'REQ-20']);
+    const spec = buildRequirementsSpec(input, ['TASK-01', 'TASK-02', 'TASK-03']);
+    expect(spec).toContain('REQ-10');
+    expect(spec).toContain('Given a query');
+    expect(spec).toContain('TASK-01, TASK-02');
   });
 
-  it('orders tasks after their dependencies, even when entered out of order', () => {
-    const result = parseImplementationPlan(
-      'TASK-03 | Verify | TASK-02\nTASK-01 | Define scope\nTASK-02 | Build | TASK-01'
-    );
+  it('does not invent acceptance criteria and reports unknown task references', () => {
+    const parsed = parseRequirements('Users can search | | TASK-99');
+    expect(parsed.warnings[0]).toContain('REQ-01 needs a testable acceptance criterion');
+    expect(parsed.records[0].acceptanceCriteria).toBe('');
+    expect(buildRequirementsSpec('Users can search')).toContain('To be defined');
+    expect(parseRequirements('Users can search | Given query then results | TASK-99', ['TASK-01']).errors[0]).toContain('unknown task');
+  });
+
+  it('orders tasks in dependency waves, preserving independent parallel work', () => {
+    const result = parseImplementationPlan([
+      'TASK-03 | Verify | TASK-02',
+      'TASK-01 | Define scope',
+      'TASK-04 | Write documentation | TASK-01'
+    ].join('\n'));
     expect(result.errors).toEqual([]);
-    expect(result.ordered.map((task) => task.id)).toEqual(['TASK-01', 'TASK-02', 'TASK-03']);
-    expect(buildImplementationPlan('TASK-02 | Build | TASK-01\nTASK-01 | Define scope')).toContain('TASK-01');
+    expect(result.waves.map((wave) => wave.map((task) => task.id))).toEqual([
+      ['TASK-01'],
+      ['TASK-02', 'TASK-04'],
+      ['TASK-03']
+    ]);
+    expect(buildImplementationPlan('TASK-01 | Define scope\nTASK-02 | Prepare assets').match(/Wave 1/g)).toHaveLength(1);
   });
 
-  it('rejects unknown dependencies and dependency cycles', () => {
+  it('rejects unknown, malformed, duplicate and cyclic dependencies', () => {
     expect(parseImplementationPlan('TASK-01 | Build | TASK-99').errors[0]).toContain('unknown task');
     expect(parseImplementationPlan('TASK-01 | A | TASK-02\nTASK-02 | B | TASK-01').errors[0]).toContain('cycle');
+    expect(parseImplementationPlan('TASK-01 | Build | ???').errors[0]).toContain('invalid dependency');
+    expect(parseImplementationPlan('TASK-01 | A\nTASK-01 | B').errors[0]).toContain('Duplicate task ID');
   });
 
   it('generates an agent prompt from the brief, requirements and plan', () => {
-    const prompt = buildAgentTask(brief, 'REQ-01: Search', 'TASK-01: Build search');
+    const prompt = buildAgentTask(brief, 'REQ-01: Search', 'Wave 1: TASK-01: Build search');
     expect(prompt).toContain('Field Notes');
     expect(prompt).toContain('REQ-01: Search');
     expect(prompt).toContain('TASK-01: Build search');
     expect(prompt).toContain('verification evidence');
+    expect(prompt).toContain('continuous integration');
+  });
+});
+
+describe('architecture relationship diagrams', () => {
+  const components = 'web | Browser interface\napi | Application service\ndata | Data store';
+  const relationships = 'web -> api | Sends requests\napi -> data | Reads and writes';
+
+  it('lays out real component relationships in directed layers', () => {
+    const result = parseArchitectureGraph(components, relationships);
+    expect(result.errors).toEqual([]);
+    expect(result.layers.map((layer) => layer.map((node) => node.id))).toEqual([
+      ['web'], ['api'], ['data']
+    ]);
   });
 
-  it('escapes user-supplied labels in a downloadable architecture SVG', () => {
-    const svg = buildArchitectureSvg(['Browser UI', '<script>alert(1)</script>', 'Data store']);
+  it('rejects missing endpoints and directed cycles', () => {
+    expect(parseArchitectureGraph(components, 'web -> cache | Reads cache').errors[0]).toContain('unknown component');
+    expect(parseArchitectureGraph('a | A\nb | B', 'a -> b\nb -> a').errors[0]).toContain('cycle');
+  });
+
+  it('escapes user-provided labels and uses the site theme tokens in SVG', () => {
+    const svg = buildArchitectureSvg(
+      'web | <script>alert(1)</script>\napi | API',
+      'web -> api | Calls service'
+    );
     expect(svg).toContain('&lt;script&gt;');
     expect(svg).not.toContain('<script>');
     expect(svg).toContain('aria-labelledby');
-    expect(svg).toContain('<svg');
+    expect(svg).toContain('var(--color-paper-raised)');
+    expect(svg).toContain('Calls service');
+  });
+});
+
+describe('project bundle portability', () => {
+  const project = {
+    brief,
+    requirements: 'REQ-01 | Search | Results appear',
+    taskLines: 'TASK-01 | Build search',
+    architectureComponents: 'web | Browser',
+    architectureRelationships: '',
+    gates: blankGates.map((gate, index) => index === 0 ? { checked: true, evidence: 'CI run #42' } : gate)
+  };
+
+  it('round-trips a versioned project file without losing draft state', () => {
+    const parsed = parseProjectBundle(JSON.parse(createProjectBundle(project)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.data).toEqual(project);
+  });
+
+  it('rejects unsupported versions and malformed project data', () => {
+    expect(parseProjectBundle({ format: 'forgekit-workbench', version: 2 }).error).toContain('unsupported version');
+    expect(parseProjectBundle({ format: 'other', version: 1 }).error).toContain('not a ForgeKit');
+    expect(parseProjectBundle({
+      format: 'forgekit-workbench', version: 1, brief, requirements: '', taskLines: '',
+      architectureComponents: '', architectureRelationships: '', gates: []
+    }).error).toContain('eight release checklist');
   });
 });
