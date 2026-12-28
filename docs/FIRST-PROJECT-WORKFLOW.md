@@ -26,20 +26,21 @@ The time is a planning aid, not a service-level promise. Actual effort depends o
 - For a new repository, choose its owner, visibility, licence, default branch and initial access controls; record consequential choices in the project brief or README.
 - Create or inspect the repository.
 - Read its README, instructions, source tree, dependency manifests, tests, scripts, CI and recent changes.
-- Copy and complete [Project Brief](../templates/project-brief.md).
+- For a new project, copy and complete the [Project Brief](../templates/project-brief.md). For an existing project, use its current documentation and instructions as the baseline; update or create a brief only when scope, ownership or important context is missing or disputed. Record that delta without duplicating the repository inspection.
 - Record confirmed facts separately from assumptions and open questions. For a third-party dependency, hosted service, agent skill, API or MCP integration that may actually be adopted, use the optional [Resource Evaluation Record](../templates/resource-evaluation.md) to check its exact source, licence, maintenance, permissions, data flow and cost.
 - Before accepting a proposed solution, describe the current task or workaround, who experiences it, how often it occurs, the consequence or severity, what evidence supports it, and the baseline or observable outcome that would demonstrate improvement. Label assumptions and hypotheses; do not turn a suggested feature into a requirement before the problem is understood.
 
-**Output:** an agreed problem, users, outcomes, scope, non-goals and constraints.
+**Output:** an agreed problem, users, outcomes, scope, non-goals and constraints, grounded in either a new brief or the existing project's authoritative sources.
 
 ### 2. Set the agent's operating rules
 
-- Adapt [Agent Instructions](../templates/agent-instructions.md) into the instruction location recognized by the chosen agent.
-- Keep one canonical set of project rules under version control.
+- Inspect the repository's current agent instructions and precedence before changing anything.
+- For a new project, adapt [Agent Instructions](../templates/agent-instructions.md) into the instruction location recognized by the chosen agent.
+- For an existing project, preserve its working instructions; update the canonical source only to resolve a demonstrated gap. Keep one canonical set of project rules under version control and use short host-specific adapters only when required.
 - Check [AI Agent Compatibility](AI-AGENT-COMPATIBILITY.md) for instruction discovery, skill support and permission differences.
 - Give the agent only the tools and access needed for the task.
 
-**Output:** project instructions that the selected agent can actually discover, plus an understood permission boundary.
+**Output:** one identified canonical project instruction source, verified discovery path for the selected agent, and an understood permission boundary—without replacing functioning local rules.
 
 ### 3. Choose the relevant skills
 
