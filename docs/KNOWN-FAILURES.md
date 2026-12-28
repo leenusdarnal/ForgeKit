@@ -16,7 +16,7 @@ After fixing a meaningful failure, search for an existing lesson. Update it when
 
 - **Status:** active
 - **Scope / trigger:** Adding, renaming or removing a Markdown page under `docs/`, `skills/`, `templates/` or `examples/`.
-- **Observed:** PR [#196](https://github.com/leenusdarnal/ForgeKit/pull/196) initially failed the documentation-site unit test `canonical repository catalogue > maps every public Markdown source exactly once and declares internal exclusions` after `docs/KNOWN-FAILURES.md` was added.
+- **Observed:** PR #196 initially failed the documentation-site unit test `canonical repository catalogue > maps every public Markdown source exactly once and declares internal exclusions` after `docs/KNOWN-FAILURES.md` was added.
 - **Root cause:** The site publishes an explicit content catalogue. The new Markdown file existed in the repository but had no corresponding record in `site/src/lib/content/catalog.ts`.
 - **Prevention:** When adding a public Markdown page, add its catalogue record with a unique section/slug, source path, summary and relevant related routes. Check whether any intentional-unpublished-source test needs updating only when the page is deliberately not public.
 - **Verification:** Adding the catalogue record made the catalogue test pass. On the PR revision that added the catalogue record, repository validation, all site unit tests, Svelte/TypeScript checks, the Pages build, and browser, keyboard and accessibility tests passed. See [initial failing site run](https://github.com/leenusdarnal/ForgeKit/actions/runs/52267036503) and [passing site run](https://github.com/leenusdarnal/ForgeKit/actions/runs/52267186798).
