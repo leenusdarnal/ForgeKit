@@ -8,7 +8,7 @@ Follow docs/MAKE-NO-MISTAKES.md for every task. Treat it as a mandatory engineer
 
 ## Persistent engineering lessons
 
-Before changing code, tests, configuration or maintained documentation, read [Known Failures and Engineering Lessons](docs/KNOWN-FAILURES.md). Apply only relevant, current lessons. After resolving a meaningful failure, update an existing lesson or add a concise, evidence-backed one when it will prevent recurrence. Never turn an unverified guess into a rule.
+Before changing code, tests, configuration or maintained documentation, scan [Known Failures and Engineering Lessons](docs/KNOWN-FAILURES.md) and read only relevant entries. Verify that each lesson still applies. After resolving a meaningful failure, update an existing lesson or add a concise, evidence-backed one when it will prevent recurrence. Never turn an unverified guess into a rule.
 
 ## Before changing this repository
 
