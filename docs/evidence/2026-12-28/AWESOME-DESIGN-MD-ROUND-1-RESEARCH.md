@@ -1,7 +1,9 @@
 # Awesome DESIGN.md reference — Round 1 research
 
 **Research date:** 28 December 2026  
-**Status:** Research completed; adoption decisions proposed, not yet implemented  
+**Source revision:** `VoltAgent/awesome-design-md` main at `990a5dcc995de6690a4af28ad65c2cad0b2eb475` (commit dated 21 December 2026; inspected 28 December 2026).  
+**License references inspected:** getdesign.md License (last updated 2 December 2026) and Terms of Service (last updated 15 December 2026).  
+**Status:** Research completed; adoption decisions proposed, not yet implemented at the time of this research pass.  
 **Scope:** Public VoltAgent/awesome-design-md repository and its linked getdesign.md licensing terms, compared with the current ForgeKit design guidance.
 
 ## Executive finding
