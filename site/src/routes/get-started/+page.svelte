@@ -12,7 +12,7 @@
 
 <svelte:head>
   <title>Get started · ForgeKit</title>
-  <meta name="description" content="A practical five-step path for starting a project with ForgeKit." />
+  <meta name="description" content="Choose a focused path for a new project, an existing repository, a bug fix or a user-interface change." />
   <link rel="canonical" href={'https://leenusdarnal.github.io/ForgeKit/get-started/'} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ForgeKit" />
@@ -26,9 +26,9 @@
 <main class="mx-auto w-full max-w-5xl px-6 py-14 sm:px-10">
   <a href={resolve('')} class="text-sm font-medium text-muted transition hover:text-brand">← Back to ForgeKit</a>
   <header class="motion-enter mt-10 max-w-3xl">
-    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Your first project</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">A clear path from idea to delivery.</h1>
-    <p class="mt-5 text-lg leading-8 text-muted">Start with the essentials. Each step links to a canonical guide or template, so you can move at your own pace without choosing a prescribed technology stack.</p>
+    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Choose your path</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Start with the work in front of you.</h1>
+    <p class="mt-5 text-lg leading-8 text-muted">Choose the route that matches your task. The focused paths below link to the canonical guidance; the five-step project workflow remains available when you are starting something new.</p>
   </header>
 
   <section aria-labelledby="choose-path" class="mt-10">
