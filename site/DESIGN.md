@@ -1,10 +1,11 @@
 # ForgeKit documentation site — design specification
 
-> Draft project-specific design record for the SvelteKit documentation site, written from the current implementation. Maintainer approval is pending: treat observed implementation details as evidence, not unapproved preferences as binding requirements. The repository-wide design specification standard in `docs/DESIGN-SPECIFICATION-STANDARD.md` remains normative.
+Project-specific design baseline for the SvelteKit documentation site. Approved by the repository owner for continued application and maintenance through the ForgeKit self-application review dated 28 December 2026. This approval establishes the current site direction; it does not certify every rendered state, browser combination or assistive-technology behavior. The repository-wide design specification standard in `docs/DESIGN-SPECIFICATION-STANDARD.md` remains normative.
 
 ## Status and ownership
 
-- Status: Draft — maintainer review pending
+- Status: Approved baseline — 28 December 2026
+- Approval scope: current site direction and existing design contracts; changes remain subject to evidence and the verification contract below.
 - Applies to: `site/` documentation website
 - Primary users: developers and maintainers reading, searching and applying ForgeKit guidance
 - Dominant surface intent: Read, with secondary discovery and navigation tasks

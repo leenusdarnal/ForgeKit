@@ -30,6 +30,7 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-11/OWNER-PROJECT-PILOT-VALIDATION.md',
   'docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md',
   'docs/evidence/2026-12-28/BASELINE-VERIFICATION.md',
+  'docs/evidence/2026-12-28/FORGEKIT-SITE-SELF-APPLICATION.md',
   'docs/evidence/2026-12-28/ISSUE-181-BASELINE.md',
   'docs/evidence/2026-12-28/ADOPTION-BASELINE.md',
   'docs/evidence/2026-12-28/AWESOME-DESIGN-MD-ROUND-1-RESEARCH.md',

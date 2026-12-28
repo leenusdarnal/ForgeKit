@@ -17,6 +17,8 @@ This folder contains a small set of dated project audits, release records and co
 
 ## Design specification research and validation
 
+- [ForgeKit site self-application review](2026-12-28/FORGEKIT-SITE-SELF-APPLICATION.md) — applies the project discovery, design and verification workflow to ForgeKit's own documentation site; records observed journeys, findings and evidence limits.
+
 - [Awesome DESIGN.md reference research](2026-12-28/AWESOME-DESIGN-MD-ROUND-1-RESEARCH.md) — representative source review, licensing boundary and proposed adoption decisions; not an exhaustive audit of every reference.
 - [Design specification cross-context check](2026-12-28/DESIGN-SPECIFICATION-ROUND-2-VALIDATION.md) — desk review across dashboard, documentation and utility contexts; not a user study or browser validation.
 - [Pre-implementation lessons checklist](2026-12-28/PRE-IMPLEMENTATION-LESSONS-CHECKLIST.md) — safeguards and scope decisions used to shape the implementation.
