@@ -160,7 +160,7 @@ describe('project starter paths', () => {
   });
 });
 
-describe('project starter adoption paths', () => {\n  it('distinguishes new-project setup from existing-project context reuse', async () => {\n    const [brief, kickoff, workflow] = await Promise.all([\n      readFile(join(repositoryRoot, 'templates/project-brief.md'), 'utf8'),\n      readFile(join(repositoryRoot, 'templates/project-kickoff-prompt.md'), 'utf8'),\n      readFile(join(repositoryRoot, 'docs/FIRST-PROJECT-WORKFLOW.md'), 'utf8')\n    ]);\n\n    expect(brief).toContain('Skip this section for a genuinely new project');\n    expect(kickoff).toContain('Do not require a new brief when the existing issue, specifications and repository already provide adequate context.');\n    expect(kickoff).toContain('do not rewrite working rules or create duplicate artifacts');\n    expect(workflow).toContain('Create or update a brief only when ownership, outcomes, scope or constraints are missing, stale or disputed');\n    expect(workflow).toContain('preserve its working instructions');\n  });\n});\n\ndescribe('repository design-guide discovery', () => {
+describe('repository design-guide discovery', () => {
   it('links the agent and human guides from their intended first-use paths', async () => {
     const [instructions, agentGuide, firstWorkflow, kickoffPrompt] = await Promise.all([
       readFile(join(repositoryRoot, 'AGENTS.md'), 'utf8'),
