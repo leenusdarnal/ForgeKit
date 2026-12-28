@@ -142,14 +142,18 @@ describe('loadArticles', () => {
 
 describe('project starter paths', () => {
   it('distinguishes new-project briefing from existing-project context preservation', async () => {
-    const [brief, starter, workflow, kickoff] = await Promise.all([
+    const [brief, starter, workflow, kickoff, readme] = await Promise.all([
       readFile(join(repositoryRoot, 'templates/project-brief.md'), 'utf8'),
       readFile(join(repositoryRoot, 'docs/PROJECT-STARTER-GUIDE.md'), 'utf8'),
       readFile(join(repositoryRoot, 'docs/FIRST-PROJECT-WORKFLOW.md'), 'utf8'),
-      readFile(join(repositoryRoot, 'templates/project-kickoff-prompt.md'), 'utf8')
+      readFile(join(repositoryRoot, 'templates/project-kickoff-prompt.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'README.md'), 'utf8')
     ]);
 
     expect(brief).toContain('complete only missing, disputed or decision-relevant context');
+    expect(brief).toContain('For each evidence item, identify its source and date');
+    expect(brief).toContain('Separate direct observation from inference and hypothesis');
+    expect(brief).toContain('primary users and affected roles');
     expect(brief).toContain('Mark unknown information as `TBD`');
     expect(brief).toContain('Skip this section for a genuinely new project.');
     expect(starter).toContain('For an existing repository, ask the agent to inspect:');
@@ -160,6 +164,8 @@ describe('project starter paths', () => {
     expect(kickoff).toContain('Do not classify a repository as new merely because one expected file is absent.');
     expect(kickoff).toContain('preserve working behavior, conventions, architecture and project rules');
     expect(kickoff).toContain('do not create or rewrite a brief merely to satisfy this workflow');
+    expect(readme).toContain('canonical skill-selection guidance');
+    expect(readme).not.toContain('skill chooser');
   });
 });
 
