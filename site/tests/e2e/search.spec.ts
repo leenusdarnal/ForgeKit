@@ -67,6 +67,7 @@ test('global search discovers the Engineering Workbench and its core tools', asy
   const dialog = page.getByRole('dialog', { name: 'Search the ForgeKit library' });
   const search = dialog.getByRole('combobox');
   await expect(search).toBeFocused();
+  await expect(dialog.getByText(/resources indexed/)).toBeVisible();
   await search.fill('Workbench');
   const option = dialog.getByRole('option').filter({ hasText: 'Engineering Workbench' }).first();
   await expect(option).toBeVisible();
