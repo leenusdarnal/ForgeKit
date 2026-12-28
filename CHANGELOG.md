@@ -23,6 +23,8 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Changed
 
+- Aligned the README's AI Agent Guide description with the canonical skill-selection contract and strengthened project-brief prompts for traceable evidence, affected users and evidence limitations.
+
 - Removed the duplicate skill-selection matrix from the AI Agent Guide; it now routes selection and evidence to the canonical skill contract and host paths to the compatibility guide.
 
 - Strengthened AI-agent reuse-before-building guidance and test-first regression-debugging expectations (PR #162).
