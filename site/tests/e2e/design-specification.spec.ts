@@ -38,6 +38,10 @@ test('agent and human design guides are separately discoverable and share one st
     'href',
     '/ForgeKit/templates/design-specification/'
   );
+  await expect(humanGuide.getByRole('link', { name: 'design specification workflow exercises' })).toHaveAttribute(
+    'href',
+    '/ForgeKit/examples/design-specification-workflow-exercises/'
+  );
 });
 
 test('design specification standard and worked exercises expose their scope and evidence limits', async ({ page }) => {
