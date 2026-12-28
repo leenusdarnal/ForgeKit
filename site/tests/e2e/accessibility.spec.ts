@@ -129,6 +129,7 @@ test('desktop navigation and search controls have 44px touch targets', async ({ 
   await page.goto('/');
 
   const navigation = page.getByRole('navigation', { name: 'Primary navigation' });
+  await expect(navigation.getByRole('link', { name: 'Workbench' })).toBeVisible();
   const links = await navigation.getByRole('link').all();
   expect(links.length).toBeGreaterThan(0);
 
@@ -214,7 +215,7 @@ test('diagram alternatives expose meaningful accessible names', async ({ page })
 test('home, collection and article templates pass axe and viewport bounds at every supported width', async ({ page }) => {
   // Make contrast measurements deterministic and exercise the site's reduced-motion support.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const routes = ['/', 'guides/', 'guides/quality-gates/'];
+  const routes = ['/', 'guides/', 'guides/quality-gates/', 'workbench/'];
   const widths = [320, 360, 390, 768, 1024, 1440];
 
   for (const route of routes) {
