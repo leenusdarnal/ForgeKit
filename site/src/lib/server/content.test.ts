@@ -31,6 +31,7 @@ const intentionallyUnpublishedSources = new Set([
   'docs/evidence/2026-12-16/REPOSITORY-AUDIT-BASELINE-AND-FOLLOW-UP.md',
   'docs/evidence/2026-12-28/ISSUE-181-BASELINE.md',
   'docs/evidence/2026-12-28/ADOPTION-BASELINE.md',
+  'docs/evidence/2026-12-28/ADOPTION-BASELINE.md',
   'docs/evidence/2026-12-28/AWESOME-DESIGN-MD-ROUND-1-RESEARCH.md',
   'docs/evidence/2026-12-28/DESIGN-SPECIFICATION-ROUND-2-VALIDATION.md',
   'docs/evidence/2026-12-28/PRE-IMPLEMENTATION-LESSONS-CHECKLIST.md'
