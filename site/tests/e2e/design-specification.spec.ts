@@ -31,7 +31,7 @@ test('design workflow exercises expose all three contexts and their verification
   await expect(article.getByRole('heading', { name: /Operational dashboard/ })).toBeVisible();
   await expect(article.getByRole('heading', { name: /Documentation website/ })).toBeVisible();
   await expect(article.getByRole('heading', { name: /Small utility application/ })).toBeVisible();
-  await expect(article).toContainText('model-assisted desk exercises');
+  await expect(article).toContainText(/model-assisted desk exercises/i);
   await expect(article).toContainText('not independent-agent runs');
   await expect(article).toContainText('Phase 4 implementation/browser verification');
 });
