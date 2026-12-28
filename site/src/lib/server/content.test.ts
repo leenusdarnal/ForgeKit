@@ -151,7 +151,7 @@ describe('project starter paths', () => {
 
     expect(brief).toContain('Existing project context (complete when adopting or changing an existing product)');
     expect(brief).toContain('Skip this section for a genuinely new project.');
-    expect(starter).toContain('For an existing project, ask the agent to inspect:');
+    expect(starter).toContain('For an existing repository, ask the agent to inspect:');
     expect(workflow).toContain('For a new project, copy and complete the [Project Brief]');
     expect(workflow).toContain('For an existing project, use its current documentation and instructions as the baseline');
     expect(kickoff).toContain('For a new project, summarize the problem, intended users, desired outcomes and non-goals from the approved brief.');
