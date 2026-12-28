@@ -28,11 +28,15 @@ Before beginning, inspect the project's available reusable skills and select onl
 
 Do not modify files yet.
 
-- Summarize the problem, intended users, desired outcomes and non-goals.
-- Identify the current repository state.
-- Separate confirmed facts, assumptions, recommendations and open questions.
-- Identify important security, privacy, data, operational, cost and delivery risks.
-- Do not assume a programming language, framework, database, hosting provider or architecture that the project owner has not selected.
+- Summarize the problem, intended users, desired outcomes and non-goals from the approved brief. Identify any missing or contradictory information that changes the proposed work.
+- Inspect the actual repository and working tree. At minimum, check the README, recognized agent instructions, top-level structure, dependency manifests and lockfiles, application entry points, relevant implementation, tests, scripts, CI and deployment configuration. Inspect specifications, decisions, issue context and recent changes when available and relevant.
+- Report the inspection as a compact evidence ledger: inspected path or command; fact observed; why it matters; and any limitation. Name the files that support material claims. Record commands only when they were actually run and include their result or exit status.
+- Summarize the current architecture, runtime/toolchain, build and test entry points, deployment path, data boundaries, existing conventions and behavior that must be preserved. For a new repository, distinguish confirmed absence from files or settings that could not be inspected.
+- Separate confirmed facts, assumptions, inferences, recommendations and unknowns. Give each material assumption a way to verify it; do not silently promote assumptions into requirements.
+- Identify important security, privacy, data, operational, cost, compatibility and delivery risks, plus decisions that require the owner's input.
+- Do not assume a programming language, framework, database, hosting provider or architecture that the project owner has not selected. Do not infer project facts from a template, memory or generic convention when the repository can be inspected.
+
+**Phase 1 output:** a short project summary, evidence ledger, preserved constraints, assumptions/unknowns, risks and blocking owner questions. No file changes.
 
 ## Phase 2: Research and propose
 
@@ -82,6 +86,17 @@ Prepare a project-specific plan containing:
 - migration, rollout and rollback considerations.
 
 List what is blocked, what needs owner input and what can safely proceed. Ask only questions that block safe or correct progress.
+
+### Choose only the artifacts the work needs
+
+- Project Brief: required for a new project or when existing scope and ownership are materially unclear; for an existing project, record only missing or disputed context.
+- Feature Specification: use when behavior, edge cases, roles, data or acceptance criteria need a durable definition beyond the issue or task description.
+- Project Plan: use when work spans multiple independently verifiable slices, dependencies or owners; skip it for a small isolated fix.
+- Decision Record: use for a consequential choice with meaningful alternatives, trade-offs or a revisit trigger; do not record routine implementation details.
+- Glossary: use only when domain terms are ambiguous, overloaded or costly to misunderstand.
+- Verification Report: use when the change needs a durable handoff of checks, evidence and limitations; a concise PR description is enough for routine changes.
+
+State which artifacts you will use and why. Do not fill every template, create duplicate records, or treat document completion as a substitute for repository inspection or owner decisions.
 
 ## Approval gate
 
