@@ -158,8 +158,8 @@ test('starter presets populate useful artifacts without imposing a technology st
 
   await expect(page.getByLabel('Project name').first()).toHaveValue('API service starter');
   await expect(page.getByLabel('Preferred stack (optional)')).toHaveValue('');
-  await expect(page.getByLabel('Requirement definitions')).toContainText('REQ-01');
-  await expect(page.getByLabel('Task definitions')).toContainText('TASK-05');
+  await expect(page.getByLabel('Requirement definitions')).toHaveValue(/REQ-01/);
+  await expect(page.getByLabel('Task definitions')).toHaveValue(/TASK-05/);
   await expect(page.locator('#architecture .architecture-source')).toContainText('Validates and routes');
 
   await page.getByLabel('Start from a preset').selectOption('documentation-site');
@@ -200,4 +200,19 @@ test('Workbench drafts autosave locally, restore across visits and can be cleare
   await expect(page.getByLabel('Project name').last()).toHaveValue('');
   await expect(page.locator('.draft-save-status')).toContainText('Saved draft cleared');
   expect(await page.evaluate(() => localStorage.getItem('forgekit-workbench-draft'))).toBeNull();
+});
+
+
+test('homepage leads directly to Workbench from the hero and mobile navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /Open Engineering Workbench/ })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Workbench' })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+  const mobileNav = page.getByRole('navigation', { name: 'Mobile navigation' });
+  await mobileNav.getByRole('link', { name: /Workbench/ }).click();
+  await expect(page).toHaveURL(/workbench\/$/);
+  await expect(page.getByRole('heading', { name: 'Engineering Workbench' })).toBeVisible();
 });
