@@ -250,6 +250,32 @@ Motion should communicate a state change, spatial relationship or feedback. It m
 
 See the [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for detailed interaction and accessibility patterns.
 
+## 12. Design and build in thin, useful slices
+
+For a new product or a substantial feature, do not begin by designing the complete application shell. Start with one representative user task and the smallest useful end-to-end feature. Let the real feature reveal which navigation, shared layout and reusable components are actually needed.
+
+Use progressive fidelity:
+
+1. **Structure first:** arrange real content, controls and the task sequence with the simplest practical layout. A sketch or low-fidelity wireframe can help when the structure is uncertain, but it is optional.
+2. **Prove the task:** implement a small, usable path with real behavior before polishing every visual detail. Do not design controls or states that the agreed scope cannot support.
+3. **Refine deliberately:** once the structure works, apply the product's typography, colour, spacing, surfaces, imagery and motion systems. Grayscale exploration can help isolate hierarchy, but it is a technique—not a required phase.
+4. **Learn from the running product:** inspect realistic content and edge states in the actual interface. Adjust the design when implementation exposes constraints that were hard to predict in the abstract.
+5. **Repeat:** complete and verify one coherent slice before moving to the next feature. Revisit the shared shell when multiple real features provide evidence that it needs to change.
+
+Do not over-design future features, build speculative navigation, or block a shippable core task on optional polish. A mockup is a decision aid, not a deliverable by default; keep it disposable once the working interface answers the design question.
+
+### Constrain low-level choices without freezing the design
+
+Reuse the project's existing tokens and component variants. When repeated decisions create inconsistency or slow the work, define a small set of options for the relevant property—such as type roles, spacing, colour tones, radii, borders or elevation. Compare a few meaningfully different options against the actual content, choose the one that best serves the task, and record the decision in the existing system.
+
+Do not introduce a token for every isolated value, copy a sample scale as a universal standard, or add a design-system layer to a one-off screen. A system should reduce repeated decisions while preserving room for product-specific exceptions.
+
+### Refine hierarchy by removing noise
+
+When a screen feels crowded, first identify what can be de-emphasized or removed. Reduce the contrast, weight or prominence of secondary information before enlarging every heading or adding more accent colour. Keep important values legible and accessible; muted does not mean low-contrast or disabled-looking.
+
+Use visible labels when they improve comprehension, especially for unfamiliar controls, but do not repeat information that is already obvious from context. Keep semantic document structure correct independently of visual styling: heading levels and accessible names must reflect meaning, not the desired font size.
+
 ## 12. Use a practical design workflow
 
 For a screen or user journey, follow this sequence:
