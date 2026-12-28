@@ -1,6 +1,6 @@
 # ForgeKit Design Playbook
 
-This guide turns practical interface-design principles into decisions and checks that an AI agent can apply while planning, implementing and reviewing a user interface. It complements the [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md), which covers information architecture, interaction patterns, motion and charts.
+This guide turns practical interface-design principles into decisions and checks that an AI agent can apply while planning, implementing and reviewing a user interface. It complements the [Project Design Specification Standard](DESIGN-SPECIFICATION-STANDARD.md), which defines when and how a project can record its own optional `DESIGN.md`, and the [Interface Design and Data Visualization Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md), which covers information architecture, interaction patterns, motion and charts.
 
 The guidance is technology-neutral. It does not prescribe a framework, CSS system, component library, visual style or brand. Adapt the system to the product, users, content, platform and existing codebase.
 
