@@ -213,7 +213,7 @@
       </div>
       <div class="workbench-output">
         <div class="workbench-output-head"><h3>Generated project brief</h3><span>Markdown draft</span></div>
-        <pre tabindex="0" role="region" aria-label="Generated project brief; scroll to inspect the full draft">{briefOutput}</pre>
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->\n        <pre tabindex="0" role="region" aria-label="Generated project brief; scroll to inspect the full draft">{briefOutput}</pre>
         <div class="workbench-actions">
           <button type="button" onclick={() => copyOutput(briefOutput, 'Project brief')}>Copy brief</button>
           <button type="button" class="secondary" onclick={() => downloadOutput(briefOutput, 'project-brief.md')}>Download .md</button>
@@ -392,7 +392,7 @@
   .workbench-output-head h3{color:var(--color-ink);font-size:.9rem;font-weight:700}
   .workbench-output-head span{color:var(--color-muted);font-size:.72rem}
   .workbench-output pre{max-height:28rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:.9rem 0;color:var(--color-ink);font:.78rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
-  .workbench-actions,.workbench-file-actions{display:flex;flex-wrap:wrap;gap:.5rem;border-top:1px solid var(--color-line);padding-top:.75rem}
+  .workbench-actions{display:flex;flex-wrap:wrap;gap:.5rem;border-top:1px solid var(--color-line);padding-top:.75rem}
   .workbench-actions button,.file-action{min-height:2.75rem;border:1px solid var(--color-brand);border-radius:.45rem;background:var(--color-brand);color:white;padding:.55rem .85rem;font-size:.85rem;font-weight:700;transition:background-color .15s,color .15s,border-color .15s}
   .workbench-actions button:hover,.file-action-primary:hover{background:var(--color-brand-soft);color:var(--color-brand)}
   .workbench-actions button.secondary,.file-action{background:transparent;color:var(--color-brand)}
