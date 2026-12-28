@@ -6,10 +6,11 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Maintenance
 
-- Froze the approved implementation baseline on 28 December 2026 after PR #198, successful repository and documentation-site CI, successful GitHub Pages deployment, five-skill mirror parity verification and final documentation/maintenance review. ForgeKit now follows the maintenance-mode policy in the roadmap; detailed evidence is recorded in `docs/evidence/2026-12-28/BASELINE-VERIFICATION.md`.
+- Completed the final implementation and UI-audit closure on 29 December 2026. PRs #209–#211 delivered the Engineering Workbench adoption experience, homepage/navigation refinements and final search/UI fixes. Repository CI and documentation-site CI passed on merge commit `0f384f64b908985c4e7a0bff8a4f90698ac6abe8a6ca3c3982a3d94fd5bb56b4`; the Pages deployment job succeeded. The final baseline reconciliation and evidence are recorded in `docs/evidence/2026-12-29/FINAL-BASELINE-VERIFICATION.md`. ForgeKit remains in maintenance mode.
 
 ### Added
 
+- Added the Engineering Workbench as a searchable, interactive project-planning and ForgeKit-adoption workspace, including project brief, requirements, architecture, implementation planning, agent tasks, adoption guidance and release checklist tools. Draft work is stored locally in the browser; the Workbench is an optional companion to the canonical Markdown guidance.
 - Added a lightweight, evidence-backed known-failures guide; wired it into contributor instructions, README navigation and the documentation catalogue, with a verified lesson from PR #196.
 - Strengthened the project starter across PRs #187, #190, #192 and #195: evidence-led problem framing, traceable sources and limitations, affected-user context, explicit new/existing/unclear paths, preservation of working behavior and instructions, and proportionate artifact selection.
 - Added three practical component-state contracts (asynchronous retry, clipboard feedback and CSV parsing) with triggers, success/failure recovery, accessibility behavior and explicit verification criteria; documented that these are guidance examples, not tested implementations.
@@ -23,6 +24,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Changed
 
+- Refined the documentation homepage, navigation and Workbench interaction design; improved global-search discovery of the Workbench and its core tasks; added feedback for malformed requirement identifiers without discarding user drafts; and aligned homepage hover and keyboard-focus states (PRs #210–#211).
 - Aligned the README's AI Agent Guide description with the canonical skill-selection contract and strengthened project-brief prompts for traceable evidence, affected users and evidence limitations.
 
 - Centralized skill selection and evidence in the Skill Usage and Quality Contract, kept host-specific discovery in the compatibility guide, and aligned README navigation with those canonical responsibilities (PRs #193 and #195).
