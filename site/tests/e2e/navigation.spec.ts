@@ -5,10 +5,40 @@ test('home page explains the starting tasks and project journey', async ({ page 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'What are you trying to do?' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'From first question to long-term quality.' })).toBeVisible();
+
+  const taskPaths = page.getByRole('list', { name: 'What are you trying to do?' });
+  await expect(taskPaths.getByRole('listitem')).toHaveCount(3);
+  await expect(page.getByRole('list', { name: 'Documentation collections' }).getByRole('listitem')).toHaveCount(4);
   await expect(page.getByRole('link', { name: /Start a project/ }).first()).toHaveAttribute(
     'href',
     '/ForgeKit/get-started/'
   );
+});
+
+test('getting-started choices are semantic, base-path-aware links and workflow steps remain ordered', async ({ page }) => {
+  await page.goto('get-started/');
+
+  const choices = page.getByRole('list', { name: 'Pick the path that fits.' });
+  await expect(choices.getByRole('listitem')).toHaveCount(4);
+  await expect(choices.getByRole('link', { name: /Start a new project/ })).toHaveAttribute(
+    'href',
+    '/ForgeKit/guides/first-project-workflow/'
+  );
+  await expect(choices.getByRole('link', { name: /Change a user interface/ })).toHaveAttribute(
+    'href',
+    '/ForgeKit/guides/agent-design-guide/'
+  );
+
+  const workflow = page.locator('main > ol');
+  await expect(workflow.getByRole('listitem')).toHaveCount(5);
+
+  const localPaths = await page.locator('main a[href]').evaluateAll((links) =>
+    links.map((link) => new URL((link as HTMLAnchorElement).href).pathname)
+  );
+  expect(localPaths.length).toBeGreaterThan(10);
+  for (const path of localPaths) {
+    expect(path, 'local navigation must retain the GitHub Pages base path').toMatch(/^\\/ForgeKit(?:\\/|$)/);
+  }
 });
 
 test('mobile navigation opens, navigates and closes', async ({ page }) => {
@@ -236,7 +266,7 @@ test('each route exposes exactly one main landmark and the skip link focuses its
 
 
 test('home, collection and article layouts stay within common viewport widths', async ({ page }) => {
-  const routes = ['/', 'guides/', 'guides/interface-design-and-data-visualization/'];
+  const routes = ['/', 'get-started/', 'guides/', 'guides/interface-design-and-data-visualization/'];
   const widths = [320, 360, 390, 768, 1024, 1440];
 
   for (const route of routes) {
