@@ -4,6 +4,10 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ## Unreleased
 
+### Maintenance
+
+- Froze the approved implementation baseline on 28 December 2026 after PR #198, successful repository and documentation-site CI, successful GitHub Pages deployment, five-skill mirror parity verification and final documentation/maintenance review. ForgeKit now follows the maintenance-mode policy in the roadmap; detailed evidence is recorded in `docs/evidence/2026-12-28/BASELINE-VERIFICATION.md`.
+
 ### Added
 
 - Added a lightweight, evidence-backed known-failures guide; wired it into contributor instructions, README navigation and the documentation catalogue, with a verified lesson from PR #196.
