@@ -183,6 +183,26 @@ describe('canonical repository catalogue', () => {
   });
 });
 
+describe('project starter path guidance', () => {
+  it('keeps new-project discovery distinct from existing-project preservation', async () => {
+    const [brief, kickoff, workflow, starter] = await Promise.all([
+      readFile(join(repositoryRoot, 'templates/project-brief.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'templates/project-kickoff-prompt.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/FIRST-PROJECT-WORKFLOW.md'), 'utf8'),
+      readFile(join(repositoryRoot, 'docs/PROJECT-STARTER-GUIDE.md'), 'utf8')
+    ]);
+
+    expect(brief).toContain('complete only missing, disputed or decision-relevant context');
+    expect(brief).toContain('Mark unknown information as `TBD`');
+    expect(kickoff).toContain('**New project:**');
+    expect(kickoff).toContain('**Existing project:**');
+    expect(kickoff).toContain('Preserve working conventions and user-visible behavior');
+    expect(kickoff).toContain('Do not classify a repository as new merely because one expected file is absent.');
+    expect(workflow).toContain('Rewriting working project rules just to match ForgeKit templates');
+    expect(starter).toContain('Use a compact inspection record rather than a second inventory document.');
+  });
+});
+
 describe('loadArticle', () => {
   it('returns null for an unknown route without reading arbitrary files', async () => {
     const root = await createRepository();
