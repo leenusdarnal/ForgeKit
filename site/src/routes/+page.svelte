@@ -90,22 +90,24 @@
       <a href={resolve('get-started/')} class="text-sm font-semibold text-muted transition hover:text-brand">New to ForgeKit? Start here ↗</a>
     </div>
 
-    <div class="mt-7 grid gap-4 lg:grid-cols-3">
+    <ul aria-labelledby="task-heading" class="mt-7 grid list-none gap-4 p-0 lg:grid-cols-3">
       {#each pathways as path}
-        <a
-          href={resolve(path.href)}
-          class="pathway-card group rounded-xl border border-line bg-paper-raised p-5 transition-colors duration-200 hover:border-brand/40 hover:bg-paper sm:p-6"
-        >
-          <div class="flex items-center justify-between">
-            <span class="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-xs font-bold text-brand">{path.number}</span>
-            <span aria-hidden="true" class="text-lg text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-brand">↗</span>
-          </div>
-          <h3 class="mt-6 text-xl font-semibold tracking-tight text-ink">{path.title}</h3>
-          <p class="mt-3 min-h-12 text-sm leading-6 text-muted">{path.description}</p>
-          <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand">{path.action} <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></span>
-        </a>
+        <li class="min-w-0">
+          <a
+            href={resolve(path.href)}
+            class="pathway-card group block rounded-xl border border-line bg-paper-raised p-5 transition-colors duration-200 hover:border-brand/40 hover:bg-paper sm:p-6"
+          >
+            <span class="flex items-center justify-between">
+              <span class="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-xs font-bold text-brand">{path.number}</span>
+              <span aria-hidden="true" class="text-lg text-muted transition duration-200 group-hover:translate-x-1 group-hover:text-brand">↗</span>
+            </span>
+            <span class="mt-6 block text-xl font-semibold tracking-tight text-ink">{path.title}</span>
+            <span class="mt-3 block min-h-12 text-sm leading-6 text-muted">{path.description}</span>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand">{path.action} <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></span>
+          </a>
+        </li>
       {/each}
-    </div>
+    </ul>
   </section>
 
   <section class="mt-24" aria-labelledby="journey-heading">
@@ -140,17 +142,19 @@
       </div>
       <a href={resolve('guides/')} class="text-sm font-semibold text-muted transition hover:text-brand">Explore all guides ↗</a>
     </div>
-    <div class="mt-7 grid gap-x-8 sm:grid-cols-2">
+    <ul aria-label="Documentation collections" class="mt-7 grid list-none gap-x-8 p-0 sm:grid-cols-2">
       {#each collections as collection}
-        <a href={resolve(collection.href)} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
-          <span class="text-[10px] font-bold uppercase tracking-wide text-muted">{collection.count}</span>
-          <span class="mt-1 flex items-center justify-between gap-3 text-base font-semibold text-ink transition group-hover:text-brand">
-            {collection.title}<span aria-hidden="true">→</span>
-          </span>
-          <span class="mt-1 text-sm leading-6 text-muted">{collection.description}</span>
-        </a>
+        <li class="min-w-0">
+          <a href={resolve(collection.href)} class="group flex min-w-0 flex-col border-b border-line py-4 transition-colors hover:bg-paper-raised">
+            <span class="text-[10px] font-bold uppercase tracking-wide text-muted">{collection.count}</span>
+            <span class="mt-1 flex items-center justify-between gap-3 text-base font-semibold text-ink transition group-hover:text-brand">
+              {collection.title}<span aria-hidden="true">→</span>
+            </span>
+            <span class="mt-1 text-sm leading-6 text-muted">{collection.description}</span>
+          </a>
+        </li>
       {/each}
-    </div>
+    </ul>
   </section>
 
   <section class="mt-20 flex flex-col gap-5 border-y border-line py-8 sm:flex-row sm:items-center sm:justify-between">
