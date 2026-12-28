@@ -266,7 +266,7 @@ test('code block wrapping and copying remain usable on narrow screens', async ({
   await expect(wrap).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => codeBlock.evaluate((element) => getComputedStyle(element).overflowX)).toBe('auto');
 
-  await page.addInitScript(() => {
+  await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: {
