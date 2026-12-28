@@ -12,6 +12,17 @@ ForgeKit helps people and agents move from a clear project outcome to a well-sco
 4. **Apply only what fits:** choose from the [five core skills](#the-five-core-skills) and adapt the [project templates](templates/) as needed.
 5. **Before completion:** apply the [Make No Mistakes Standard](docs/MAKE-NO-MISTAKES.md) and [Quality Gates](docs/QUALITY-GATES.md).
 
+### Choose your task
+
+| If you are… | Start with |
+|---|---|
+| Starting a new project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) — clarify the outcome, inspect the repository and prepare a bounded first slice. |
+| Adopting ForgeKit in an existing project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md#choose-the-smallest-reading-set) — preserve working project rules and add only the missing context. |
+| Fixing a bug | [Debug and Verify](skills/debug-and-verify/SKILL.md) — reproduce, isolate the root cause, make a narrow fix and prove it. |
+| Changing a user interface | [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md) — inspect the existing design system, make proportionate decisions and verify the result. |
+
+Do not read every guide or load every skill. Follow the linked task path, then add guidance only when the task requires it.
+
 Use the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) only when the full lifecycle rationale is needed.
 
 ## Core guidance

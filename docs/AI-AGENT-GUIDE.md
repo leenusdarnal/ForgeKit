@@ -63,7 +63,14 @@ Treat repository configuration, plugins, processors and helper scripts as execut
 
 ## 2. Choose the right workflow
 
-Classify the task as research, a small change, implementation, debugging, refactoring, security review or release work. Select only relevant skills.
+Classify the task before loading more context. Use the [First Project Workflow task matrix](FIRST-PROJECT-WORKFLOW.md#choose-the-smallest-reading-set) for the minimum reading set:
+
+- **New project:** use the short First Project Workflow; use the full Project Starter Guide only for substantial lifecycle planning.
+- **Existing project:** inspect its current instructions, architecture and workflow first; add only missing project context.
+- **Bug fix:** begin with the reproduction, affected code and tests; use Debug and Verify when root-cause work is needed.
+- **UI change:** inspect existing screens and design conventions; use the Agent Design Guide for the operational sequence.
+
+Do not read every guide or load every skill by default. Add a skill only when its trigger and task requirements apply.
 
 For substantial work, define the outcome, non-goals, acceptance criteria, risks and verification before implementation. Use the [Project Starter Guide](PROJECT-STARTER-GUIDE.md) for the full lifecycle and the [First Project Workflow](FIRST-PROJECT-WORKFLOW.md) for a short kickoff.
 

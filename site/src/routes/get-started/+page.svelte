@@ -12,24 +12,54 @@
 
 <svelte:head>
   <title>Get started · ForgeKit</title>
-  <meta name="description" content="A practical five-step path for starting a project with ForgeKit." />
+  <meta name="description" content="Choose a focused path for a new project, an existing repository, a bug fix or a user-interface change." />
   <link rel="canonical" href={'https://leenusdarnal.github.io/ForgeKit/get-started/'} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ForgeKit" />
   <meta property="og:title" content="Get started · ForgeKit" />
-  <meta property="og:description" content="A practical five-step path for starting a project with ForgeKit." />
+  <meta property="og:description" content="Choose a focused path for a new project, an existing repository, a bug fix or a user-interface change." />
   <meta property="og:url" content={'https://leenusdarnal.github.io/ForgeKit/get-started/'} />
   <meta name="twitter:title" content="Get started · ForgeKit" />
-  <meta name="twitter:description" content="A practical five-step path for starting a project with ForgeKit." />
+  <meta name="twitter:description" content="Choose a focused path for a new project, an existing repository, a bug fix or a user-interface change." />
 </svelte:head>
 
 <main class="mx-auto w-full max-w-5xl px-6 py-14 sm:px-10">
   <a href={resolve('')} class="text-sm font-medium text-muted transition hover:text-brand">← Back to ForgeKit</a>
   <header class="motion-enter mt-10 max-w-3xl">
-    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Your first project</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">A clear path from idea to delivery.</h1>
-    <p class="mt-5 text-lg leading-8 text-muted">Start with the essentials. Each step links to a canonical guide or template, so you can move at your own pace without choosing a prescribed technology stack.</p>
+    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Choose your path</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Start with the work in front of you.</h1>
+    <p class="mt-5 text-lg leading-8 text-muted">Choose the route that matches your task. The focused paths below link to the canonical guidance; the five-step project workflow remains available when you are starting something new.</p>
   </header>
+
+  <section aria-labelledby="choose-path" class="mt-10">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Choose your starting point</p>
+      <h2 id="choose-path" class="mt-2 text-2xl font-semibold tracking-tight text-ink">Pick the path that fits.</h2>
+      <p class="mt-2 text-sm leading-6 text-muted">You do not need the full project setup path for every task. Choose the closest match and follow only the relevant guidance.</p>
+    </div>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+      <a href={resolve('guides/first-project-workflow/')} class="group rounded-2xl border border-line bg-white/85 p-5 transition hover:border-brand/40 hover:shadow-sm">
+        <h3 class="font-semibold text-ink">Start a new project</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">Define the outcome, set constraints and prepare a small first milestone.</p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-brand">First Project Workflow →</span>
+      </a>
+      <a href={resolve('guides/first-project-workflow/#choose-the-smallest-reading-set')} class="group rounded-2xl border border-line bg-white/85 p-5 transition hover:border-brand/40 hover:shadow-sm">
+        <h3 class="font-semibold text-ink">Improve an existing project</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">Understand the current repository and preserve working decisions before changing anything.</p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Existing-project path →</span>
+      </a>
+      <a href={resolve('skills/debug-and-verify/')} class="group rounded-2xl border border-line bg-white/85 p-5 transition hover:border-brand/40 hover:shadow-sm">
+        <h3 class="font-semibold text-ink">Fix a bug</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">Reproduce the problem, find its root cause and verify a focused correction.</p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Debug and Verify →</span>
+      </a>
+      <a href={resolve('guides/agent-design-guide/')} class="group rounded-2xl border border-line bg-white/85 p-5 transition hover:border-brand/40 hover:shadow-sm">
+        <h3 class="font-semibold text-ink">Change a user interface</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">Work with the existing design system and verify interaction, responsiveness and accessibility.</p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-brand">Agent Design Guide →</span>
+      </a>
+    </div>
+  </section>
 
   <ol class="mt-12 space-y-4">
     {#each steps as step}
