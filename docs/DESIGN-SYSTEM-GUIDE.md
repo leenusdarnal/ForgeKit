@@ -378,6 +378,19 @@ Treat accent borders, tinted sections, subtle patterns, gradients and small illu
 
 Do not assume a familiar component must have only one visual arrangement. A menu can group related choices, a table can combine related content, and a choice group can use selectable cards when that makes the options easier to compare. Change the pattern only when it improves comprehension or task completion; retain expected keyboard, focus, touch and assistive-technology behavior.
 
+
+### Make scales useful rather than mechanically uniform
+
+A spacing and sizing scale should make choices meaningfully different. Small dimensions need finer steps because a few pixels can change the feel of an icon, border or control; larger layout dimensions can use progressively wider steps. Do not assume a linear scale or a universal four-pixel rule is automatically useful. Compare adjacent choices in the real component, then keep only values that serve recurring needs. Apply the same principle to type, radii, border widths and elevation: constrain repeated decisions without forcing unrelated properties into one formula.
+
+### Give shadows a consistent physical explanation
+
+When an elevated surface needs a more convincing shadow, consider both the tight contact shadow near the surface and the broader, softer ambient shadow around it. Keep both consistent with the same implied light source and elevation model. A single restrained shadow is often enough; use a two-part treatment only when it improves separation or communicates a meaningful layer. Avoid accumulating shadow recipes that make every component appear to float.
+
+### Select imagery for its actual composition
+
+Choose photographs for subject clarity, useful context, appropriate lighting and a focal point that survives the intended crop—not simply because the image is attractive in isolation. Check the image at its final rendered size and against the actual surrounding surface. Avoid using a detailed full-page screenshot as a tiny thumbnail; crop to the meaningful region or create a simplified representation. For decorative background treatments, prefer low-contrast shapes or patterns that support the composition without competing with text or controls.
+
 ### Learn from strong interfaces without copying them
 
 When a design feels unusually clear or polished, identify the specific decision that produced the effect—such as a surprising alignment, a compact action placement, a distinctive hierarchy or a restrained state treatment. Record the principle and test whether it fits the current product. Reconstructing a small reference pattern can be a useful learning exercise, but do not copy a complete interface, brand identity or proprietary assets. Respect licensing and the product's established direction.
