@@ -23,6 +23,8 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Changed
 
+- Removed the duplicate skill-selection matrix from the AI Agent Guide; it now routes selection and evidence to the canonical skill contract and host paths to the compatibility guide.
+
 - Strengthened AI-agent reuse-before-building guidance and test-first regression-debugging expectations (PR #162).
 - Retired external URL monitoring and resource-link audits; replaced network checks with an offline, repository-wide no-outbound-Markdown policy. Preserved stable required CI check names (PRs #168–#169).
 - Retired the external source directory and URL-audit workflows; extracted reusable problem-framing, context-pack hygiene and provenance-verification methods into core guidance, then removed the redundant vendor/source research archive and large URL ledgers.
