@@ -677,11 +677,22 @@
     outline-offset: 2px;
   }
   .file-action-danger {
-    border-color: #b45309;
-    color: #b45309;
+    border-color: #92400e;
+    color: #92400e;
   }
   .file-action-danger:hover {
-    background: color-mix(in oklab, #b45309 10%, var(--color-paper-raised));
+    background: color-mix(in oklab, #92400e 10%, var(--color-paper-raised));
+  }
+  .gate-missing {
+    color: #92400e;
+  }
+  :global(html[data-theme="dark"]) .file-action-danger,
+  :global(html[data-theme="dark"]) .gate-missing {
+    border-color: #fdba74;
+    color: #fdba74;
+  }
+  :global(html[data-theme="dark"]) .file-action-danger:hover {
+    background: color-mix(in oklab, #fdba74 12%, var(--color-paper-raised));
   }
   .workbench-nav-shell {
     position: sticky;
