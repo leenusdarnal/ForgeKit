@@ -252,7 +252,10 @@ test('code block wrapping and copying remain usable on narrow screens', async ({
   }));
   expect(initial.overflowX).toBe('auto');
   expect(initial.scrollWidth).toBeGreaterThan(initial.clientWidth);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth)
+  );
+  expect(await page.evaluate(() => window.scrollX)).toBe(0);
 
   const wrap = codeBlock.getByRole('button', { name: 'Wrap code lines' });
   await wrap.click();
@@ -301,8 +304,10 @@ test('documentation tables stay inside the viewport and align row content from t
       const regions = Array.from(document.querySelectorAll<HTMLElement>('.article-content .table-scroll-region'));
       return {
         viewport,
+        clientWidth: document.documentElement.clientWidth,
         documentWidth,
         bodyWidth,
+        scrollX: window.scrollX,
         regions: regions.map((region) => {
           const bounds = region.getBoundingClientRect();
           return {
@@ -316,8 +321,9 @@ test('documentation tables stay inside the viewport and align row content from t
       };
     });
 
-    expect(measurements.documentWidth, 'document overflow at ' + width + 'px').toBeLessThanOrEqual(measurements.viewport);
-    expect(measurements.bodyWidth, 'body overflow at ' + width + 'px').toBeLessThanOrEqual(measurements.viewport);
+    expect(measurements.documentWidth, 'document overflow beyond the usable viewport at ' + width + 'px').toBeLessThanOrEqual(measurements.clientWidth);
+    expect(measurements.bodyWidth, 'body overflow beyond the usable viewport at ' + width + 'px').toBeLessThanOrEqual(measurements.clientWidth);
+    expect(measurements.scrollX, 'unexpected page-level horizontal scroll at ' + width + 'px').toBe(0);
     expect(measurements.regions.length).toBeGreaterThanOrEqual(2);
     for (const region of measurements.regions) {
       expect(region.left, 'table region starts outside viewport at ' + width + 'px').toBeGreaterThanOrEqual(-1);
@@ -340,11 +346,14 @@ test('code toolbars, diagrams and prose do not widen documentation pages', async
 
       const pageMetrics = await page.evaluate(() => ({
         viewport: window.innerWidth,
+        client: document.documentElement.clientWidth,
         document: document.documentElement.scrollWidth,
-        body: document.body.scrollWidth
+        body: document.body.scrollWidth,
+        scrollX: window.scrollX
       }));
-      expect(pageMetrics.document, route + ' document overflow at ' + width + 'px').toBeLessThanOrEqual(width);
-      expect(pageMetrics.body, route + ' body overflow at ' + width + 'px').toBeLessThanOrEqual(width);
+      expect(pageMetrics.document, route + ' document overflow at ' + width + 'px').toBeLessThanOrEqual(pageMetrics.client);
+      expect(pageMetrics.body, route + ' body overflow at ' + width + 'px').toBeLessThanOrEqual(pageMetrics.client);
+      expect(pageMetrics.scrollX, route + ' horizontal page scroll at ' + width + 'px').toBe(0);
 
       const blocks = page.locator('.article-content pre.code-block');
       if (await blocks.count()) {
