@@ -169,13 +169,13 @@
             href={resolve(article.section + '/' + article.slug + '/')}
             class="group grid gap-2 py-5 transition-colors hover:bg-paper-raised sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6"
           >
-            <span class="min-w-0">
-              <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h2 class="text-base font-semibold tracking-tight text-ink transition group-hover:text-brand">{article.title}</h2>
                 <span class="text-[10px] font-semibold uppercase tracking-wide text-muted">{article.section}</span>
-              </span>
-              <span class="mt-1 block text-sm leading-6 text-muted">{article.summary}</span>
-            </span>
+              </div>
+              <p class="mt-1 text-sm leading-6 text-muted">{article.summary}</p>
+            </div>
             <span class="flex items-center justify-between gap-4 text-xs font-medium text-muted sm:justify-end">
               <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
                 {#if article.journeyStage}
