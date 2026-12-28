@@ -285,3 +285,29 @@ test('code block wrapping and copying remain usable on narrow screens', async ({
   );
   expect(copiedCode).toBe(expectedCode);
 });
+
+
+test('visual explorer switches chart forms while retaining accessible source values', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('visuals/');
+
+  await expect(page.getByRole('heading', { name: 'See the system, not just the steps.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The engineering loop' })).toBeVisible();
+
+  const chartGroup = page.getByRole('group', { name: 'Chart type' });
+  await expect(chartGroup.getByRole('button', { name: 'Bars' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('img', { name: /Horizontal bar chart showing illustrative values/ })).toBeVisible();
+
+  await chartGroup.getByRole('button', { name: 'Line' }).click();
+  await expect(chartGroup.getByRole('button', { name: 'Line' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('img', { name: /Line chart showing illustrative values/ })).toBeVisible();
+
+  await chartGroup.getByRole('button', { name: 'Donut' }).click();
+  await expect(chartGroup.getByRole('button', { name: 'Donut' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('img', { name: /Donut chart showing illustrative workflow values/ })).toBeVisible();
+
+  await expect(page.getByRole('table', { name: 'Illustrative values used by all three chart views' })).toBeVisible();
+  await expect(page.getByText('This is illustrative data, not ForgeKit telemetry.')).toBeVisible();
+  const dimensions = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+});
