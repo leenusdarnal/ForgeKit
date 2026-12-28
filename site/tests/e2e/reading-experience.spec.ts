@@ -204,3 +204,35 @@ test('documentation articles use a clean, readable print layout', async ({ page 
   expect(codeStyles.whiteSpace).toBe('pre-wrap');
   expect(codeStyles.overflow).toBe('visible');
 });
+
+
+test('article navigation stays secondary to the reading surface', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('about/repository-roadmap/');
+
+  const sidebar = page.locator('.article-sidebar');
+  const toc = sidebar.getByRole('navigation', { name: 'On this page' });
+  const nextStep = sidebar.locator('.article-sidebar-next');
+
+  await expect(toc).toBeVisible();
+  await expect(nextStep).toBeVisible();
+
+  const nextStepStyles = await nextStep.evaluate((element) => ({
+    background: getComputedStyle(element).backgroundColor,
+    color: getComputedStyle(element).color,
+    border: getComputedStyle(element).borderTopWidth
+  }));
+  expect(nextStepStyles.background).not.toBe('rgb(15, 23, 42)');
+  expect(nextStepStyles.border).not.toBe('0px');
+
+  const related = page.getByRole('region', { name: 'Related reading' });
+  if (await related.count()) {
+    const relatedLinks = related.getByRole('link');
+    await expect(relatedLinks.first()).toBeVisible();
+    const linkStyles = await relatedLinks.first().evaluate((element) => ({
+      border: getComputedStyle(element).borderTopWidth,
+      background: getComputedStyle(element).backgroundColor
+    }));
+    expect(linkStyles.border).toBe('0px');
+  }
+});
