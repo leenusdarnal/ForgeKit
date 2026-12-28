@@ -6,6 +6,10 @@ ForgeKit is a language-agnostic, guide-only repository for starting and deliveri
 
 Follow docs/MAKE-NO-MISTAKES.md for every task. Treat it as a mandatory engineering standard, not optional advice.
 
+## Persistent engineering lessons
+
+Before changing code, tests, configuration or maintained documentation, read [Known Failures and Engineering Lessons](docs/KNOWN-FAILURES.md). Apply only relevant, current lessons. After resolving a meaningful failure, update an existing lesson or add a concise, evidence-backed one when it will prevent recurrence. Never turn an unverified guess into a rule.
+
 ## Before changing this repository
 
 1. Read the relevant guide, current files, commit history, validation script, unit tests and GitHub Actions workflow.
