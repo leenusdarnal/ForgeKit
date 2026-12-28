@@ -2,6 +2,21 @@
 
 This is the shortest practical path for using ForgeKit on a new or existing software project. For the full lifecycle and rationale, see [Project Starter Guide](PROJECT-STARTER-GUIDE.md). ForgeKit's purpose and boundaries are defined in the [Product Charter](PRODUCT-CHARTER.md).
 
+## Choose the smallest reading set
+
+Start with the repository's own instructions and inspect the actual project before loading broad guidance. Use this matrix to find the smallest useful ForgeKit context; follow links only when the task needs them.
+
+| Task | Read first | Add when relevant | Usually skip |
+|---|---|---|---|
+| New project | Product Charter, this workflow, Project Brief and Agent Instructions templates | Project Starter Guide for substantial work; Kickoff Prompt after the brief and instructions exist | Full lifecycle guide for a trivial prototype |
+| Existing project adopting ForgeKit | Project README, existing agent instructions, relevant specifications and current repository state | Project Brief only to capture missing or disputed context; compatibility guide when adapting instructions or skills | Rewriting working project rules just to match ForgeKit templates |
+| Bug fix | Project instructions, affected implementation and tests, linked issue or reproduction | Debug and Verify skill; security guidance if a trust boundary is involved | Project setup and design guidance when the fix does not affect them |
+| User-interface change | Project instructions, affected screens/components, existing tokens and design conventions | Design System Guide; Interface Design Guide for information architecture, interaction, motion or data visualization; existing project design specification if present | Full starter lifecycle for a small visual correction |
+
+A project may keep operational rules in `AGENTS.md` (or the filename its agent actually recognizes) and visual decisions in `DESIGN.md` or an equivalent existing design-system document. These serve different purposes: operating instructions explain how to work in the repository; a design specification explains how the product should look and behave. Neither filename is mandatory for every project. Do not create a second source of truth when equivalent guidance already exists.
+
+For UI work, inspect the project's existing design system before proposing new tokens or components. Read ForgeKit's design guidance as a method, not as a style to copy. A small UI fix needs only the relevant existing conventions; a substantial cross-screen design effort may justify a concise, project-owned design specification.
+
 ## The first 60–90 minutes
 
 The time is a planning aid, not a service-level promise. Actual effort depends on project size and uncertainty.
