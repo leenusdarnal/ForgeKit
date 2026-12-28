@@ -22,7 +22,17 @@ The following capabilities are established and maintained:
 
 These are maintained capabilities, not a commitment to add more documents or integrations in each area.
 
+## Verified baseline and operating mode
+
+The approved implementation baseline was frozen on **28 December 2026** at main commit `7f769735c4772a325e58644e9cc30416d055dab622a85673e4c2ec724831d33e`. Both required GitHub Actions workflows passed on that exact commit, and the documentation-site deployment completed successfully. All five canonical skills matched both supported mirrors byte-for-byte. The active main-branch ruleset requires both repository validation and documentation-site validation.
+
+The detailed evidence and review limits are recorded in [Baseline Verification — 2026-12-28](evidence/2026-12-28/BASELINE-VERIFICATION.md).
+
+**Operating mode: maintenance.** The approved implementation sequence is complete. Accept narrow fixes for concrete defects, security issues, dependency/runtime compatibility, broken documentation or other evidence-backed maintenance needs. Do not start a new feature phase or add parallel guidance, dependencies, services or integrations without an explicit roadmap decision.
+
 ## Current priorities
+
+The items below are ongoing maintenance responsibilities, not an open feature implementation phase.
 
 ### 1. Keep the core easy to adopt
 
