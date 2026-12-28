@@ -421,7 +421,8 @@
   .adoption-mode button.active{border-color:var(--color-brand);background:var(--color-brand-soft);color:var(--color-brand)}
   .adoption-mode button:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
   .adoption-mode-note,.adoption-safety{margin:.5rem 0 1.25rem;color:var(--color-muted);font-size:.85rem;line-height:1.6}
-  .adoption-grid{margin-top:1rem}\n  .workbench-section{margin-top:4.5rem;border-top:1px solid var(--color-line);padding-top:2.25rem;scroll-margin-top:2rem}
+  .adoption-grid{margin-top:1rem}
+  .workbench-section{margin-top:4.5rem;border-top:1px solid var(--color-line);padding-top:2.25rem;scroll-margin-top:2rem}
   .workbench-heading{max-width:48rem;margin-bottom:1.5rem}
   .workbench-heading h2{margin-top:.5rem;color:var(--color-ink);font-size:clamp(1.5rem,3vw,2rem);font-weight:650;letter-spacing:-.025em}
   .workbench-heading p:not(.workbench-kicker){margin-top:.65rem;color:var(--color-muted);font-size:.925rem;line-height:1.65}
