@@ -236,3 +236,41 @@ test('article navigation stays secondary to the reading surface', async ({ page 
     expect(linkStyles.border).toBe('0px');
   }
 });
+
+test('code block wrapping and copying remain usable on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('guides/interface-design-and-data-visualization/');
+
+  const codeBlock = page.locator('.article-content pre.code-block').first();
+  await expect(codeBlock).toBeVisible();
+
+  const code = codeBlock.locator('code');
+  const initial = await codeBlock.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+    overflowX: getComputedStyle(element).overflowX
+  }));
+  expect(initial.overflowX).toBe('auto');
+  expect(initial.scrollWidth).toBeGreaterThan(initial.clientWidth);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+  const wrap = codeBlock.getByRole('button', { name: 'Wrap code lines' });
+  await wrap.click();
+  await expect(wrap).toHaveAttribute('aria-pressed', 'true');
+  await expect(wrap).toHaveAccessibleName('Wrap code lines');
+  await expect.poll(() => codeBlock.evaluate((element) => getComputedStyle(element).whiteSpace)).toBe('pre-wrap');
+  await expect.poll(() => codeBlock.evaluate((element) => getComputedStyle(element).overflowX)).toBe('hidden');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+  await wrap.click();
+  await expect(wrap).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(() => codeBlock.evaluate((element) => getComputedStyle(element).overflowX)).toBe('auto');
+
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  const expectedCode = await code.textContent();
+  const copy = codeBlock.getByRole('button', { name: 'Copy code block' });
+  await copy.click();
+  await expect(copy).toHaveAccessibleName('Code copied');
+  const copiedCode = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copiedCode).toBe(expectedCode);
+});
