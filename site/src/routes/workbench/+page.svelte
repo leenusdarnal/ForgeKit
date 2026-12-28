@@ -328,6 +328,7 @@
     if (!hasDraftContent()) return;
 
     const serialized = createProjectBundle(currentProjectState());
+    draftSaveStatus = 'Saving draft…';
     const timeout = window.setTimeout(() => {
       try {
         localStorage.setItem(workbenchStorageKey, serialized);
@@ -924,6 +925,9 @@
   .workbench-actions button:disabled {
     cursor: not-allowed;
     opacity: .45;
+  }
+  :global(html[data-theme="dark"]) .workbench-actions button:not(.secondary) {
+    color: #172033;
   }
   .file-action:hover {
     background: var(--color-brand-soft);
