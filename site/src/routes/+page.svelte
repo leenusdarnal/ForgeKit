@@ -165,4 +165,12 @@
     </ul>
   </section>
 
+  <section class="mt-16 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="max-w-2xl">
+      <h2 class="text-lg font-semibold tracking-tight text-ink">Need interface guidance?</h2>
+      <p class="mt-1 text-sm leading-6 text-muted">Use the practical guide to make interface and data-visualization decisions clear, accessible and consistent.</p>
+    </div>
+    <a href={resolve('guides/interface-design-and-data-visualization/')} class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Read the interface design guide <span aria-hidden="true">→</span></a>
+  </section>
+
 </main>
