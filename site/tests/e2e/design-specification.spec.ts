@@ -15,7 +15,9 @@ test('design specification standard explains evidence, authority and minimum com
   await expect(article).toContainText('Assumed');
   await expect(article).toContainText('Unknown');
 
-  const templateLink = article.getByRole('link', { name: /design specification template/i });
+  await page.goto('guides/ai-agent-guide/');
+  const guide = page.getByRole('article');
+  const templateLink = guide.getByRole('link', { name: /DESIGN\.md template/i });
   await expect(templateLink).toHaveAttribute('href', '/ForgeKit/templates/design-specification/');
   await templateLink.click();
   await expect(page).toHaveURL(/\/ForgeKit\/templates\/design-specification\/$/);
