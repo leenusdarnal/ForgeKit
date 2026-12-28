@@ -380,6 +380,7 @@ test('code toolbars, diagrams and prose do not widen documentation pages', async
         expect(metrics.toolbarRight).toBeLessThanOrEqual(metrics.blockRight + 1);
         expect(metrics.labelLeft).not.toBeNull();
         expect(metrics.labelRight).toBeLessThanOrEqual(metrics.blockRight + 1);
+        expect(metrics.labelRight).toBeLessThanOrEqual(metrics.toolbarLeft + 2);
       }
     }
   }
@@ -401,6 +402,12 @@ test('mobile table regions can scroll independently without widening the page', 
   await region.focus();
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => region.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const pageWidth = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+    scrollX: window.scrollX
+  }));
+  expect(pageWidth.document).toBeLessThanOrEqual(pageWidth.client);
+  expect(pageWidth.scrollX).toBe(0);
 });
 
