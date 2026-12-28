@@ -13,6 +13,8 @@ What problem are we solving? Describe the situation without prescribing a soluti
 
 ## Problem evidence
 
+Prefer concrete, traceable evidence over feature requests. For each evidence item, identify its source and date, what was directly observed, who was affected, and any sampling or measurement limitations. Separate direct observation from inference and hypothesis; when evidence is unavailable, state that explicitly and describe how it will be gathered.
+
 - Current task or workaround:
 - How often the problem occurs:
 - Impact, consequence or severity:
@@ -33,7 +35,7 @@ What problem are we solving? Describe the situation without prescribing a soluti
 Skip this section for a genuinely new project. Do not duplicate the repository inventory here; link to the kickoff inspection report or existing project documentation.
 
 ## Intended users
-Who experiences the problem? Include their needs, context and accessibility considerations.
+Identify the primary users and affected roles. Describe their context, goals, constraints and accessibility needs; state which groups are intentionally out of scope.
 
 ## Optional experience direction (complete only when the project includes a meaningful interface)
 

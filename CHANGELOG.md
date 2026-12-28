@@ -6,14 +6,9 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Added
 
-- Clarified proportionate project-brief completion, explicit new/existing/unclear kickoff paths, and preservation of existing evidence and project behavior.
-
-- Clarified the new-project versus existing-project starter paths: reuse authoritative project context and working instructions, create or update a brief only for material gaps, and verify the selected agent's actual instruction discovery.
-
+- Strengthened the project starter across PRs #187, #190, #192 and #195: evidence-led problem framing, traceable sources and limitations, affected-user context, explicit new/existing/unclear paths, preservation of working behavior and instructions, and proportionate artifact selection.
 - Added three practical component-state contracts (asynchronous retry, clipboard feedback and CSV parsing) with triggers, success/failure recovery, accessibility behavior and explicit verification criteria; documented that these are guidance examples, not tested implementations.
 - Added an adoption baseline assessment and acceptance matrix; clarified how project-local instructions remain canonical and how agents should verify instruction discovery in the selected host before claiming it.
-- Aligned new-project and existing-project kickoff paths: existing repositories retain their working rules and need only missing or disputed brief context, with focused regression coverage.
-- Strengthened the project kickoff prompt with a source-backed repository inspection ledger, explicit evidence/assumption boundaries and proportionate template selection; added an optional existing-project context section to the brief.
 - Continued the Refactoring UI design work from PR #183 in the dedicated Design Playbook Part 2 follow-up (typography, colour perception, familiar controls, nonlinear design scales, layered shadows, image composition and reference-learning guidance).
 - Added an optional project-owned DESIGN.md template and a technology-neutral specification standard covering evidence confidence, primitive/semantic/component token layers, component contracts, responsive behavior, themes, motion, asset provenance and maintenance. Added agent-workflow links and a three-context desk validation record.
 - Added a pre-implementation lessons checklist and explicitly kept the Round 1 research, Round 2 validation and checklist evidence out of the published documentation catalogue.
@@ -23,7 +18,9 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 ### Changed
 
-- Removed the duplicate skill-selection matrix from the AI Agent Guide; it now routes selection and evidence to the canonical skill contract and host paths to the compatibility guide.
+- Aligned the README's AI Agent Guide description with the canonical skill-selection contract and strengthened project-brief prompts for traceable evidence, affected users and evidence limitations.
+
+- Centralized skill selection and evidence in the Skill Usage and Quality Contract, kept host-specific discovery in the compatibility guide, and aligned README navigation with those canonical responsibilities (PRs #193 and #195).
 
 - Strengthened AI-agent reuse-before-building guidance and test-first regression-debugging expectations (PR #162).
 - Retired external URL monitoring and resource-link audits; replaced network checks with an offline, repository-wide no-outbound-Markdown policy. Preserved stable required CI check names (PRs #168–#169).
