@@ -44,6 +44,27 @@ test('agent and human design guides are separately discoverable and share one st
   );
 });
 
+test('the optional design template captures typography and surface decisions without duplicating the Design Playbook', async ({ page }) => {
+  await page.goto('templates/design-specification/');
+
+  const template = page.getByRole('article');
+  await expect(template.getByRole('heading', { name: 'Typography roles' })).toBeVisible();
+  const typographyMap = template.getByRole('table').filter({ hasText: 'Typeface / fallback and licence source' });
+  await expect(typographyMap).toBeVisible();
+  await expect(typographyMap.getByRole('columnheader', { name: 'Size / weight' })).toBeVisible();
+  await expect(typographyMap.getByRole('columnheader', { name: 'Line height / letter spacing' })).toBeVisible();
+
+  await expect(template.getByRole('heading', { name: 'Surface and elevation relationships' })).toBeVisible();
+  const surfaceMap = template.getByRole('table').filter({ hasText: 'Semantic token reference(s)' });
+  await expect(surfaceMap).toBeVisible();
+  await expect(surfaceMap.getByRole('columnheader', { name: 'Separation treatment' })).toBeVisible();
+  await expect(template).toContainText('do not repeat their raw values');
+  await expect(template).toContainText("This table records the product's chosen relationships, not a second set of design rules.");
+
+  const playbookLink = template.getByRole('link', { name: 'ForgeKit Design Playbook' }).first();
+  await expect(playbookLink).toHaveAttribute('href', '/ForgeKit/guides/design-system-guide/');
+});
+
 test('design specification standard and worked exercises expose their scope and evidence limits', async ({ page }) => {
   await page.goto('guides/design-specification-standard/');
 
