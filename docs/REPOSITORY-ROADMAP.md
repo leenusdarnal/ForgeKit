@@ -18,15 +18,16 @@ The following capabilities are established and maintained:
 - Technology selection, architecture, security, quality, interface design, release and maintenance guidance.
 - A standard-library repository validator, unit tests and GitHub Actions checks.
 - A searchable, responsive documentation site with keyboard navigation, reader preferences and browser/accessibility coverage.
+- An optional Engineering Workbench for project briefs, requirements, architecture, implementation planning, agent tasks, ForgeKit adoption and release checklists; it complements the canonical Markdown workflow.
 - Self-contained engineering guidance; retired vendor/source research directories and URL ledgers are not part of the maintained product.
 
 These are maintained capabilities, not a commitment to add more documents or integrations in each area.
 
 ## Verified baseline and operating mode
 
-The approved implementation baseline was frozen on **28 December 2026** at main commit `7f769735c4772a325e58644e9cc30416d055dab622a85673e4c2ec724831d33e`. Both required GitHub Actions workflows passed on that exact commit, and the documentation-site deployment completed successfully. All five canonical skills matched both supported mirrors byte-for-byte. The active main-branch ruleset requires both repository validation and documentation-site validation.
+The final implementation baseline was confirmed on **29 December 2026** at main commit `0f384f64b908985c4e7a0bff8a4f90698ac6abe8a6ca3c3982a3d94fd5bb56b4`, after the Engineering Workbench, adoption flow, homepage/navigation refinements and final UI/search remediation were merged. Both required GitHub Actions workflows passed on that exact commit, and the documentation-site deployment completed successfully. The five-skill mirror-parity result from the 28 December baseline review remains the latest recorded parity check; no skill content changed in PRs #209–#211. The active main-branch ruleset requires both repository validation and documentation-site validation.
 
-The detailed evidence and review limits are recorded in [Baseline Verification — 2026-12-28](evidence/2026-12-28/BASELINE-VERIFICATION.md).
+The 28 December review remains preserved as historical evidence in [Baseline Verification — 2026-12-28](evidence/2026-12-28/BASELINE-VERIFICATION.md). Final implementation and deployment evidence is recorded in [Final Baseline Verification — 2026-12-29](evidence/2026-12-29/FINAL-BASELINE-VERIFICATION.md).
 
 **Operating mode: maintenance.** The approved implementation sequence is complete. Accept narrow fixes for concrete defects, security issues, dependency/runtime compatibility, broken documentation or other evidence-backed maintenance needs. Do not start a new feature phase or add parallel guidance, dependencies, services or integrations without an explicit roadmap decision.
 
