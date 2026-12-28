@@ -171,7 +171,7 @@
           >
             <span class="min-w-0">
               <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span class="text-base font-semibold tracking-tight text-ink transition group-hover:text-brand">{article.title}</span>
+                <h2 class="text-base font-semibold tracking-tight text-ink transition group-hover:text-brand">{article.title}</h2>
                 <span class="text-[10px] font-semibold uppercase tracking-wide text-muted">{article.section}</span>
               </span>
               <span class="mt-1 block text-sm leading-6 text-muted">{article.summary}</span>
