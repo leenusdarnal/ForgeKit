@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import { buildAgentTask, buildArchitectureSvg, buildImplementationPlan, buildProjectBrief, buildRequirementsSpec, parseImplementationPlan } from '$lib/workbench';
+  import { buildAgentTask, buildArchitectureSvg, buildImplementationPlan, buildProjectBrief, buildRequirementsSpec, parseImplementationPlan } from '../../lib/workbench';
 
   let projectName=$state(''), problem=$state(''), users=$state(''), outcome=$state(''), constraints=$state(''), stack=$state('');
   let requirements=$state('');
