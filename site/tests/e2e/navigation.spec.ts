@@ -8,7 +8,10 @@ test('home page explains the starting tasks and project journey', async ({ page 
 
   const taskPaths = page.getByRole('list', { name: 'What are you trying to do?' });
   await expect(taskPaths.getByRole('listitem')).toHaveCount(3);
-  await expect(page.getByRole('list', { name: 'Documentation collections' }).getByRole('listitem')).toHaveCount(4);
+  await expect(taskPaths.getByRole('heading', { level: 3 })).toHaveCount(3);
+  const collections = page.getByRole('list', { name: 'Documentation collections' });
+  await expect(collections.getByRole('listitem')).toHaveCount(4);
+  await expect(collections.getByRole('link')).toHaveCount(4);
   await expect(page.getByRole('link', { name: /Start a project/ }).first()).toHaveAttribute(
     'href',
     '/ForgeKit/get-started/'
@@ -20,6 +23,7 @@ test('getting-started choices are semantic, base-path-aware links and workflow s
 
   const choices = page.getByRole('list', { name: 'Pick the path that fits.' });
   await expect(choices.getByRole('listitem')).toHaveCount(4);
+  await expect(choices.getByRole('heading', { level: 3 })).toHaveCount(4);
   await expect(choices.getByRole('link', { name: /Start a new project/ })).toHaveAttribute(
     'href',
     '/ForgeKit/guides/first-project-workflow/'
