@@ -41,7 +41,7 @@ test('getting-started choices are semantic, base-path-aware links and workflow s
   );
   expect(localPaths.length).toBeGreaterThan(10);
   for (const path of localPaths) {
-    expect(path, 'local navigation must retain the GitHub Pages base path').toMatch(/^\\/ForgeKit(?:\\/|$)/);
+    expect(path, 'local navigation must retain the GitHub Pages base path').toMatch(/^\/ForgeKit(?:\/|$)/);
   }
 });
 
