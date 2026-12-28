@@ -285,3 +285,113 @@ test('code block wrapping and copying remain usable on narrow screens', async ({
   );
   expect(copiedCode).toBe(expectedCode);
 });
+
+test('documentation tables stay inside the viewport and align row content from the top', async ({ page }) => {
+  await page.goto('guides/ai-agent-compatibility/');
+
+  const widths = [320, 360, 390, 480, 768, 980, 1024, 1440];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator('.article-content .table-scroll-region').first()).toBeVisible();
+
+    const measurements = await page.evaluate(() => {
+      const viewport = window.innerWidth;
+      const documentWidth = document.documentElement.scrollWidth;
+      const bodyWidth = document.body.scrollWidth;
+      const regions = Array.from(document.querySelectorAll<HTMLElement>('.article-content .table-scroll-region'));
+      return {
+        viewport,
+        documentWidth,
+        bodyWidth,
+        regions: regions.map((region) => {
+          const bounds = region.getBoundingClientRect();
+          return {
+            clientWidth: region.clientWidth,
+            scrollWidth: region.scrollWidth,
+            left: bounds.left,
+            right: bounds.right
+          };
+        }),
+        cellVerticalAlign: getComputedStyle(document.querySelector('.article-content table td')!).verticalAlign
+      };
+    });
+
+    expect(measurements.documentWidth, 'document overflow at ' + width + 'px').toBeLessThanOrEqual(measurements.viewport);
+    expect(measurements.bodyWidth, 'body overflow at ' + width + 'px').toBeLessThanOrEqual(measurements.viewport);
+    expect(measurements.regions.length).toBeGreaterThanOrEqual(2);
+    for (const region of measurements.regions) {
+      expect(region.left, 'table region starts outside viewport at ' + width + 'px').toBeGreaterThanOrEqual(-1);
+      expect(region.right, 'table region ends outside viewport at ' + width + 'px').toBeLessThanOrEqual(width + 1);
+      expect(region.clientWidth, 'table region has no usable width at ' + width + 'px').toBeGreaterThan(0);
+    }
+    expect(measurements.cellVerticalAlign).toBe('top');
+  }
+});
+
+test('code toolbars, diagrams and prose do not widen documentation pages', async ({ page }) => {
+  const widths = [320, 360, 390, 480, 768, 980, 1024, 1440];
+  for (const route of [
+    'guides/interface-design-and-data-visualization/',
+    'templates/agent-instructions/'
+  ]) {
+    await page.goto(route);
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+
+      const pageMetrics = await page.evaluate(() => ({
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth
+      }));
+      expect(pageMetrics.document, route + ' document overflow at ' + width + 'px').toBeLessThanOrEqual(width);
+      expect(pageMetrics.body, route + ' body overflow at ' + width + 'px').toBeLessThanOrEqual(width);
+
+      const blocks = page.locator('.article-content pre.code-block');
+      if (await blocks.count()) {
+        const first = blocks.first();
+        await expect(first).toBeVisible();
+        const metrics = await first.evaluate((block) => {
+          const bounds = block.getBoundingClientRect();
+          const toolbar = block.querySelector<HTMLElement>('.code-toolbar-actions');
+          const label = block.querySelector<HTMLElement>('.code-language-label');
+          const toolbarBounds = toolbar?.getBoundingClientRect();
+          const labelBounds = label?.getBoundingClientRect();
+          return {
+            blockLeft: bounds.left,
+            blockRight: bounds.right,
+            toolbarLeft: toolbarBounds?.left ?? null,
+            toolbarRight: toolbarBounds?.right ?? null,
+            labelLeft: labelBounds?.left ?? null,
+            labelRight: labelBounds?.right ?? null
+          };
+        });
+        expect(metrics.blockLeft).toBeGreaterThanOrEqual(-1);
+        expect(metrics.blockRight).toBeLessThanOrEqual(width + 1);
+        expect(metrics.toolbarLeft).not.toBeNull();
+        expect(metrics.toolbarRight).toBeLessThanOrEqual(metrics.blockRight + 1);
+        expect(metrics.labelLeft).not.toBeNull();
+        expect(metrics.labelRight).toBeLessThanOrEqual(metrics.blockRight + 1);
+      }
+    }
+  }
+});
+
+test('mobile table regions can scroll independently without widening the page', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('guides/ai-agent-compatibility/');
+
+  const region = page.locator('.article-content .table-scroll-region').first();
+  const dimensions = await region.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+    overflowX: getComputedStyle(element).overflowX
+  }));
+  expect(dimensions.overflowX).toBe('auto');
+  expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
+
+  await region.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => region.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
