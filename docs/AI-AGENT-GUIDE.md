@@ -67,21 +67,7 @@ Classify the task as research, a small change, implementation, debugging, refact
 
 For substantial work, define the outcome, non-goals, acceptance criteria, risks and verification before implementation. Use the [Project Starter Guide](PROJECT-STARTER-GUIDE.md) for the full lifecycle and the [First Project Workflow](FIRST-PROJECT-WORKFLOW.md) for a short kickoff.
 
-For UI work, inspect the project's existing screens, tokens, shared components and any project-owned design specification before changing visual conventions. Use the [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) for task framing, experience direction, visual decisions and critique; use the [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and diagrams. Operational instructions (for example, `AGENTS.md` or the host-recognized equivalent) explain how to work; a design specification (often `DESIGN.md`, when a project chooses to keep one) explains how its interface should look and behave. Do not assume either filename is universally discovered, and do not create duplicate guidance when the project already has an equivalent source of truth. For substantial interface work that lacks an adequate project-owned specification, use the optional [DESIGN.md template](../templates/DESIGN.md) and follow the [Project Design Specification Standard](DESIGN-SPECIFICATION-STANDARD.md). The standard defines scope, evidence labels, token layers, component contracts and maintenance; it does not prescribe a framework or visual style. These guides describe a decision process, not a default visual style.
-
-### Apply a project design specification
-
-For a user-interface task, use this short decision sequence:
-
-1. **Inspect first:** identify the actual screens, shared components, token source, responsive rules and owner-approved design decisions that affect the task.
-2. **Reuse or create:** if an existing design system already answers the task, follow it and do not create another file. If the work is substantial and important visual or interaction decisions are missing, create or update the project's optional `DESIGN.md` from the [template](../templates/DESIGN.md). Skip it for backend-only work, a one-off correction or a small prototype.
-3. **Ground each decision:** label material statements Observed, Verified, Inferred, Assumed or Unknown. Cite the local file, route, asset or owner decision; never invent token values, breakpoints, states or licensing.
-4. **Specify only what matters:** capture the user task, semantic roles actually used, shared component variants, applicable states, responsive transformations and accessibility behavior. Remove irrelevant template sections.
-5. **Resolve authority:** project requirements and accessibility obligations take precedence over inferred visual preferences. Surface conflicts between approved project artifacts and ask the owner; do not silently choose.
-6. **Apply and verify:** implement against the specification, inspect representative rendered states and widths, test keyboard/focus and relevant accessibility behavior, then record deviations and unverified areas.
-
-Use the [Project Design Specification Standard](DESIGN-SPECIFICATION-STANDARD.md) as the sole normative contract. The [workflow exercise examples](../examples/design-specification-workflow-exercises.md) illustrate how the same method scales across a dashboard, documentation site and small utility.
-
+For UI work, inspect the project's existing screens, tokens, shared components and any project-owned design specification before changing visual conventions. Follow the concise [Agent Design Guide](AGENT-DESIGN-GUIDE.md) for the operational sequence, evidence labels, authority rules and verification expectations. The [Project Design Specification Standard](DESIGN-SPECIFICATION-STANDARD.md) is the sole normative contract; the optional [DESIGN.md template](../templates/DESIGN.md) is used only when substantial work needs a project-owned specification. The human-facing [Project Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md) explains review and approval, but is not required to perform the agent workflow. Use the [ForgeKit Design Playbook](DESIGN-SYSTEM-GUIDE.md) for visual reasoning and the [Interface Design Guide](INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md) for information architecture, interaction patterns, charts and accessibility.
 ## 3. Research with evidence
 
 For unfamiliar or changing facts:
