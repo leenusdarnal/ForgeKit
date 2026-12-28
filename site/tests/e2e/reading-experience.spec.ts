@@ -266,11 +266,22 @@ test('code block wrapping and copying remain usable on narrow screens', async ({
   await expect(wrap).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => codeBlock.evaluate((element) => getComputedStyle(element).overflowX)).toBe('auto');
 
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (value: string) => {
+          (window as typeof window & { __forgekitCopiedText?: string }).__forgekitCopiedText = value;
+        }
+      }
+    });
+  });
   const expectedCode = await code.textContent();
   const copy = codeBlock.getByRole('button', { name: 'Copy code block' });
   await copy.click();
-  await expect(copy).toHaveAccessibleName('Code copied');
-  const copiedCode = await page.evaluate(() => navigator.clipboard.readText());
+  await expect(codeBlock.locator('.code-copy-button')).toHaveAccessibleName('Code copied');
+  const copiedCode = await page.evaluate(
+    () => (window as typeof window & { __forgekitCopiedText?: string }).__forgekitCopiedText
+  );
   expect(copiedCode).toBe(expectedCode);
 });
