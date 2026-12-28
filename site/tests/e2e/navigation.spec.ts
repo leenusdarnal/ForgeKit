@@ -52,7 +52,7 @@ test('mobile navigation isolates the background and identifies the current secti
   await expect(page.locator('#main-content')).not.toHaveAttribute('inert', '');
 });
 
-test('collection search and project-stage filters refine the resource cards', async ({ page }) => {
+test('collection search and project-stage filters refine the resource list', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('guides/');
   await expect(page.getByRole('heading', { name: 'Guides' })).toBeVisible();
@@ -95,13 +95,13 @@ test('collection resources can be sorted without losing the active project-stage
   await page.goto('guides/');
 
   const sort = page.getByRole('combobox', { name: 'Sort resources' });
-  const cards = page.locator('main .grid > a');
+  const resources = page.locator('main [data-resource-list] > li > a');
   await expect(sort).toHaveValue('recommended');
-  const recommendedTitles = await cards.locator('h2').allTextContents();
+  const recommendedTitles = await resources.locator('span.min-w-0 > span > span:first-child').allTextContents();
   expect(recommendedTitles.length).toBeGreaterThan(1);
 
   await sort.selectOption('title');
-  const titleSorted = await cards.locator('h2').allTextContents();
+  const titleSorted = await resources.locator('span.min-w-0 > span > span:first-child').allTextContents();
   expect(titleSorted).toEqual(
     [...titleSorted].sort((left, right) =>
       left.localeCompare(right, 'en', { sensitivity: 'base', numeric: true })
@@ -109,7 +109,7 @@ test('collection resources can be sorted without losing the active project-stage
   );
 
   await sort.selectOption('shortest');
-  const shortestDurations = await cards.evaluateAll((items) =>
+  const shortestDurations = await resources.evaluateAll((items) =>
     items.map((item) => {
       const label = Array.from(item.querySelectorAll('span'))
         .map((span) => span.textContent?.trim() ?? '')
@@ -121,7 +121,7 @@ test('collection resources can be sorted without losing the active project-stage
   expect(shortestDurations).toEqual([...shortestDurations].sort((left, right) => left - right));
 
   await sort.selectOption('longest');
-  const longestDurations = await cards.evaluateAll((items) =>
+  const longestDurations = await resources.evaluateAll((items) =>
     items.map((item) => {
       const label = Array.from(item.querySelectorAll('span'))
         .map((span) => span.textContent?.trim() ?? '')
@@ -134,13 +134,26 @@ test('collection resources can be sorted without losing the active project-stage
   );
 
   await sort.selectOption('recommended');
-  await expect(cards.locator('h2')).toHaveText(recommendedTitles);
+  await expect(resources.locator('span.min-w-0 > span > span:first-child')).toHaveText(recommendedTitles);
 
   await page.getByRole('button', { name: 'Understand', exact: true }).click();
-  const filteredCount = await cards.count();
+  const filteredCount = await resources.count();
   await sort.selectOption('longest');
   await expect(page.getByRole('button', { name: 'Understand', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards).toHaveCount(filteredCount);
+  await expect(resources).toHaveCount(filteredCount);
+});
+
+test('collection resources are semantic, scannable rows with touch-sized links', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('guides/');
+
+  const list = page.locator('[data-resource-list]');
+  await expect(list).toBeVisible();
+  const rows = list.locator(':scope > li > a');
+  expect(await rows.count()).toBeGreaterThan(1);
+  const firstRow = await rows.first().boundingBox();
+  expect(firstRow?.height).toBeGreaterThanOrEqual(44);
+  await expect(rows.first().locator('span.min-w-0 > span > span:first-child')).toBeVisible();
 });
 
 test('skill pages omit YAML metadata and duplicate source titles', async ({ page }) => {
