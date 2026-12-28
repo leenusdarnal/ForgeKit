@@ -67,6 +67,8 @@ Classify the task as research, a small change, implementation, debugging, refact
 
 For substantial work, define the outcome, non-goals, acceptance criteria, risks and verification before implementation. Use the [Project Starter Guide](PROJECT-STARTER-GUIDE.md) for the full lifecycle and the [First Project Workflow](FIRST-PROJECT-WORKFLOW.md) for a short kickoff.
 
+For UI work, inspect the project's existing screens, tokens, shared components and any project-owned design specification before changing visual conventions. Operational instructions (for example, `AGENTS.md` or the host-recognized equivalent) explain how to work; a design specification (often `DESIGN.md`, when a project chooses to keep one) explains how its interface should look and behave. Do not assume either filename is universally discovered, and do not create duplicate guidance when the project already has an equivalent source of truth. Apply ForgeKit's design guides selectively; they describe a decision process, not a default visual style.
+
 ## 3. Research with evidence
 
 For unfamiliar or changing facts:
