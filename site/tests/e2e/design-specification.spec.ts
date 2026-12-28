@@ -85,6 +85,12 @@ test('design specification standard and worked exercises expose their scope and 
   await expect(exercises).toContainText(/model-assisted desk exercises/i);
   await expect(exercises).toContainText('not independent-agent runs');
   await expect(exercises).toContainText('Phase 4 implementation/browser verification');
+  await expect(exercises.getByRole('heading', { name: /Component behavior and state contracts/ })).toBeVisible();
+  for (const example of ['Retry action in the operational dashboard', 'Copy-code control on the documentation website', 'CSV input and parse preview in the utility']) {
+    await expect(exercises.getByRole('heading', { name: new RegExp(example) })).toBeVisible();
+  }
+  await expect(exercises).toContainText('Do not announce success before the clipboard operation resolves.');
+  await expect(exercises).toContainText('stale parse results cannot overwrite the latest preview');
 });
 
 test('design guidance pages remain readable without page-level overflow from 320 to 1440 pixels', async ({ page }) => {

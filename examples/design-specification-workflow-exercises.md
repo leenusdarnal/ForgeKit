@@ -103,3 +103,77 @@ A specification is successful when it is useful for implementation without prete
 - Before claiming independent workflow effectiveness, run the same scenarios with an available separate coding-agent host and compare its output against the criteria above.
 - Phase 4 implementation/browser verification must establish actual rendered behavior.
 
+
+## Exercise D — Component behavior and state contracts
+
+The following examples turn the three interface scenarios above into small component contracts. They describe behavior, not a prescribed visual style or framework API. Include only states the product actually supports; a state name without a defined trigger, feedback and recovery path is not a complete contract.
+
+### 1. Retry action in the operational dashboard
+
+| State | Entry condition | User-visible behavior | Interaction and recovery |
+|---|---|---|---|
+| Ready | A failed dispatch is eligible for retry | Action has a clear name and is enabled | Activation starts one retry request; prevent accidental duplicate submission |
+| Pending | Retry request is in flight | Show progress and make the in-flight state perceivable | Keep the action's context; do not imply success |
+| Succeeded | Server confirms retry was accepted | Announce confirmation and update the row from authoritative data | Keep the result associated with the shipment; refresh status when the source of truth changes |
+| Failed | Request is rejected or cannot complete | Explain the failure in text, not colour alone | Preserve the row and offer a safe retry only when the failure is recoverable |
+| Unavailable | Permission or current record state disallows retry | Explain why the action is unavailable when that information is known | Do not expose a misleading enabled action; do not invent permission rules |
+
+**Contract notes:** A pending label or spinner is not enough if repeated activation can submit duplicate requests. Define idempotency and retry eligibility in the product/API contract where relevant. Do not optimistically mark a dispatch as successful before the server confirms the result. Announce asynchronous status changes without moving keyboard focus unexpectedly.
+
+**Verification:** exercise success, server rejection, network interruption, repeated activation and an ineligible record. Confirm the correct shipment remains in context, status text is announced, focus remains predictable and a failure does not erase useful information.
+
+### 2. Copy-code control on the documentation website
+
+| State | Entry condition | User-visible behavior | Interaction and recovery |
+|---|---|---|---|
+| Ready | Code block is available | Labeled copy action is keyboard reachable | Copy the exact code block associated with this control |
+| Pending | Clipboard operation has started | Provide brief progress only if the operation is not immediate | Avoid duplicate activation while the operation is unresolved |
+| Copied | Clipboard API confirms success | Change feedback to “Copied” or an equivalent text status | Return to the ready label after a short, non-disruptive interval |
+| Failed | Clipboard access is denied or unavailable | Explain that copying failed | Keep the code selectable and provide a manual-copy fallback |
+
+**Contract notes:** The control needs a name that identifies which code block it affects. Do not announce success before the clipboard operation resolves. Keep feedback available to assistive technology; do not rely only on icon swaps or colour. A fallback should not unexpectedly select text or steal focus.
+
+**Verification:** test keyboard activation, clipboard success, permission denial, unavailable clipboard support, multiple code blocks and narrow layouts. Confirm that each control copies only its own block and that status feedback is announced once.
+
+### 3. CSV input and parse preview in the utility
+
+| State | Entry condition | User-visible behavior | Interaction and recovery |
+|---|---|---|---|
+| Empty | No input has been provided | Show a concise instruction and an empty preview explanation | Input remains ready for editing |
+| Editing | User enters or changes CSV text or delimiter | Keep the current input visible; indicate when the preview is being recalculated if needed | Do not discard text when the delimiter changes |
+| Valid | Input parses under the documented rules | Show a preview with meaningful column headings and row context | Keep source text editable; identify truncation if preview rows are limited |
+| Invalid | Input violates parsing rules | Explain the issue and, where possible, identify the affected row or field | Preserve the input and let the user correct it |
+| No results | Input is valid but contains no data rows | Distinguish a valid empty result from malformed input | Explain what the preview represents without showing a false error |
+
+**Contract notes:** Define parsing rules before specifying detailed error messages, including quoted delimiters, escaped quotes, line endings and inconsistent row lengths. Do not silently coerce malformed input or invent export/persistence behavior. If parsing is asynchronous for large input, prevent an older result from replacing a newer edit.
+
+**Verification:** test blank input, headers only, valid rows, quoted delimiters, escaped quotes, malformed quoting, inconsistent columns, large input and rapid edits. Confirm errors preserve the original text and stale parse results cannot overwrite the latest preview.
+
+### Reusable state-design checklist
+
+For each interactive component, answer only the questions that apply:
+
+1. **Trigger:** What event or condition enters the state?
+2. **Feedback:** What does the user see, hear or otherwise perceive?
+3. **Availability:** Which actions remain possible, and which are unavailable?
+4. **Focus:** Where does keyboard focus stay or move? Is that movement necessary?
+5. **Announcement:** Does an asynchronous or validation change need a programmatic status announcement?
+6. **Recovery:** Can the user retry, edit, dismiss or return to a safe state?
+7. **Truthfulness:** Does the interface wait for authoritative confirmation before claiming success?
+8. **Verification:** What test proves the transition, including failure and recovery?
+
+Do not create a state matrix for every component by default. A static label may need no state contract; a destructive or asynchronous action usually needs more. Document the smallest set that prevents ambiguity or unsafe interaction.
+
+## State-example assessment
+
+| Criterion | Retry action | Copy-code control | CSV preview |
+|---|---|---|---|
+| Trigger and transition conditions defined | Pass | Pass | Pass |
+| Success and failure distinguished | Pass | Pass | Pass |
+| Recovery path described | Pass | Pass | Pass |
+| Keyboard and assistive feedback considered | Pass | Pass | Pass |
+| No unsupported product behavior assumed | Pass; permission rules remain product-owned | Pass | Pass; parsing rules remain product-owned |
+| Implementation and browser behavior verified here | No | No | No |
+
+**Result:** These are concrete, transferable component contracts for the existing scenarios. They are guidance examples, not implemented components or evidence that a real product passed the listed tests. The next implementation must verify behavior in the target repository rather than treating these tables as completed test results.
+
