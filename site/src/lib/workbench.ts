@@ -444,14 +444,18 @@ export function parseProjectBundle(value: unknown): BundleParseResult {
     }
     gates.push({ checked: gate.checked, evidence: gate.evidence });
   }
+  const requirements = value.requirements as string;
+  const taskLines = value.taskLines as string;
+  const architectureComponents = value.architectureComponents as string;
+  const architectureRelationships = value.architectureRelationships as string;
   return {
     ok: true,
     data: {
       brief: brief as ProjectBriefInput,
-      requirements: value.requirements,
-      taskLines: value.taskLines,
-      architectureComponents: value.architectureComponents,
-      architectureRelationships: value.architectureRelationships,
+      requirements,
+      taskLines,
+      architectureComponents,
+      architectureRelationships,
       gates
     }
   };
