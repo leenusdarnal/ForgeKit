@@ -263,7 +263,13 @@ test('code block wrapping and copying remain usable on narrow screens', async ({
   await expect(wrap).toHaveAccessibleName('Wrap code lines');
   await expect.poll(() => codeBlock.evaluate((element) => getComputedStyle(element).whiteSpace)).toBe('pre-wrap');
   await expect.poll(() => codeBlock.evaluate((element) => getComputedStyle(element).overflowX)).toBe('hidden');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const wrappedPageMetrics = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+    scrollX: window.scrollX
+  }));
+  expect(wrappedPageMetrics.document).toBeLessThanOrEqual(wrappedPageMetrics.client);
+  expect(wrappedPageMetrics.scrollX).toBe(0);
 
   await wrap.click();
   await expect(wrap).toHaveAttribute('aria-pressed', 'false');
