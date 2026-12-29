@@ -148,7 +148,7 @@
   const architectureResult = $derived(parseArchitectureGraph(architectureComponents, architectureRelationships));
   const architectureSvg = $derived(buildArchitectureSvg(architectureComponents, architectureRelationships));
   const agentOutput = $derived(buildAgentTask(briefInput, requirementsOutput, planOutput));
-  const adoptionOutput = $derived(buildAdoptionPrompt({ mode: adoptionMode, projectName: adoptionProjectName, stack: adoptionStack, context: adoptionContext , constraints: adoptionConstraints }));
+  const adoptionOutput = $derived(buildAdoptionPrompt({ mode: adoptionMode, projectName: adoptionProjectName, stack: adoptionStack, context: adoptionContext, constraints: adoptionConstraints }));
   const checkedCount = $derived(gates.filter((gate) => gate.checked).length);
   const evidenceCount = $derived(gates.filter((gate) => gate.checked && gate.evidence.trim()).length);
   const qualityOutput = $derived([
