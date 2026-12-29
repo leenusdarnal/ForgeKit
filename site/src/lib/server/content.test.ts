@@ -187,7 +187,8 @@ describe('agent skill discovery guidance', () => {
     expect(contract).toContain('Loaded');
     expect(contract).toContain('Invoked');
     expect(contract).toContain('Applied');
-    expect(compatibility).toContain('Do not assume that one filename or skill directory is automatically recognized by every agent.');
+    expect(compatibility).toContain('Do not assume that a filename or directory is universally recognized.');
+    expect(compatibility).toContain('A portable text format does not guarantee that an environment discovers, invokes or safely executes it.');
   });
 });
 

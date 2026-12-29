@@ -330,7 +330,7 @@ test('documentation tables stay inside the viewport and align row content from t
     expect(measurements.documentWidth, 'document overflow beyond the usable viewport at ' + width + 'px').toBeLessThanOrEqual(measurements.clientWidth);
     expect(measurements.bodyWidth, 'body overflow beyond the usable viewport at ' + width + 'px').toBeLessThanOrEqual(measurements.clientWidth);
     expect(measurements.scrollX, 'unexpected page-level horizontal scroll at ' + width + 'px').toBe(0);
-    expect(measurements.regions.length).toBeGreaterThanOrEqual(2);
+    expect(measurements.regions.length, 'expected at least one responsive table region at ' + width + 'px').toBeGreaterThanOrEqual(1);
     for (const region of measurements.regions) {
       expect(region.left, 'table region starts outside viewport at ' + width + 'px').toBeGreaterThanOrEqual(-1);
       expect(region.right, 'table region ends outside viewport at ' + width + 'px').toBeLessThanOrEqual(width + 1);

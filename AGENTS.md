@@ -8,7 +8,7 @@ ForgeKit is a language-agnostic, guide-only engineering toolkit. Do not turn it 
 
 Before changing files, complete this sequence:
 
-1. **Confirm instruction scope.** Check which repository instructions were actually supplied by the selected agent. This root file does not imply that every agent automatically recognizes `AGENTS.md`. Identify any applicable nested or path-specific instructions for the files you will touch. Check host-specific discovery and precedence in [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md) when needed; do not claim an instruction was discovered if it was only found in the repository. This repository's `CLAUDE.md` and `GEMINI.md` files are thin imports of this canonical file; see the compatibility guide for other hosts.
+1. **Confirm instruction scope.** Check which repository instructions were actually supplied by the selected agent. This root file does not imply that every agent automatically recognizes `AGENTS.md`. Identify any applicable nested or path-specific instructions for the files you will touch. Check instruction discovery and precedence in [Instruction Portability](docs/AI-AGENT-COMPATIBILITY.md) when needed; do not claim an instruction was discovered if it was only found in the repository.
 2. **Understand the request.** Identify the requested outcome, scope, constraints, non-goals and approval boundaries. Use information already present in the conversation; do not ask the owner to repeat it. Surface conflicts between the request and project policy instead of silently choosing.
 3. **Inspect repository state.** Confirm the repository and current branch. When Git access is available, inspect `git status --short --branch`, `git diff --stat`, `git diff`, `git ls-files --others --exclude-standard` and relevant recent commits before editing. Review untracked files separately because they do not appear in the ordinary diff. Preserve unfamiliar or pre-existing changes; never reset, clean, overwrite or discard them to create a tidy starting point.
 4. **Check known failures.** Scan the lesson titles in [Known Failures and Engineering Lessons](docs/KNOWN-FAILURES.md) and read only entries relevant to affected paths, commands, tools or symptoms. Confirm each lesson still applies. After a meaningful verified failure, update an existing lesson or add a concise evidence-backed entry only when its cause and prevention are established and the lesson is likely to prevent recurrence.
@@ -37,12 +37,12 @@ The approved ForgeKit implementation baseline is complete. Follow the [Repositor
 
 ## Route the task before reading broadly
 
-The [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) is the canonical task-selection matrix. Use the [AI Agent Guide](docs/AI-AGENT-GUIDE.md) as the detailed, host-neutral operating reference when the task needs more than this repository-specific entry point.
+The [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) is the canonical task-selection matrix. Use the [Agent Guide](docs/AI-AGENT-GUIDE.md) as the detailed, host-neutral operating reference when the task needs more than this repository-specific entry point.
 
 | Task | Minimum ForgeKit path |
 |---|---|
 | New project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md), then the project brief and [Agent Instructions template](templates/agent-instructions.md) as needed. |
-| Existing project adopting ForgeKit | [Required adoption baseline](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline); preserve existing project rules, map all six controls and verify the selected agent can discover them. |
+| Existing project adopting ForgeKit | [Required adoption baseline](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline); preserve existing project rules, map all six controls and verify the active environment can receive them. |
 | Bug fix | Reproduction, affected code and tests, relevant known-failure entries, then [Debug and Verify](skills/debug-and-verify/SKILL.md). Skip project kickoff unless the defect exposes missing project context. |
 | User-interface change | Existing screens, tokens and components, then [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md). For changes inside `site/`, also read [site design context](site/DESIGN.md). |
 | Security, dependency, CI or integration change | [Security and Supply-Chain Guide](docs/SECURITY-AND-SUPPLY-CHAIN.md), relevant workflow/configuration, and threat modeling when sensitive data, privileged actions or trust boundaries are involved. |
@@ -52,9 +52,9 @@ The full [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) is for substanti
 
 ## Adopting ForgeKit in another project
 
-When asked to adopt ForgeKit, use the [six-control adoption baseline](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline) and the [AI Agent Compatibility guide](docs/AI-AGENT-COMPATIBILITY.md).
+When asked to adopt ForgeKit, use the [six-control adoption baseline](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline) and the [Instruction Portability guide](docs/AI-AGENT-COMPATIBILITY.md).
 
-The six controls are: one canonical project instruction source and verified host discovery; project-owned design guidance; project-owned known-failure memory; safe engineering rules; project-specific quality gates; and security/supply-chain controls. Existing authoritative equivalents count when their actual coverage and discoverability are verified. Do not create duplicate documents just to match ForgeKit filenames, copy ForgeKit-specific incidents as if they occurred in the target project, or assume another agent recognizes `AGENTS.md`. Verify the selected agent's current official instructions and its actual discovery behavior.
+The six controls are: one canonical project instruction source and verified host discovery; project-owned design guidance; project-owned known-failure memory; safe engineering rules; project-specific quality gates; and security/supply-chain controls. Existing authoritative equivalents count when their actual coverage and discoverability are verified. Do not create duplicate documents just to match ForgeKit filenames, copy ForgeKit-specific incidents as if they occurred in the target project, or assume every environment recognizes `AGENTS.md`. Verify the active environment's current instruction mechanism and actual discovery behavior.
 
 ForgeKit is guidance, not a repository to clone wholesale. Adapt only relevant practices, preserve the adopting project's stack and conventions, and keep architecture, stack selection, specialist skills and lifecycle procedures conditional on actual needs.
 
@@ -129,7 +129,7 @@ Select only a skill whose documented trigger matches the task. The [Skill Usage 
 - skills/production-code-review/SKILL.md
 - skills/threat-modeling/SKILL.md
 
-The canonical skill source is `skills/`. Keep the byte-identical native mirrors in `.agents/skills/` (Codex and Copilot) and `.github/skills/` (Copilot, including review surfaces) synchronized whenever a canonical skill changes. The repository validator enforces this contract; do not edit a mirror independently. Do not claim a skill was natively loaded or invoked merely because its file exists.
+The canonical skill source is `skills/`. Keep the byte-identical skill mirrors in `.agents/skills/` and `.github/skills/` synchronized whenever a canonical skill changes. The repository validator enforces this contract; do not edit a mirror independently. Do not claim a skill was natively loaded or invoked merely because its file exists.
 
 ## Maintaining these instructions
 

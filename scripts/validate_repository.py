@@ -23,8 +23,6 @@ REQUIRED_FILES = [
     "CONTRIBUTING.md",
     "SECURITY.md",
     "AGENTS.md",
-    "CLAUDE.md",
-    "GEMINI.md",
     ".agents/skills/research-and-documentation/SKILL.md",
     ".github/skills/research-and-documentation/SKILL.md",
     ".agents/skills/spec-driven-development/SKILL.md",
@@ -353,7 +351,7 @@ def _markdown_destinations(content: str) -> list[str]:
 
 
 def validate_agent_skill_mirrors(root: Path = ROOT) -> int:
-    """Keep native Codex/Copilot skill locations byte-identical to canonical skills/."""
+    """Keep configured skill mirrors byte-identical to canonical skills/."""
     mirror_roots = (root / ".agents" / "skills", root / ".github" / "skills")
     for skill_name in sorted(REQUIRED_SKILLS):
         canonical = root / "skills" / skill_name / "SKILL.md"

@@ -10,7 +10,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 - Reworked the root `AGENTS.md` into the first-contact entry point for agents: orientation sequence, correct adoption-baseline routing, maintenance-only scope, approval boundaries and change-specific verification; aligned the README start-here path and corrected the stale workflow anchor (PR #215).
 - Refined first-contact instructions to verify agent instruction discovery and nested instruction scope, inspect pre-existing/untracked changes safely, use the approved site design baseline accurately, and verify required CI checks on the exact PR head. Added regression tests for these first-contact contracts (PR #216).
-- Clarified root agent-instruction authority, action-specific permissions, out-of-scope findings and automated enforcement. Added single-source `CLAUDE.md` and `GEMINI.md` adapters and refreshed documented discovery paths for Gemini CLI, Claude Code, Copilot, Cursor, Windsurf/Devin Local, OpenCode, Continue, Cline, Aider and Ollama-based coding-agent launches.
+- Clarified instruction authority, action-specific permissions, out-of-scope findings and automated enforcement. Consolidated host-agnostic instruction guidance and removed vendor-specific adapters and compatibility claims.
 
 ### Added
 

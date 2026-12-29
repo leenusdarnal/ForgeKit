@@ -646,21 +646,21 @@ class AgentInstructionQualityTests(unittest.TestCase):
         self.assertIn("user-local or gitignored agent configuration", self.instructions)
         self.assertIn("Prefer existing validators, tests, formatters and CI", self.instructions)
 
-    def test_agent_instruction_adapters_import_the_canonical_source(self) -> None:
-        claude = (self.root / "CLAUDE.md").read_text(encoding="utf-8").strip()
-        gemini = (self.root / "GEMINI.md").read_text(encoding="utf-8").strip()
-        self.assertEqual(claude, "@AGENTS.md")
-        self.assertEqual(gemini, "@./AGENTS.md")
-
-    def test_compatibility_guide_covers_major_instruction_hosts_and_ollama_boundary(self) -> None:
+    def test_instruction_portability_guide_is_vendor_neutral(self) -> None:
         guide = (self.root / "docs" / "AI-AGENT-COMPATIBILITY.md").read_text(encoding="utf-8")
-        for required in (
-            "Gemini CLI", "context.fileName", "Claude Code", "Cursor", "Windsurf",
-            "OpenCode", "Continue", "Cline", "Aider", "Ollama integrations",
-            "OLLAMA.md",
-        ):
-            self.assertIn(required, guide)
-        self.assertIn("The selected host, not the model provider, determines instruction loading", guide)
+        self.assertIn("One canonical source", guide)
+        self.assertIn("Verify the active environment", guide)
+        self.assertIn("Preserve dated historical evidence", guide)
+        for vendor in ("Claude", "Gemini", "Codex", "Ollama", "Cursor", "Copilot",
+                       "OpenCode", "Cline", "Aider", "Windsurf", "Devin", "ChatGPT"):
+            self.assertNotIn(vendor, guide)
+
+    def test_vendor_named_instruction_adapters_are_not_required(self) -> None:
+        from scripts.validate_repository import REQUIRED_FILES
+        self.assertNotIn("CLAUDE.md", REQUIRED_FILES)
+        self.assertNotIn("GEMINI.md", REQUIRED_FILES)
+        self.assertFalse((self.root / "CLAUDE.md").exists())
+        self.assertFalse((self.root / "GEMINI.md").exists())
 
 
 class RepositoryConfigurationValidationTests(unittest.TestCase):
