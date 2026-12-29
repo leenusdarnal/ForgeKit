@@ -6,7 +6,6 @@ export interface AdoptionInput {
   stack: string;
   context: string;
   constraints: string;
-  agent: string;
 }
 
 const encodeData = (label: string, value: string): string => {
@@ -29,7 +28,7 @@ export function buildAdoptionPrompt(input: AdoptionInput): string {
         'Do not replace, rename or delete existing files without a demonstrated need and owner approval.'
       ]
     : [
-        'Establish a concise project instruction source appropriate to the selected agent and repository.',
+        'Establish one concise, portable project instruction source appropriate to the repository and its execution environments.',
         'Use ForgeKit templates selectively to establish the project brief, agent instructions, requirements and delivery plan when those artifacts are needed.',
         'Do not impose a technology stack, cloud provider, architecture or paid service. Derive choices from requirements and constraints.'
       ];
@@ -49,8 +48,7 @@ export function buildAdoptionPrompt(input: AdoptionInput): string {
       'Project: ' + (input.projectName.trim() || 'Not specified'),
       'Technology stack: ' + (input.stack.trim() || 'Not selected; inspect requirements before recommending one.'),
       'Additional context: ' + (input.context.trim() || 'Not provided.'),
-      'Constraints: ' + (input.constraints.trim() || 'Not provided.'),
-      'Preferred agent: ' + (input.agent.trim() || 'Agent not specified; keep instructions portable.')
+      'Constraints: ' + (input.constraints.trim() || 'Not provided.')
     ].join('\n')),
     '',
     '## 1. Inspect and establish facts',
@@ -63,7 +61,7 @@ export function buildAdoptionPrompt(input: AdoptionInput): string {
     '## 3. Adopt the required engineering baseline',
     '**Every adoption must establish or map these six controls.** Adapt existing authoritative sources instead of creating duplicate documents. A link or copied file alone is not proof that the control is adopted; the canonical project instructions must make it discoverable and operational.',
     '',
-    '**1. Project instructions and agent compatibility.** Maintain one canonical project instruction source. Verify the selected agent, client/surface and version; confirm its native instruction and skill discovery paths, precedence, permissions and limitations using current official documentation. Add only short host-specific adapters when needed. Verify in an actual session that the agent discovered the instructions; filename presence alone is not evidence.',
+    '**1. Project instructions and environment compatibility.** Maintain one canonical project instruction source. Verify how each intended execution environment discovers and applies instructions, including precedence, permissions and limitations. Add only short environment-specific adapters when a demonstrated need requires them. Verify actual instruction discovery; filename presence alone is not evidence.',
     '**2. Design guidance.** Read `docs/AGENT-DESIGN-GUIDE.md`. Inspect the project’s existing screens, design system, tokens, components, responsive behavior and accessibility conventions. Preserve the existing authority or create one concise project-owned design specification only when shared decisions are missing and the product needs them. Link the design source from canonical agent instructions. Apply design guidance to interface work; backend-only projects retain the guide as a reference without inventing UI rules. Never copy ForgeKit’s site-specific visual style.',
     '**3. Known-failure memory.** Read `docs/KNOWN-FAILURES.md`. Identify or establish a lightweight project-owned known-failures register or equivalent source and link it from canonical agent instructions. Require agents to consult relevant entries before affected work. Import only genuinely applicable lessons; do not present ForgeKit-specific incidents as project incidents. After meaningful verified failures, record the trigger, observed failure, established cause, prevention and verification. Keep the register distinct from raw logs and the issue tracker.',
     '**4. Safe engineering practice.** Read `docs/MAKE-NO-MISTAKES.md` and distill its applicable rules into the canonical project instructions: inspect before acting; separate facts from assumptions; plan risky work; make the smallest complete change; test actual normal, boundary and failure behavior; never hide failures; protect data and access; review the full diff; report limitations honestly; and stop when unsafe or unauthorized. Link the source or an existing equivalent; do not duplicate the entire guide.',
@@ -72,7 +70,7 @@ export function buildAdoptionPrompt(input: AdoptionInput): string {
     '',
     '## 4. Adapt the project foundation',
     ...setup,
-    'Maintain one canonical source of project rules. Add short host-specific adapters only when the chosen agent requires them. Verify instruction discovery, precedence, skill paths and permission behavior against the agent’s current official documentation; do not claim compatibility without evidence.',
+    'Maintain one canonical source of project rules. Add short environment-specific adapters only when a demonstrated need requires them. Verify instruction discovery, precedence, skill paths and permission behavior for the intended environment; do not claim compatibility without evidence.',
     '',
     '## 5. Select relevant ForgeKit practices',
     '- Research and Documentation: use for external, current or version-sensitive decisions.',

@@ -252,7 +252,7 @@ test('feedback triage guide is published with its review principles', async ({ p
 
 test('cross-agent skill revalidation protocol explains evidence states and task suite', async ({ page }) => {
   await page.goto('guides/cross-agent-skill-revalidation/');
-  await expect(page.getByRole('heading', { name: 'Cross-agent skill revalidation protocol' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Portable skill-environment revalidation protocol' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Representative task suite' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Evaluation rubric' })).toBeVisible();
   await expect(page.locator('main h1')).toHaveCount(1);

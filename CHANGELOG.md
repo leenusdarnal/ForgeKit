@@ -11,6 +11,7 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 - Reworked the root `AGENTS.md` into the first-contact entry point for agents: orientation sequence, correct adoption-baseline routing, maintenance-only scope, approval boundaries and change-specific verification; aligned the README start-here path and corrected the stale workflow anchor (PR #215).
 - Refined first-contact instructions to verify agent instruction discovery and nested instruction scope, inspect pre-existing/untracked changes safely, use the approved site design baseline accurately, and verify required CI checks on the exact PR head. Added regression tests for these first-contact contracts (PR #216).
 - Clarified instruction authority, action-specific permissions, out-of-scope findings and automated enforcement. Consolidated host-agnostic instruction guidance and removed vendor-specific adapters and compatibility claims.
+- Removed the named-provider preference from the Engineering Workbench adoption flow and generated prompt; made skill-environment revalidation guidance provider-neutral while preserving dated compatibility reports as historical evidence.
 
 ### Added
 

@@ -116,7 +116,6 @@
   let adoptionStack = $state('');
   let adoptionContext = $state('');
   let adoptionConstraints = $state('');
-  let adoptionAgent = $state('');
   let copied = $state('');
   let bundleMessage = $state('');
   let bundleInput: HTMLInputElement;
@@ -149,7 +148,7 @@
   const architectureResult = $derived(parseArchitectureGraph(architectureComponents, architectureRelationships));
   const architectureSvg = $derived(buildArchitectureSvg(architectureComponents, architectureRelationships));
   const agentOutput = $derived(buildAgentTask(briefInput, requirementsOutput, planOutput));
-  const adoptionOutput = $derived(buildAdoptionPrompt({ mode: adoptionMode, projectName: adoptionProjectName, stack: adoptionStack, context: adoptionContext, constraints: adoptionConstraints, agent: adoptionAgent }));
+  const adoptionOutput = $derived(buildAdoptionPrompt({ mode: adoptionMode, projectName: adoptionProjectName, stack: adoptionStack, context: adoptionContext, constraints: adoptionConstraints }));
   const checkedCount = $derived(gates.filter((gate) => gate.checked).length);
   const evidenceCount = $derived(gates.filter((gate) => gate.checked && gate.evidence.trim()).length);
   const qualityOutput = $derived([
@@ -205,7 +204,6 @@
         stack: adoptionStack,
         context: adoptionContext,
         constraints: adoptionConstraints,
-        agent: adoptionAgent
       }
     };
   }
@@ -232,13 +230,12 @@
     adoptionStack = adoption.stack;
     adoptionContext = adoption.context;
     adoptionConstraints = adoption.constraints;
-    adoptionAgent = adoption.agent;
   }
 
   function hasDraftContent() {
     return [
       projectName, problem, users, outcome, constraints, stack, requirements,
-      adoptionProjectName, adoptionStack, adoptionContext, adoptionConstraints, adoptionAgent
+      adoptionProjectName, adoptionStack, adoptionContext, adoptionConstraints
     ].some((value) => value.trim().length > 0) ||
       adoptionMode !== 'existing' ||
       taskLines !== defaultTaskLines ||
@@ -287,7 +284,6 @@
       adoptionStack = '';
       adoptionContext = '';
       adoptionConstraints = '';
-      adoptionAgent = '';
       presetSelection = 'web-app';
       copied = '';
       bundleMessage = '';
@@ -564,7 +560,7 @@
     <div class="workbench-heading">
       <p class="workbench-kicker">06 / Adopt</p>
       <h2 id="adoption-heading">Adopt ForgeKit in a project</h2>
-      <p>Generate a copy-ready instruction for an AI coding agent to adopt ForgeKit practices in a new or existing repository. The prompt is generated locally; no repository data is uploaded.</p>
+      <p>Generate a portable, copy-ready adoption instruction for a new or existing repository. The prompt is generated locally; no repository data is uploaded.</p>
     </div>
     <div class="adoption-mode" role="group" aria-label="Project type">
       <button type="button" class:active={adoptionMode === 'new'} aria-pressed={adoptionMode === 'new'} onclick={() => adoptionMode = 'new'}>New project</button>
@@ -575,9 +571,8 @@
       <div class="workbench-fields">
         <label>Project name<input bind:value={adoptionProjectName} maxlength="160" placeholder="Project or repository name" /></label>
         <label>Current or intended technology stack<input bind:value={adoptionStack} maxlength="500" placeholder="e.g. SvelteKit, TypeScript; or undecided" /></label>
-        <label>Project context<textarea bind:value={adoptionContext} rows="4" maxlength="4000" placeholder="What does the project do? What stage is it at? What should the agent know?"></textarea></label>
+        <label>Project context<textarea bind:value={adoptionContext} rows="4" maxlength="4000" placeholder="What does the project do? What stage is it at? What execution constraints should be considered?"></textarea></label>
         <label>Constraints<textarea bind:value={adoptionConstraints} rows="3" maxlength="3000" placeholder="Budget, hosting, security, privacy, compatibility, deployment boundaries…"></textarea></label>
-        <label>Preferred AI agent (optional)<input bind:value={adoptionAgent} maxlength="120" placeholder="e.g. Codex, Claude Code, GitHub Copilot" /></label>
       </div>
       <div class="workbench-output">
         <div class="workbench-output-head"><h3>ForgeKit adoption prompt</h3><span>{adoptionMode === 'new' ? 'New project' : 'Existing project'} · Markdown</span></div>
@@ -588,7 +583,7 @@
         </div>
       </div>
     </div>
-    <p class="adoption-safety">The generated prompt instructs the agent to inspect first, preserve existing project value, avoid unnecessary changes and request approval before destructive actions, commits or deployment.</p>
+    <p class="adoption-safety">The generated prompt instructs the recipient to inspect first, preserve existing project value, avoid unnecessary changes and request approval before destructive actions, commits or deployment.</p>
   </section>
 
   <section id="release-readiness" class="workbench-section" aria-labelledby="release-heading">

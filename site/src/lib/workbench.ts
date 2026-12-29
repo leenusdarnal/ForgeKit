@@ -64,7 +64,6 @@ export interface AdoptionDraftState {
   stack: string;
   context: string;
   constraints: string;
-  agent: string;
 }
 
 export const DEFAULT_ADOPTION_DRAFT: AdoptionDraftState = {
@@ -73,7 +72,6 @@ export const DEFAULT_ADOPTION_DRAFT: AdoptionDraftState = {
   stack: '',
   context: '',
   constraints: '',
-  agent: ''
 };
 
 export interface WorkbenchState {
@@ -475,7 +473,7 @@ export function parseProjectBundle(value: unknown): BundleParseResult {
     if (!isRecord(value.adoption) || (value.adoption.mode !== 'new' && value.adoption.mode !== 'existing')) {
       return { ok: false, error: 'ForgeKit adoption settings are invalid.' };
     }
-    const adoptionLimits = { projectName: 160, stack: 500, context: 4000, constraints: 3000, agent: 120 } as const;
+    const adoptionLimits = { projectName: 160, stack: 500, context: 4000, constraints: 3000 } as const;
     const fields = {} as Pick<AdoptionDraftState, keyof typeof adoptionLimits>;
     for (const key of Object.keys(adoptionLimits) as (keyof typeof adoptionLimits)[]) {
       const field = value.adoption[key];

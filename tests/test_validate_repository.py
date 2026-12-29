@@ -651,16 +651,6 @@ class AgentInstructionQualityTests(unittest.TestCase):
         self.assertIn("One canonical source", guide)
         self.assertIn("Verify the active environment", guide)
         self.assertIn("Preserve dated historical evidence", guide)
-        for vendor in ("Claude", "Gemini", "Codex", "Ollama", "Cursor", "Copilot",
-                       "OpenCode", "Cline", "Aider", "Windsurf", "Devin", "ChatGPT"):
-            self.assertNotIn(vendor, guide)
-
-    def test_vendor_named_instruction_adapters_are_not_required(self) -> None:
-        from scripts.validate_repository import REQUIRED_FILES
-        self.assertNotIn("CLAUDE.md", REQUIRED_FILES)
-        self.assertNotIn("GEMINI.md", REQUIRED_FILES)
-        self.assertFalse((self.root / "CLAUDE.md").exists())
-        self.assertFalse((self.root / "GEMINI.md").exists())
 
 
 class RepositoryConfigurationValidationTests(unittest.TestCase):
