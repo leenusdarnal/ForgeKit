@@ -41,6 +41,15 @@ describe('ForgeKit adoption prompt', () => {
     expect(prompt).toContain('baseline, conditional and optional diagnostic categories');
     expect(prompt).toContain('templates/resource-evaluation.md');
     expect(prompt).toContain('adoption matrix');
+    expect(prompt).toContain('| Required control | Status | Project-owned source/equivalent | Link in canonical instructions | Discovery/verification evidence | Remaining gap or owner decision |');
+    for (const control of [
+      'Project instructions and agent compatibility',
+      'Design guidance',
+      'Known-failure memory',
+      'Safe engineering practice',
+      'Project quality gates',
+      'Security and supply-chain controls'
+    ]) expect(prompt).toContain('| ' + control + ' |');
     expect(prompt).toContain('Adopted, Existing equivalent, or Blocked');
     expect(prompt).toContain('Verify in the selected agent’s actual session');
     expect(prompt).toContain('discovered, read, natively loaded, invoked or manually applied');
