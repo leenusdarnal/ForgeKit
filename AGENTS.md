@@ -10,7 +10,7 @@ Before changing files, complete this sequence:
 
 1. **Confirm instruction scope.** Check which repository instructions were actually supplied by the selected agent. This root file does not imply that every agent automatically recognizes `AGENTS.md`. Identify any applicable nested or path-specific instructions for the files you will touch. Check host-specific discovery and precedence in [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md) when needed; do not claim an instruction was discovered if it was only found in the repository.
 2. **Understand the request.** Identify the requested outcome, scope, constraints, non-goals and approval boundaries. Use information already present in the conversation; do not ask the owner to repeat it. Surface conflicts between the request and project policy instead of silently choosing.
-3. **Inspect repository state.** Confirm the repository and current branch. When Git access is available, inspect `git status --short --branch`, the existing diff (including untracked files), and relevant recent commits before editing. Preserve unfamiliar or pre-existing changes; never reset, clean, overwrite or discard them to create a tidy starting point.
+3. **Inspect repository state.** Confirm the repository and current branch. When Git access is available, inspect `git status --short --branch`, `git diff --stat`, `git diff`, `git ls-files --others --exclude-standard` and relevant recent commits before editing. Review untracked files separately because they do not appear in the ordinary diff. Preserve unfamiliar or pre-existing changes; never reset, clean, overwrite or discard them to create a tidy starting point.
 4. **Check known failures.** Scan the lesson titles in [Known Failures and Engineering Lessons](docs/KNOWN-FAILURES.md) and read only entries relevant to affected paths, commands, tools or symptoms. Confirm each lesson still applies. After a meaningful verified failure, update an existing lesson or add a concise evidence-backed entry only when its cause and prevention are established and the lesson is likely to prevent recurrence.
 5. **Route the task.** Use the task table below and the [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md#choose-the-smallest-reading-set) to select the smallest relevant reading set and skill. Do not load every guide or skill by default.
 6. **Choose verification before implementation.** Select applicable [Quality Gates](docs/QUALITY-GATES.md): baseline checks, change-triggered conditional checks and optional diagnostics. For security-sensitive changes, consult [Security and Supply Chain](docs/SECURITY-AND-SUPPLY-CHAIN.md) before changing dependencies, permissions, execution paths, CI or data handling.
@@ -28,7 +28,7 @@ The approved ForgeKit implementation baseline is complete. Follow the [Repositor
 
 ## Route the task before reading broadly
 
-The [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) is the canonical task-selection matrix.
+The [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) is the canonical task-selection matrix. Use the [AI Agent Guide](docs/AI-AGENT-GUIDE.md) as the detailed, host-neutral operating reference when the task needs more than this repository-specific entry point.
 
 | Task | Minimum ForgeKit path |
 |---|---|
@@ -96,7 +96,7 @@ The main ruleset requires these exact checks:
 
 For pull requests, inspect both required check results on the **current PR head SHA**; do not rely on an earlier commit's green run or a local pass. Follow [CONTRIBUTING.md](CONTRIBUTING.md). Do not bypass required checks or merge without owner approval or an applicable standing authorization. Pull-request validation does not deploy the site; verify the main-branch deployment result separately when deployment is in scope.
 
-Run only checks that apply to the change; explain any skipped or blocked check. Inspect every changed document for consistency, links, spelling, language neutrality and conflicting guidance. Review the complete diff, including untracked files, generated files, configuration, migrations and secrets. Check that scripts and workflows still agree with the repository.
+Run only checks that apply to the change; explain any skipped or blocked check. Inspect every changed document for consistency, links, spelling, language neutrality and conflicting guidance. Review the complete tracked diff, and inspect untracked or generated files separately, including configuration, migrations and possible secrets. Check that scripts and workflows still agree with the repository.
 
 Report exact commands and results. Distinguish passed, failed, skipped, blocked and not-run checks. A local pass is not a hosted CI pass. Never claim a GitHub Actions run passed unless its completed result was inspected; never claim a deployment succeeded without checking its deployment result.
 
