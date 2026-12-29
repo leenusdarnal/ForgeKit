@@ -60,7 +60,7 @@ describe('ForgeKit adoption prompt', () => {
     const newProject = buildAdoptionPrompt({ ...base, mode: 'new' });
     const existingProject = buildAdoptionPrompt({ ...base, mode: 'existing' });
 
-    expect(newProject).toContain('Establish a concise project instruction source');
+    expect(newProject).toContain('Establish one concise, portable project instruction source');
     expect(newProject).toContain('Do not impose a technology stack, cloud provider, architecture or paid service');
     expect(existingProject).toContain('Preserve working project instructions, architecture, conventions, design system');
     expect(existingProject).toContain('Do not replace, rename or delete existing files without a demonstrated need and owner approval');
