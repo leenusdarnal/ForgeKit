@@ -614,6 +614,9 @@ class AgentInstructionQualityTests(unittest.TestCase):
         self.assertIn("## First contact: orient before acting", self.instructions)
         self.assertIn("nested or path-specific instructions", self.instructions)
         self.assertIn("git status --short --branch", self.instructions)
+        self.assertIn("git ls-files --others --exclude-standard", self.instructions)
+        self.assertIn("Review untracked files separately", self.instructions)
+        self.assertIn("docs/AI-AGENT-GUIDE.md", self.instructions)
         self.assertIn("Known Failures and Engineering Lessons", self.instructions)
         self.assertIn("Choose verification before implementation", self.instructions)
 
