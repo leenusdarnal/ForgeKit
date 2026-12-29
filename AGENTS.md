@@ -37,12 +37,12 @@ The approved ForgeKit implementation baseline is complete. Follow the [Repositor
 
 ## Route the task before reading broadly
 
-The [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) is the canonical task-selection matrix. Use the [AI Agent Guide](docs/AI-AGENT-GUIDE.md) as the detailed, host-neutral operating reference when the task needs more than this repository-specific entry point.
+The [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) is the canonical task-selection matrix. Use the [Agent Guide](docs/AI-AGENT-GUIDE.md) as the detailed, host-neutral operating reference when the task needs more than this repository-specific entry point.
 
 | Task | Minimum ForgeKit path |
 |---|---|
 | New project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md), then the project brief and [Agent Instructions template](templates/agent-instructions.md) as needed. |
-| Existing project adopting ForgeKit | [Required adoption baseline](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline); preserve existing project rules, map all six controls and verify the selected agent can discover them. |
+| Existing project adopting ForgeKit | [Required adoption baseline](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline); preserve existing project rules, map all six controls and verify the active environment can receive them. |
 | Bug fix | Reproduction, affected code and tests, relevant known-failure entries, then [Debug and Verify](skills/debug-and-verify/SKILL.md). Skip project kickoff unless the defect exposes missing project context. |
 | User-interface change | Existing screens, tokens and components, then [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md). For changes inside `site/`, also read [site design context](site/DESIGN.md). |
 | Security, dependency, CI or integration change | [Security and Supply-Chain Guide](docs/SECURITY-AND-SUPPLY-CHAIN.md), relevant workflow/configuration, and threat modeling when sensitive data, privileged actions or trust boundaries are involved. |
@@ -52,9 +52,9 @@ The full [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) is for substanti
 
 ## Adopting ForgeKit in another project
 
-When asked to adopt ForgeKit, use the [six-control adoption baseline](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline) and the [AI Agent Compatibility guide](docs/AI-AGENT-COMPATIBILITY.md).
+When asked to adopt ForgeKit, use the [six-control adoption baseline](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline) and the [Instruction Portability guide](docs/AI-AGENT-COMPATIBILITY.md).
 
-The six controls are: one canonical project instruction source and verified host discovery; project-owned design guidance; project-owned known-failure memory; safe engineering rules; project-specific quality gates; and security/supply-chain controls. Existing authoritative equivalents count when their actual coverage and discoverability are verified. Do not create duplicate documents just to match ForgeKit filenames, copy ForgeKit-specific incidents as if they occurred in the target project, or assume another agent recognizes `AGENTS.md`. Verify the selected agent's current official instructions and its actual discovery behavior.
+The six controls are: one canonical project instruction source and verified host discovery; project-owned design guidance; project-owned known-failure memory; safe engineering rules; project-specific quality gates; and security/supply-chain controls. Existing authoritative equivalents count when their actual coverage and discoverability are verified. Do not create duplicate documents just to match ForgeKit filenames, copy ForgeKit-specific incidents as if they occurred in the target project, or assume every environment recognizes `AGENTS.md`. Verify the active environment's current instruction mechanism and actual discovery behavior.
 
 ForgeKit is guidance, not a repository to clone wholesale. Adapt only relevant practices, preserve the adopting project's stack and conventions, and keep architecture, stack selection, specialist skills and lifecycle procedures conditional on actual needs.
 
