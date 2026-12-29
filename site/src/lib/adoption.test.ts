@@ -11,6 +11,7 @@ describe('ForgeKit adoption prompt', () => {
   };
 
   const requiredReferences = [
+    'docs/PRODUCT-CHARTER.md',
     'docs/AI-AGENT-GUIDE.md',
     'docs/AI-AGENT-COMPATIBILITY.md',
     'docs/AGENT-DESIGN-GUIDE.md',
