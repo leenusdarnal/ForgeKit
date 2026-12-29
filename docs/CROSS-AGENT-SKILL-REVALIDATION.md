@@ -1,8 +1,8 @@
-# Cross-agent skill revalidation protocol
+# Portable skill-environment revalidation protocol
 
 ## Purpose and limits
 
-Use this protocol to test whether a named AI-agent configuration can discover repository instructions, access a selected ForgeKit skill, follow its workflow, and produce evidence that the workflow was applied.
+Use this protocol to test whether a configured execution environment can discover repository instructions, access a selected ForgeKit skill, follow its workflow, and produce evidence that the workflow was applied.
 
 This is an observation protocol, not a certification. Results apply only to the recorded agent, model/version, host, date, repository revision, tools and task. A successful static repository check does not prove runtime loading or correct application. A single agent's result must not be generalized to other agents or configurations.
 
@@ -97,4 +97,4 @@ Copy and complete this record for each agent/skill run:
 
 ## Current evidence boundary
 
-The older Copilot, ChatGPT and Claude repository-inspection reports document reading of the five skill files; they do not establish native loading or invocation and are not executions of this representative task suite. Newer five-task response-based reports for ChatGPT and GitHub Copilot are recorded under `docs/evidence/skill-revalidation/`. Assess those reports against the fixed controls and record deviations before treating them as comparable trial evidence. Claude's five-task trial is deferred and excluded from the current two-agent scope; its older repository-inspection report is retained as historical evidence only. The separate two-agent implementation trial is not proof that the five skills were revalidated.
+Historical environment-specific inspection and trial records remain in the dated evidence archive. They document the exact configurations and limitations observed at the time; they are not current compatibility claims, a support matrix or a ranking. The controlled revalidation task remains deferred until the owner explicitly resumes it. The separate implementation comparisons do not establish that the five skills were revalidated.
