@@ -6,7 +6,7 @@ ForgeKit helps people and agents move from a clear project outcome to a well-sco
 
 ## Start here
 
-1. **Agents:** start with the repository-root [AGENTS.md](AGENTS.md) for first-contact instructions, repository state, maintenance scope and task routing; then read the [AI Agent Guide](docs/AI-AGENT-GUIDE.md) for the operating loop, canonical skill-selection guidance, safety rules and definition of done. For interface work, also use the concise [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md).
+1. **Agents:** start with the repository-root [AGENTS.md](AGENTS.md) for first-contact instructions, repository state, maintenance scope and task routing; then read the [Agent Guide](docs/AI-AGENT-GUIDE.md) for the operating loop, canonical skill-selection guidance, safety rules and definition of done. For interface work, also use the concise [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md).
 2. **New work:** follow the [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) to inspect, scope and verify a first slice.
 3. **Boundaries:** read the [Product Charter](docs/PRODUCT-CHARTER.md) when you need ForgeKit's purpose and decision principles.
 4. **Apply only what fits:** choose from the [five core skills](#the-five-core-skills) and adapt the [project templates](templates/) as needed.
@@ -28,7 +28,7 @@ Use the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) only when the ful
 
 ## Core guidance
 
-- [AI Agent Guide](docs/AI-AGENT-GUIDE.md) and [AI Agent Compatibility](docs/AI-AGENT-COMPATIBILITY.md) — configure agents and account for host differences.
+- [AI Agent Guide](docs/AI-AGENT-GUIDE.md) and [Instruction Portability](docs/AI-AGENT-COMPATIBILITY.md) — understand instruction discovery and account for environment differences.
 - [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md) — choose and apply skills with explicit evidence.
 - [Architecture](docs/ARCHITECTURE.md) and [Stack Selection](docs/STACK-SELECTION.md) — make technology decisions from requirements.
 - [Security and Supply Chain](docs/SECURITY-AND-SUPPLY-CHAIN.md) — manage trust boundaries, dependencies and permissions.
@@ -45,7 +45,7 @@ Use the [Project Starter Guide](docs/PROJECT-STARTER-GUIDE.md) only when the ful
 4. [Production Code Review](skills/production-code-review/SKILL.md) — assess correctness, security, reliability, accessibility and release readiness.
 5. [Threat Modeling](skills/threat-modeling/SKILL.md) — identify assets, trust boundaries, threats, mitigations and verification.
 
-All five skills follow the [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md). The canonical source lives in `skills/`; host-specific copies are retained only where agent discovery requires them and are checked for parity.
+All five skills follow the [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md). The canonical source lives in `skills/`; instruction mirrors are retained only where a verified environment requires them and are checked for parity.
 
 ## References, evidence and project status
 
