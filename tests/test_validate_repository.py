@@ -605,6 +605,33 @@ class AgentSkillMirrorTests(unittest.TestCase):
             validate_agent_skill_mirrors(self.root)
 
 
+class AgentInstructionQualityTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.root = Path(__file__).resolve().parents[1]
+        self.instructions = (self.root / "AGENTS.md").read_text(encoding="utf-8")
+
+    def test_root_agent_instructions_have_a_first_contact_contract(self) -> None:
+        self.assertIn("## First contact: orient before acting", self.instructions)
+        self.assertIn("nested or path-specific instructions", self.instructions)
+        self.assertIn("git status --short --branch", self.instructions)
+        self.assertIn("git ls-files --others --exclude-standard", self.instructions)
+        self.assertIn("Review untracked files separately", self.instructions)
+        self.assertIn("docs/AI-AGENT-GUIDE.md", self.instructions)
+        self.assertIn("Known Failures and Engineering Lessons", self.instructions)
+        self.assertIn("Choose verification before implementation", self.instructions)
+
+    def test_agent_instructions_match_the_approved_site_design_baseline(self) -> None:
+        site_design = (self.root / "site" / "DESIGN.md").read_text(encoding="utf-8")
+        self.assertIn("Status: Approved baseline", site_design)
+        self.assertIn("approved site-specific design baseline", self.instructions)
+        self.assertNotIn("as a draft evidence record", self.instructions)
+
+    def test_agent_instructions_name_the_required_ci_checks(self) -> None:
+        self.assertIn("Validate repository structure, skills and tests", self.instructions)
+        self.assertIn("Build and test documentation site", self.instructions)
+        self.assertIn("current PR head SHA", self.instructions)
+
+
 class RepositoryConfigurationValidationTests(unittest.TestCase):
     def test_validates_all_required_agent_skill_references(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
