@@ -48,7 +48,7 @@ export function buildAdoptionPrompt(input: AdoptionInput): string {
       'Project: ' + (input.projectName.trim() || 'Not specified'),
       'Technology stack: ' + (input.stack.trim() || 'Not selected; inspect requirements before recommending one.'),
       'Additional context: ' + (input.context.trim() || 'Not provided.'),
-      'Constraints: ' + (input.constraints.trim() || 'Not provided.'),
+      'Constraints: ' + (input.constraints.trim() || 'Not provided.')
     ].join('\n')),
     '',
     '## 1. Inspect and establish facts',
