@@ -631,6 +631,37 @@ class AgentInstructionQualityTests(unittest.TestCase):
         self.assertIn("Build and test documentation site", self.instructions)
         self.assertIn("current PR head SHA", self.instructions)
 
+    def test_instruction_authority_separates_conflicts_from_permissions(self) -> None:
+        self.assertIn("## Instruction authority and permission", self.instructions)
+        self.assertIn("Permission is action-specific", self.instructions)
+        self.assertIn("Authorization for one action does not imply authorization", self.instructions)
+        self.assertIn("Do not silently bypass a repository security or approval control", self.instructions)
+
+    def test_out_of_scope_findings_do_not_expand_the_task(self) -> None:
+        self.assertIn("Report material out-of-scope defects", self.instructions)
+        self.assertIn("Do not silently fix, refactor", self.instructions)
+
+    def test_automated_enforcement_and_local_preferences_are_routed_correctly(self) -> None:
+        self.assertIn("Keep durable, shared project rules in version-controlled canonical guidance", self.instructions)
+        self.assertIn("user-local or gitignored agent configuration", self.instructions)
+        self.assertIn("Prefer existing validators, tests, formatters and CI", self.instructions)
+
+    def test_agent_instruction_adapters_import_the_canonical_source(self) -> None:
+        claude = (self.root / "CLAUDE.md").read_text(encoding="utf-8").strip()
+        gemini = (self.root / "GEMINI.md").read_text(encoding="utf-8").strip()
+        self.assertEqual(claude, "@AGENTS.md")
+        self.assertEqual(gemini, "@./AGENTS.md")
+
+    def test_compatibility_guide_covers_major_instruction_hosts_and_ollama_boundary(self) -> None:
+        guide = (self.root / "docs" / "AI-AGENT-COMPATIBILITY.md").read_text(encoding="utf-8")
+        for required in (
+            "Gemini CLI", "context.fileName", "Claude Code", "Cursor", "Windsurf",
+            "OpenCode", "Continue", "Cline", "Aider", "Ollama integrations",
+            "OLLAMA.md",
+        ):
+            self.assertIn(required, guide)
+        self.assertIn("The selected host, not the model provider, determines instruction loading", guide)
+
 
 class RepositoryConfigurationValidationTests(unittest.TestCase):
     def test_validates_all_required_agent_skill_references(self) -> None:
