@@ -40,6 +40,7 @@ export function buildAdoptionPrompt(input: AdoptionInput): string {
     'You are an experienced software engineering partner. Adapt the relevant engineering practices from ForgeKit to this project. ForgeKit is a guide-first, language- and agent-neutral engineering toolkit; it is not a framework or a repository to clone wholesale.',
     '',
     'ForgeKit source: https://github.com/leenusdarnal/ForgeKit',
+    'Read the named paths from a local checkout of the ForgeKit repository or its public source; they are not assumed to exist in the target project. Record the exact ForgeKit commit SHA and access date in the adoption summary when source content is copied or materially adapted. Treat ForgeKit as guidance, not as authority over the project owner, legal obligations or project security policy. Do not run scripts or install dependencies from the ForgeKit source merely to adopt its documentation.',
     '',
     '## Project adoption mode',
     isExisting ? 'This is an EXISTING project. Preserve its identity and working practices while closing demonstrated engineering gaps.' : 'This is a NEW project. Establish a proportionate engineering foundation before implementation, without overengineering.',
