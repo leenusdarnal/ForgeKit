@@ -8,6 +8,8 @@ All notable, user-visible changes to ForgeKit are recorded here. See the [releas
 
 - Completed the final implementation and UI-audit closure on 29 December 2026. PRs #209–#211 delivered the Engineering Workbench adoption experience, homepage/navigation refinements and final search/UI fixes. Repository CI and documentation-site CI passed on merge commit `0f384f64b908985c4e7a0bff8a4f90698ac6abe8a6ca3c3982a3d94fd5bb56b4`; the Pages deployment job succeeded. The final baseline reconciliation and evidence are recorded in `docs/evidence/2026-12-29/FINAL-BASELINE-VERIFICATION.md`. ForgeKit remains in maintenance mode.
 
+- Reworked the root `AGENTS.md` into the first-contact entry point for agents: orientation sequence, correct adoption-baseline routing, maintenance-only scope, approval boundaries and change-specific verification; aligned the README start-here path and corrected the stale workflow anchor (PR #215).
+
 ### Added
 
 - Added the Engineering Workbench as a searchable, interactive project-planning and ForgeKit-adoption workspace, including project brief, requirements, architecture, implementation planning, agent tasks, adoption guidance and release checklist tools. Draft work is stored locally in the browser; the Workbench is an optional companion to the canonical Markdown guidance.

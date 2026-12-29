@@ -6,7 +6,7 @@ ForgeKit helps people and agents move from a clear project outcome to a well-sco
 
 ## Start here
 
-1. **Agents:** read the [AI Agent Guide](docs/AI-AGENT-GUIDE.md) for the operating loop, canonical skill-selection guidance, safety rules and definition of done. For interface work, also use the concise [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md).
+1. **Agents:** start with the repository-root [AGENTS.md](AGENTS.md) for first-contact instructions, repository state, maintenance scope and task routing; then read the [AI Agent Guide](docs/AI-AGENT-GUIDE.md) for the operating loop, canonical skill-selection guidance, safety rules and definition of done. For interface work, also use the concise [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md).
 2. **New work:** follow the [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) to inspect, scope and verify a first slice.
 3. **Boundaries:** read the [Product Charter](docs/PRODUCT-CHARTER.md) when you need ForgeKit's purpose and decision principles.
 4. **Apply only what fits:** choose from the [five core skills](#the-five-core-skills) and adapt the [project templates](templates/) as needed.
