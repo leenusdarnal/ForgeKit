@@ -38,6 +38,7 @@ The items below are ongoing maintenance responsibilities, not an open feature im
 ### 1. Keep the core easy to adopt
 
 - [x] Provide one short onboarding path and one detailed lifecycle guide; remove the overlapping repository-setup guide and consolidate navigation.
+- [x] Align the Workbench adoption generator, First Project Workflow and Agent Instructions template around the six-control adoption baseline and evidence matrix; preserve existing project equivalents rather than creating duplicate guidance.
 - [ ] Prefer improving the existing workflow, guide or template over creating another parallel document.
 - [ ] Use actual, voluntary reader feedback to correct meaningful friction; do not infer adoption or satisfaction without evidence.
 

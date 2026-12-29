@@ -8,8 +8,8 @@ Start with the repository's own instructions and inspect the actual project befo
 
 | Task | Read first | Add when relevant | Usually skip |
 |---|---|---|---|
-| New project | Product Charter, this workflow, Project Brief and Agent Instructions templates | Project Starter Guide for substantial work; Kickoff Prompt after the brief and instructions exist | Full lifecycle guide for a trivial prototype |
-| Existing project adopting ForgeKit | Project README, existing agent instructions, relevant specifications and current repository state; [Agent Design Guide](AGENT-DESIGN-GUIDE.md) and [Known Failures](KNOWN-FAILURES.md) are required adoption references | Preserve or establish a project-owned design source and known-failures register; compatibility guide when adapting instructions or skills | Rewriting working project rules just to match ForgeKit templates; copying ForgeKit-specific incidents as if they occurred locally |
+| New project | Product Charter, this workflow, Agent Instructions template and the six-control adoption baseline below | Project Brief and Kickoff Prompt as needed; Project Starter Guide for substantial work | Full lifecycle guide and extra artifacts for a trivial prototype |
+| Existing project adopting ForgeKit | Project README, existing agent instructions, specifications and current repository state; apply the six-control adoption baseline below | Map existing equivalents first; add only missing controls and host-specific adapters | Rewriting working project rules or copying ForgeKit-specific incidents as if they occurred locally |
 | Bug fix | Project instructions, affected implementation and tests, linked issue or reproduction | Debug and Verify skill; security guidance if a trust boundary is involved | Project setup and design guidance when the fix does not affect them |
 | User-interface change | Project instructions, affected screens/components, existing tokens and design conventions | [Agent Design Guide](AGENT-DESIGN-GUIDE.md) for agent-led implementation; Design Playbook; Interface Design Guide for information architecture, interaction, motion or data visualization; [human-facing Design Specification Guide](DESIGN-SPECIFICATION-GUIDE.md) for review; existing project design specification if present | Full starter lifecycle for a small visual correction |
 
@@ -19,12 +19,59 @@ For UI work, inspect the project's existing design system before proposing new t
 
 ## Required adoption baseline
 
-Every ForgeKit adoption includes both design guidance and known-failure memory, alongside the project’s operating instructions and relevant skills:
+Every new or existing project adopting ForgeKit must establish or map these six controls. The controls may be covered by existing authoritative documents and practices; do not create duplicate files just to match ForgeKit filenames. A control is not adopted merely because a guide was read, copied or mentioned in a generated prompt. The canonical project instructions must make the relevant guidance discoverable and operational.
 
-- **Design:** Read the [Agent Design Guide](AGENT-DESIGN-GUIDE.md). Identify and preserve the project's existing design system or specification. If shared decisions are missing and the project needs them, create or adapt one concise project-owned `DESIGN.md` (or equivalent) and link it from the canonical agent instructions. Do not copy ForgeKit's site-specific visual style or create duplicate sources of truth. Backend-only projects retain the guide as a reference without inventing UI rules.
-- **Known failures:** Read [Known Failures and Engineering Lessons](KNOWN-FAILURES.md). Identify or establish a lightweight project-owned known-failures register (or equivalent existing source), link it from the canonical agent instructions, and require agents to consult relevant lessons before affected work. Carry over only lessons that actually apply; ForgeKit-specific incidents are not automatically project incidents. Add or update entries only for meaningful, verified failures, recording the trigger, observed failure, established cause, prevention and verification.
+1. **Project instructions and agent compatibility**
+   - Identify one canonical, version-controlled project instruction source and the selected agent, client/surface and version.
+   - Verify the agent's documented instruction and skill discovery paths, precedence, permissions and limitations. Use the [AI Agent Compatibility](AI-AGENT-COMPATIBILITY.md) guide; add only short host-specific adapters when needed.
+   - Verify in an actual agent session that the instructions were discovered and applied. Do not infer this from a filename or file's presence.
 
-Treat both as adoption deliverables: report the existing or resulting project-owned source, where agents discover it, and any gaps intentionally left open. Do not duplicate documents when an equivalent authoritative source already exists.
+2. **Design guidance**
+   - Read the [Agent Design Guide](AGENT-DESIGN-GUIDE.md) and inspect the project's actual screens, design system, tokens, shared components, responsive behavior and accessibility conventions.
+   - Preserve the existing project-owned design authority. Create or adapt one concise DESIGN.md (or equivalent) only when shared decisions are missing and the product needs them; link the source from canonical agent instructions.
+   - Apply the guide to interface work. Backend-only projects keep the guide available without inventing UI rules. Do not copy ForgeKit's site-specific visual style or create a competing design source.
+
+3. **Known-failure memory**
+   - Read [Known Failures and Engineering Lessons](KNOWN-FAILURES.md). Identify or establish a lightweight project-owned register or equivalent existing source and link it from canonical agent instructions.
+   - Require agents to consult relevant entries before changing affected code, tools or workflows.
+   - Carry over only lessons that genuinely apply. ForgeKit-specific incidents are not project incidents. After a meaningful verified failure, record its trigger, observed failure, established cause, prevention and verification. Keep the register distinct from raw logs and the issue tracker.
+
+4. **Safe engineering practice**
+   - Read the [Make No Mistakes Standard](MAKE-NO-MISTAKES.md) and adapt its applicable rules into the canonical project instructions: inspect before acting; distinguish facts from assumptions; plan risky work; make the smallest complete change; test actual behavior and failure paths; never hide failures; protect data and access; review the full diff; report limitations honestly; and stop when unsafe or unauthorized.
+   - Link the source or an existing equivalent. Do not duplicate the whole guide when a concise project-specific rule set is enough.
+
+5. **Project quality gates**
+   - Read [Quality Gates](QUALITY-GATES.md) and map the project's real checks into **baseline**, **conditional** and **optional diagnostic** categories.
+   - Record actual commands, required evidence and CI/owner policy in the existing project documentation or canonical instructions. Select checks relevant to the stack and risk: formatting/static analysis, type/build, unit/integration/e2e tests, accessibility for UI, security/dependency review, migrations, release and operational smoke tests where applicable.
+   - Do not invent commands or thresholds, make diagnostics universal merge blockers, or require unreliable checks without a clear remediation owner. A check is complete only when it actually runs and its result is recorded.
+
+6. **Security and supply-chain controls**
+   - Read [Security and Supply-Chain Guidance](SECURITY-AND-SUPPLY-CHAIN.md) and map assets, data sensitivity, trust boundaries, actors, privileged actions, permissions, secrets, dependencies, CI, retention/deletion, backup/recovery and incident response needs.
+   - Apply least privilege and validate untrusted inputs. Review dependencies, CI actions and integrations proportionately; do not expose production secrets to untrusted code.
+   - Before adopting a third-party dependency, hosted service, external skill, plugin, API or MCP integration, use the [Resource Evaluation Record](../templates/resource-evaluation.md) proportionately to review provenance, immutable revision, licence, permissions, data flow, maintenance, cost, compatibility and rollback. Do not install or execute a tool merely because it is recommended.
+
+### Conditional guidance and skills
+
+The six controls above are the minimum adoption baseline. Other ForgeKit guidance is selected by project needs and task triggers, not copied wholesale:
+
+- Use [Architecture](ARCHITECTURE.md) and [Stack Selection](STACK-SELECTION.md) for material architecture or technology decisions.
+- Use the [Skill Usage and Quality Contract](SKILL-USAGE-AND-QUALITY.md) to select only applicable skills and record whether each was discovered, read, natively loaded, invoked or manually applied. Do not claim native support or successful application without evidence.
+- Use specification, research, debugging, production review and threat-modeling skills when their documented triggers apply. Preserve each selected skill's safeguards and completion criteria.
+- Use migration, release, handover, maintenance and retirement guidance when the project reaches those lifecycle activities.
+- Add performance, observability, accessibility, reliability or compliance work when the product's actual requirements and risks justify it.
+
+### Adoption verification
+
+Before reporting adoption complete, provide a concise matrix for the six controls with:
+- status: **Adopted**, **Existing equivalent**, or **Blocked**;
+- the project-owned file/path or authoritative equivalent;
+- the canonical instruction entry or adapter that links to it;
+- evidence that the selected agent can discover and access it;
+- any unresolved gap, owner decision or deferred action.
+
+Do not use "Not applicable" to waive core safety, quality or security controls; scale their implementation to project risk. A design-specification file may be unnecessary where no interface exists or an existing design source already governs it, but design guidance must remain discoverable. A separate adoption record is optional for a small project and should be created only when it adds useful traceability.
+
+Skills have separate evidence states: discovered, read, loaded, invoked and applied. A file's presence does not prove any later state. Quality gates must map to real commands and their actual results; a green build does not prove every conditional gate was run. Do not claim cross-agent compatibility, independent validation or release readiness unless the relevant work was performed and evidenced.
 
 ## The first 60–90 minutes
 

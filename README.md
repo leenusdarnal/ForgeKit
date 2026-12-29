@@ -17,7 +17,7 @@ ForgeKit helps people and agents move from a clear project outcome to a well-sco
 | If you are… | Start with |
 |---|---|
 | Starting a new project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md) — clarify the outcome, inspect the repository and prepare a bounded first slice. |
-| Adopting ForgeKit in an existing project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md#choose-the-smallest-reading-set) — preserve working project rules and add only the missing context. |
+| Adopting ForgeKit in an existing project | [First Project Workflow](docs/FIRST-PROJECT-WORKFLOW.md#required-adoption-baseline) — map six core controls: agent instructions/compatibility, design, known failures, safe engineering, quality gates and security/supply chain. |
 | Planning a project or preparing a ForgeKit adoption | [Engineering Workbench](site/README.md#engineering-workbench) — assemble a project brief, requirements, architecture, implementation plan, agent tasks and release checklist.
 | Fixing a bug | [Debug and Verify](skills/debug-and-verify/SKILL.md) — reproduce, isolate the root cause, make a narrow fix and prove it. |
 | Changing a user interface | [Agent Design Guide](docs/AGENT-DESIGN-GUIDE.md) — inspect the existing design system, make proportionate decisions and verify the result. |
