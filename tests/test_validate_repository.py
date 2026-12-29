@@ -613,7 +613,7 @@ class AgentInstructionQualityTests(unittest.TestCase):
     def test_root_agent_instructions_have_a_first_contact_contract(self) -> None:
         self.assertIn("## First contact: orient before acting", self.instructions)
         self.assertIn("nested or path-specific instructions", self.instructions)
-        self.assertIn("working-tree state", self.instructions)
+        self.assertIn("git status --short --branch", self.instructions)
         self.assertIn("Known Failures and Engineering Lessons", self.instructions)
         self.assertIn("Choose verification before implementation", self.instructions)
 
@@ -621,7 +621,7 @@ class AgentInstructionQualityTests(unittest.TestCase):
         site_design = (self.root / "site" / "DESIGN.md").read_text(encoding="utf-8")
         self.assertIn("Status: Approved baseline", site_design)
         self.assertIn("approved site-specific design baseline", self.instructions)
-        self.assertNotIn("site/DESIGN.md`](site/DESIGN.md) as a draft", self.instructions)
+        self.assertNotIn("as a draft evidence record", self.instructions)
 
     def test_agent_instructions_name_the_required_ci_checks(self) -> None:
         self.assertIn("Validate repository structure, skills and tests", self.instructions)
