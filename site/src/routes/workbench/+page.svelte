@@ -284,7 +284,6 @@
       adoptionStack = '';
       adoptionContext = '';
       adoptionConstraints = '';
-      adoptionAgent = '';
       presetSelection = 'web-app';
       copied = '';
       bundleMessage = '';
