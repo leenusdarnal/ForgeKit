@@ -121,11 +121,11 @@ Report exact commands and results. Distinguish passed, failed, skipped, blocked 
 
 Select only a skill whose documented trigger matches the task. The [Skill Usage and Quality Contract](docs/SKILL-USAGE-AND-QUALITY.md) is the source for skill selection and evidence states.
 
-- [Research and Documentation](skills/research-and-documentation/SKILL.md)
-- [Spec-Driven Development](skills/spec-driven-development/SKILL.md)
-- [Debug and Verify](skills/debug-and-verify/SKILL.md)
-- [Production Code Review](skills/production-code-review/SKILL.md)
-- [Threat Modeling](skills/threat-modeling/SKILL.md)
+- skills/research-and-documentation/SKILL.md
+- skills/spec-driven-development/SKILL.md
+- skills/debug-and-verify/SKILL.md
+- skills/production-code-review/SKILL.md
+- skills/threat-modeling/SKILL.md
 
 The canonical skill source is `skills/`. Keep the byte-identical native mirrors in `.agents/skills/` (Codex and Copilot) and `.github/skills/` (Copilot, including review surfaces) synchronized whenever a canonical skill changes. The repository validator enforces this contract; do not edit a mirror independently. Do not claim a skill was natively loaded or invoked merely because its file exists.
 
