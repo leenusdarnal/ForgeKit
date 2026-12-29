@@ -26,7 +26,7 @@ Map these references to existing project-owned documents or concise adapted guid
 - **Safe engineering rules:** [project instructions or safety guide incorporating applicable Make No Mistakes rules]. Include inspection, scope control, truthful verification, full-diff review, least privilege and stop/approval conditions.
 - **Quality gates:** [project quality guide/checklist and actual commands]. Classify checks as baseline, conditional or optional diagnostics; state evidence and failure policy.
 - **Security and supply chain:** [project security/data-handling policy]. Record applicable data classification, trust boundaries, permissions, secret handling, dependency/CI review and incident/recovery expectations.
-- **Agent compatibility and skills:** [selected agent, client/surface and version; verified instruction/skill paths; selected skills and their evidence states]. Do not claim support or loading from file presence alone.
+- **Agent workflow, product intent and compatibility:** [project brief/README or product charter; adapted Inspect → Plan → Implement → Verify → Report workflow; selected agent, client/surface and version; verified instruction/skill paths; selected skills and their evidence states]. Use the applicable AI Agent Guide and First Project Workflow as references. Do not claim support or loading from file presence alone.
 
 For each reference, identify whether it is adopted, an existing equivalent, or blocked. Record the path and how discovery was verified. Do not use "not applicable" to waive core safety, quality or security controls; scale their implementation to project risk. A separate adoption record is optional and should be created only when it adds useful traceability.
 
