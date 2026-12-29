@@ -53,7 +53,7 @@ describe('ForgeKit adoption prompt', () => {
     expect(prompt).toContain('Adopted, Existing equivalent, or Blocked');
     expect(prompt).toContain('Verify in the selected agent’s actual session');
     expect(prompt).toContain('discovered, read, natively loaded, invoked or manually applied');
-    expect(prompt).toContain('Do not copy ForgeKit’s own visual style');
+    expect(prompt).toContain('Never copy ForgeKit’s site-specific visual style');
     expect(prompt).toContain('Do not present ForgeKit-specific incidents as project incidents');
   });
 
