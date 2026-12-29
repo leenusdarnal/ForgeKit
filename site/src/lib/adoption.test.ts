@@ -50,7 +50,7 @@ describe('ForgeKit adoption prompt', () => {
       'Security and supply-chain controls'
     ]) expect(prompt).toContain('| ' + control + ' |');
     expect(prompt).toContain('Adopted, Existing equivalent, or Blocked');
-    expect(prompt).toContain('Verify instruction discovery in the actual execution environment');
+    expect(prompt).toContain('Verify actual instruction discovery');
     expect(prompt).toContain('discovered, read, natively loaded, invoked or manually applied');
     expect(prompt).toContain('Never copy ForgeKit’s site-specific visual style');
     expect(prompt).toContain('do not present ForgeKit-specific incidents as project incidents');
