@@ -23,6 +23,8 @@ REQUIRED_FILES = [
     "CONTRIBUTING.md",
     "SECURITY.md",
     "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
     ".agents/skills/research-and-documentation/SKILL.md",
     ".github/skills/research-and-documentation/SKILL.md",
     ".agents/skills/spec-driven-development/SKILL.md",
