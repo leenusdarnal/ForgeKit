@@ -73,7 +73,7 @@ describe('loadArticles', () => {
     const root = await createRepository();
     await writeFile(
       join(root, record.sourcePath),
-      '---\nname: sample-guide\ndescription: A sample guide with enough detail for loader regression coverage.\n---\n\n# Sample Guide\n\n## First section\n\nA short article with useful content.',
+      '---\\nname: sample-guide\\ndescription: A sample guide with enough detail for loader regression coverage.\\n---\\n\\n# Sample Guide\\n\\n## First section\\n\\nA short article with useful content.',
       'utf8'
     );
 
@@ -89,7 +89,7 @@ describe('loadArticles', () => {
 
   it('reuses the same parsed article collection across prerender loaders', async () => {
     const root = await createRepository();
-    await writeFile(join(root, record.sourcePath), '# Sample Guide\n\nReusable content.', 'utf8');
+    await writeFile(join(root, record.sourcePath), '# Sample Guide\\n\\nReusable content.', 'utf8');
 
     const first = await loadArticles(root, [record]);
     const second = await loadArticles(root, [record]);
@@ -135,7 +135,7 @@ describe('loadArticles', () => {
   it('rejects a symlink that resolves outside the repository', async () => {
     const root = await createRepository();
     const outside = join(root, '..', 'outside-forgekit.md');
-    await writeFile(outside, '# Outside\n', 'utf8');
+    await writeFile(outside, '# Outside\\n', 'utf8');
     await symlink(outside, join(root, record.sourcePath));
 
     await expect(loadArticles(root, [record])).rejects.toThrow(/outside|escape|repository/i);
@@ -187,7 +187,8 @@ describe('agent skill discovery guidance', () => {
     expect(contract).toContain('Loaded');
     expect(contract).toContain('Invoked');
     expect(contract).toContain('Applied');
-    expect(compatibility).toContain('Do not assume that one filename or skill directory is automatically recognized by every agent.');
+    expect(compatibility).toContain('Do not assume that a filename or directory is universally recognized.');
+    expect(compatibility).toContain('A portable text format does not guarantee that an environment discovers, invokes or safely executes it.');
   });
 });
 
