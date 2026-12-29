@@ -105,7 +105,7 @@ export function buildAdoptionPrompt(input: AdoptionInput): string {
     '',
 
     '## Definition of done',
-    'The project has one discoverable instruction source, the six required controls are adopted or mapped to evidenced equivalents, the selected agent can access the guidance, relevant skills and quality gates are mapped truthfully, existing value is preserved, only justified changes are made, verification evidence is recorded, and remaining decisions are explicit.'
+    'The project has one discoverable instruction source, the six required controls are adopted or mapped to evidenced equivalents, the selected agent can access the guidance, relevant skills and quality gates are mapped truthfully, existing value is preserved, only justified changes are made, verification evidence is recorded, and remaining decisions are explicit.',
     ''
   ].join('\n');
 }
