@@ -168,6 +168,12 @@ describe('project bundle portability', () => {
     expect(legacy.ok).toBe(true);
     if (legacy.ok) expect(legacy.data.adoption).toEqual(DEFAULT_ADOPTION_DRAFT);
 
+    const legacyAdoption = { ...adoption, agent: 'Legacy provider preference' };
+    const legacyProviderBundle = JSON.parse(createProjectBundle({ ...project, adoption: legacyAdoption }));
+    const migrated = parseProjectBundle(legacyProviderBundle);
+    expect(migrated.ok).toBe(true);
+    if (migrated.ok) expect(migrated.data.adoption).toEqual(adoption);
+
     const invalid = parseProjectBundle({ ...JSON.parse(createProjectBundle(project)), adoption: { ...adoption, mode: 'unknown' } });
     expect(invalid.ok ? '' : invalid.error).toContain('adoption settings are invalid');
   });
