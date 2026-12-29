@@ -27,6 +27,8 @@ describe('ForgeKit adoption prompt', () => {
 
     for (const reference of requiredReferences) expect(prompt).toContain(reference);
     expect(prompt).toContain('six controls');
+    expect(prompt).toContain('Record the exact ForgeKit commit SHA and access date');
+    expect(prompt).toContain('they are not assumed to exist in the target project');
     expect(prompt).toContain('Project instructions and agent compatibility');
     expect(prompt).toContain('Design guidance');
     expect(prompt).toContain('Known-failure memory');
