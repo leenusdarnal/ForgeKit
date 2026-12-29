@@ -159,7 +159,6 @@ describe('project bundle portability', () => {
       stack: 'Undecided',
       context: 'A small internal tool.',
       constraints: 'No paid services.',
-      agent: 'Codex'
     };
     const withAdoption = parseProjectBundle(JSON.parse(createProjectBundle({ ...project, adoption })));
     expect(withAdoption.ok).toBe(true);
