@@ -54,7 +54,7 @@ describe('ForgeKit adoption prompt', () => {
     expect(prompt).toContain('Verify in the selected agent’s actual session');
     expect(prompt).toContain('discovered, read, natively loaded, invoked or manually applied');
     expect(prompt).toContain('Never copy ForgeKit’s site-specific visual style');
-    expect(prompt).toContain('Do not present ForgeKit-specific incidents as project incidents');
+    expect(prompt).toContain('do not present ForgeKit-specific incidents as project incidents');
   });
 
   it('preserves the different setup rules for new and existing projects', () => {
